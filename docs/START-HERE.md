@@ -12,6 +12,8 @@
 - **无在飞测试**：15:45:09八库未闭合均0、八个worldserver及本轮relay/caffeinate均停，MySQL保留。源码/最终binary/原六场配置指纹不变，40份开场快照有效且匹配基线。
 - **未完成边界与下一步**：原Shaper坐标无vmap地板、双向部分路径，实际合法视线脱困未验收；先捕获NPC异常形成前后的移动/技能，不预设击退根因。BACKLOG #28保留此项，Krystallus/Tribunal崩盘另列。固定版本、逐场结果与恢复证据见[持有者调查](investigations/hos-combat-holder-2026-11-05/README.md)。
 
+- 三场H1失败已细化：一次治疗被Shatter18,626瞬杀；一次治疗以技能效果运动降到z≈0、四人死亡后恢复冻结；Tribunal护卫末120秒占伤害58.1%。优先核查技能击退落点、实际散开、护卫嘲讽后转目标；不凭last_move=flee认定主动逃跑导致掉落。见[逐场死因](investigations/hos-combat-holder-2026-11-05/WIPE-ANALYSIS.md)，仅只读分析，无新场次。
+
 ### 2026-11-05 共享停滞修复（13:54 已收尾，优先于下方历史）
 
 - 管理库/playerbots新分支 `codex/post-merge-stalls-1105`；playerbots HEAD=`46c6c853`、tracked clean，五项改动各自提交（上轮自身附魔/AK坡道，本轮聊天/饮食/导航），未推送。core main=`162f697b6`、raidtest dev=`ab1ce4e`未改；管理库原有混合改动仍保留。

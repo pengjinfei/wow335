@@ -1,0 +1,43 @@
+{
+  "fields": [
+    "id",
+    "rel_ms",
+    "event_type",
+    "source_guid",
+    "target_guid",
+    "spell_id",
+    "actor_entry",
+    "value",
+    "detail"
+  ],
+  "attempts": {
+    "1": 1788429706,
+    "2": 1788429698,
+    "3": 1788429712
+  },
+  "ordering": [
+    "rel_ms",
+    "id"
+  ],
+  "read_only": true,
+  "requested_windows_rel_ms": {
+    "1": [
+      800000,
+      1007760
+    ],
+    "2": [
+      1580000,
+      1728190
+    ],
+    "3": [
+      760000,
+      1404190
+    ]
+  },
+  "row_counts": {
+    "1": 5876,
+    "2": 4769,
+    "3": 11799
+  },
+  "supplementary_query": "same attempt, all times: boss damage, state detail creature_engage/creature_evade/teleport prefixes, spell IDs 50810/50811/50812/50827/50833/61547"
+}
