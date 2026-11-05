@@ -4,6 +4,14 @@
 
 ## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
 
+### 2026-11-05 HoS视线外战斗持有（15:43已收尾）
+
+- 两处恢复准入条件冲突已修：选敌按LOS过滤，原始攻击者非空却同时挡住路线Trigger/isUseful。playerbots `codex/post-merge-stalls-1105` HEAD=`e7f8a2c0`、tracked clean；c1be01d8修准入，e7f8a2c0改用已有RefGet避免向量复制。源码门禁/缓存等价断言、-j4构建及规范检查通过，未推送。
+- **完整批次**：H1固定c1be01d8五场2/5（3wipe：两次Krystallus含领队死亡恢复冻结、一次Tribunal）；C1旧46c6c853独立一场0/1 Krystallus wipe。六场自然闭合、不混算，不从小样本证明收益。现场已有恢复段尝试，但不是旧近距Shaper复现。
+- **最终e7f8a2c0诊断另列**：D1 realm7/run2475接管过晚未确认旧点，临时策略及共享acore_playerbots设置已精确恢复；D2 realm7/run2476在12分钟内未获合格实际快照，15:43:02软停止，未改策略/移动/持久化。两者永久排除整本分母，不再补诊断。
+- **无在飞测试**：15:45:09八库未闭合均0、八个worldserver及本轮relay/caffeinate均停，MySQL保留。源码/最终binary/原六场配置指纹不变，40份开场快照有效且匹配基线。
+- **未完成边界与下一步**：原Shaper坐标无vmap地板、双向部分路径，实际合法视线脱困未验收；先捕获NPC异常形成前后的移动/技能，不预设击退根因。BACKLOG #28保留此项，Krystallus/Tribunal崩盘另列。固定版本、逐场结果与恢复证据见[持有者调查](investigations/hos-combat-holder-2026-11-05/README.md)。
+
 ### 2026-11-05 共享停滞修复（13:54 已收尾，优先于下方历史）
 
 - 管理库/playerbots新分支 `codex/post-merge-stalls-1105`；playerbots HEAD=`46c6c853`、tracked clean，五项改动各自提交（上轮自身附魔/AK坡道，本轮聊天/饮食/导航），未推送。core main=`162f697b6`、raidtest dev=`ab1ce4e`未改；管理库原有混合改动仍保留。
@@ -104,5 +112,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `46c6c853`（`codex/post-merge-stalls-1105`，五项修复分开提交，tracked clean） |
+| mod-playerbots | `e7f8a2c0`（`codex/post-merge-stalls-1105`，新增准入/引用读取两提交，tracked clean） |
 | mod-raidtest | `ab1ce4e`（`dev`，tracked clean；既有未跟踪 AK -cc 场景） |

@@ -1,0 +1,25 @@
+raidtest path Wxiwgdanfive 1070.9 672.1 202.6 1068.2 680.1 203.7 points
+AC> raidtest path Wxiwgdanfive 1068.2 680.1 203.7 1070.9 672.1 202.6 points
+AC> raidtest los 599 1070.9 672.1 202.6 1068.2 path map=599 from=(1070.9,672.1,202.60) to=(1068.2,680.1,203.70) type=0x04 points=3 length=8.9 min_z=202.57 end=(1068.2,680.1,203.70) end_gap2d=0.0
+path_point 0 1070.90 672.10 202.57
+path_point 1 1068.62 675.39 202.57
+path_point 2 1068.20 680.10 203.70
+AC> path map=599 from=(1068.2,680.1,203.70) to=(1070.9,672.1,202.60) type=0x04 points=2 length=8.5 min_z=202.57 end=(1070.9,672.1,202.57) end_gap2d=0.0
+path_point 0 1068.20 680.10 203.70
+path_point 1 1070.90 672.10 202.57
+AC> 680.1 203.7
+AC> playerbots inspect Wxiwgdanfive state
+AC> playerbots inspect Wxiwgdanfive values
+AC> los map=599 from=(1070.9,672.1,202.60) to=(1068.2,680.1,203.70) dist2d=8.4 los=false vmap_floor_from=202.57 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+AC> Wxiwgdanfive: combat
+AC> Wxiwgdanfive: {aoe heal::medium=\0}||{attacker count=}|{attackers={17379391431147257973,17379391431164035194,}}||{bag space=}|{balance=R}|{can loot=false}||{current target=Dark Rune Theurgist}|{dead::current target=false}|{dead::party member to heal=false}|{dead::self target=false}||{duel target=<none>}||{enemy healer target::hammer of justice=<none>}|{enemy player target=<none>}|{estimated group dps=12031.1}|{facing::current target=true}|{find target::ingvar the plunderer=<none>}|{find target::krystallus=<none>}|{find target::sjonnir the ironshaper=<none>}||{group leader=Wxiwgdanfive}|{has aggro::current target=true}|{has available loot=true}|{has mana::self target=true}||{health::party member to heal=D}|{health::self target=D}||{invalid target::current target=false}||||||||||||||||||||||||||||||||||||||{main tank=Wxiwgdanfive}||{mana::self target=a}|{mounted::self target=false}|{my attacker count=}|{nearest corpses={17379391431298252932,17379391431298252933,17379391431164035197,17379391431164035196,17379391431113703536,17379391431113703535,17379391438227243163,17379391431113703533,17379391431264698499,17379391431147257972,17379391431164035193,17379391431113703532,}}|{nearest enemy players={}}|{nearest game objects={17370386972182315021,17370386974917001233,17370386950103498762,}}||{nearest trap with damage={}}|{old target=Lesser Air Elemental}||{party member snared target=<none>}|{party member to dispel::1=<none>}|{party member to dispel::3=<none>}|{party member to dispel::4=<none>}|{party member to heal=Wxiwgdanfive}|{party member to protect=<none>}|{party member to resurrect=<none>}|{party member without aura::blessing of sanctuary,greater blessing of sanctuary=Wxiwgdbnfive}||{possible targets={17379391431164035194,17379391431147257973,}}|{possible triggers={}}|||||||||{self target=Wxiwgdanfive}||{snare target::hammer of justice=<none>}|{spell cast useful::avenger's shield=true}|{spell cast useful::avenging wrath=true}|{spell cast useful::blessing of sanctuary=true}|{spell cast useful::consecration=true}|{spell cast useful::divine plea=true}|{spell cast useful::flash of light=true}|{spell cast useful::hammer of the righteous=true}|{spell cast useful::hammer of wrath=true}|{spell cast useful::hand of reckoning=true}|{spell cast useful::holy light=true}|{spell cast useful::holy shield=true}|{spell cast useful::judgement of light=true}|{spell cast useful::judgement of wisdom=true}|{spell cast useful::righteous defense=true}|{spell cast useful::shield of righteousness=true}|||||||||||||||||||||{tank target=Dark Rune Elementalist}||
+raidtest los 599 1068.62 675.39 202.57 1068.2 680.1 203.7
+AC> raidtest los 599 1063.0 675.0 202.57 1068.2 680.1 203.7
+AC> raidtest los 599 1074.0 680.0 203.0 1068.2 680.1 203.7
+AC> raidtest path Wxiwgdanfive 1070.9 672.1 202.6 1068.62 675.39 202.57 points
+los map=599 from=(1068.6,675.4,202.57) to=(1068.2,680.1,203.70) dist2d=4.7 los=false vmap_floor_from=202.57 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+AC> AC> los map=599 from=(1063.0,675.0,202.57) to=(1068.2,680.1,203.70) dist2d=7.3 los=false vmap_floor_from=202.64 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+AC> los map=599 from=(1074.0,680.0,203.00) to=(1068.2,680.1,203.70) dist2d=5.8 los=true vmap_floor_from=-200000.00 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+AC> path map=599 from=(1070.9,672.1,202.60) to=(1068.6,675.4,202.57) type=0x01 points=2 length=4.0 min_z=202.57 end=(1068.6,675.4,202.57) end_gap2d=0.0
+path_point 0 1070.90 672.10 202.57
+path_point 1 1068.62 675.39 202.57

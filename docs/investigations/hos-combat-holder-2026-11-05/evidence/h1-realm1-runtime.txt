@@ -1,0 +1,15 @@
+AzerothCore rev. 162f697b64e4 2026-11-04 18:35:47 +0800 (main branch) (Unix, Release, Static) (worldserver-daemon) ready...
+AC> Orchestrator: run request queued - scenario 'heroic-hos-run-h5g' attempts=1 force=false (will start on next world tick)
+Orchestrator: run 2483 'heroic-hos-run-h5g' started - run_id=2483 map=599 boss=27978 attempts=1 bots=5 force=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-hos-run-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=4500000ms)
+AttemptRunner: attempt 1 - all 5/5 bot(s) on map 599
+AttemptRunner: attempt 1 - dungeon run led by Wxiwgdanfive from (1153.2,806.2,195.9)
+Update time diff: 120ms with 0 players online
+|- Percentiles (95, 99, max): 3ms, 3ms, 120ms
+AttemptRunner: attempt 1 dungeon run done - result=2 elapsed=1007759ms progress=2158
+CombatEventBus: attempt 1788429706 ended - spell=7023 damage=5529 death=6 boss_hp=0 combat_start=1 combat_end=1 strategy=0 state=15591 dropped=62225
+Orchestrator: attempt 1788429706 complete - result=wipe seq=1 elapsed=1007759ms boss_hp_min=100% deaths=5 notes=''
+Orchestrator: run 2483 'heroic-hos-run-h5g' finished - attempts=1/1 kills=0 wipes=1 timeouts=0
+Update time diff: 123ms with 0 players online
+|- Percentiles (95, 99, max): 3ms, 3ms, 123ms

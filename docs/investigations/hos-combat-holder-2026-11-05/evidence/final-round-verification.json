@@ -1,0 +1,127 @@
+{
+  "at": "2026-11-05T15:45:09.294984",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": "",
+  "source_commit": "e7f8a2c02e338e00db564ae50a7ab213920bf006",
+  "fingerprints_match": {
+    "runtime-config-fingerprints.json": {
+      "azerothcore-wotlk/env/dist/etc/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm2/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm3/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm4/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm5/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm6/worldserver.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": true,
+      "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": true
+    },
+    "final-source-fingerprints.json": {
+      "azerothcore-wotlk/var/bin/ws-hos-holder-ref-1105": true,
+      "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/DungeonRunActions.cpp": true,
+      "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Trigger/DungeonRunTriggers.cpp": true
+    }
+  },
+  "realm7_config_final_sha256": {
+    "azerothcore-wotlk/env/dist/etc/realm7/worldserver.conf": "f4597bfcbefc2abb134990b22d06238931208b6bb1f8c8dc2bc82f3c4960bc77",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "repos_before_management_commit": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "73f380e4c0879dc87aba68e1686a697b5e73fe76",
+      "status": "MM docs/START-HERE.md\nA  docs/investigations/hos-combat-holder-2026-11-05/README.md\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/DungeonRunActions.cpp-full-format.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/DungeonRunTriggers.cpp-full-format.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/baseline-fingerprints.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/build-metadata.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/build.log\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-history.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-latest.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-realm6-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-realm6-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-realm6-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-runs.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/c1-terminal.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/candidate-fingerprints.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/candidate.patch\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/check_cache_reference.py\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/check_route_combat_gate.py\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/checks.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/closed-summary.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-after-approach-offset.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-after-approach-snapshot.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-approach-polls.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-closure.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-control-commands.jsonl\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-current-offset.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-inspect-offset.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-inspect-sent-at.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-owned-caffeinate.pid\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-positions-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-positions-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-resources-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-resources-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-route-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-run.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-setup-latest.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-setup-ready.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-spell1953-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-store-before-undo.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-store-before.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-strategies-modified.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-strategy-before.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-strategy-flags.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-teleport-spell-correlation.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-teleports-after-flush.tsv\nAM docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-teleports-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d1-terminal.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-before-snapshot.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-closure.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-commands.jsonl\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-owned-caffeinate.pid\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-positions-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-resources-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-result.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-route-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-run.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-setup-latest.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-spell1953-all-followers-after-flush.tsv\nAM docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-teleports-all-followers-after-flush.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/d2-terminal.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/diagnostic-roster-audit.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-build-metadata.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-build.log\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-checks.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-round-verification.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-source-fingerprints.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/final-verification.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-history.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-latest.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-queued-at.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm1-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm1-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm1-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm2-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm2-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm2-recovery-context.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm2-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm2-shaper-inflight.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm3-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm3-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm3-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm4-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm4-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm4-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm5-closed-window.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm5-observations.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm5-recovery-context.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-realm5-runtime.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-runs.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/h1-terminal.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/old-shaper-damage-timeline.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/owned-caffeinate.pid\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/preflight.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/readonly-probe-commands.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/readonly-probe-output.txt\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/recovery-observations.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/roster-audit.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/roster-baseline-match.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/c1/realm6/run-2479-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/c1/realm6/run-2479-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/c1/realm6/run-2479-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/c1/realm6/run-2479-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/c1/realm6/run-2479-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d1/realm7/run-2475-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d1/realm7/run-2475-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d1/realm7/run-2475-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d1/realm7/run-2475-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d1/realm7/run-2475-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d2/realm7/run-2476-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d2/realm7/run-2476-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d2/realm7/run-2476-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d2/realm7/run-2476-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/d2/realm7/run-2476-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm1/run-2483-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm1/run-2483-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm1/run-2483-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm1/run-2483-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm1/run-2483-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm2/run-2475-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm2/run-2475-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm2/run-2475-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm2/run-2475-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm2/run-2475-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm3/run-2489-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm3/run-2489-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm3/run-2489-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm3/run-2489-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm3/run-2489-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm4/run-2491-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm4/run-2491-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm4/run-2491-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm4/run-2491-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm4/run-2491-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm5/run-2453-attempt-1-slot-0.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm5/run-2453-attempt-1-slot-1.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm5/run-2453-attempt-1-slot-2.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm5/run-2453-attempt-1-slot-3.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/rosters/h1/realm5/run-2453-attempt-1-slot-4.tsv\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/runtime-closed.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/runtime-config-fingerprints.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/shaper-inflight.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/source-commit.json\nA  docs/investigations/hos-combat-holder-2026-11-05/evidence/source-review.md\nM  docs/testing/BACKLOG.md\nMM docs/testing/BOSS-LEDGER.md\nM  docs/testing/LESSONS.md\n M docs/testing/bosses/heroic-ak-run/README.md\nM  docs/testing/bosses/heroic-hos-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh\n?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md\n?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc\n?? scripts/ab-arms-geo.py\n?? scripts/ab-arms.sh\n?? scripts/ak-cascade.py\n?? scripts/ak-cc-check.py\n?? scripts/ak-combat-dps.py\n?? scripts/ak-mob-overheal.py\n?? scripts/ak-pull-size.py\n?? scripts/ak-twilight-chain.py\n?? scripts/ak-wipe-geo.sh\n?? scripts/batch-summary.sh\n?? scripts/build-variant.sh\n?? scripts/clone-realm-dbs.sh\n?? scripts/make-realm.sh\n?? scripts/peak-crawlers.sh\n?? scripts/prune-raidtest-events.sh\n?? scripts/pullback-diag.sh\n?? scripts/restart_realm.sh\n?? scripts/sync-realm-ports.sh"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": "?? sync.sh\n?? sync.since"
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "e7f8a2c02e338e00db564ae50a7ab213920bf006",
+      "status": ""
+    },
+    "raidtest": {
+      "branch": "dev",
+      "head": "ab1ce4ed11ecf2958ac51f870e68c175ab37ad0b",
+      "status": "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+    }
+  },
+  "d1_profile_restore": {
+    "at": "2026-11-05T15:26:04.223580",
+    "result": "old-point setup not confirmed; no old-point geometry probe",
+    "movement_requests": 6,
+    "old_point_after_45s": false,
+    "runtime_nc_restore_requested": true,
+    "persistent_strategy_profile_restored_exactly": true,
+    "profile_guid": 1144,
+    "profile_database": "acore_playerbots",
+    "restored_rows": 0,
+    "database_shared_across_realms": true,
+    "cleanup_assertion_corrected": "checked actual configured DB; no assumed realm-specific playerbots database",
+    "stopped_helpers": [
+      29723,
+      29663
+    ]
+  },
+  "d2_closure": {
+    "at": "2026-11-05T15:43:04.076724",
+    "store_restored_exactly": true,
+    "profile_guid": null,
+    "strategy_flags_restored": false,
+    "listeners": "",
+    "stopped_helpers": [
+      76346,
+      76299
+    ]
+  },
+  "d2_result": {
+    "setup_reached": false,
+    "geometry_probed": false,
+    "success": false,
+    "setup_timeout": true
+  },
+  "owned_helpers_stopped": true,
+  "full_cohort": {
+    "h1": {
+      "kill": 2,
+      "wipe": 3,
+      "source": "c1be01d8"
+    },
+    "c1": {
+      "kill": 0,
+      "wipe": 1,
+      "source": "46c6c853"
+    }
+  },
+  "diagnostics_excluded": [
+    "d1",
+    "d2"
+  ]
+}

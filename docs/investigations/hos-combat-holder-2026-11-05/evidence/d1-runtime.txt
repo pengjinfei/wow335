@@ -1,0 +1,34 @@
+AC> Orchestrator: run request queued - scenario 'heroic-hos-run-h5g' attempts=1 force=false (will start on next world tick)
+Orchestrator: run 2475 'heroic-hos-run-h5g' started - run_id=2475 map=599 boss=27978 attempts=1 bots=5 force=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-hos-run-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=4500000ms)
+AttemptRunner: attempt 1 - all 5/5 bot(s) on map 599
+AttemptRunner: attempt 1 - dungeon run led by Wxiwgdanfive from (1153.2,806.2,195.9)
+AC> playerbots inspect WxiwgddnfiWxiwgddnfive: non-combat
+AC> ve vaWxiwgddnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-hos
+AC> lWxiwgddnfive: 1027.5 835.348 185.751 599 3.04879 |Halls of Stone|
+playerbots exec Wxiwgddnfive nc -follow,-stay,-loot,-gather
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 984.04 818.019 190.23 599 -1.45289 |Halls of Stone|
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 984.04 818.019 190.23 599 -1.45289 |Halls of Stone|
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 984.04 818.019 190.23 599 -1.45289 |Halls of Stone|
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 988.099 834.864 187.654 599 1.12538 |Halls of Stone|
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 988.099 834.864 187.654 599 4.63319 |Halls of Stone|
+playerbots exec Wxiwgddnfive go 1070.9;672.1;202.6
+AC> Wxiwgddnfive: 996.741 851.046 185.645 599 0.462337 |Halls of Stone|
+AC> Wxiwgddnfive: non-combat
+AC> Wxiwgddnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, food, force rebuff, mount, nc, pvp, quest, wotlk-hos
+AC> Wxiwgddnfive: 996.741 851.046 185.645 599 0.462337 |Halls of Stone|
+AC> Wxiwgddnfive: non-combat
+AC> Wxiwgddnfive: 947.984 795.368 193.891 599 2.08016 |Halls of Stone|
+AC> Wxiwgddnfive: 947.78 795.042 193.98 599 4.01435
+playerbots exec Wxiwgddnfive nc +follow,-stay,+loot,+gather
+AC> AttemptRunner: attempt aborted by request (run stopped by request)
+Orchestrator: stop requested - run 'heroic-hos-run-h5g' will finish after current attempt serializes
+AC> CombatEventBus: attempt 1788429698 ended - spell=7952 damage=5536 death=2 boss_hp=0 combat_start=1 combat_end=1 strategy=0 state=20953 dropped=85332
+Orchestrator: attempt 1788429698 complete - result=aborted seq=1 elapsed=1361806ms boss_hp_min=100% deaths=1 notes='run stopped by request'
+Orchestrator: run 2475 'heroic-hos-run-h5g' finished - attempts=1/1 kills=0 wipes=0 timeouts=0

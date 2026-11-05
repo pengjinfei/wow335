@@ -269,6 +269,8 @@
 
 旧AK R5 realm8/run2477最高world tick **175,604ms**，两次采样均为MapWorker→UpdateAIInternal→ChatReplyDo→GenerateReplyMessage→GetBotText；自然aborted保留原R5分母，未人工补终态。`2b495897`将非随机账号AI bot纳入既有bot概率/冷却，一次更新最多生成1条到期回复；编译实际源码片段的可重入积压20,000→1、实服bot冷却拒绝已验。C1/C2未直接复现175秒，不能声称具体历史因果已闭合；保留后续逐条耗时/队列观测入口，没有真人客户端端到端或正式pmon对照。详见[本轮记录](../investigations/post-merge-stalls-2026-11-05/README.md)与[两次原进程采样](../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)。
 
-### 28. HoS 视线外怪物持有战斗但坦克无目标（bot，调查中，2026-11-05）
+### 28. HoS 视线外怪物持有战斗但坦克无目标（bot，准入已修、异常几何未验收，2026-11-05）
 
-B2 realm3/run2488，0死且资源充足，Shaper27965/spawn126719距坦克5.5码、LOS=false、path=0x04，坦克combat=true/victim=0，最终自然route stalled。先跟踪攻击者/仇恨与目标选择为何脱节，再验证正常绕行视线；不清combat、不删怪、不由raidtest代打。详见[末段原始状态](../investigations/post-merge-stalls-2026-11-05/evidence/b2-hos-realm3-last-states.tsv)与[调查记录](../investigations/post-merge-stalls-2026-11-05/README.md)。
+B2 realm3/run2488零死卡点：Shaper27965/spawn126719距坦克5.5码、LOS=false、path=0x04，坦克combat=true/victim=0。已确认选敌缓存按LOS过滤为空，而路线Trigger与Action usefulness同时被原始攻击者非空挡住；playerbots c1be01d8统一两处准入，最终e7f8a2c0复用AI_VALUE_REF避免复制，保留GroupReady、攻击检查和既有15秒普通步行恢复。源码条件/缓存等价断言、-j4构建及规范检查通过。
+
+H1固定c1be01d8完整五场2/5（3wipe），旧46c6c853独立C1一场0/1；不能从小样本确认收益。现场有已有恢复段尝试，但不是原近距Shaper复现，旧目标静态坐标无vmap地板、双向部分路径仍是未验收边界。D1/D2另列且永久排除完整分母，最终结果与恢复见[本轮调查](../investigations/hos-combat-holder-2026-11-05/README.md)。下一步须捕获异常持有者形成前后的NPC位置/移动/伤害与真实恢复结果，再决定是否存在正常规则的移动修复；不先假设击退根因、不清combat、不删怪、不由raidtest代打。

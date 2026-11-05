@@ -792,3 +792,7 @@ AoE 是唯一追得上的手段，不能为了优先级关掉。
 ## 2026-11-05：实时SQL没有新位置，不足以判移动失败
 
 CombatEventBus会批量写入事件；运行中数据库的最新位置可能落后实际角色，不能据短窗口“未到点”否决机制。UP F2曾实时误判45秒内未返回，终态完整flush后证实清理策略前约30秒已经到点；原错误观测与更正都保留。判缺失、首次到点或动作未发生时，应等 `finished_at IS NOT NULL`，再按 `rel_ms` 对齐命令、位置和清理边界。`dropped`计数另属事件过滤，不等于缓冲丢失。证据见[共享停滞记录](../investigations/post-merge-stalls-2026-11-05/README.md)。
+
+## 2026-11-05：临时NC命令会持久化，先核实共享数据库
+
+`playerbots exec <bot> nc ...`会通过PlayerbotRepository保存该角色整套co/nc/dead/manual值，普通策略恢复命令不保证数据库回到原始字节状态。本机各realm角色库独立，但PlayerbotsDatabaseInfo共同指向`acore_playerbots`，不能凭realm号猜数据库后缀。诊断前备份目标GUID完整key/value（含空值），结束先用普通命令恢复开关、软停止等终态并停服，再仅撤销自己写入的该GUID设置，逐行比对原快照。没有实际修改的候选不做数据库写入；不接触战斗属性、NPC或测试终态。HoS D1的清理校验曾错误假定数据库后缀，纠正配置核对后精确恢复，原失败与更正保留于[本轮证据](../investigations/hos-combat-holder-2026-11-05/README.md)。

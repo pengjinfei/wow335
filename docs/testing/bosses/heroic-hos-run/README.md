@@ -1,5 +1,11 @@
 # 英雄岩石大厅整本通关（本机，2026-10-07/08）
 
+## 2026-11-05 视线外持有者准入修复
+
+原终态engine=1是非战斗AI引擎、combat=true是角色标记；可攻击列表因LOS为空，原始getAttackers却同时挡住路线Trigger/isUseful。c1be01d8统一两处门禁读已有缓存，保留GroupReady等待、攻击LOS与既有15秒步行恢复；最终e7f8a2c0仅再用RefGet避免向量复制，结果/刷新语义等价。H1固定c1be01d8五场 **2/5（3wipe）**；旧46c6c853独立C1一场 **0/1 Krystallus wipe**，均原Heroic/heroic5gear-n5talents-v2/cheat=0入口、无人工干预、自然闭合，不混同上轮B1/B2。H1失败为Krystallus两场（含领队死亡恢复冻结）与Tribunal一场；未从小样本断言胜率改善。
+
+已有恢复段尝试在现场出现，但原49%HP/近距视线外Shaper点未复现，不能宣布异常几何已解除。D1 realm7/run2475设置未达门槛、临时设置已精确恢复；D2 realm7/run2476十二分钟未获合格快照、未改策略或移动，15:43:02软停止。二者永久排除整本统计，不追加候选；15:45:09八库未闭合0、全部测试服务/helper已停。下一步保留异常持有者形成前后的NPC移动/技能及真实合法视线恢复覆盖，不能预设击退根因。固定版本、前后源码断言与几何证据见[本轮调查](../../../investigations/hos-combat-holder-2026-11-05/README.md)。
+
 ## 2026-11-05 共享停滞修复（本轮五场已闭合）
 
 core162f697b6 / raidtest ab1ce4e固定；Heroic、heroic5gear-n5talents-v2、cheat=0、原入口整本，无人工聊天/走位干预。聊天已修而饮食未修的B1（ws-chatfixdiagb-1105）**1/5**：3 wipe、1 aborted；饮食修正B2（ws-foodfixdiag-1105、尚无导航修改）五场已于13:40:04全部自然闭合，结果同为 **1/5、3 wipe、1 aborted**，不与旧0/4或B1混算。

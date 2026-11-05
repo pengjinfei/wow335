@@ -1,0 +1,126 @@
+# context lines 191598..191659
+Wxiwgdbnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdbnfive PUSH:add gathering loot - 5.000000 (trigger)
+Wxiwgdbnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdbnfive PUSH:vampiric embrace - 16.000000 (trigger)
+Wxiwgdbnfive PUSH:renew on party - 13.000000 (trigger)
+Wxiwgdbnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdbnfive PUSH:follow - 1.000000 (default)
+Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdbnfive
+Wxiwgdbnfive A:vampiric embrace - IMPOSSIBLE
+Wxiwgdbnfive A:renew on party - USELESS
+Wxiwgdbnfive A:add gathering loot - PREREQ
+Wxiwgdbnfive A:add gathering loot - FAILED
+Wxiwgdbnfive A:check mount state - USELESS
+Wxiwgdbnfive A:follow - PREREQ
+Wxiwgdbnfive A:follow - OK
+Wxiwgdcnfive --- AI Tick ---
+Wxiwgdcnfive PUSH:follow - 1.000000 (default)
+Wxiwgdcnfive A:follow - PREREQ
+Wxiwgdcnfive A:follow - OK
+Wxiwgddnfive --- AI Tick ---
+tribunal-ranged-probe app_ms=1654814 bot=Wxiwgddnfive attackers=0 adds=3 adds_los=0 nearest=67.8 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=true mgen=8 pos=906.1,341.5,203.7
+Wxiwgddnfive PUSH:follow - 1.000000 (default)
+Wxiwgddnfive A:follow - PREREQ
+Wxiwgddnfive A:follow - OK
+Wxiwgdenfive --- AI Tick ---
+Wxiwgdenfive T:no attackers
+Wxiwgdenfive T:timer
+tribunal-ranged-probe app_ms=1654888 bot=Wxiwgdenfive attackers=0 adds=3 adds_los=0 nearest=77.8 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=false mgen=0 pos=897.7,334.5,203.7
+Wxiwgdenfive PUSH:attack duel opponent - 70.000000 (trigger)
+Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdenfive PUSH:follow - 1.000000 (default)
+Wxiwgdenfive A:attack duel opponent - USELESS
+Wxiwgdenfive A:suggest what to do - USELESS
+Wxiwgdenfive A:add gathering loot - PREREQ
+Wxiwgdenfive A:add gathering loot - FAILED
+Wxiwgdenfive A:add all loot - PREREQ
+Wxiwgdenfive A:add all loot - OK
+Wxiwgdanfive --- AI Tick ---
+Wxiwgdanfive T:dungeon run
+tribunal-tank-assist bot=Wxiwgdanfive attackers=0 current=0 tank_target=0 active=false
+Wxiwgdanfive PUSH:dungeon run advance - 30.000000 (trigger)
+Wxiwgdanfive PUSH:follow - 1.000000 (default)
+Wxiwgdanfive PUSH:pull action - 105.000000 (default)
+Wxiwgdanfive A:pull action - USELESS
+Wxiwgdanfive A:dungeon run advance - PREREQ
+dungeon-run bot=Wxiwgdanfive to Dark Rune Protector holding Wxiwgdenfive in combat dist=77.3 los=false
+dungeon-run bot=Wxiwgdanfive waiting: Wxiwgdenfive in combat progress=2105
+Wxiwgdanfive A:dungeon run advance - FAILED
+Wxiwgdanfive A:follow - USELESS
+Wxiwgdanfive no actions executed
+Wxiwgdbnfive --- AI Tick ---
+Wxiwgdbnfive T:timer
+Wxiwgdbnfive T:often
+Wxiwgdbnfive T:often
+Wxiwgdbnfive T:vampiric embrace
+Wxiwgdbnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdbnfive PUSH:loot roll - 100.000000 (trigger)
+Wxiwgdbnfive PUSH:suggest what to do - 10.000000 (trigger)
+Wxiwgdbnfive PUSH:suggest dungeon - 3.000000 (trigger)
+Wxiwgdbnfive PUSH:suggest trade - 3.000000 (trigger)
+Wxiwgdbnfive PUSH:rpg mount anim - 1.000000 (trigger)
+# context lines 210434..210495
+Wxiwgdcnfive T:not dps target active
+Wxiwgdcnfive PUSH:drop target - 99.000000 (trigger)
+Wxiwgdcnfive PUSH:set facing - 37.000000 (trigger)
+Wxiwgdcnfive PUSH:slice and dice - 27.000000 (trigger)
+Wxiwgdcnfive PUSH:drop target - 99.000000 (trigger)
+Wxiwgdcnfive PUSH:set facing - 37.000000 (trigger)
+Wxiwgdcnfive PUSH:dps assist - 50.000000 (trigger)
+Wxiwgdcnfive PUSH:melee - 5.000000 (default)
+Wxiwgdcnfive PUSH:avoid aoe - 90.000000 (default)
+Wxiwgdcnfive PUSH:combat formation move - 10.000000 (default)
+Wxiwgdcnfive A:drop target - USELESS
+Wxiwgdcnfive A:avoid aoe - USELESS
+Wxiwgdcnfive A:dps assist - PREREQ
+Wxiwgdcnfive A:dps assist - OK
+Wxiwgddnfive --- AI Tick ---
+Wxiwgddnfive T:invalid target
+Wxiwgddnfive T:not facing target
+Wxiwgddnfive T:high mana
+Wxiwgddnfive T:medium mana
+Wxiwgddnfive T:tribunal ranged los regain
+Wxiwgddnfive PUSH:drop target - 99.000000 (trigger)
+Wxiwgddnfive PUSH:set facing - 37.000000 (trigger)
+Wxiwgddnfive PUSH:use mana sapphire - 90.000000 (trigger)
+Wxiwgddnfive PUSH:mana potion - 90.000000 (trigger)
+Wxiwgddnfive PUSH:tribunal ranged los regain - 64.000000 (trigger)
+Wxiwgddnfive PUSH:avoid aoe - 90.000000 (default)
+Wxiwgddnfive PUSH:fireball - 5.300000 (default)
+Wxiwgddnfive PUSH:frostbolt - 5.200000 (default)
+Wxiwgddnfive PUSH:fire blast - 5.100000 (default)
+Wxiwgddnfive PUSH:shoot - 5.000000 (default)
+Wxiwgddnfive PUSH:combat formation move - 10.000000 (default)
+Wxiwgddnfive A:drop target - PREREQ
+Wxiwgddnfive A:drop target - OK
+Wxiwgdanfive --- AI Tick ---
+Wxiwgdanfive T:blessing of sanctuary on party
+Wxiwgdanfive T:dungeon run
+Wxiwgdanfive T:timer
+tribunal-tank-assist bot=Wxiwgdanfive attackers=0 current=0 tank_target=0 active=false
+Wxiwgdanfive PUSH:blessing of sanctuary on party - 11.000000 (trigger)
+Wxiwgdanfive PUSH:dungeon run advance - 30.000000 (trigger)
+Wxiwgdanfive PUSH:add gathering loot - 5.000000 (trigger)
+Wxiwgdanfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdanfive PUSH:follow - 1.000000 (default)
+Wxiwgdanfive PUSH:pull action - 105.000000 (default)
+Wxiwgdanfive A:pull action - USELESS
+Wxiwgdanfive A:dungeon run advance - PREREQ
+dungeon-run bot=Wxiwgdanfive to Dark Rune Stormcaller holding Wxiwgdenfive in combat dist=13.6 los=false
+dungeon-run bot=Wxiwgdanfive waiting: Wxiwgdenfive in combat progress=2105
+Wxiwgdanfive A:dungeon run advance - FAILED
+Wxiwgdanfive A:blessing of sanctuary on party - USELESS
+Wxiwgdanfive A:add gathering loot - PREREQ
+Wxiwgdanfive A:add gathering loot - FAILED
+Wxiwgdanfive A:check mount state - USELESS
+Wxiwgdanfive A:follow - USELESS
+Wxiwgdanfive no actions executed
+Wxiwgdbnfive --- AI Tick ---
+Wxiwgdbnfive T:vampiric embrace
+Wxiwgdbnfive PUSH:vampiric embrace - 16.000000 (trigger)
+Wxiwgdbnfive PUSH:follow - 1.000000 (default)
+Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdbnfive
+Wxiwgdbnfive A:vampiric embrace - IMPOSSIBLE
+Wxiwgdbnfive A:follow - PREREQ

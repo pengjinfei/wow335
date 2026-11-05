@@ -1,0 +1,63 @@
+# context lines 204059..204120
+Wxiwgdcnfive T:timer
+Wxiwgdcnfive PUSH:add gathering loot - 5.000000 (trigger)
+Wxiwgdcnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgdcnfive PUSH:follow - 1.000000 (default)
+Wxiwgdcnfive A:add gathering loot - PREREQ
+Wxiwgdcnfive A:add gathering loot - FAILED
+Wxiwgdcnfive A:check mount state - USELESS
+Wxiwgdcnfive A:follow - PREREQ
+Wxiwgdcnfive A:follow - OK
+Wxiwgdbnfive --- AI Tick ---
+Wxiwgdbnfive T:vampiric embrace
+Wxiwgdbnfive PUSH:vampiric embrace - 16.000000 (trigger)
+Wxiwgdbnfive PUSH:follow - 1.000000 (default)
+Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdbnfive
+Wxiwgdbnfive A:vampiric embrace - IMPOSSIBLE
+Wxiwgdbnfive A:follow - PREREQ
+Wxiwgdbnfive A:follow - OK
+Wxiwgdenfive --- AI Tick ---
+Wxiwgdenfive T:no attackers
+Wxiwgdenfive T:often
+Wxiwgdenfive PUSH:attack duel opponent - 70.000000 (trigger)
+Wxiwgdenfive PUSH:suggest what to do - 10.000000 (trigger)
+Wxiwgdenfive PUSH:suggest dungeon - 3.000000 (trigger)
+Wxiwgdenfive PUSH:suggest trade - 3.000000 (trigger)
+Wxiwgdenfive PUSH:rpg mount anim - 1.000000 (trigger)
+Wxiwgdenfive PUSH:add all loot - 5.000000 (trigger)
+Wxiwgdenfive PUSH:follow - 1.000000 (default)
+Wxiwgdenfive A:attack duel opponent - USELESS
+Wxiwgdenfive A:suggest what to do - USELESS
+Wxiwgdenfive A:add all loot - PREREQ
+Wxiwgdenfive A:add all loot - OK
+Wxiwgdanfive --- AI Tick ---
+Wxiwgdanfive T:dungeon run
+Wxiwgdanfive T:often
+tribunal-tank-assist bot=Wxiwgdanfive attackers=0 current=0 tank_target=0 active=false
+Wxiwgdanfive PUSH:dungeon run advance - 30.000000 (trigger)
+Wxiwgdanfive PUSH:suggest what to do - 10.000000 (trigger)
+Wxiwgdanfive PUSH:suggest dungeon - 3.000000 (trigger)
+Wxiwgdanfive PUSH:suggest trade - 3.000000 (trigger)
+Wxiwgdanfive PUSH:rpg mount anim - 1.000000 (trigger)
+Wxiwgdanfive PUSH:add all loot - 5.000000 (trigger)
+Wxiwgdanfive PUSH:apply stone - 1.000000 (trigger)
+Wxiwgdanfive PUSH:follow - 1.000000 (default)
+Wxiwgdanfive PUSH:pull action - 105.000000 (default)
+Wxiwgdanfive A:pull action - USELESS
+Wxiwgdanfive A:dungeon run advance - PREREQ
+dungeon-run bot=Wxiwgdanfive to Dark Rune Stormcaller holding Wxiwgdenfive in combat dist=78.2 los=false
+dungeon-run bot=Wxiwgdanfive waiting: Wxiwgdenfive in combat progress=2121
+Wxiwgdanfive A:dungeon run advance - FAILED
+Wxiwgdanfive A:suggest what to do - USELESS
+Wxiwgdanfive A:add all loot - PREREQ
+Wxiwgdanfive A:add all loot - OK
+Wxiwgddnfive --- AI Tick ---
+Wxiwgddnfive T:timer
+tribunal-ranged-probe app_ms=1600051 bot=Wxiwgddnfive attackers=0 adds=2 adds_los=0 nearest=65.8 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=true mgen=8 pos=907.8,342.3,203.7
+Wxiwgddnfive PUSH:add gathering loot - 5.000000 (trigger)
+Wxiwgddnfive PUSH:check mount state - 1.000000 (trigger)
+Wxiwgddnfive PUSH:follow - 1.000000 (default)
+Wxiwgddnfive A:add gathering loot - PREREQ
+Wxiwgddnfive A:add gathering loot - FAILED
+Wxiwgddnfive A:check mount state - USELESS
+Wxiwgddnfive A:follow - PREREQ

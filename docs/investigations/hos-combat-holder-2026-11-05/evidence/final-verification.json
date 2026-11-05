@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-05T14:56:15.460795",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": "",
+  "stopped_owned_helpers": [
+    {
+      "pid": 62362,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo6"
+    },
+    {
+      "pid": 63386,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo2"
+    },
+    {
+      "pid": 63402,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo"
+    },
+    {
+      "pid": 63419,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo3"
+    },
+    {
+      "pid": 63436,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo4"
+    },
+    {
+      "pid": 63450,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo5"
+    },
+    {
+      "pid": 62312,
+      "command": "caffeinate -ims"
+    }
+  ],
+  "fingerprints_unchanged": true,
+  "source_head_at_build": "46c6c853",
+  "tested_delta": "candidate.patch"
+}
