@@ -1,0 +1,53 @@
+[
+  {
+    "command": [
+      "python3",
+      "apps/codestyle/codestyle-cpp.py"
+    ],
+    "exit": 0,
+    "stdout": "Starting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "clang-format",
+      "--binary",
+      "/opt/homebrew/bin/clang-format",
+      "--diff",
+      "e72ee064",
+      "--",
+      "src/Ai/Dungeon/HoS/HoSMultipliers.cpp",
+      "src/Ai/Dungeon/HoS/HoSTriggers.h"
+    ],
+    "exit": 0,
+    "stdout": "clang-format did not modify any files\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "e72ee064",
+      "HEAD",
+      "--",
+      "src/Ai/Dungeon/HoS/HoSMultipliers.cpp",
+      "src/Ai/Dungeon/HoS/HoSTriggers.h"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "test": "39 actual old/current multiplier body assertions",
+    "telemetry_exit": 0,
+    "candidate_exit": 0,
+    "note": "executed before candidate build; includes actual alive-target boundary and unchanged movement behavior"
+  },
+  {
+    "test": "SQL scope",
+    "changed_files": [],
+    "note": "No SQL modified. Core SQL entry point fetches origin/master and is not run; module has no codestyle-sql.py."
+  }
+]

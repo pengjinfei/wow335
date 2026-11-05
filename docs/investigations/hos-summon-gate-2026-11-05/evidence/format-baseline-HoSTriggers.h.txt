@@ -1,0 +1,18 @@
+<stdin>:18:22: error: code should be clang-formatted [-Wclang-format-violations]
+    SPELL_GROUND_SLAM               = 50827,
+                     ^
+<stdin>:19:23: error: code should be clang-formatted [-Wclang-format-violations]
+    DEBUFF_GROUND_SLAM              = 50833,
+                      ^
+<stdin>:22:27: error: code should be clang-formatted [-Wclang-format-violations]
+    SPELL_LIGHTNING_RING_N          = 50840,
+                          ^
+<stdin>:23:27: error: code should be clang-formatted [-Wclang-format-violations]
+    SPELL_LIGHTNING_RING_H          = 59848,
+                          ^
+<stdin>:26:29: error: code should be clang-formatted [-Wclang-format-violations]
+    NPC_SEARING_GAZE_TRIGGER        = 28265,
+                            ^
+<stdin>:29:29: error: code should be clang-formatted [-Wclang-format-violations]
+#define SPELL_LIGHTNING_RING        DUNGEON_MODE(bot, SPELL_LIGHTNING_RING_N, SPELL_LIGHTNING_RING_H)
+                            ^

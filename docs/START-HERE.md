@@ -4,6 +4,14 @@
 
 ## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
 
+### 2026-11-05 HoS火元素门禁（18:51已收尾）
+
+- playerbots `codex/post-merge-stalls-1105` HEAD=`8c8d5e27`：391ef267补纯执行观测，8c8d5e27让七种原召唤动作也识别当前选中的活Krystallus。D0捕获本人威胁表空/combat=false仍选中boss，旧倍率1且召唤OK，已排除动作别名漏配；不改共享选敌、职业/散开/地形或配置。
+- 固定F1正常规则单boss **5/5 kill**，26次原识别缺口全部倍率0；boss交战后火元素施法0、火元素碎裂0，前置普通怪正常召唤3次保留。D0独立观测排除效果分母，不与旧S1或整本混算，不宣称胜率提升/整本稳定。
+- **安全散开仍未验收**：仅realm3零死亡，治疗仍三场遭队友叠加碎裂致死（同次15,844/18,225/20,376）。下一项实际安全间距与运动时间窗口，保留防跌落，不以5/5击杀掩盖减员；未选中boss前/已有宠物不在新增识别覆盖。
+- 39个实际函数体断言/-j4/CPP linter/改动行格式通过，整文件既有警告留证。30份快照valid/cheat0、规范指纹匹配原基线，八套配置及冻结输入不变。core162f697b6、raidtest cfc87ac未改，三个源码库tracked clean、未推送，管理库既有混合改动保留。
+- **无在飞测试**：18:51:15全部自然闭合并停worldserver/helper，最终只读复核八库未闭合0、八端口/进程无残留，MySQL保留。#31与[本轮报告](investigations/hos-summon-gate-2026-11-05/README.md)列逐场终态、执行日志和限制。
+
 ### 2026-11-05 HoS碎裂实际散开（18:19已收尾）
 
 - playerbots `codex/post-merge-stalls-1105` HEAD=`e72ee064`：1b9459a6补执行观测，e72ee064修圈外不得更远/避开队友活动spline终点；core162f697b6、raidtest cfc87ac未改，三个源码库tracked clean、未推送。18个实际函数体断言、-j4构建/linter/改动行格式通过；整文件既有格式警告留证。
@@ -130,5 +138,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `e72ee064`（`codex/post-merge-stalls-1105`，碎裂散开两处阻塞已修，安全间距未验收，tracked clean） |
+| mod-playerbots | `8c8d5e27`（`codex/post-merge-stalls-1105`，Krystallus召唤门禁已修，安全间距未验收，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |

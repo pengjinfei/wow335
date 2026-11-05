@@ -1,0 +1,707 @@
+[
+  {
+    "phase": "d0",
+    "realm": 7,
+    "terminal": "2480\t2026-11-05 18:43:54\t1788429703\twipe\t254869\t5",
+    "roles": {
+      "1151": "paladin_prot",
+      "1152": "priest_disc",
+      "1154": "mage_fire",
+      "1153": "rogue_assassination",
+      "1155": "shaman_elemental"
+    },
+    "hits": [
+      {
+        "ms": 123565,
+        "source": "shaman_elemental",
+        "target": "mage_fire",
+        "damage": 10865,
+        "distance_2d": 13.81,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "shaman_elemental",
+        "target": "priest_disc",
+        "damage": 3531,
+        "distance_2d": 17.71,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "mage_fire",
+        "target": "shaman_elemental",
+        "damage": 2581,
+        "distance_2d": 13.81,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "mage_fire",
+        "target": "priest_disc",
+        "damage": 8039,
+        "distance_2d": 19.28,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "priest_disc",
+        "target": "shaman_elemental",
+        "damage": 6387,
+        "distance_2d": 17.71,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "priest_disc",
+        "target": "mage_fire",
+        "damage": 8761,
+        "distance_2d": 19.28,
+        "position_ages_ms": [
+          497,
+          497
+        ]
+      },
+      {
+        "ms": 123565,
+        "source": "entry:15438/guid:154",
+        "target": "shaman_elemental",
+        "damage": 7317
+      },
+      {
+        "ms": 123565,
+        "source": "entry:15438/guid:154",
+        "target": "priest_disc",
+        "damage": 6011
+      }
+    ],
+    "deaths": [
+      {
+        "ms": 123565,
+        "victim": "mage_fire",
+        "killer": "priest_disc",
+        "detail": "death_snapshot:unit_pos=988.56,754.11,206.57 unit_target=none unit_move=0 killer_pos=971.86,744.47,207.70 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92",
+        "last_damage": {
+          "ms": 123565,
+          "type": "damage",
+          "source": 1152,
+          "target": 1154,
+          "spell": 61547,
+          "entry": 0,
+          "value": 8761,
+          "detail": ""
+        }
+      },
+      {
+        "ms": 123565,
+        "victim": "shaman_elemental",
+        "killer": 154,
+        "detail": "death_snapshot:unit_pos=989.07,740.31,211.25 unit_target=none unit_move=0 killer_pos=992.88,756.85,206.33 killer_target=none",
+        "last_damage": {
+          "ms": 123565,
+          "type": "damage",
+          "source": 154,
+          "target": 1155,
+          "spell": 61547,
+          "entry": 15438,
+          "value": 7317,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+        }
+      },
+      {
+        "ms": 123565,
+        "victim": "priest_disc",
+        "killer": 0,
+        "detail": "death_snapshot:unit_pos=971.86,744.47,207.70 unit_target=none unit_move=0 killer_pos=0.00,0.00,0.00 killer_target=none",
+        "last_damage": {
+          "ms": 123565,
+          "type": "damage",
+          "source": 154,
+          "target": 1152,
+          "spell": 61547,
+          "entry": 15438,
+          "value": 6011,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+        }
+      },
+      {
+        "ms": 128488,
+        "victim": "shaman_elemental",
+        "killer": 92,
+        "detail": "death_snapshot:unit_pos=989.07,740.31,211.25 unit_target=none unit_move=0 killer_pos=1006.48,777.20,206.78 killer_target=GUID Full: 0x000000000000047f Type: Player Low: 1151",
+        "last_damage": {
+          "ms": 128488,
+          "type": "damage",
+          "source": 92,
+          "target": 1155,
+          "spell": 59750,
+          "entry": 27977,
+          "value": 6028,
+          "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+        }
+      },
+      {
+        "ms": 239240,
+        "victim": "paladin_prot",
+        "killer": 92,
+        "detail": "death_snapshot:unit_pos=997.53,787.38,204.09 unit_target=none unit_move=0 killer_pos=1003.17,780.97,205.96 killer_target=none",
+        "last_damage": {
+          "ms": 239240,
+          "type": "damage",
+          "source": 92,
+          "target": 1151,
+          "spell": 59744,
+          "entry": 27977,
+          "value": 623,
+          "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+        }
+      },
+      {
+        "ms": 258111,
+        "victim": "rogue_assassination",
+        "killer": 92,
+        "detail": "death_snapshot:unit_pos=1029.98,761.51,211.54 unit_target=none unit_move=0 killer_pos=1022.80,766.37,210.39 killer_target=none",
+        "last_damage": {
+          "ms": 258111,
+          "type": "damage",
+          "source": 92,
+          "target": 1153,
+          "spell": 59742,
+          "entry": 27977,
+          "value": 3988,
+          "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+        }
+      }
+    ],
+    "healer_max_single_hit": 8039,
+    "healer_pulse_totals": {
+      "123565": 17581
+    },
+    "min_map599_z": 204.09,
+    "spread_records": 133,
+    "outside35": [],
+    "all_range_rejected": 0,
+    "duplicate_destinations_within100ms": [],
+    "pmon": {
+      "name": "shatter spread",
+      "totalTime": 5579,
+      "count": 173,
+      "blocks": 0,
+      "minTime": 2,
+      "maxTime": 356,
+      "avgTime": 32.249,
+      "percent": 0.951,
+      "timePerTick": 0.031,
+      "callsPerTick": 0.001
+    },
+    "run": 2480,
+    "attempt": 1788429703,
+    "gate": [
+      {
+        "app_ms": 17976,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": false,
+        "target_entry": 27973,
+        "own_threatened": 8,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 26915,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": false,
+        "target_entry": 27966,
+        "own_threatened": 7,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 27094,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27966,
+        "own_threatened": 7,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 55450,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": false,
+        "target_entry": 27973,
+        "own_threatened": 4,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 65536,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": false,
+        "target_entry": 27973,
+        "own_threatened": 5,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 66185,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": false,
+        "target_entry": 27973,
+        "own_threatened": 5,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 111719,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 112171,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 112370,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 113472,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 114121,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 114975,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 118330,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 120926,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 124174,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 124823,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 126120,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 127419,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 128717,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 130016,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 131315,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 131964,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 133262,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 133912,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      },
+      {
+        "app_ms": 134562,
+        "bot": "Khwgjydnfive",
+        "action": "mirror image",
+        "boss_found": true,
+        "target_entry": 27977,
+        "own_threatened": 1,
+        "combat": true,
+        "engine": 0,
+        "multiplier": 0
+      }
+    ],
+    "selected_boss_without_own_match": [
+      {
+        "app_ms": 112171,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 113472,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      },
+      {
+        "app_ms": 114121,
+        "bot": "Khwgjyenfive",
+        "action": "fire elemental totem",
+        "boss_found": false,
+        "target_entry": 27977,
+        "own_threatened": 0,
+        "combat": false,
+        "engine": 0,
+        "multiplier": 1
+      }
+    ],
+    "fire_casts": [
+      [
+        "103095",
+        "spell",
+        "1155",
+        "0",
+        "2894",
+        "0",
+        "0",
+        "cast:cast_ms=0 dst=986.89,754.63,206.21"
+      ]
+    ],
+    "elemental_events": [
+      [
+        "103660",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1449",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "105668",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1439",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "107677",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1257",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "109682",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1368",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "111689",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1548",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "112160",
+        "damage",
+        "154",
+        "92",
+        "57984",
+        "15438",
+        "711",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "112160",
+        "spell",
+        "154",
+        "92",
+        "57984",
+        "15438",
+        "0",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155 cast:cast_ms=0 miss=0 reflect=0"
+      ],
+      [
+        "114160",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1380",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "118194",
+        "damage",
+        "154",
+        "92",
+        "57984",
+        "15438",
+        "708",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "118194",
+        "spell",
+        "154",
+        "92",
+        "57984",
+        "15438",
+        "0",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155 cast:cast_ms=0 miss=0 reflect=0"
+      ],
+      [
+        "120195",
+        "damage",
+        "154",
+        "92",
+        "0",
+        "15438",
+        "1314",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "123565",
+        "damage",
+        "154",
+        "1155",
+        "61547",
+        "15438",
+        "7317",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "123565",
+        "damage",
+        "154",
+        "1152",
+        "61547",
+        "15438",
+        "6011",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ]
+    ],
+    "elemental_shatter": [
+      [
+        "123565",
+        "damage",
+        "154",
+        "1155",
+        "61547",
+        "15438",
+        "7317",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ],
+      [
+        "123565",
+        "damage",
+        "154",
+        "1152",
+        "61547",
+        "15438",
+        "6011",
+        "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000483 Type: Player Low: 1155"
+      ]
+    ],
+    "gate_pmon": [
+      {
+        "name": "krystallus",
+        "totalTime": 9015,
+        "count": 5949,
+        "blocks": 313,
+        "minTime": 1,
+        "maxTime": 3112,
+        "avgTime": 1.515,
+        "percent": 1.537,
+        "timePerTick": 0.05,
+        "callsPerTick": 0.033
+      }
+    ]
+  }
+]

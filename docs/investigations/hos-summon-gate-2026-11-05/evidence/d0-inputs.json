@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-05T18:39:22.911033",
+  "unfinished_before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "sha256": {
+    "azerothcore-wotlk/env/dist/etc/realm7/worldserver.conf": "f4597bfcbefc2abb134990b22d06238931208b6bb1f8c8dc2bc82f3c4960bc77",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hos-krystallus-evidenced-room-h5g.conf": "1ce7055a9c07a2012ed9212d091e62bd6cf50deb3ec9285fa41091901f80a8eb",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+    "azerothcore-wotlk/var/bin/ws-hos-summon-d0-1105": "13fcec04560dccd3e64f038a4362317a1f7986049c094a9f240fc5335cf8cfe2",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": "1e03bb81939b3137eab4591c76d14c1ef7fa92f292554d8df72323aa12905e27",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSMultipliers.cpp": "e20530492b5b037565c16e20bee782232cc915e232d3f6c06e8fb4b05245743e",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h": "63ad7b5c98f5655571bd3ca9d6a3efc0f390a3ca2064edd6af9bbde2a3feb0e7"
+  },
+  "playerbots_head": "e72ee064f934d8a40c48659c045568100002831b",
+  "delta": "diff --git a/src/Ai/Dungeon/HoS/HoSMultipliers.cpp b/src/Ai/Dungeon/HoS/HoSMultipliers.cpp\nindex d874db88..2e1ed87a 100644\n--- a/src/Ai/Dungeon/HoS/HoSMultipliers.cpp\n+++ b/src/Ai/Dungeon/HoS/HoSMultipliers.cpp\n@@ -8,17 +8,20 @@\n \n #include <set>\n #include <string>\n+\n #include \"Action.h\"\n #include \"ChooseTargetActions.h\"\n #include \"GenericSpellActions.h\"\n #include \"HoSActions.h\"\n #include \"HoSTriggers.h\"\n+#include \"Log.h\"\n #include \"MovementActions.h\"\n+#include \"ThreatManager.h\"\n+#include \"Timer.h\"\n \n float KrystallusMultiplier::GetValue(Action* action)\n {\n     Unit* boss = AI_VALUE2(Unit*, \"find target\", \"krystallus\");\n-    if (!boss) { return 1.0f; }\n \n     // No elemental beside the group: a Greater Fire Elemental is stoned by Ground Slam like a player and its Shatter\n     // hit every member for 8-12k on top of theirs - three died to one Shatter that they would have lived through\n@@ -26,6 +29,19 @@ float KrystallusMultiplier::GetValue(Action* action)\n     // 2352). No summoned helpers at all.\n     static std::set<std::string> const summons = {\"fire elemental totem\", \"earth elemental totem\", \"mirror image\",\n                                                   \"shadowfiend\", \"feral spirit\", \"army of the dead\", \"summon gargoyle\"};\n+    if (summons.count(action->getName()))\n+    {\n+        Unit* target = AI_VALUE(Unit*, \"current target\");\n+        LOG_INFO(\"playerbots\",\n+                 \"krystallus-summon-gate app_ms={} bot={} action={} boss_found={} target_entry={} \"\n+                 \"own_threatened={} combat={} engine={} multiplier={}\",\n+                 getMSTime(), bot->GetName(), action->getName(), boss != nullptr, target ? target->GetEntry() : 0,\n+                 bot->GetThreatMgr().GetThreatenedByMeList().size(), bot->IsInCombat(), uint32(botAI->GetState()),\n+                 boss ? 0.0f : 1.0f);\n+    }\n+    if (!boss)\n+        return 1.0f;\n+\n     if (summons.count(action->getName()))\n         return 0.0f;\n \n"
+}

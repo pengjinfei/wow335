@@ -1,0 +1,42 @@
+<stdin>:31:65: error: code should be clang-formatted [-Wclang-format-violations]
+                                                  "shadowfiend", "feral spirit", "army of the dead", "summon gargoyle"};
+                                                                ^
+<stdin>:31:81: error: code should be clang-formatted [-Wclang-format-violations]
+                                                  "shadowfiend", "feral spirit", "army of the dead", "summon gargoyle"};
+                                                                                ^
+<stdin>:31:101: error: code should be clang-formatted [-Wclang-format-violations]
+                                                  "shadowfiend", "feral spirit", "army of the dead", "summon gargoyle"};
+                                                                                                    ^
+<stdin>:63:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return 1.0f; }
+              ^
+<stdin>:63:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return 1.0f; }
+                ^
+<stdin>:63:30: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return 1.0f; }
+                             ^
+<stdin>:65:105: error: code should be clang-formatted [-Wclang-format-violations]
+    if (boss->HasUnitState(UNIT_STATE_CASTING) && boss->FindCurrentSpellBySpellId(SPELL_LIGHTNING_RING))
+                                                                                                        ^
+<stdin>:66:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:67:111: error: code should be clang-formatted [-Wclang-format-violations]
+            // Problematic since there's a lot of movement on this boss, will prevent players from positioning
+                                                                                                              ^
+<stdin>:68:113: error: code should be clang-formatted [-Wclang-format-violations]
+            // well to deal with adds etc. during the channel period. Takes a bit of work to improve this though
+                                                                                                                ^
+<stdin>:69:107: error: code should be clang-formatted [-Wclang-format-violations]
+            if (dynamic_cast<MovementAction*>(action) && !dynamic_cast<AvoidLightningRingAction*>(action))
+                                                                                                          ^
+<stdin>:70:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:71:29: error: code should be clang-formatted [-Wclang-format-violations]
+                return 0.0f;
+                            ^
+<stdin>:72:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
