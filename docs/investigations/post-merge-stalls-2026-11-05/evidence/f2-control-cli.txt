@@ -1,0 +1,77 @@
+playerbots exec Hsmfiyanfive nc -dungeon run
+AC> playerbots exec Hsmfiydnfive nc -follow,-stay,-loot,-gather
+AC> playerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiyanfive: 'nc -dungeon run' sent
+AC> Hsmfiydnfive: 'nc -follow,-stay,-loot,-gather' sent
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> [36mAttemptRunner: re-applied dungeon run strategy on Hsmfiyanfive
+[0m[36mAttemptObserver: Hsmfiyanfive fall_detect:pos=277.41,-307.05,97.31 prev_z=102.30 floor_z=97.31 motion_type=8 spline=true spline_dest=285.20,-338.80,85.82 falling_flag=false last_move=(285.20,-338.80,85.82) issuer=dungeon run advance age_ms=6492
+[0m[36mAttemptObserver: Hsmfiyanfive fall_detect:pos=278.55,-313.15,92.20 prev_z=97.31 floor_z=92.20 motion_type=8 spline=true spline_dest=285.20,-338.80,85.82 falling_flag=false last_move=(285.20,-338.80,85.82) issuer=dungeon run advance age_ms=7491
+[0m[36mAttemptObserver: Hsmfiyanfive fall_detect:pos=279.97,-318.61,87.80 prev_z=92.20 floor_z=87.48 motion_type=0 spline=false spline_dest=0.00,0.00,0.00 falling_flag=false last_move=(0.00,0.00,0.00) issuer= age_ms=467533
+[0m[36mAttemptObserver: Hsmfiycnfive fall_detect:pos=277.04,-304.87,99.09 prev_z=103.67 floor_z=99.09 motion_type=8 spline=true spline_dest=276.98,-312.72,92.55 falling_flag=false last_move=(276.98,-312.72,92.55) issuer=follow age_ms=1309
+[0m[36mAttemptObserver: Hsmfiyenfive fall_detect:pos=277.58,-308.39,96.22 prev_z=100.93 floor_z=96.23 motion_type=8 spline=true spline_dest=278.70,-314.30,91.25 falling_flag=false last_move=(278.70,-314.30,91.25) issuer=follow age_ms=634
+[0m[36mAttemptObserver: Hsmfiycnfive fall_detect:pos=277.00,-311.04,93.91 prev_z=99.09 floor_z=93.82 motion_type=8 spline=true spline_dest=276.98,-312.72,92.55 falling_flag=false last_move=(276.98,-312.72,92.55) issuer=follow age_ms=2309
+[0m[36mAttemptObserver: Hsmfiybnfive fall_detect:pos=279.06,-314.91,90.70 prev_z=95.29 floor_z=90.70 motion_type=8 spline=true spline_dest=280.16,-318.12,87.80 falling_flag=false last_move=(280.16,-318.12,87.80) issuer=reach spell age_ms=227
+[0m[36mAttemptObserver: Hsmfiyenfive fall_detect:pos=279.81,-315.68,89.92 prev_z=94.74 floor_z=89.93 motion_type=8 spline=true spline_dest=280.54,-317.91,87.94 falling_flag=false last_move=(280.54,-317.91,87.94) issuer=reach spell age_ms=448
+[0m[36mAttemptObserver: Hsmfiybnfive fall_detect:pos=281.08,-320.81,86.51 prev_z=90.70 floor_z=86.40 motion_type=8 spline=true spline_dest=281.36,-321.62,86.40 falling_flag=false last_move=(281.36,-321.62,86.40) issuer=reach spell age_ms=575
+[0mplayerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> [36mchat-diag source bot=Hsmfiyenfive sender=Hsmfiyanfive recognized=true paused=false pending=0
+[0m[36mchat-diag source bot=Hsmfiydnfive sender=Hsmfiyanfive recognized=true paused=false pending=0
+[0m[36mchat-diag source bot=Hsmfiycnfive sender=Hsmfiyanfive recognized=true paused=false pending=0
+[0m[36mchat-diag source bot=Hsmfiybnfive sender=Hsmfiyanfive recognized=true paused=false pending=0
+[0m[36mUpdate time diff: 164ms with 0 players online
+[0m[36mLast 500 diffs summary:
+[0m[36m|- Mean: 2ms
+[0m[36m|- Median: 1ms
+[0m[36m|- Percentiles (95, 99, max): 6ms, 16ms, 164ms
+[0m[36mRandom Bots Stats: 5 online
+[0m[36mBots level:
+[0m[36m    80..80: 5 alliance, 0 horde
+[0m[36mBots race:
+[0m[36m    Human: 2, avg lvl: 80
+[0m[36m    Dwarf: 2, avg lvl: 80
+[0m[36m    Draenei: 1, avg lvl: 80
+[0m[36mBots class:
+[0m[36m    paladin: 1, avg lvl: 80
+[0m[36m    rogue: 1, avg lvl: 80
+[0m[36m    priest: 1, avg lvl: 80
+[0m[36m    shaman: 1, avg lvl: 80
+[0m[36m    mage: 1, avg lvl: 80
+[0m[36mBots role:
+[0m[36m    tank: 1, heal: 1, dps: 3
+[0m[36mBots status:
+[0m[36m    Active: 5
+[0m[36m    Moving: 2
+[0m[36m    In flight: 0
+[0m[36m    On mount: 0
+[0m[36m    In combat: 0
+[0m[36m    In BG: 0
+[0m[36m    In Rest: 0
+[0m[36m    Dead: 0
+[0m[36mBots rpg status:
+[0m[36m    Idle: 5, Rest: 0, GoGrind: 0, GoCamp: 0, MoveRandom: 0, MoveNpc: 0, DoQuest: 0, TravelFlight: 0, OutdoorPvP: 0, DoGather: 0
+[0m[36mBots total quests:
+[0m[36m    Accepted: 0, Completed: 0, Rewarded: 0, Dropped: 0, Abandoned: 0
+[0m[36mBots engine:
+[0m[36m    Non-combat: 5, Combat: 0, Dead: 0
+[0mplayerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> [36mnav-diag reverse-step bot=Hsmfiydnfive action=Go from=(509.067,-344.996,110.19715) step=(507.56445,-340.71207,112.28169)
+[0mplayerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> playerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> playerbots exec Hsmfiydnfive nc +follow,+loot,+gather,-stay
+AC> playerbots exec Hsmfiyanfive nc +dungeon run
+AC> Hsmfiydnfive: 'nc +follow,+loot,+gather,-stay' sent
+AC> Hsmfiyanfive: 'nc +dungeon run' sent
+AC> playerbots inspect Hsmfiydnfive strategy
+AC> playerbots inspect Hsmfiyanfive strategy
+AC> raidtest stop
+AC> Hsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-up
+AC> Hsmfiyanfive: Strategies: barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist, wotlk-up
+AC> [33mAttemptRunner: attempt aborted by request (run stopped by request)
+[0m[33mOrchestrator: stop requested - run 'heroic-up-run-h5g' will finish after current attempt serializes
+[0mstop issued -> run='heroic-up-run-h5g' state=ATTEMPT_RUNNING runId=2480 attempts=0/1 kills=0 wipes=0 timeouts=0 | attempt seq=1 id=1788429703 stage=done elapsed=642067ms hp_min=100% result=aborted notes=''
+AC> 

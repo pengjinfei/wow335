@@ -1,0 +1,85 @@
+diff --git a/data/dungeon-routes/619-ahnkahet.route b/data/dungeon-routes/619-ahnkahet.route
+index 01c4f48d..6be0ced6 100644
+--- a/data/dungeon-routes/619-ahnkahet.route
++++ b/data/dungeon-routes/619-ahnkahet.route
+@@ -202,3 +202,16 @@ object 709 692.5 -783.9 18.0 entry=193094  # ancient device 2
+ object 714 655.7 -719.0 18.0 entry=193093  # ancient device 1
+ summoned 1815 378.0 -708.0 -16.1 radius=20 entry=30114 hold=366.2,-729.8,-16.2  # Jedoga's Twilight Initiates
+ boss 1830 372.3 -705.3 -0.6 radius=0.0 entry=29310 spawns=131953 hold=366.2,-729.8,-16.2  # 1xJedoga Shadowseeker
++
++# Walk the existing ramp after Taldaram: a direct move to the Twilight hold drops onto an isolated ledge.
++wait 947 509.4 -840.9 11.6 ms=1
++wait 963 508.2 -851.6 11.4 ms=1
++wait 983 520.5 -866.1 11.4 ms=1
++wait 1003 540.2 -866.0 11.3 ms=1
++wait 1020 551.0 -871.8 8.0 ms=1
++wait 1037 544.5 -882.6 3.8 ms=1
++wait 1054 531.5 -873.3 -0.1 ms=1
++wait 1071 519.7 -862.4 -6.1 ms=1
++wait 1088 511.9 -849.3 -12.1 ms=1
++wait 1105 511.8 -833.3 -17.5 ms=1
++wait 1122 506.9 -818.9 -23.8 ms=1
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 692952fb..1bf890b4 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -777,6 +777,9 @@ void PlayerbotAI::UpdateAIInternal([[maybe_unused]] uint32 elapsed, bool minimal
+     ExternalEventHelper helper(aiObjectContext);
+ 
+     // chat replies
++    uint32 const chatStart = getMSTime();
++    uint32 chatProcessed = 0;
++    size_t const chatInitial = chatReplies.size();
+     for (auto it = chatReplies.begin(); it != chatReplies.end();)
+     {
+         time_t checkTime = it->m_time;
+@@ -787,6 +790,11 @@ void PlayerbotAI::UpdateAIInternal([[maybe_unused]] uint32 elapsed, bool minimal
+         }
+ 
+         ChatReplyAction::ChatReplyDo(bot, it->m_type, it->m_guid1, it->m_msg, it->m_chanName, it->m_name);
++        ++chatProcessed;
++        if (chatProcessed == 1 || chatProcessed % 1000 == 0)
++            LOG_INFO("playerbots", "chat-diag drain bot={} initial={} processed={} pending={} elapsed_ms={} from={} type={}",
++                     bot->GetName(), chatInitial, chatProcessed, chatReplies.size(),
++                     getMSTimeDiff(chatStart, getMSTime()), it->m_name, it->m_type);
+         it = chatReplies.erase(it);
+     }
+ 
+@@ -3997,7 +4005,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, Unit* target, Item* itemTarget)
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+@@ -4267,7 +4276,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, float x, float y, float z, Item* ite
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+@@ -6523,7 +6533,16 @@ bool PlayerbotAI::IsInRealGuild()
+     return PlayerbotGuildMgr::instance().IsRealGuild(bot->GetGuildId());
+ }
+ 
+-void PlayerbotAI::QueueChatResponse(const ChatQueuedReply chatReply) { chatReplies.push_back(std::move(chatReply)); }
++void PlayerbotAI::QueueChatResponse(const ChatQueuedReply chatReply)
++{
++    chatReplies.push_back(std::move(chatReply));
++    size_t const pending = chatReplies.size();
++    if ((pending & (pending - 1)) == 0)
++        LOG_INFO("playerbots", "chat-diag enqueue bot={} pending={} from={} type={} random_account={}",
++                 bot->GetName(), pending, chatReply.m_name, chatReply.m_type,
++                 sPlayerbotAIConfig.IsInRandomAccountList(sCharacterCache->GetCharacterAccountIdByGuid(
++                     ObjectGuid(HighGuid::Player, chatReply.m_guid1))));
++}
+ 
+ bool PlayerbotAI::EqualLowercaseName(std::string s1, std::string s2)
+ {

@@ -1,5 +1,19 @@
 # 英雄乌特加德之巅整本通关（my-mac）
 
+## 2026-11-05 共享导航恢复（最终五场已闭合）
+
+playerbots新分支 `codex/post-merge-stalls-1105` 的 `46c6c853`，最终ws-postmerge-stalls-1105（SHA9e0b0fe4…），core162f697b6 / raidtest ab1ce4e；Heroic、heroic5gear-n5talents-v2、cheat=0、原入口整本，U1固定realm2/5/6/7/8共五场，于13:27:20开始、13:54:12全部自然闭合，无人工聊天/移动/策略命令；**2/5通关、3wipe、无入口卡死中止**，两场斯卡迪走廊团灭、一场伊米隆团灭。旧观测D1为2/3（1 wipe），与旧sync1104b的2/4及本批独立记账。
+
+旧入口点由追Mindless Servant到达；反向完整路径末点回到自身，旧逻辑因步长<2码拒绝。本轮只沿已有反向路径选2–6码、有LOS的近邻正常步行，保留水中/下落/运动中/高度限制。F1旧点45秒未走出，F2/F3分别约18秒/16.24秒走回同一参照点、0死亡；临时策略恢复，三场永久排除整本通关率，没有传送或属性修改。F2实时SQL一度误报未到点，终态flush后证实清理动作前已到点，原错误观测与更正均保留。
+
+本轮同时包含聊天与饮食共享修复，不能把完整胜率差异只归于导航。固定run、源码/二进制指纹、完整结果和后续失败分类见[共享停滞记录](../../../investigations/post-merge-stalls-2026-11-05/README.md)。
+
+## 2026-11-05 上游同步后补回归（本机）
+
+固定 ws-sync1104b / core162f697b6 / playerbots e0f7c0e0 / raidtest ab1ce4e，Heroic、heroic5gear-n5talents-v2、cheat=0、入口整本；新四场 **2/4 通关**：realm2/run2469（1751秒、2死）、realm3/run2483（1606秒、2死）；realm4/run2486 伊米隆段团灭；realm1/run2474 在入口 along81 无有效路径，0死、540.932秒卡死中止。11-04 的单场 0/1 来自更早的 ws-sync1104，尚无 DTK 共享层修复，因此只作历史对照，**不能合并成 2/5**。本批不能称稳定或证明没有退化。
+
+入口卡点坐标 (509.1,-345.0,110.2)，回 node97 的只读路径 type=0x0A（SHORTCUT|NOPATH）；尚未归因到合并。开场快照全部 valid/cheat=0。首个启动器中断批次永久排除，不能混入分母。版本、逐场结果和证据见 [11-05 实施记录](../../../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)，后续为 BACKLOG #25。
+
 场景 `heroic-up-run-h5g`（入口 → 伊米隆；伊米隆用 `SetData` 记完成，判据 `KillOnInstanceData = 3:3`）。
 检查点：`heroic-up-run-from-skadi-h5g`（戈托克平台出口，路线 789）、`heroic-up-run-from-corridor-h5g`（斯卡迪后走廊口，路线 1085）。
 路线 `575-utgarde-pinnacle.route`；旅行节点图不连通，骨架是导航路径（`raidtest path … points` → `tools/route-gen/skeletons/575-utgarde-pinnacle.txt`，route-gen `--skeleton`）。

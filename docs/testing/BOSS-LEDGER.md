@@ -1,5 +1,7 @@
 # Boss 验证台账（当前索引）
 
+**2026-11-05 共享停滞修复已收尾**：playerbots新分支 `codex/post-merge-stalls-1105` / `46c6c853`，五项修复分开本地提交，未推送。聊天工作量、饮食判据和UP近邻步行恢复机制检查通过；原175.6秒未直接复现。独立完整批次：HoS B1控制、B2饮食修正版均 **1/5（各3wipe/1aborted）**；最终UP U1 **2/5（3wipe，无入口卡死中止）**。全部自然终态、不补胜率，未验收稳定；八库未闭合0、测试服务/helper已停。[固定版本、逐场失败与下一步](../investigations/post-merge-stalls-2026-11-05/README.md)。
+
 更新：2026-09-21。这里是跨副本的**当前结果索引**，不是 run 日志。证据、失败时间线和假说只写在链接的 campaign/encounter README；冻结的旧逐 run 台账见 [`archive/BOSS-LEDGER-2026-09-21.md`](archive/BOSS-LEDGER-2026-09-21.md)。状态定义见 [`README.md`](README.md)。
 
 默认基线为 Heroic / normal5-v1 / 5 人 / `BotCheats=""` / `GearProfile=none`；凡范围、fixture、预算或二进制不同，均在行内注明，不能混算。

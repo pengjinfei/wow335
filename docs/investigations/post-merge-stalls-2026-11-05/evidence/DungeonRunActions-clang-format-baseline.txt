@@ -1,0 +1,219 @@
+<stdin>:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "DungeonRunActions.h"
+^
+<stdin>:303:39: error: code should be clang-formatted [-Wclang-format-violations]
+            WorldLocation const body = dead->HasPlayerFlag(PLAYER_FLAGS_GHOST) ? dead->GetCorpseLocation()
+                                      ^
+<stdin>:303:107: error: code should be clang-formatted [-Wclang-format-violations]
+            WorldLocation const body = dead->HasPlayerFlag(PLAYER_FLAGS_GHOST) ? dead->GetCorpseLocation()
+                                                                                                          ^
+<stdin>:307:35: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const moved = MoveTo(bot->GetMapId(), body.GetPositionX(), body.GetPositionY(),
+                                  ^
+<stdin>:307:101: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const moved = MoveTo(bot->GetMapId(), body.GetPositionX(), body.GetPositionY(),
+                                                                                                    ^
+<stdin>:308:77: error: code should be clang-formatted [-Wclang-format-violations]
+                                          body.GetPositionZ(), false, false, false, false,
+                                                                            ^
+<stdin>:308:91: error: code should be clang-formatted [-Wclang-format-violations]
+                                          body.GetPositionZ(), false, false, false, false,
+                                                                                          ^
+<stdin>:313:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} to body of {} dist={:.1f} moved={} can_move={} "
+                                           ^
+<stdin>:314:65: error: code should be clang-formatted [-Wclang-format-violations]
+                              "last_priority={} last_age_ms={}", bot->GetName(), dead->GetName(),
+                                                                ^
+<stdin>:314:98: error: code should be clang-formatted [-Wclang-format-violations]
+                              "last_priority={} last_age_ms={}", bot->GetName(), dead->GetName(),
+                                                                                                 ^
+<stdin>:315:79: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetDistance(body), moved, botAI->CanMove(), uint32(lastMove.priority),
+                                                                              ^
+<stdin>:315:106: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetDistance(body), moved, botAI->CanMove(), uint32(lastMove.priority),
+                                                                                                         ^
+<stdin>:327:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "dungeon-run bot={} dead member {} death_state={} ghost={} rez_requested={} "
+                                       ^
+<stdin>:328:41: error: code should be clang-formatted [-Wclang-format-violations]
+                          "dist={:.1f}", bot->GetName(), dead->GetName(), uint32(dead->getDeathState()),
+                                        ^
+<stdin>:356:30: error: code should be clang-formatted [-Wclang-format-violations]
+        bool const heldHere =
+                             ^
+<stdin>:383:36: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                   ^
+<stdin>:383:77: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                                                            ^
+<stdin>:388:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} target={} - hold never "
+                                           ^
+<stdin>:389:42: error: code should be clang-formatted [-Wclang-format-violations]
+                              "gathered", bot->GetName(), index, item->along, target ? target->GetName() : "object");
+                                         ^
+<stdin>:511:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} wave item={} left: {} entry={} at ({:.1f},{:.1f},{:.1f}) "
+                                           ^
+<stdin>:512:77: error: code should be clang-formatted [-Wclang-format-violations]
+                              "dist={:.1f} seen={} attackable={} combat={}", bot->GetName(), index,
+                                                                            ^
+<stdin>:512:100: error: code should be clang-formatted [-Wclang-format-violations]
+                              "dist={:.1f} seen={} attackable={} combat={}", bot->GetName(), index,
+                                                                                                   ^
+<stdin>:513:73: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetName(), creature->GetEntry(), creature->GetPositionX(),
+                                                                        ^
+<stdin>:513:99: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetName(), creature->GetEntry(), creature->GetPositionX(),
+                                                                                                  ^
+<stdin>:514:82: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetPositionY(), creature->GetPositionZ(), bot->GetExactDist(creature),
+                                                                                 ^
+<stdin>:514:111: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetPositionY(), creature->GetPositionZ(), bot->GetExactDist(creature),
+                                                                                                              ^
+<stdin>:515:61: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->CanSeeOrDetect(creature), bot->IsValidAttackTarget(creature),
+                                                            ^
+<stdin>:515:97: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->CanSeeOrDetect(creature), bot->IsValidAttackTarget(creature),
+                                                                                                ^
+<stdin>:574:83: error: code should be clang-formatted [-Wclang-format-violations]
+                          bot->GetName(), index, target ? target->GetName() : "-",
+                                                                                  ^
+<stdin>:599:68: error: code should be clang-formatted [-Wclang-format-violations]
+                          bot->GetName(), patrol->GetName(), index,
+                                                                   ^
+<stdin>:669:119: error: code should be clang-formatted [-Wclang-format-violations]
+        // A patrol whose loop takes longer than the default wait: Halls of Lightning's south Vanguard pair was walked to
+                                                                                                                      ^
+<stdin>:669:122: error: code should be clang-formatted [-Wclang-format-violations]
+        // A patrol whose loop takes longer than the default wait: Halls of Lightning's south Vanguard pair was walked to
+                                                                                                                         ^
+<stdin>:670:9: error: code should be clang-formatted [-Wclang-format-violations]
+        // after 60 s, beside the squad it passes, and both came (my-mac run 100259).
+        ^
+<stdin>:722:69: error: code should be clang-formatted [-Wclang-format-violations]
+        bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                                                    ^
+<stdin>:752:116: error: code should be clang-formatted [-Wclang-format-violations]
+        // pull that one from 100 yd short of the item, and the Keepers, Tenders and Frayers there came (Nexus, run 2007).
+                                                                                                                   ^
+<stdin>:811:40: error: code should be clang-formatted [-Wclang-format-violations]
+    Position const destination = target ? target->GetPosition()
+                                       ^
+<stdin>:937:26: error: code should be clang-formatted [-Wclang-format-violations]
+    bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                         ^
+<stdin>:937:102: error: code should be clang-formatted [-Wclang-format-violations]
+    bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                                                                                                     ^
+<stdin>:938:88: error: code should be clang-formatted [-Wclang-format-violations]
+                                   approach.GetPositionZ(), false, false, false, false,
+                                                                                       ^
+<stdin>:939:70: error: code should be clang-formatted [-Wclang-format-violations]
+                                   MovementPriority::MOVEMENT_NORMAL)
+                                                                     ^
+<stdin>:940:107: error: code should be clang-formatted [-Wclang-format-violations]
+                          : MoveTo(bot->GetMapId(), next->x, next->y, next->z, false, false, false, false,
+                                                                                                          ^
+<stdin>:988:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} approach item={} target={} dist={:.1f} los={} to={} moved={} "
+                               ^
+<stdin>:989:37: error: code should be clang-formatted [-Wclang-format-violations]
+                  "progress={:.0f}", bot->GetName(), index, name, distance,
+                                    ^
+<stdin>:989:76: error: code should be clang-formatted [-Wclang-format-violations]
+                  "progress={:.0f}", bot->GetName(), index, name, distance,
+                                                                           ^
+<stdin>:990:65: error: code should be clang-formatted [-Wclang-format-violations]
+                  target ? bot->IsWithinLOSInMap(target) : true, toTarget ? "target" : "node", moved, progress);
+                                                                ^
+<stdin>:1062:110: error: code should be clang-formatted [-Wclang-format-violations]
+                                             atStart ? item.z : item.fromZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f,
+                                                                                                             ^
+<stdin>:1063:55: error: code should be clang-formatted [-Wclang-format-violations]
+                                             !atStart, true, MOTION_SLOT_CONTROLLED);
+                                                      ^
+<stdin>:1222:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate skipped: fewer than three around {} leader=({:.1f},{:.1f},"
+                               ^
+<stdin>:1223:58: error: code should be clang-formatted [-Wclang-format-violations]
+                  "{:.1f}) near_in_sight={} near_any={}", bot->GetName(), target->GetName(), bot->GetPositionX(),
+                                                         ^
+<stdin>:1223:114: error: code should be clang-formatted [-Wclang-format-violations]
+                  "{:.1f}) near_in_sight={} near_any={}", bot->GetName(), target->GetName(), bot->GetPositionX(),
+                                                                                                                 ^
+<stdin>:1224:60: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetPositionY(), bot->GetPositionZ(), inSight, anySight);
+                                                           ^
+<stdin>:1269:112: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate open: {} icons={} held={} waited={}ms", bot->GetName(),
+                                                                                                               ^
+<stdin>:1270:22: error: code should be clang-formatted [-Wclang-format-violations]
+              reason, icons, held, waited);
+                     ^
+<stdin>:1412:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} every move refused, on at the floor node along={:.0f} "
+                               ^
+<stdin>:1413:49: error: code should be clang-formatted [-Wclang-format-violations]
+                  "({:.1f} yd) progress={:.0f}", bot->GetName(), onFloor->along, bestDistance, progress);
+                                                ^
+<stdin>:1547:100: error: code should be clang-formatted [-Wclang-format-violations]
+DungeonRouteItem const* DungeonRunAdvanceAction::NextItem(DungeonRoute const& route, Unit*& target,
+                                                                                                   ^
+<stdin>:1548:79: error: code should be clang-formatted [-Wclang-format-violations]
+                                                          GameObject*& object, uint32& index) const
+                                                                              ^
+<stdin>:1654:134: error: code should be clang-formatted [-Wclang-format-violations]
+            // 2026-10-12 实测：安卡赫特 along=245 那片，领队在 280 秒里发了 61 次 `pull action`、39 次 `trash cc mark`，
+<stdin>:1654:143: error: code should be clang-formatted [-Wclang-format-violations]
+            // 2026-10-12 实测：安卡赫特 along=245 那片，领队在 280 秒里发了 61 次 `pull action`、39 次 `trash cc mark`，
+<stdin>:1655:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+<stdin>:1655:124: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+<stdin>:1655:152: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+<stdin>:1656:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+<stdin>:1656:128: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+<stdin>:1656:138: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+<stdin>:1657:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 真人不会这样：拉脱了就守在原地等怪回来，不会跑去拉下一组。
+<stdin>:1687:52: error: code should be clang-formatted [-Wclang-format-violations]
+                            LOG_DEBUG("playerbots", "dungeon-run bot={} boss item={} taken as done: {} entry={} alive={} "
+                                                   ^
+<stdin>:1688:66: error: code should be clang-formatted [-Wclang-format-violations]
+                                      "hp={:.0f}% attackable={}", bot->GetName(), i, creature->GetName(),
+                                                                 ^
+<stdin>:1688:106: error: code should be clang-formatted [-Wclang-format-violations]
+                                      "hp={:.0f}% attackable={}", bot->GetName(), i, creature->GetName(),
+                                                                                                         ^
+<stdin>:1689:81: error: code should be clang-formatted [-Wclang-format-violations]
+                                      creature->GetEntry(), creature->IsAlive(), creature->GetHealthPct(),
+                                                                                ^
+<stdin>:1689:107: error: code should be clang-formatted [-Wclang-format-violations]
+                                      creature->GetEntry(), creature->IsAlive(), creature->GetHealthPct(),
+                                                                                                          ^
+<stdin>:1787:68: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!memberAI->HasStrategy("stay", BOT_STATE_NON_COMBAT) || memberAI->HasStrategy("follow", BOT_STATE_NON_COMBAT))
+                                                                   ^
+<stdin>:1805:87: error: code should be clang-formatted [-Wclang-format-violations]
+        if (member->GetExactDist(item.holdX, item.holdY, item.holdZ) > HOLD_ARRIVED && (!member->IsInCombat() || offFloor))
+                                                                                      ^
+<stdin>:1869:51: error: code should be clang-formatted [-Wclang-format-violations]
+            if (creature && creature->IsAlive() && std::find(item.bossEntries.begin(), item.bossEntries.end(),
+                                                  ^
+<stdin>:1869:111: error: code should be clang-formatted [-Wclang-format-violations]
+            if (creature && creature->IsAlive() && std::find(item.bossEntries.begin(), item.bossEntries.end(),
+                                                                                                              ^
+<stdin>:1870:86: error: code should be clang-formatted [-Wclang-format-violations]
+                                                             creature->GetEntry()) != item.bossEntries.end())
+                                                                                     ^

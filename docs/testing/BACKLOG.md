@@ -256,3 +256,19 @@
 - **第一步（小）**：boss 策略按团队小队号决定站哪一半（1 队左、2 队右；塔迪乌斯、四骑士后排吸引者等），真人只要像真实团队那样排小队。
 - **目标（大）**：通用"分工表 + 宣布 + 标记"层。每个 boss 一张表（角色/序号 → 位置、职责，如"坦 1 科尔塔兹、坦 2 里文戴尔、治疗 A 吸女士"）；开怪前由团长（真人，或一个 bot 充当团长）分配，在团队频道/团队警告宣布，给玩家挂团队标记（3.3.5 有单位标记，没有地面标记；位置可用临时召唤的可见单位代替，`MovementAction::CreateWp` 已有同类做法）；bot 按"自己被分到的标记/职责"执行，真人按宣布和标记自己走位。分工结果进 AI 值，各 boss 策略读它，不再各自写死序号。
 - **需要决定**：分工表放在哪（playerbots 配置/策略代码）、真人当团长时怎么下达（聊天指令如 `assign <角色> <标记>`）、换坦/换位这类随时间变化的职责怎么表达。
+
+### 25. UP 入口偏离路线后无有效路径（bot，机制修复通过、整本仍不稳定，2026-11-05）
+
+旧realm1/run2474追入口仆从后停(509.1,-345.0,110.2)，反向完整路径末点退化为自身。`46c6c853`只沿已有路径选2–6码、有LOS的邻点正常步行，保留原水中/高度等限制；F1旧版45秒未离开，F2/F3同点约18秒/16.24秒返回、0死，排除整本统计。最终UP U1 **2/5（3wipe、无入口卡死中止）**；下一步分别处理斯卡迪/伊米隆战斗失败，保留入口复发追踪。详见[本轮记录](../investigations/post-merge-stalls-2026-11-05/README.md)与[旧点证据](../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)。
+
+### 26. HoS 全员满资源仍被吃喝门禁阻断（bot，门禁已修、整本仍不稳定，2026-11-05）
+
+旧realm7/run2470满资源仍等待萨满吃喝。现场确认被动恢复42115/47821等interrupt=0、真实饮水43183有NOT_SEATED；`60756398`两处饮食条件加入该位，实际源码断言及满资源被动 `seat_interrupt=false` 现场观测通过，真实饮水仍等待。HoS B1控制与B2饮食修正版均 **1/5（各3wipe/1aborted）**，未测得完整胜率改善；下一步独立处理#28和Krystallus/Tribunal崩盘。详见[本轮记录](../investigations/post-merge-stalls-2026-11-05/README.md)。
+
+### 27. 单 realm 聊天回复耗时阻塞世界更新（bot，工作量上限已加、历史175秒未直接复现，2026-11-05）
+
+旧AK R5 realm8/run2477最高world tick **175,604ms**，两次采样均为MapWorker→UpdateAIInternal→ChatReplyDo→GenerateReplyMessage→GetBotText；自然aborted保留原R5分母，未人工补终态。`2b495897`将非随机账号AI bot纳入既有bot概率/冷却，一次更新最多生成1条到期回复；编译实际源码片段的可重入积压20,000→1、实服bot冷却拒绝已验。C1/C2未直接复现175秒，不能声称具体历史因果已闭合；保留后续逐条耗时/队列观测入口，没有真人客户端端到端或正式pmon对照。详见[本轮记录](../investigations/post-merge-stalls-2026-11-05/README.md)与[两次原进程采样](../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)。
+
+### 28. HoS 视线外怪物持有战斗但坦克无目标（bot，调查中，2026-11-05）
+
+B2 realm3/run2488，0死且资源充足，Shaper27965/spawn126719距坦克5.5码、LOS=false、path=0x04，坦克combat=true/victim=0，最终自然route stalled。先跟踪攻击者/仇恨与目标选择为何脱节，再验证正常绕行视线；不清combat、不删怪、不由raidtest代打。详见[末段原始状态](../investigations/post-merge-stalls-2026-11-05/evidence/b2-hos-realm3-last-states.tsv)与[调查记录](../investigations/post-merge-stalls-2026-11-05/README.md)。

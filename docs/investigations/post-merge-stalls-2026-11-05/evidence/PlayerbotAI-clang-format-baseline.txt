@@ -1,0 +1,384 @@
+<stdin>:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "PlayerbotAI.h"
+^
+<stdin>:74:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+<stdin>:107:21: error: code should be clang-formatted [-Wclang-format-violations]
+        queue.pop(); // remove first so handling can't modify the queue while we're using it
+                    ^
+<stdin>:297:47: error: code should be clang-formatted [-Wclang-format-violations]
+    static constexpr float FALL_SPEED = 40.0f;  // yd/s for a fall that ends on water
+                                              ^
+<stdin>:317:25: error: code should be clang-formatted [-Wclang-format-violations]
+    float const ground = bot->GetMapHeight(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), true,
+                        ^
+<stdin>:317:112: error: code should be clang-formatted [-Wclang-format-violations]
+    float const ground = bot->GetMapHeight(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), true,
+                                                                                                               ^
+<stdin>:352:97: error: code should be clang-formatted [-Wclang-format-violations]
+        float const terrain = bot->GetMap()->GetHeight(bot->GetPositionX(), bot->GetPositionY(),
+                                                                                                ^
+<stdin>:353:76: error: code should be clang-formatted [-Wclang-format-violations]
+                                                       bot->GetPositionZ(), false, MAX_FALL_DISTANCE);
+                                                                           ^
+<stdin>:361:44: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                           ^
+<stdin>:361:101: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                                                                    ^
+<stdin>:362:80: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                               ^
+<stdin>:362:95: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                                              ^
+<stdin>:363:90: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetCollisionHeight(), {}).Status ==
+                                                                                         ^
+<stdin>:363:100: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetCollisionHeight(), {}).Status ==
+                                                                                                   ^
+<stdin>:379:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "gravity bot={} no floor at ({:.1f},{:.1f},{:.1f}), back to the navmesh at "
+                                   ^
+<stdin>:380:48: error: code should be clang-formatted [-Wclang-format-violations]
+                      "({:.1f},{:.1f},{:.1f})", bot->GetName(), bot->GetPositionX(), bot->GetPositionY(),
+                                               ^
+<stdin>:380:106: error: code should be clang-formatted [-Wclang-format-violations]
+                      "({:.1f},{:.1f},{:.1f})", bot->GetName(), bot->GetPositionX(), bot->GetPositionY(),
+                                                                                                         ^
+<stdin>:381:55: error: code should be clang-formatted [-Wclang-format-violations]
+                      bot->GetPositionZ(), closest[2], closest[0], closest[1]);
+                                                      ^
+<stdin>:395:97: error: code should be clang-formatted [-Wclang-format-violations]
+        bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX(), bot->GetPositionY(), overhead,
+                                                                                                ^
+<stdin>:396:64: error: code should be clang-formatted [-Wclang-format-violations]
+                                          FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false, true, MOTION_SLOT_CONTROLLED);
+                                                               ^
+<stdin>:401:60: error: code should be clang-formatted [-Wclang-format-violations]
+    LiquidData const liquid = bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                           ^
+<stdin>:401:101: error: code should be clang-formatted [-Wclang-format-violations]
+    LiquidData const liquid = bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                                                                    ^
+<stdin>:402:95: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                                              ^
+<stdin>:745:39: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                      ^
+<stdin>:745:88: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+<stdin>:748:88: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+<stdin>:761:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:770:16: error: code should be clang-formatted [-Wclang-format-violations]
+        return; // instances are created and destroyed on demand
+               ^
+<stdin>:774:32: error: code should be clang-formatted [-Wclang-format-violations]
+    PerfMonitorOperation* pmo =
+                               ^
+<stdin>:811:38: error: code should be clang-formatted [-Wclang-format-violations]
+             (master->GetSession() &&
+                                     ^
+<stdin>:1158:69: error: code should be clang-formatted [-Wclang-format-violations]
+        TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                    ^
+<stdin>:1365:88: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+<stdin>:1366:43: error: code should be clang-formatted [-Wclang-format-violations]
+                    "bot_not_your_master", "You are not my master!", {});
+                                          ^
+<stdin>:1381:38: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                     ^
+<stdin>:1381:88: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+<stdin>:1402:34: error: code should be clang-formatted [-Wclang-format-violations]
+            std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                 ^
+<stdin>:1402:84: error: code should be clang-formatted [-Wclang-format-violations]
+            std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                   ^
+<stdin>:1491:40: error: code should be clang-formatted [-Wclang-format-violations]
+                if (lang == LANG_ADDON)
+                                       ^
+<stdin>:1587:35: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_FORCE_MOVE_ROOT:      // CMSG_FORCE_MOVE_ROOT_ACK
+                                  ^
+<stdin>:1588:37: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_FORCE_MOVE_UNROOT:    // CMSG_FORCE_MOVE_UNROOT_ACK
+                                    ^
+<stdin>:1606:35: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_MOVE_KNOCK_BACK:      // CMSG_MOVE_KNOCK_BACK_ACK
+                                  ^
+<stdin>:1841:106: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "engine-sync bot={} in combat but in non-combat engine -> combat engine", bot->GetName());
+                                                                                                         ^
+<stdin>:1892:40: error: code should be clang-formatted [-Wclang-format-violations]
+void PlayerbotAI::ReInitCurrentEngine()
+                                       ^
+<stdin>:1893:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:1894:27: error: code should be clang-formatted [-Wclang-format-violations]
+    currentEngine->Init();
+                          ^
+<stdin>:1947:66: error: code should be clang-formatted [-Wclang-format-violations]
+    static const std::vector<std::string> allInstanceStrategies =
+                                                                 ^
+<stdin>:1949:16: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+               ^
+<stdin>:1949:38: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                     ^
+<stdin>:1949:61: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                            ^
+<stdin>:1949:68: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                   ^
+<stdin>:1949:80: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                               ^
+<stdin>:1949:95: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                                              ^
+<stdin>:1950:22: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                     ^
+<stdin>:1950:30: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                             ^
+<stdin>:1950:40: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                       ^
+<stdin>:1950:46: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                             ^
+<stdin>:1950:53: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                    ^
+<stdin>:1950:63: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                              ^
+<stdin>:1950:75: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                          ^
+<stdin>:1950:86: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                                     ^
+<stdin>:1950:98: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                                                 ^
+<stdin>:1951:20: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                   ^
+<stdin>:1951:30: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                             ^
+<stdin>:1951:55: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                      ^
+<stdin>:1951:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                             ^
+<stdin>:1951:74: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                                         ^
+<stdin>:1951:100: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                                                                   ^
+<stdin>:1952:34: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                 ^
+<stdin>:1952:46: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                             ^
+<stdin>:1952:59: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                          ^
+<stdin>:1952:72: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                       ^
+<stdin>:1952:98: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                                                 ^
+<stdin>:1952:111: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                                                              ^
+<stdin>:1953:20: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                   ^
+<stdin>:1953:32: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                               ^
+<stdin>:1953:45: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                            ^
+<stdin>:1953:58: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                         ^
+<stdin>:1953:70: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                     ^
+<stdin>:1953:82: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                                 ^
+<stdin>:1953:94: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                                             ^
+<stdin>:1954:18: error: code should be clang-formatted [-Wclang-format-violations]
+        "zulaman"
+                 ^
+<stdin>:2186:102: error: code should be clang-formatted [-Wclang-format-violations]
+    data << ((master && (ServerFacade::instance().GetDistance2d(bot, master) < 30.0f) && urand(0, 1)) ? master->GetGUID()
+                                                                                                     ^
+<stdin>:2187:49: error: code should be clang-formatted [-Wclang-format-violations]
+             : (bot->GetTarget() && urand(0, 1))                                            ? bot->GetTarget()
+                                                ^
+<stdin>:2187:111: error: code should be clang-formatted [-Wclang-format-violations]
+             : (bot->GetTarget() && urand(0, 1))                                            ? bot->GetTarget()
+                                                                                                              ^
+<stdin>:2282:59: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsRangedDps(Player* player, bool bySpec)
+                                                          ^
+<stdin>:2283:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:2284:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return IsRanged(player, bySpec) && IsDps(player, bySpec);
+                                                             ^
+<stdin>:2334:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+<stdin>:2334:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+<stdin>:2387:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+<stdin>:2387:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+<stdin>:2883:85: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!member || (indexLivingOnly && !member->IsAlive()) || !IsTank(member) ||
+                                                                                    ^
+<stdin>:2910:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+<stdin>:2910:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+<stdin>:3626:111: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. No spellid. - spellid: {}, bot name: {}", spellid, bot->GetName());
+                                                                                                              ^
+<stdin>:3634:115: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Unit state lost control. - spellid: {}, bot name: {}", spellid, bot->GetName());
+                                                                                                                  ^
+<stdin>:3640:22: error: code should be clang-formatted [-Wclang-format-violations]
+        target = bot;
+                     ^
+<stdin>:3652:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Bot not has spell. - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+<stdin>:3652:126: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Bot not has spell. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                             ^
+<stdin>:3661:23: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "CanCastSpell() target name: {}, spellid: {}, bot name: {}, failed because has current channeled spell",
+                      ^
+<stdin>:3661:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "CanCastSpell() target name: {}, spellid: {}, bot name: {}, failed because has current channeled spell",
+                                   ^
+<stdin>:3670:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Spell not has cooldown. - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+<stdin>:3670:131: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Spell not has cooldown. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                                  ^
+<stdin>:3680:121: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. No spellInfo. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                        ^
+<stdin>:3689:23: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. In flight form (not in combat). - target name: {}, spellid: {}, bot name: {}",
+                      ^
+<stdin>:3689:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. In flight form (not in combat). - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+<stdin>:3702:115: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Casting time and bot is moving - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                  ^
+<stdin>:3716:119: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "target is immuned to spell - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                      ^
+<stdin>:3727:120: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "target is out of sight distance - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                       ^
+<stdin>:3772:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "CanCastSpell Check Failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                       ^
+<stdin>:3772:127: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "CanCastSpell Check Failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                                                                                                              ^
+<stdin>:4108:118: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Spell prepare failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                                                                                                     ^
+<stdin>:4313:113: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Spell prepare failed (ground target). - spellid: {}, bot name: {}, result: {}",
+                                                                                                                ^
+<stdin>:4934:121: error: code should be clang-formatted [-Wclang-format-violations]
+// An altbot is a bot whose master is client-based (a regular player or a SelfBot), and is not a randombot, and is not a SelfBot.
+                                                                                                                        ^
+<stdin>:4934:130: error: code should be clang-formatted [-Wclang-format-violations]
+// An altbot is a bot whose master is client-based (a regular player or a SelfBot), and is not a randombot, and is not a SelfBot.
+                                                                                                                                 ^
+<stdin>:4935:1: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+^
+<stdin>:4935:112: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+                                                                                                               ^
+<stdin>:4935:133: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+                                                                                                                                    ^
+<stdin>:4936:1: error: code should be clang-formatted [-Wclang-format-violations]
+// IsAddClassBot requires the bot to come from a type 2 account in playerbots_account_type.
+^
+<stdin>:4937:29: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                            ^
+<stdin>:4937:31: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                              ^
+<stdin>:4937:121: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                                                                                                                        ^
+<stdin>:4939:114: error: code should be clang-formatted [-Wclang-format-violations]
+// True when the bot's master is driven by a player with a game client: a regular player (no bot AI) or a SelfBot player.
+                                                                                                                 ^
+<stdin>:6053:49: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                ^
+<stdin>:6053:99: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                                                                  ^
+<stdin>:6053:118: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                                                                                     ^
+<stdin>:6054:27: error: code should be clang-formatted [-Wclang-format-violations]
+        HEAVY_WEIGHTSTONE,      COARSE_WEIGHTSTONE, ROUGH_WEIGHTSTONE};
+                          ^
+<stdin>:6054:52: error: code should be clang-formatted [-Wclang-format-violations]
+        HEAVY_WEIGHTSTONE,      COARSE_WEIGHTSTONE, ROUGH_WEIGHTSTONE};
+                                                   ^

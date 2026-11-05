@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-11-05T11:49:57.328957+08:00",
+  "world_auth_processes": [],
+  "fifo_relays": [],
+  "owned_caffeinate_present": false,
+  "console_listeners": "",
+  "unfinished_runs": "all 8 zero; see final-unfinished-runs.tsv",
+  "mysql": "left running; read-only query verified",
+  "git": {
+    "management": {
+      "branch": "main",
+      "head": "ff29676ad31582939bff20a3903dea52d8c73073",
+      "status": "M docs/START-HERE.md\n M docs/testing/BACKLOG.md\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/bosses/heroic-ak-run/README.md\n M docs/testing/bosses/heroic-hos-run/README.md\n M docs/testing/bosses/heroic-up-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh\n M tools/route-gen/overrides/619-ahnkahet.txt\n?? docs/investigations/upstream-sync-2026-11/\n?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md\n?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc\n?? scripts/ab-arms-geo.py\n?? scripts/ab-arms.sh\n?? scripts/ak-cascade.py\n?? scripts/ak-cc-check.py\n?? scripts/ak-combat-dps.py\n?? scripts/ak-mob-overheal.py\n?? scripts/ak-pull-size.py\n?? scripts/ak-twilight-chain.py\n?? scripts/ak-wipe-geo.sh\n?? scripts/batch-summary.sh\n?? scripts/build-variant.sh\n?? scripts/clone-realm-dbs.sh\n?? scripts/make-realm.sh\n?? scripts/peak-crawlers.sh\n?? scripts/prune-raidtest-events.sh\n?? scripts/pullback-diag.sh\n?? scripts/restart_realm.sh\n?? scripts/sync-realm-ports.sh"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": "?? sync.sh\n?? sync.since"
+    },
+    "playerbots": {
+      "branch": "main",
+      "head": "e0f7c0e0dd2ea4f1275035cbc2535354b1e1eb6b",
+      "status": "M data/dungeon-routes/619-ahnkahet.route\n M src/Bot/PlayerbotAI.cpp"
+    },
+    "raidtest": {
+      "branch": "dev",
+      "head": "ab1ce4ed11ecf2958ac51f870e68c175ab37ad0b",
+      "status": "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+    }
+  },
+  "checks": "final source/binary/route fingerprints, smoke assertions, 55 waypoint arrivals, terminal counts, links, diff-check passed; core/module codestyle passed; clang-format unavailable"
+}

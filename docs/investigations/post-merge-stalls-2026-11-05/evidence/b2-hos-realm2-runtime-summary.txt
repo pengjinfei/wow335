@@ -1,0 +1,15 @@
+AC> Orchestrator: run request queued - scenario 'heroic-hos-run-h5g' attempts=1 force=false (will start on next world tick)
+Orchestrator: run 2473 'heroic-hos-run-h5g' started - run_id=2473 map=599 boss=27978 attempts=1 bots=5 force=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-hos-run-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=4500000ms)
+AttemptRunner: attempt 1 - all 5/5 bot(s) on map 599
+AttemptRunner: attempt 1 - dungeon run led by Wxiwgdanfive from (1153.2,806.2,195.9)
+Update time diff: 113ms with 0 players online
+|- Percentiles (95, 99, max): 3ms, 4ms, 113ms
+CombatEventBus: Wxiwgdenfive teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(902.1,341.4,203.7) options=0 target=none alive=false
+AttemptRunner: attempt 1 dungeon run done - result=2 elapsed=1796638ms progress=2105
+CombatEventBus: attempt 1788429696 ended - spell=12581 damage=8934 death=10 boss_hp=0 combat_start=1 combat_end=1 strategy=0 state=28073 dropped=86000
+Orchestrator: attempt 1788429696 complete - result=wipe seq=1 elapsed=1796638ms boss_hp_min=100% deaths=5 notes=''
+Orchestrator: run 2473 'heroic-hos-run-h5g' finished - attempts=1/1 kills=0 wipes=1 timeouts=0
+Update time diff: 116ms with 0 players online
+|- Percentiles (95, 99, max): 5ms, 21ms, 116ms

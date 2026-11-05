@@ -1,0 +1,225 @@
+src/Ai/Base/Actions/DungeonRunActions.cpp:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "DungeonRunActions.h"
+^
+src/Ai/Base/Actions/DungeonRunActions.cpp:304:39: error: code should be clang-formatted [-Wclang-format-violations]
+            WorldLocation const body = dead->HasPlayerFlag(PLAYER_FLAGS_GHOST) ? dead->GetCorpseLocation()
+                                      ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:304:107: error: code should be clang-formatted [-Wclang-format-violations]
+            WorldLocation const body = dead->HasPlayerFlag(PLAYER_FLAGS_GHOST) ? dead->GetCorpseLocation()
+                                                                                                          ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:308:35: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const moved = MoveTo(bot->GetMapId(), body.GetPositionX(), body.GetPositionY(),
+                                  ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:308:101: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const moved = MoveTo(bot->GetMapId(), body.GetPositionX(), body.GetPositionY(),
+                                                                                                    ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:309:77: error: code should be clang-formatted [-Wclang-format-violations]
+                                          body.GetPositionZ(), false, false, false, false,
+                                                                            ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:309:91: error: code should be clang-formatted [-Wclang-format-violations]
+                                          body.GetPositionZ(), false, false, false, false,
+                                                                                          ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:314:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} to body of {} dist={:.1f} moved={} can_move={} "
+                                           ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:315:65: error: code should be clang-formatted [-Wclang-format-violations]
+                              "last_priority={} last_age_ms={}", bot->GetName(), dead->GetName(),
+                                                                ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:315:98: error: code should be clang-formatted [-Wclang-format-violations]
+                              "last_priority={} last_age_ms={}", bot->GetName(), dead->GetName(),
+                                                                                                 ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:316:79: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetDistance(body), moved, botAI->CanMove(), uint32(lastMove.priority),
+                                                                              ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:316:106: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetDistance(body), moved, botAI->CanMove(), uint32(lastMove.priority),
+                                                                                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:328:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "dungeon-run bot={} dead member {} death_state={} ghost={} rez_requested={} "
+                                       ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:329:41: error: code should be clang-formatted [-Wclang-format-violations]
+                          "dist={:.1f}", bot->GetName(), dead->GetName(), uint32(dead->getDeathState()),
+                                        ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:357:30: error: code should be clang-formatted [-Wclang-format-violations]
+        bool const heldHere =
+                             ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:384:36: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:384:77: error: code should be clang-formatted [-Wclang-format-violations]
+                bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                                                            ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:389:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} target={} - hold never "
+                                           ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:390:42: error: code should be clang-formatted [-Wclang-format-violations]
+                              "gathered", bot->GetName(), index, item->along, target ? target->GetName() : "object");
+                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:512:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} wave item={} left: {} entry={} at ({:.1f},{:.1f},{:.1f}) "
+                                           ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:513:77: error: code should be clang-formatted [-Wclang-format-violations]
+                              "dist={:.1f} seen={} attackable={} combat={}", bot->GetName(), index,
+                                                                            ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:513:100: error: code should be clang-formatted [-Wclang-format-violations]
+                              "dist={:.1f} seen={} attackable={} combat={}", bot->GetName(), index,
+                                                                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:514:73: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetName(), creature->GetEntry(), creature->GetPositionX(),
+                                                                        ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:514:99: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetName(), creature->GetEntry(), creature->GetPositionX(),
+                                                                                                  ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:515:82: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetPositionY(), creature->GetPositionZ(), bot->GetExactDist(creature),
+                                                                                 ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:515:111: error: code should be clang-formatted [-Wclang-format-violations]
+                              creature->GetPositionY(), creature->GetPositionZ(), bot->GetExactDist(creature),
+                                                                                                              ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:516:61: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->CanSeeOrDetect(creature), bot->IsValidAttackTarget(creature),
+                                                            ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:516:97: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->CanSeeOrDetect(creature), bot->IsValidAttackTarget(creature),
+                                                                                                ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:575:83: error: code should be clang-formatted [-Wclang-format-violations]
+                          bot->GetName(), index, target ? target->GetName() : "-",
+                                                                                  ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:600:68: error: code should be clang-formatted [-Wclang-format-violations]
+                          bot->GetName(), patrol->GetName(), index,
+                                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:670:119: error: code should be clang-formatted [-Wclang-format-violations]
+        // A patrol whose loop takes longer than the default wait: Halls of Lightning's south Vanguard pair was walked to
+                                                                                                                      ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:670:122: error: code should be clang-formatted [-Wclang-format-violations]
+        // A patrol whose loop takes longer than the default wait: Halls of Lightning's south Vanguard pair was walked to
+                                                                                                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:671:9: error: code should be clang-formatted [-Wclang-format-violations]
+        // after 60 s, beside the squad it passes, and both came (my-mac run 100259).
+        ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:723:69: error: code should be clang-formatted [-Wclang-format-violations]
+        bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                                                    ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:753:116: error: code should be clang-formatted [-Wclang-format-violations]
+        // pull that one from 100 yd short of the item, and the Keepers, Tenders and Frayers there came (Nexus, run 2007).
+                                                                                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:812:40: error: code should be clang-formatted [-Wclang-format-violations]
+    Position const destination = target ? target->GetPosition()
+                                       ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:938:26: error: code should be clang-formatted [-Wclang-format-violations]
+    bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:938:102: error: code should be clang-formatted [-Wclang-format-violations]
+    bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                                                                                                     ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:939:88: error: code should be clang-formatted [-Wclang-format-violations]
+                                   approach.GetPositionZ(), false, false, false, false,
+                                                                                       ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:940:70: error: code should be clang-formatted [-Wclang-format-violations]
+                                   MovementPriority::MOVEMENT_NORMAL)
+                                                                     ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:941:107: error: code should be clang-formatted [-Wclang-format-violations]
+                          : MoveTo(bot->GetMapId(), next->x, next->y, next->z, false, false, false, false,
+                                                                                                          ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:989:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} approach item={} target={} dist={:.1f} los={} to={} moved={} "
+                               ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:990:37: error: code should be clang-formatted [-Wclang-format-violations]
+                  "progress={:.0f}", bot->GetName(), index, name, distance,
+                                    ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:990:76: error: code should be clang-formatted [-Wclang-format-violations]
+                  "progress={:.0f}", bot->GetName(), index, name, distance,
+                                                                           ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:991:65: error: code should be clang-formatted [-Wclang-format-violations]
+                  target ? bot->IsWithinLOSInMap(target) : true, toTarget ? "target" : "node", moved, progress);
+                                                                ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1063:110: error: code should be clang-formatted [-Wclang-format-violations]
+                                             atStart ? item.z : item.fromZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f,
+                                                                                                             ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1064:55: error: code should be clang-formatted [-Wclang-format-violations]
+                                             !atStart, true, MOTION_SLOT_CONTROLLED);
+                                                      ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1223:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate skipped: fewer than three around {} leader=({:.1f},{:.1f},"
+                               ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1224:58: error: code should be clang-formatted [-Wclang-format-violations]
+                  "{:.1f}) near_in_sight={} near_any={}", bot->GetName(), target->GetName(), bot->GetPositionX(),
+                                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1224:114: error: code should be clang-formatted [-Wclang-format-violations]
+                  "{:.1f}) near_in_sight={} near_any={}", bot->GetName(), target->GetName(), bot->GetPositionX(),
+                                                                                                                 ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1225:60: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetPositionY(), bot->GetPositionZ(), inSight, anySight);
+                                                           ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1270:112: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate open: {} icons={} held={} waited={}ms", bot->GetName(),
+                                                                                                               ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1271:22: error: code should be clang-formatted [-Wclang-format-violations]
+              reason, icons, held, waited);
+                     ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1413:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "dungeon-run bot={} every move refused, on at the floor node along={:.0f} "
+                               ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1414:49: error: code should be clang-formatted [-Wclang-format-violations]
+                  "({:.1f} yd) progress={:.0f}", bot->GetName(), onFloor->along, bestDistance, progress);
+                                                ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1515:88: error: code should be clang-formatted [-Wclang-format-violations]
+                         member->GetMapId(), member->GetName(), member->GetHealthPct(),
+                                                                                       ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1516:58: error: code should be clang-formatted [-Wclang-format-violations]
+                         member->GetPowerPct(POWER_MANA), member->IsSitState());
+                                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1562:100: error: code should be clang-formatted [-Wclang-format-violations]
+DungeonRouteItem const* DungeonRunAdvanceAction::NextItem(DungeonRoute const& route, Unit*& target,
+                                                                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1563:79: error: code should be clang-formatted [-Wclang-format-violations]
+                                                          GameObject*& object, uint32& index) const
+                                                                              ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1669:134: error: code should be clang-formatted [-Wclang-format-violations]
+            // 2026-10-12 实测：安卡赫特 along=245 那片，领队在 280 秒里发了 61 次 `pull action`、39 次 `trash cc mark`，
+src/Ai/Base/Actions/DungeonRunActions.cpp:1669:143: error: code should be clang-formatted [-Wclang-format-violations]
+            // 2026-10-12 实测：安卡赫特 along=245 那片，领队在 280 秒里发了 61 次 `pull action`、39 次 `trash cc mark`，
+src/Ai/Base/Actions/DungeonRunActions.cpp:1670:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+src/Ai/Base/Actions/DungeonRunActions.cpp:1670:124: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+src/Ai/Base/Actions/DungeonRunActions.cpp:1670:152: error: code should be clang-formatted [-Wclang-format-violations]
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+src/Ai/Base/Actions/DungeonRunActions.cpp:1671:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+src/Ai/Base/Actions/DungeonRunActions.cpp:1671:128: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+src/Ai/Base/Actions/DungeonRunActions.cpp:1671:138: error: code should be clang-formatted [-Wclang-format-violations]
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+src/Ai/Base/Actions/DungeonRunActions.cpp:1672:13: error: code should be clang-formatted [-Wclang-format-violations]
+            // 真人不会这样：拉脱了就守在原地等怪回来，不会跑去拉下一组。
+src/Ai/Base/Actions/DungeonRunActions.cpp:1702:52: error: code should be clang-formatted [-Wclang-format-violations]
+                            LOG_DEBUG("playerbots", "dungeon-run bot={} boss item={} taken as done: {} entry={} alive={} "
+                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1703:66: error: code should be clang-formatted [-Wclang-format-violations]
+                                      "hp={:.0f}% attackable={}", bot->GetName(), i, creature->GetName(),
+                                                                 ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1703:106: error: code should be clang-formatted [-Wclang-format-violations]
+                                      "hp={:.0f}% attackable={}", bot->GetName(), i, creature->GetName(),
+                                                                                                         ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1704:81: error: code should be clang-formatted [-Wclang-format-violations]
+                                      creature->GetEntry(), creature->IsAlive(), creature->GetHealthPct(),
+                                                                                ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1704:107: error: code should be clang-formatted [-Wclang-format-violations]
+                                      creature->GetEntry(), creature->IsAlive(), creature->GetHealthPct(),
+                                                                                                          ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1802:68: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!memberAI->HasStrategy("stay", BOT_STATE_NON_COMBAT) || memberAI->HasStrategy("follow", BOT_STATE_NON_COMBAT))
+                                                                   ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1820:87: error: code should be clang-formatted [-Wclang-format-violations]
+        if (member->GetExactDist(item.holdX, item.holdY, item.holdZ) > HOLD_ARRIVED && (!member->IsInCombat() || offFloor))
+                                                                                      ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1884:51: error: code should be clang-formatted [-Wclang-format-violations]
+            if (creature && creature->IsAlive() && std::find(item.bossEntries.begin(), item.bossEntries.end(),
+                                                  ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1884:111: error: code should be clang-formatted [-Wclang-format-violations]
+            if (creature && creature->IsAlive() && std::find(item.bossEntries.begin(), item.bossEntries.end(),
+                                                                                                              ^
+src/Ai/Base/Actions/DungeonRunActions.cpp:1885:86: error: code should be clang-formatted [-Wclang-format-violations]
+                                                             creature->GetEntry()) != item.bossEntries.end())
+                                                                                     ^

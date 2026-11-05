@@ -1,5 +1,19 @@
 # 英雄岩石大厅整本通关（本机，2026-10-07/08）
 
+## 2026-11-05 共享停滞修复（本轮五场已闭合）
+
+core162f697b6 / raidtest ab1ce4e固定；Heroic、heroic5gear-n5talents-v2、cheat=0、原入口整本，无人工聊天/走位干预。聊天已修而饮食未修的B1（ws-chatfixdiagb-1105）**1/5**：3 wipe、1 aborted；饮食修正B2（ws-foodfixdiag-1105、尚无导航修改）五场已于13:40:04全部自然闭合，结果同为 **1/5、3 wipe、1 aborted**，不与旧0/4或B1混算。
+
+playerbots `60756398` 两处饮食判据加入NOT_SEATED，排除坐姿下的被动恢复；现场常驻42115/47821等interrupt=0，真实饮水43183包含该位。B2已记录满资源被动 `seat_interrupt=false` 与真实饮水 `true`；源码条件断言通过。此项机制闭合不代表HoS已稳定。B1团灭可归到Krystallus/Tribunal；B2 realm3/run2488为0死的独立战斗停滞，Dark Rune Shaper距坦克5.5码、LOS=false、path=0x04（INCOMPLETE），不能归为假饮食。
+
+固定清单、逐场终态/死亡窗口、版本及下一步见[共享停滞记录](../../../investigations/post-merge-stalls-2026-11-05/README.md)；运行中最新位置有落库延迟，缺失/未到点判断须等终态flush复核。
+
+## 2026-11-05 上游同步后补回归
+
+固定 ws-sync1104b / core162f697b6 / playerbots e0f7c0e0 / raidtest ab1ce4e，Heroic、heroic5gear-n5talents-v2、cheat=0、入口整本；新四场 **0/4 通关**：realm6/run2474、realm8/run2475 在 Krystallus 段团灭，realm5/run2447 在 Tribunal 段崩盘（末次怪物伤害为27983；领队离场后延后记 wipe），realm7/run2470 在 along128 满资源仍等待萨满吃喝，644.511秒、0死卡死中止。11-04 的单场 0/1 来自更早的 ws-sync1104，尚无 DTK 共享层修复，因此只作历史对照，**不能合并成 0/5**。当前新基线未验收，不得继续标为“正常、无退化”。没有由这些结果证明具体上游提交造成回归。
+
+开场快照全部 valid/cheat=0；满资源卡死与已定位的交易中自身附魔缺陷是两种形态，待读取具体坐姿/恢复光环（BACKLOG #26）。首个启动器中断批次永久排除。逐场结果、事件和日志见 [11-05 实施记录](../../../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)。下方“未合并 backlog/vh”为10月历史分支状态，相关代码现已进入主干。
+
 > 场景 `heroic-hos-run-h5g`（ilvl 200 档），检查点 `heroic-hos-run-from-brann-h5g`；路线 `599-halls-of-stone.route` 由 `tools/route-gen/overrides/599-halls-of-stone.{txt,skeleton}` 生成（骨架手拼：旅行节点路径 + Maiden 直线 + Brann 护送路径 280701）。playerbots `backlog/vh`（未合并），raidtest `backlog/vh`。
 
 ## 结果

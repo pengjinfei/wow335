@@ -1,0 +1,399 @@
+src/Bot/PlayerbotAI.cpp:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "PlayerbotAI.h"
+^
+src/Bot/PlayerbotAI.cpp:74:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+src/Bot/PlayerbotAI.cpp:107:21: error: code should be clang-formatted [-Wclang-format-violations]
+        queue.pop(); // remove first so handling can't modify the queue while we're using it
+                    ^
+src/Bot/PlayerbotAI.cpp:297:47: error: code should be clang-formatted [-Wclang-format-violations]
+    static constexpr float FALL_SPEED = 40.0f;  // yd/s for a fall that ends on water
+                                              ^
+src/Bot/PlayerbotAI.cpp:317:25: error: code should be clang-formatted [-Wclang-format-violations]
+    float const ground = bot->GetMapHeight(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), true,
+                        ^
+src/Bot/PlayerbotAI.cpp:317:112: error: code should be clang-formatted [-Wclang-format-violations]
+    float const ground = bot->GetMapHeight(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), true,
+                                                                                                               ^
+src/Bot/PlayerbotAI.cpp:352:97: error: code should be clang-formatted [-Wclang-format-violations]
+        float const terrain = bot->GetMap()->GetHeight(bot->GetPositionX(), bot->GetPositionY(),
+                                                                                                ^
+src/Bot/PlayerbotAI.cpp:353:76: error: code should be clang-formatted [-Wclang-format-violations]
+                                                       bot->GetPositionZ(), false, MAX_FALL_DISTANCE);
+                                                                           ^
+src/Bot/PlayerbotAI.cpp:361:44: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                           ^
+src/Bot/PlayerbotAI.cpp:361:101: error: code should be clang-formatted [-Wclang-format-violations]
+                              bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                                                                    ^
+src/Bot/PlayerbotAI.cpp:362:80: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                               ^
+src/Bot/PlayerbotAI.cpp:362:95: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                                              ^
+src/Bot/PlayerbotAI.cpp:363:90: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetCollisionHeight(), {}).Status ==
+                                                                                         ^
+src/Bot/PlayerbotAI.cpp:363:100: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetCollisionHeight(), {}).Status ==
+                                                                                                   ^
+src/Bot/PlayerbotAI.cpp:379:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "gravity bot={} no floor at ({:.1f},{:.1f},{:.1f}), back to the navmesh at "
+                                   ^
+src/Bot/PlayerbotAI.cpp:380:48: error: code should be clang-formatted [-Wclang-format-violations]
+                      "({:.1f},{:.1f},{:.1f})", bot->GetName(), bot->GetPositionX(), bot->GetPositionY(),
+                                               ^
+src/Bot/PlayerbotAI.cpp:380:106: error: code should be clang-formatted [-Wclang-format-violations]
+                      "({:.1f},{:.1f},{:.1f})", bot->GetName(), bot->GetPositionX(), bot->GetPositionY(),
+                                                                                                         ^
+src/Bot/PlayerbotAI.cpp:381:55: error: code should be clang-formatted [-Wclang-format-violations]
+                      bot->GetPositionZ(), closest[2], closest[0], closest[1]);
+                                                      ^
+src/Bot/PlayerbotAI.cpp:395:97: error: code should be clang-formatted [-Wclang-format-violations]
+        bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX(), bot->GetPositionY(), overhead,
+                                                                                                ^
+src/Bot/PlayerbotAI.cpp:396:64: error: code should be clang-formatted [-Wclang-format-violations]
+                                          FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false, true, MOTION_SLOT_CONTROLLED);
+                                                               ^
+src/Bot/PlayerbotAI.cpp:401:60: error: code should be clang-formatted [-Wclang-format-violations]
+    LiquidData const liquid = bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                           ^
+src/Bot/PlayerbotAI.cpp:401:101: error: code should be clang-formatted [-Wclang-format-violations]
+    LiquidData const liquid = bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), bot->GetPositionX(),
+                                                                                                    ^
+src/Bot/PlayerbotAI.cpp:402:95: error: code should be clang-formatted [-Wclang-format-violations]
+                                                           bot->GetPositionY(), ground + 1.0f,
+                                                                                              ^
+src/Bot/PlayerbotAI.cpp:745:39: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                      ^
+src/Bot/PlayerbotAI.cpp:745:88: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+src/Bot/PlayerbotAI.cpp:748:88: error: code should be clang-formatted [-Wclang-format-violations]
+                    botAI->TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+src/Bot/PlayerbotAI.cpp:761:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+src/Bot/PlayerbotAI.cpp:770:16: error: code should be clang-formatted [-Wclang-format-violations]
+        return; // instances are created and destroyed on demand
+               ^
+src/Bot/PlayerbotAI.cpp:774:32: error: code should be clang-formatted [-Wclang-format-violations]
+    PerfMonitorOperation* pmo =
+                               ^
+src/Bot/PlayerbotAI.cpp:795:35: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_INFO("playerbots", "chat-diag drain bot={} initial={} processed={} pending={} elapsed_ms={} from={} type={}",
+                                  ^
+src/Bot/PlayerbotAI.cpp:821:38: error: code should be clang-formatted [-Wclang-format-violations]
+             (master->GetSession() &&
+                                     ^
+src/Bot/PlayerbotAI.cpp:1168:69: error: code should be clang-formatted [-Wclang-format-violations]
+        TellMaster(PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                    ^
+src/Bot/PlayerbotAI.cpp:1375:88: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+src/Bot/PlayerbotAI.cpp:1376:43: error: code should be clang-formatted [-Wclang-format-violations]
+                    "bot_not_your_master", "You are not my master!", {});
+                                          ^
+src/Bot/PlayerbotAI.cpp:1391:38: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                     ^
+src/Bot/PlayerbotAI.cpp:1391:88: error: code should be clang-formatted [-Wclang-format-violations]
+                std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                       ^
+src/Bot/PlayerbotAI.cpp:1412:34: error: code should be clang-formatted [-Wclang-format-violations]
+            std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                 ^
+src/Bot/PlayerbotAI.cpp:1412:84: error: code should be clang-formatted [-Wclang-format-violations]
+            std::string message = PlayerbotTextMgr::instance().GetBotTextOrDefault(
+                                                                                   ^
+src/Bot/PlayerbotAI.cpp:1501:40: error: code should be clang-formatted [-Wclang-format-violations]
+                if (lang == LANG_ADDON)
+                                       ^
+src/Bot/PlayerbotAI.cpp:1602:35: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_FORCE_MOVE_ROOT:      // CMSG_FORCE_MOVE_ROOT_ACK
+                                  ^
+src/Bot/PlayerbotAI.cpp:1603:37: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_FORCE_MOVE_UNROOT:    // CMSG_FORCE_MOVE_UNROOT_ACK
+                                    ^
+src/Bot/PlayerbotAI.cpp:1621:35: error: code should be clang-formatted [-Wclang-format-violations]
+        case SMSG_MOVE_KNOCK_BACK:      // CMSG_MOVE_KNOCK_BACK_ACK
+                                  ^
+src/Bot/PlayerbotAI.cpp:1856:106: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "engine-sync bot={} in combat but in non-combat engine -> combat engine", bot->GetName());
+                                                                                                         ^
+src/Bot/PlayerbotAI.cpp:1907:40: error: code should be clang-formatted [-Wclang-format-violations]
+void PlayerbotAI::ReInitCurrentEngine()
+                                       ^
+src/Bot/PlayerbotAI.cpp:1908:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+src/Bot/PlayerbotAI.cpp:1909:27: error: code should be clang-formatted [-Wclang-format-violations]
+    currentEngine->Init();
+                          ^
+src/Bot/PlayerbotAI.cpp:1962:66: error: code should be clang-formatted [-Wclang-format-violations]
+    static const std::vector<std::string> allInstanceStrategies =
+                                                                 ^
+src/Bot/PlayerbotAI.cpp:1964:16: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+               ^
+src/Bot/PlayerbotAI.cpp:1964:38: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                     ^
+src/Bot/PlayerbotAI.cpp:1964:61: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                            ^
+src/Bot/PlayerbotAI.cpp:1964:68: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                   ^
+src/Bot/PlayerbotAI.cpp:1964:80: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                               ^
+src/Bot/PlayerbotAI.cpp:1964:95: error: code should be clang-formatted [-Wclang-format-violations]
+        "aq20", "blacktemple", "bwl", "gruulslair", "hyjal", "icc", "karazhan", "magtheridon",
+                                                                                              ^
+src/Bot/PlayerbotAI.cpp:1965:22: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                     ^
+src/Bot/PlayerbotAI.cpp:1965:30: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                             ^
+src/Bot/PlayerbotAI.cpp:1965:40: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                       ^
+src/Bot/PlayerbotAI.cpp:1965:46: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                             ^
+src/Bot/PlayerbotAI.cpp:1965:53: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                    ^
+src/Bot/PlayerbotAI.cpp:1965:63: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                              ^
+src/Bot/PlayerbotAI.cpp:1965:75: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                          ^
+src/Bot/PlayerbotAI.cpp:1965:86: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                                     ^
+src/Bot/PlayerbotAI.cpp:1965:98: error: code should be clang-formatted [-Wclang-format-violations]
+        "moltencore", "naxx", "onyxia", "rs", "ssc", "tbc-ac", "tbc-mech", "tbc-mgt", "tbc-ramp",
+                                                                                                 ^
+src/Bot/PlayerbotAI.cpp:1966:20: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                   ^
+src/Bot/PlayerbotAI.cpp:1966:30: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                             ^
+src/Bot/PlayerbotAI.cpp:1966:55: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                      ^
+src/Bot/PlayerbotAI.cpp:1966:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                             ^
+src/Bot/PlayerbotAI.cpp:1966:74: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                                         ^
+src/Bot/PlayerbotAI.cpp:1966:100: error: code should be clang-formatted [-Wclang-format-violations]
+        "tbc-seth", "tbc-ub", "tempestkeep", "ulduar", "voa", "wotlk-an", "wotlk-cos", "wotlk-dtk",
+                                                                                                   ^
+src/Bot/PlayerbotAI.cpp:1967:34: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                 ^
+src/Bot/PlayerbotAI.cpp:1967:46: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                             ^
+src/Bot/PlayerbotAI.cpp:1967:59: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                          ^
+src/Bot/PlayerbotAI.cpp:1967:72: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                       ^
+src/Bot/PlayerbotAI.cpp:1967:98: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                                                 ^
+src/Bot/PlayerbotAI.cpp:1967:111: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-eoe", "wotlk-fos", "wotlk-gd", "wotlk-hol", "wotlk-hor", "wotlk-hos", "wotlk-nex", "wotlk-occ",
+                                                                                                              ^
+src/Bot/PlayerbotAI.cpp:1968:20: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                   ^
+src/Bot/PlayerbotAI.cpp:1968:32: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                               ^
+src/Bot/PlayerbotAI.cpp:1968:45: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                            ^
+src/Bot/PlayerbotAI.cpp:1968:58: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                         ^
+src/Bot/PlayerbotAI.cpp:1968:70: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                     ^
+src/Bot/PlayerbotAI.cpp:1968:82: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                                 ^
+src/Bot/PlayerbotAI.cpp:1968:94: error: code should be clang-formatted [-Wclang-format-violations]
+        "wotlk-ok", "wotlk-os", "wotlk-pos", "wotlk-toc", "wotlk-uk", "wotlk-up", "wotlk-vh",
+                                                                                             ^
+src/Bot/PlayerbotAI.cpp:1969:18: error: code should be clang-formatted [-Wclang-format-violations]
+        "zulaman"
+                 ^
+src/Bot/PlayerbotAI.cpp:2201:102: error: code should be clang-formatted [-Wclang-format-violations]
+    data << ((master && (ServerFacade::instance().GetDistance2d(bot, master) < 30.0f) && urand(0, 1)) ? master->GetGUID()
+                                                                                                     ^
+src/Bot/PlayerbotAI.cpp:2202:49: error: code should be clang-formatted [-Wclang-format-violations]
+             : (bot->GetTarget() && urand(0, 1))                                            ? bot->GetTarget()
+                                                ^
+src/Bot/PlayerbotAI.cpp:2202:111: error: code should be clang-formatted [-Wclang-format-violations]
+             : (bot->GetTarget() && urand(0, 1))                                            ? bot->GetTarget()
+                                                                                                              ^
+src/Bot/PlayerbotAI.cpp:2297:59: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsRangedDps(Player* player, bool bySpec)
+                                                          ^
+src/Bot/PlayerbotAI.cpp:2298:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+src/Bot/PlayerbotAI.cpp:2299:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return IsRanged(player, bySpec) && IsDps(player, bySpec);
+                                                             ^
+src/Bot/PlayerbotAI.cpp:2349:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+src/Bot/PlayerbotAI.cpp:2349:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+src/Bot/PlayerbotAI.cpp:2402:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+src/Bot/PlayerbotAI.cpp:2402:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+src/Bot/PlayerbotAI.cpp:2898:85: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!member || (indexLivingOnly && !member->IsAlive()) || !IsTank(member) ||
+                                                                                    ^
+src/Bot/PlayerbotAI.cpp:2925:24: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                       ^
+src/Bot/PlayerbotAI.cpp:2925:62: error: code should be clang-formatted [-Wclang-format-violations]
+    uint8 playerIndex = group->IsAssistant(player->GetGUID())
+                                                             ^
+src/Bot/PlayerbotAI.cpp:3641:111: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. No spellid. - spellid: {}, bot name: {}", spellid, bot->GetName());
+                                                                                                              ^
+src/Bot/PlayerbotAI.cpp:3649:115: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Unit state lost control. - spellid: {}, bot name: {}", spellid, bot->GetName());
+                                                                                                                  ^
+src/Bot/PlayerbotAI.cpp:3655:22: error: code should be clang-formatted [-Wclang-format-violations]
+        target = bot;
+                     ^
+src/Bot/PlayerbotAI.cpp:3667:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Bot not has spell. - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+src/Bot/PlayerbotAI.cpp:3667:126: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Bot not has spell. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                             ^
+src/Bot/PlayerbotAI.cpp:3676:23: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "CanCastSpell() target name: {}, spellid: {}, bot name: {}, failed because has current channeled spell",
+                      ^
+src/Bot/PlayerbotAI.cpp:3676:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "CanCastSpell() target name: {}, spellid: {}, bot name: {}, failed because has current channeled spell",
+                                   ^
+src/Bot/PlayerbotAI.cpp:3685:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Spell not has cooldown. - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+src/Bot/PlayerbotAI.cpp:3685:131: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. Spell not has cooldown. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                                  ^
+src/Bot/PlayerbotAI.cpp:3695:121: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. No spellInfo. - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                        ^
+src/Bot/PlayerbotAI.cpp:3704:23: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. In flight form (not in combat). - target name: {}, spellid: {}, bot name: {}",
+                      ^
+src/Bot/PlayerbotAI.cpp:3704:36: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Can cast spell failed. In flight form (not in combat). - target name: {}, spellid: {}, bot name: {}",
+                                   ^
+src/Bot/PlayerbotAI.cpp:3717:115: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Casting time and bot is moving - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                  ^
+src/Bot/PlayerbotAI.cpp:3731:119: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "target is immuned to spell - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                      ^
+src/Bot/PlayerbotAI.cpp:3742:120: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "target is out of sight distance - target name: {}, spellid: {}, bot name: {}",
+                                                                                                                       ^
+src/Bot/PlayerbotAI.cpp:3787:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "CanCastSpell Check Failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                       ^
+src/Bot/PlayerbotAI.cpp:3787:127: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "CanCastSpell Check Failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                                                                                                              ^
+src/Bot/PlayerbotAI.cpp:4124:118: error: code should be clang-formatted [-Wclang-format-violations]
+            LOG_DEBUG("playerbots", "Spell prepare failed. - target name: {}, spellid: {}, bot name: {}, result: {}",
+                                                                                                                     ^
+src/Bot/PlayerbotAI.cpp:4330:113: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Spell prepare failed (ground target). - spellid: {}, bot name: {}, result: {}",
+                                                                                                                ^
+src/Bot/PlayerbotAI.cpp:4951:121: error: code should be clang-formatted [-Wclang-format-violations]
+// An altbot is a bot whose master is client-based (a regular player or a SelfBot), and is not a randombot, and is not a SelfBot.
+                                                                                                                        ^
+src/Bot/PlayerbotAI.cpp:4951:130: error: code should be clang-formatted [-Wclang-format-violations]
+// An altbot is a bot whose master is client-based (a regular player or a SelfBot), and is not a randombot, and is not a SelfBot.
+                                                                                                                                 ^
+src/Bot/PlayerbotAI.cpp:4952:1: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+^
+src/Bot/PlayerbotAI.cpp:4952:112: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+                                                                                                               ^
+src/Bot/PlayerbotAI.cpp:4952:133: error: code should be clang-formatted [-Wclang-format-violations]
+// For the purpose of this bool, all addclassbots return true for IsAltBot, but not all altbots return true for IsAddClassBot, since
+                                                                                                                                    ^
+src/Bot/PlayerbotAI.cpp:4953:1: error: code should be clang-formatted [-Wclang-format-violations]
+// IsAddClassBot requires the bot to come from a type 2 account in playerbots_account_type.
+^
+src/Bot/PlayerbotAI.cpp:4954:29: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                            ^
+src/Bot/PlayerbotAI.cpp:4954:31: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                              ^
+src/Bot/PlayerbotAI.cpp:4954:121: error: code should be clang-formatted [-Wclang-format-violations]
+bool PlayerbotAI::IsAltBot() { return HasGameClientMaster() && !sRandomPlayerbotMgr.IsRandomBot(bot) && !IsSelfBot(bot); }
+                                                                                                                        ^
+src/Bot/PlayerbotAI.cpp:4956:114: error: code should be clang-formatted [-Wclang-format-violations]
+// True when the bot's master is driven by a player with a game client: a regular player (no bot AI) or a SelfBot player.
+                                                                                                                 ^
+src/Bot/PlayerbotAI.cpp:6070:49: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                ^
+src/Bot/PlayerbotAI.cpp:6070:99: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                                                                  ^
+src/Bot/PlayerbotAI.cpp:6070:118: error: code should be clang-formatted [-Wclang-format-violations]
+        ADAMANTITE_WEIGHTSTONE, FEL_WEIGHTSTONE,    ELEMENTAL_SHARPENING_STONE, DENSE_WEIGHTSTONE, SOLID_WEIGHTSTONE,
+                                                                                                                     ^
+src/Bot/PlayerbotAI.cpp:6071:27: error: code should be clang-formatted [-Wclang-format-violations]
+        HEAVY_WEIGHTSTONE,      COARSE_WEIGHTSTONE, ROUGH_WEIGHTSTONE};
+                          ^
+src/Bot/PlayerbotAI.cpp:6071:52: error: code should be clang-formatted [-Wclang-format-violations]
+        HEAVY_WEIGHTSTONE,      COARSE_WEIGHTSTONE, ROUGH_WEIGHTSTONE};
+                                                   ^
+src/Bot/PlayerbotAI.cpp:6548:104: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "chat-diag enqueue bot={} pending={} from={} type={} random_account={}",
+                                                                                                       ^
+src/Bot/PlayerbotAI.cpp:6549:33: error: code should be clang-formatted [-Wclang-format-violations]
+                 bot->GetName(), pending, chatReply.m_name, chatReply.m_type,
+                                ^
+src/Bot/PlayerbotAI.cpp:6550:59: error: code should be clang-formatted [-Wclang-format-violations]
+                 sPlayerbotAIConfig.IsInRandomAccountList(sCharacterCache->GetCharacterAccountIdByGuid(
+                                                          ^
+src/Bot/PlayerbotAI.cpp:6550:104: error: code should be clang-formatted [-Wclang-format-violations]
+                 sPlayerbotAIConfig.IsInRandomAccountList(sCharacterCache->GetCharacterAccountIdByGuid(
+                                                                                                       ^

@@ -1,0 +1,34 @@
+AC> Orchestrator: run request queued - scenario 'heroic-up-run-h5g' attempts=1 force=false (will start on next world tick)
+Orchestrator: run 2480 'heroic-up-run-h5g' started - run_id=2480 map=575 boss=26861 attempts=1 bots=5 force=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-up-run-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=5400000ms)
+AttemptRunner: attempt 1 - all 5/5 bot(s) on map 575
+AttemptRunner: attempt 1 - dungeon run led by Hsmfiyanfive from (584.1,-328.0,110.1)
+Update time diff: 164ms with 0 players online
+|- Percentiles (95, 99, max): 6ms, 16ms, 164ms
+AC> nav-diag reverse-step bot=Hsmfiydnfive action=Go from=(509.067,-344.996,110.19715) step=(507.56445,-340.71207,112.28169)
+AC> Hsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-up
+AC> Hsmfiyanfive: Strategies: barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist, wotlk-up
+AC> AttemptRunner: attempt aborted by request (run stopped by request)
+Orchestrator: stop requested - run 'heroic-up-run-h5g' will finish after current attempt serializes
+AC> CombatEventBus: attempt 1788429703 ended - spell=3719 damage=2147 death=0 boss_hp=0 combat_start=1 combat_end=1 strategy=0 state=9603 dropped=47410
+Orchestrator: attempt 1788429703 complete - result=aborted seq=1 elapsed=642067ms boss_hp_min=100% deaths=0 notes='run stopped by request'
+Orchestrator: run 2480 'heroic-up-run-h5g' finished - attempts=1/1 kills=0 wipes=0 timeouts=0
+AC> Orchestrator: run request queued - scenario 'heroic-up-run-h5g' attempts=1 force=false (will start on next world tick)
+Orchestrator: run 2481 'heroic-up-run-h5g' started - run_id=2481 map=575 boss=26861 attempts=1 bots=5 force=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-up-run-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=5400000ms)
+AttemptRunner: attempt 1 - all 5/5 bot(s) on map 575
+AttemptRunner: attempt 1 - dungeon run led by Hsmfiyanfive from (584.1,-328.0,110.1)
+AC> playeHsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-up
+AC> Hsmfiyanfive: Strategies: avoid aoe, barmor, boost, bthreat, cast time, chat, cure, default, duel, formation, potions, prot, pull, pull back, racials, tank assist, tank face, wotlk-up
+AC> nav-diag reverse-step bot=Hsmfiydnfive action=Go from=(509.067,-344.996,110.19715) step=(507.56445,-340.71207,112.28169)
+AC> Hsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-up
+AC> Hsmfiyanfive: Strategies: barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist, wotlk-up
+AC> AttemptRunner: attempt aborted by request (run stopped by request)
+Orchestrator: stop requested - run 'heroic-up-run-h5g' will finish after current attempt serializes
+AC> CombatEventBus: attempt 1788429704 ended - spell=1328 damage=719 death=0 boss_hp=0 combat_start=1 combat_end=1 strategy=0 state=4481 dropped=14684
+Orchestrator: attempt 1788429704 complete - result=aborted seq=1 elapsed=301796ms boss_hp_min=100% deaths=0 notes='run stopped by request'
+Orchestrator: run 2481 'heroic-up-run-h5g' finished - attempts=1/1 kills=0 wipes=0 timeouts=0
+Update time diff: 143ms with 0 players online
+|- Percentiles (95, 99, max): 5ms, 23ms, 143ms

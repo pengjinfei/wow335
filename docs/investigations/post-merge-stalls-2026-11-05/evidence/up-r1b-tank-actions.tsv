@@ -1,0 +1,141 @@
+249	tank_actions:0:|S:+bthreat|S:+tank assist|S:+pull|S:+barmor|S:+bsanc|S:+cure|S:+nc|S:+food|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+mount|S:+emote|S:+wotlk-up|S:+bthreat|S:+tank assist|S
+249	tank_actions:1::+pull|S:+barmor|S:+bsanc|S:+cure|S:+nc|S:+food|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+mount|S:+emote|S:+wotlk-up|S:+attack tagged|S:-wotlk-up|S:+wotlk-up|S:+dungeon run
+3758	tank_actions:0:|A:pull action - USELESS|A:check mount state - USELESS|A:party command - PREREQ|A:party command - FAILED|A:reset botAI - PREREQ|S:+bthreat|S:+tank assist|S:+pull|S:+barmor|S:+bsanc|S:+cure|S:+nc|S:+food|S:+chat|S:+follow
+3758	tank_actions:1:|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+mount|S:+emote|S:+wotlk-up|A:reset botAI - OK|S:+dungeon run
+5009	tank_actions:0:|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull a
+5009	tank_actions:1:ction - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+7269	tank_actions:0:|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAILED|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:righteous fury - PREREQ|A:righteous fury - OK
+9524	tank_actions:0:|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+10026	tank_actions:0:|S:+tank assist|S:+pull|S:+pull back|S:+bthreat|S:+barmor|S:+cure|S:+tank face|S:+wotlk-up
+10776	tank_actions:0:|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (d
+10776	tank_actions:1:efault)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - USELESS|A:avoid aoe - USELESS|A:attack duel opponent - USELESS|A:divine plea - PREREQ|A:divine 
+10776	tank_actions:2:plea - OK
+11526	tank_actions:0:|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+12027	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:attack duel opponent - USELESS|A:devotion aura - IMPOSSIBLE|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:s
+12027	tank_actions:1:ense undead - IMPOSSIBLE|A:follow - USELESS|no actions executed
+12278	tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - PREREQ|A:drop target - OK
+12778	tank_actions:0:|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|P
+12778	tank_actions:1:USH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - USELESS|A:avoid aoe - USELESS|A:attack duel opponent - USELESS|A:tank assist - PREREQ|A:tank assist - OK
+13530	tank_actions:0:
+14280	tank_actions:0:|A:hammer of the righteous - IMPOSSIBLE|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 5.403000 (alt)|A:judgement of light - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|no actions executed
+14780	tank_actions:0:|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 5.403000 (alt)
+14780	tank_actions:1:|A:judgement of light - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|no actions executed
+15782	tank_actions:0:|PUSH:avoid aoe - 90.000000 (default)|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.4000
+15782	tank_actions:1:00 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:avenger'
+15782	tank_actions:2:s shield - PREREQ|A:avenger's shield - OK
+16782	tank_actions:0:|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (d
+16782	tank_actions:1:efault)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:consecration - IMPOSSIBLE|A:tank face - PREREQ|A:tank face - OK
+17785	tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:consecration - IMPOSSIBLE|A:set facing - PREREQ|A:set facing -
+17785	tank_actions:1: OK
+18786	tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:consecration - IMPOSSIBLE|A:tank face - PREREQ|A:tank face - O
+18786	tank_actions:1:K
+19786	tank_actions:0:|A:avoid aoe - USELESS|A:consecration - IMPOSSIBLE|A:tank assist - PREREQ|A:tank assist - OK
+20788	tank_actions:0:|A:tank face - PREREQ|A:tank face - FAILED|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 26.003000 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 26.006001 (alt)|A:judgement of light - IM
+20788	tank_actions:1:POSSIBLE|A:seal of corruption - IMPOSSIBLE|PUSH:seal of vengeance - 20.003000 (alt)|A:seal of vengeance - PREREQ|A:seal of vengeance - OK
+21792	tank_actions:0:|PUSH:judgement of light - 25.006001 (alt)|A:judgement of light - IMPOSSIBLE|A:divine plea - USELESS|A:devotion aura - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousnes
+21792	tank_actions:1:s - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|no actions executed
+22792	tank_actions:0:|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|P
+22792	tank_actions:1:USH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 25.003000 (alt)|A:judgement of wisdom
+22792	tank_actions:2: - PREREQ|A:judgement of wisdom - OK
+23791	tank_actions:0:|A:pull action - USELESS|A:drop target - PREREQ|A:drop target - OK
+24792	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:attack duel opponent - USELESS|A:devotion aura - IMPOSSIBLE|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:s
+24792	tank_actions:1:ense undead - IMPOSSIBLE|A:follow - USELESS|no actions executed
+27794	tank_actions:0:|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - US
+27794	tank_actions:1:ELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+28795	tank_actions:0:|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sanctua
+28795	tank_actions:1:ry on party - PREREQ|A:blessing of sanctuary on party - OK
+29794	tank_actions:0:|PUSH:check mount state - 1.000000 (trigger)|PUSH:sense undead - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAIL
+29794	tank_actions:1:ED|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:devotion aura - IMPOSSIBLE|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:sense undead - IMPOSSIBLE|A:follow
+29794	tank_actions:2: - USELESS|no actions executed
+32794	tank_actions:0:|A:devotion aura - PREREQ|A:devotion aura - OK
+33794	tank_actions:0:|A:drop target - PREREQ|A:drop target - OK
+34796	tank_actions:0:|A:reach melee - PREREQ|A:reach melee - OK
+35797	tank_actions:0:|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - PREREQ|A:judgement of light - FAILED|A:consecration - USELESS|A:reach melee - PREREQ|A:reach melee - OK
+36799	tank_actions:0:|A:combat formation move - FAILED|A:shield of righteousness - USELESS|A:hammer of the righteous - USELESS|A:melee - PREREQ|A:melee - FAILED|no actions executed
+37799	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank assist - PR
+37799	tank_actions:1:EREQ|A:tank assist - FAILED|A:set facing - PREREQ|A:set facing - OK
+38799	tank_actions:0:|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|P
+38799	tank_actions:1:USH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank assist - PREREQ|A:tank assist - OK
+39804	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:set facing - PRE
+39804	tank_actions:1:REQ|A:set facing - OK
+40800	tank_actions:0:|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (d
+40800	tank_actions:1:efault)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank assist - PREREQ|A:tank assist - OK
+41800	tank_actions:0:|PUSH:avoid aoe - 90.000000 (default)|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.4000
+41800	tank_actions:1:00 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:hammer of wrath - IMPOSSIBLE|A:tank face - PREREQ|
+41800	tank_actions:2:A:tank face - OK
+42799	tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hammer of wrath - PREREQ|A:hammer of wrath - OK
+43799	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - PREREQ|A:drop target - O
+43799	tank_actions:1:K
+44799	tank_actions:0:|A:judgement of light - PREREQ|A:judgement of light - FAILED|A:consecration - USELESS|A:reach melee - PREREQ|A:reach melee - OK
+45801	tank_actions:0:|A:devotion aura - PREREQ|A:devotion aura - OK|--- AI Tick ---|T:dungeon run|T:timer|T:not sensing undead|T:no attackers|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:ch
+45801	tank_actions:1:eck mount state - 1.000000 (trigger)|PUSH:sense undead - 1.000000 (trigger)|PUSH:tank assist - 50.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:tank a
+45801	tank_actions:2:ssist - PREREQ|A:tank assist - OK
+46815	tank_actions:0:|A:sense undead - PREREQ|A:sense undead - OK|--- AI Tick ---|T:dungeon run|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A
+46815	tank_actions:1::dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:follow - USELESS|no actions executed
+47815	tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - PREREQ|A:drop target - OK
+48819	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:f
+48819	tank_actions:1:ollow - USELESS|no actions executed
+49819	tank_actions:0:|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+50820	tank_actions:0:|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed|--- AI Tick ---|T:blessing of sanctuary on party|T:no attackers|PUSH:blessing of sanctuary on party - 11.000000 (trigger
+50820	tank_actions:1:)|PUSH:attack duel opponent - 70.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:attack duel opponent - USELESS|A:blessing of sanctuary on party - USELE
+50820	tank_actions:2:SS|A:follow - USELESS|no actions executed
+51824	tank_actions:0:|T:timer|PUSH:attack duel opponent - 70.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A
+51824	tank_actions:1::pull action - USELESS|A:attack duel opponent - USELESS|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+52823	tank_actions:0:|A:follow - USELESS|no actions executed
+53827	tank_actions:0:|A:follow - USELESS|no actions executed|--- AI Tick ---|T:dungeon run|T:timer|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:f
+53827	tank_actions:1:ollow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check
+53827	tank_actions:2: mount state - USELESS|A:follow - USELESS|no actions executed
+54824	tank_actions:0:|A:drop target - PREREQ|A:drop target - OK
+55827	tank_actions:0:|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action 
+55827	tank_actions:1:- USELESS|A:avoid aoe - USELESS|A:set facing - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - PREREQ|A:hand of reckoning - OK
+56823	tank_actions:0:|A:righteous defense - PREREQ|A:righteous defense - OK
+57824	tank_actions:0:|A:tank face - FAILED|A:hand of reckoning - IMPOSSIBLE|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense - IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of w
+57824	tank_actions:1:isdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:consecration - USELESS|A:reach melee - PREREQ|A:reach melee - OK
+58823	tank_actions:0:|A:drop target - OK
+59824	tank_actions:0:
+60824	tank_actions:0:|A:drop target - OK
+61825	tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - IMPOSSIBLE|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense 
+61825	tank_actions:1:- IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - PREREQ|A:judgement of wisdom - OK
+62828	tank_actions:0:|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense - IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSS
+62828	tank_actions:1:IBLE|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:consecration - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hamm
+62828	tank_actions:2:er of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - OK
+63828	tank_actions:0:|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - PREREQ|A:hand of reckoning - OK
+64828	tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - IMPOSSIBLE|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense 
+64828	tank_actions:1:- IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 27.012001 (alt)|A:judgement of 
+64828	tank_actions:2:light - IMPOSSIBLE|A:consecration - PREREQ|A:consecration - OK
+65828	tank_actions:0:|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - OK
+66829	tank_actions:0:|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - PREREQ|A:shield of righteousness - OK
+67828	tank_actions:0:|A:divine plea - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - OK
+68828	tank_actions:0:|A:judgement of light - IMPOSSIBLE|A:divine plea - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - PREREQ|A:hammer of the ri
+68828	tank_actions:1:ghteous - OK
+69828	tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:divine plea - IMPOSS
+69828	tank_actions:1:IBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 5.403000 (
+69828	tank_actions:2:alt)|A:judgement of light - IMPOSSIBLE|A:melee - PREREQ|A:melee - OK
+70832	tank_actions:0:|A:tank face - PREREQ|A:tank face - FAILED|A:divine plea - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:judg
+70832	tank_actions:1:ement of wisdom - PREREQ|A:judgement of wisdom - OK
+71833	tank_actions:0:|--- AI Tick ---|T:dungeon run|T:timer|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull ac
+71833	tank_actions:1:tion - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELE
+71833	tank_actions:2:SS|no actions executed
+74833	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sanctuary on party - USELESS|A:suggest what to do - USELESS|A:add gathering loo
+74833	tank_actions:1:t - PREREQ|A:add gathering loot - FAILED|A:add all loot - PREREQ|A:add all loot - OK
+75838	tank_actions:0:|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|
+75838	tank_actions:1:A:suggest dungeon - USELESS|A:suggest trade - USELESS|A:drink - PREREQ|A:drink - OK
+87860	tank_actions:0:|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:add all loot - PREREQ|A:add all loot - FAILED|A:suggest dungeon - USELESS|A:suggest trade - USELESS|A:rpg mount anim - USELESS|A:check mount state - USELESS|
+87860	tank_actions:1:A:apply stone - PREREQ|A:apply stone - OK
+90860	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAILED|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot 
+90860	tank_actions:1:- FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+92866	tank_actions:0:|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sa
+92866	tank_actions:1:nctuary on party - USELESS|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+93865	tank_actions:0:|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|
+93865	tank_actions:1:A:check mount state - USELESS|A:follow - USELESS|no actions executed
+96869	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAILED|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot 
+96869	tank_actions:1:- FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+98869	tank_actions:0:|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sa
+98869	tank_actions:1:nctuary on party - USELESS|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+101887	tank_actions:0:|A:add all loot - PREREQ|A:add all loot - FAILED|A:suggest dungeon - USELESS|A:suggest trade - USELESS|A:rpg mount anim - USELESS|A:check mount state - USELESS|A:apply stone - PREREQ|A:apply stone - OK
+103883	tank_actions:0:|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sanctuary on party - USELESS|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:follow - USELESS|A:check mou
+103883	tank_actions:1:nt state - USELESS|no actions executed
+104883	tank_actions:0:|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+106883	tank_actions:0:|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed
+108888	tank_actions:0:|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAILED|A:dungeon run advance - PREREQ|A:dungeon run advance - FAILED|A:blessing of sanctuary on party - USELESS|A:add gathering loot - PREREQ|A:add gathering lo
+108888	tank_actions:1:ot - FAILED|A:check mount state - USELESS|A:follow - USELESS|no actions executed

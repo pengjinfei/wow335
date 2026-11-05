@@ -787,3 +787,8 @@ AoE 是唯一追得上的手段，不能为了优先级关掉。
 「只因为 boss 没有 DB spawn 就作废」的孤立归因，不是多条原因混在一起。
 另：第 2、3 条（`FindBossNear` 不入 `GetCreatureBySpawnIdStore`、`summon` 触发器要求 `ctx.boss` 已存在）
 仍是**静态推断**——要跨过第 1 条才能测到，已在 boss 记录里明确标为推断而非实测。
+
+
+## 2026-11-05：实时SQL没有新位置，不足以判移动失败
+
+CombatEventBus会批量写入事件；运行中数据库的最新位置可能落后实际角色，不能据短窗口“未到点”否决机制。UP F2曾实时误判45秒内未返回，终态完整flush后证实清理策略前约30秒已经到点；原错误观测与更正都保留。判缺失、首次到点或动作未发生时，应等 `finished_at IS NOT NULL`，再按 `rel_ms` 对齐命令、位置和清理边界。`dropped`计数另属事件过滤，不等于缓冲丢失。证据见[共享停滞记录](../investigations/post-merge-stalls-2026-11-05/README.md)。

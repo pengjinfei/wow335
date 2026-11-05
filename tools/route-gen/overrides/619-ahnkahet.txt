@@ -26,8 +26,9 @@ pack 131872 pull=35 from=538.0,-1002.0,37.9 hold=512.0,-1013.0,37.9
 # 1969, wipe on seven elites). Pulled apart: the patrol from (630,-1025), 24 yd off its path (from (625,-1012), 13 yd
 # from its west end, it came by itself and killed the tank alone, run 1974), only within 28 yd of the spot,
 # then the squad from (625,-1005); both back up the ramp to the hall (589.9,-1020.2), out of the room's sight.
-pack 131903 split=1 along=375 pull=28 from=630.0,-1025.0,22.9 hold=589.9,-1020.2,37.9
-pack 131869 along=385 pull=35 from=625.0,-1005.0,22.9 hold=589.9,-1020.2,37.9
+# Keep the tested lower-floor hold from fcaf118f; the upper hall strands the healer after Web Grab.
+pack 131903 split=1 along=375 pull=28 from=630.0,-1025.0,22.9 hold=620.8,-1042.1,23.1
+pack 131869 along=385 pull=35 from=625.0,-1005.0,22.9 hold=620.8,-1042.1,23.1
 # The swarmers below the ramp: walked at from the ramp top 18 yd over them, the leader got no path down, stood there 90 s
 # and skipped them, then met the patrol and the squad together at their spot (run 2055, wipe). Pulled from the floor
 # at the patrol's spot, which the ramp leads to.
@@ -96,3 +97,16 @@ boss 1830 372.3 -705.3 -0.6 radius=0.0 entry=29310 spawns=131953 hold=366.2,-729
 # runs 2076/2085.
 node-fix 1981 529.7 -715.1 -23.5
 node-fix 1999 533.7 -702.8 -14.7
+
+# Walk the existing ramp after Taldaram: a direct move to the Twilight hold drops onto an isolated ledge.
+wait 947 509.4 -840.9 11.6 ms=1
+wait 963 508.2 -851.6 11.4 ms=1
+wait 983 520.5 -866.1 11.4 ms=1
+wait 1003 540.2 -866.0 11.3 ms=1
+wait 1020 551.0 -871.8 8.0 ms=1
+wait 1037 544.5 -882.6 3.8 ms=1
+wait 1054 531.5 -873.3 -0.1 ms=1
+wait 1071 519.7 -862.4 -6.1 ms=1
+wait 1088 511.9 -849.3 -12.1 ms=1
+wait 1105 511.8 -833.3 -17.5 ms=1
+wait 1122 506.9 -818.9 -23.8 ms=1

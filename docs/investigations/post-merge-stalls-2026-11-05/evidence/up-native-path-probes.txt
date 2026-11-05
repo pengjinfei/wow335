@@ -1,0 +1,45 @@
+AC> raidtest path Hsmfiyanfive 509.path map=575 from=(509.1,-345.0,110.20) to=(520.3,-322.5,109.60) type=0x0A points=2 length=25.1 min_z=109.63 end=(520.3,-322.5,109.63) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 520.30 -322.50 109.63
+AC> 1 -345.0 110.2 552.2 -325.3 11path map=575 from=(509.1,-345.0,110.20) to=(536.3,-323.9,109.60) type=0x0A points=2 length=34.4 min_z=109.59 end=(536.3,-323.9,109.59) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 536.30 -323.90 109.59
+AC> path map=575 from=(509.1,-345.0,110.20) to=(552.2,-325.3,110.20) type=0x0A points=2 length=47.4 min_z=110.15 end=(552.2,-325.3,110.15) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 552.20 -325.30 110.15
+AC> path map=575 from=(509.1,-345.0,110.20) to=(509.1,-332.0,109.60) type=0x0A points=2 length=13.0 min_z=109.64 end=(509.1,-332.0,109.64) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 509.10 -332.00 109.64
+AC> path map=575 from=(509.1,-345.0,110.20) to=(505.0,-340.0,110.20) type=0x0A points=2 length=6.5 min_z=110.20 end=(505.0,-340.0,110.20) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 505.00 -340.00 110.20
+AC> path map=575 from=(509.1,-345.0,110.20) to=(504.4,-321.2,107.20) type=0x0A points=2 length=24.4 min_z=107.26 end=(504.4,-321.2,107.26) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 504.40 -321.20 107.26
+AC> path map=575 from=(509.1,-345.0,110.20) to=(488.4,-319.8,104.40) type=0x0A points=2 length=33.1 min_z=104.39 end=(488.4,-319.8,104.39) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 488.40 -319.80 104.39
+AC> path map=575 from=(520.0,-332.1,109.62) to=(508.3,-342.4,111.63) type=0x0A points=2 length=15.6 min_z=109.62 end=(508.3,-342.4,110.68) end_gap2d=0.0
+path_point 0 519.95 -332.13 109.62
+path_point 1 508.28 -342.38 110.68
+raAC> idtest path Hsmfiyanpath map=575 from=(520.0,-332.1,109.62) to=(509.1,-345.0,110.20) type=0x01 points=8 length=25.7 min_z=109.62 end=(509.1,-345.0,110.20) end_gap2d=0.0
+path_point 0 519.95 -332.13 109.62
+path_point 1 515.96 -332.47 109.64
+path_point 2 511.98 -332.82 109.69
+path_point 3 507.99 -333.16 109.78
+path_point 4 506.54 -336.89 112.25
+path_point 5 507.58 -340.75 112.28
+path_point 6 509.07 -344.61 110.37
+path_point 7 509.10 -345.00 110.20
+AC> path map=575 from=(507.8,-321.9,109.30) to=(509.1,-345.0,110.20) type=0x01 points=8 length=25.9 min_z=109.14 end=(509.1,-345.0,110.20) end_gap2d=0.0
+path_point 0 507.82 -321.90 109.30
+path_point 1 507.63 -325.90 109.19
+path_point 2 507.45 -329.89 109.14
+path_point 3 507.26 -333.89 110.41
+path_point 4 507.07 -337.88 112.26
+path_point 5 507.82 -341.81 112.30
+path_point 6 509.80 -345.29 110.20
+path_point 7 509.10 -345.00 110.20
+AC> path map=575 from=(509.1,-345.0,110.20) to=(520.0,-332.1,109.62) type=0x0A points=2 length=16.8 min_z=109.62 end=(520.0,-332.1,109.62) end_gap2d=0.0
+path_point 0 509.10 -345.00 110.20
+path_point 1 519.95 -332.13 109.62

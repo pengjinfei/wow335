@@ -1,0 +1,75 @@
+{
+  "closed_at": "2026-11-05T13:54:18.203913",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": "",
+  "stopped_owned_helpers": [
+    {
+      "pid": 53042,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo4"
+    },
+    {
+      "pid": 57037,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo"
+    },
+    {
+      "pid": 63353,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo3"
+    },
+    {
+      "pid": 86707,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo2"
+    },
+    {
+      "pid": 86723,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo5"
+    },
+    {
+      "pid": 86739,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo6"
+    },
+    {
+      "pid": 86757,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo7"
+    },
+    {
+      "pid": 86774,
+      "command": "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/nowcoder/IdeaProjects/github/wow335/scripts/fifo_relay.py /tmp/ac_world_fifo8"
+    },
+    {
+      "pid": 65903,
+      "command": "caffeinate -ims"
+    }
+  ],
+  "fingerprints_unchanged": true,
+  "git": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "ff29676ad31582939bff20a3903dea52d8c73073",
+      "status": " M docs/START-HERE.md\n M docs/testing/BACKLOG.md\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/LESSONS.md\n M docs/testing/bosses/heroic-ak-run/README.md\n M docs/testing/bosses/heroic-hos-run/README.md\n M docs/testing/bosses/heroic-up-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh\n M tools/route-gen/overrides/619-ahnkahet.txt\n?? docs/investigations/post-merge-stalls-2026-11-05/\n?? docs/investigations/upstream-sync-2026-11/\n?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md\n?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc\n?? scripts/ab-arms-geo.py\n?? scripts/ab-arms.sh\n?? scripts/ak-cascade.py\n?? scripts/ak-cc-check.py\n?? scripts/ak-combat-dps.py\n?? scripts/ak-mob-overheal.py\n?? scripts/ak-pull-size.py\n?? scripts/ak-twilight-chain.py\n?? scripts/ak-wipe-geo.sh\n?? scripts/batch-summary.sh\n?? scripts/build-variant.sh\n?? scripts/clone-realm-dbs.sh\n?? scripts/make-realm.sh\n?? scripts/peak-crawlers.sh\n?? scripts/prune-raidtest-events.sh\n?? scripts/pullback-diag.sh\n?? scripts/restart_realm.sh\n?? scripts/sync-realm-ports.sh\n"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": "?? sync.sh\n?? sync.since\n"
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "46c6c853f86808f3198f626b709a6d799fbb2f6e",
+      "status": ""
+    },
+    "raidtest": {
+      "branch": "dev",
+      "head": "ab1ce4ed11ecf2958ac51f870e68c175ab37ad0b",
+      "status": "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist\n"
+    }
+  }
+}

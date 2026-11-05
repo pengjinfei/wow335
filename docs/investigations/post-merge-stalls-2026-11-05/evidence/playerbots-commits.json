@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-11-05T13:19:26.536679+08:00",
+  "branch": "codex/post-merge-stalls-1105",
+  "commits": [
+    {
+      "commit": "899bf6944fab91902faa97b78ba2325c90918173",
+      "subject": "fix(spells): Cast own weapon imbues during trade",
+      "path": "src/Bot/PlayerbotAI.cpp"
+    },
+    {
+      "commit": "b3bc5e6e68485629805f0944c74cc519d2db4412",
+      "subject": "fix(dungeon-run): Follow the Ahn'kahet ramp waypoints",
+      "path": "data/dungeon-routes/619-ahnkahet.route"
+    },
+    {
+      "commit": "2b4958970b4a51972fd135f08be33a6d056e5d9a",
+      "subject": "fix(chat): Bound replies and recognize headless bots",
+      "path": "src/Bot/PlayerbotAI.cpp"
+    },
+    {
+      "commit": "6075639829f94cceb9a5425b24ecfe9e8e5157f4",
+      "subject": "fix(dungeon-run): Recognize seated food and drink auras",
+      "path": "src/Ai/Base/Actions/DungeonRunActions.cpp"
+    },
+    {
+      "commit": "46c6c853f86808f3198f626b709a6d799fbb2f6e",
+      "subject": "fix(movement): Retrace nearby waypoints from isolated patches",
+      "path": "src/Ai/Base/Actions/MovementActions.cpp"
+    }
+  ]
+}

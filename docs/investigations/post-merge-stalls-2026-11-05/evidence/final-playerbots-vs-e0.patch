@@ -1,0 +1,167 @@
+diff --git a/data/dungeon-routes/619-ahnkahet.route b/data/dungeon-routes/619-ahnkahet.route
+index 01c4f48d..6be0ced6 100644
+--- a/data/dungeon-routes/619-ahnkahet.route
++++ b/data/dungeon-routes/619-ahnkahet.route
+@@ -202,3 +202,16 @@ object 709 692.5 -783.9 18.0 entry=193094  # ancient device 2
+ object 714 655.7 -719.0 18.0 entry=193093  # ancient device 1
+ summoned 1815 378.0 -708.0 -16.1 radius=20 entry=30114 hold=366.2,-729.8,-16.2  # Jedoga's Twilight Initiates
+ boss 1830 372.3 -705.3 -0.6 radius=0.0 entry=29310 spawns=131953 hold=366.2,-729.8,-16.2  # 1xJedoga Shadowseeker
++
++# Walk the existing ramp after Taldaram: a direct move to the Twilight hold drops onto an isolated ledge.
++wait 947 509.4 -840.9 11.6 ms=1
++wait 963 508.2 -851.6 11.4 ms=1
++wait 983 520.5 -866.1 11.4 ms=1
++wait 1003 540.2 -866.0 11.3 ms=1
++wait 1020 551.0 -871.8 8.0 ms=1
++wait 1037 544.5 -882.6 3.8 ms=1
++wait 1054 531.5 -873.3 -0.1 ms=1
++wait 1071 519.7 -862.4 -6.1 ms=1
++wait 1088 511.9 -849.3 -12.1 ms=1
++wait 1105 511.8 -833.3 -17.5 ms=1
++wait 1122 506.9 -818.9 -23.8 ms=1
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 87a51c8e..0502ee18 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -13,11 +13,12 @@
+ #include "DungeonRouteMgr.h"
+ #include "LastMovementValue.h"
+ #include "PathGenerator.h"
++#include "Playerbots.h"
+ #include "PositionValue.h"
+ #include "PullStrategy.h"
+ #include "RtiTargetValue.h"
+ #include "ScriptMgr.h"
+-#include "Playerbots.h"
++#include "SpellDefines.h"
+ 
+ bool DungeonRunAdvanceAction::isUseful()
+ {
+@@ -122,7 +123,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                     continue;
+                 }
+                 canRegroup = canRegroup && !member->IsInCombat();
+-                if ((member->IsSitState() &&
++                if ((member->IsSitState() && (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                      (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN))) ||
+                     member->GetHealthPct() < READY_HEALTH_PCT ||
+                     (member->getPowerType() == POWER_MANA && member->GetMaxPower(POWER_MANA) > 0 &&
+@@ -1501,9 +1502,8 @@ bool DungeonRunAdvanceAction::GroupReady(std::string& reason, Player*& dead, Pla
+             else
+                 fighting = member;
+         }
+-        // Sitting to eat or drink: a healer still drinking at 72% mana was left 36 yd behind and the tank fought the
+-        // next pack alone (run 1927).
+-        else if (member->IsSitState() &&
++        // Require the standing interrupt flag so passive MP5 buffs cannot hold the group.
++        else if (member->IsSitState() && (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                  (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN)))
+             reason = Acore::StringFormat("{} eating or drinking", member->GetName());
+         else if (member != bot && _held.count(member->GetGUID()))
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index fc67b9ec..1bae26c1 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -101,12 +101,23 @@ bool MovementAction::StepTowardsNavmesh(float x, float y, float z)
+         back.CalculatePath(x, y, z, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), false);
+         if (back.GetPath().empty())
+             return false;
+-        G3D::Vector3 const& reach = back.GetPath().back();
++        G3D::Vector3 reach = back.GetPath().back();
++        static constexpr float MIN_RECOVERY_STEP = 2.0f;
++        if (back.GetPathType() == PATHFIND_NORMAL && bot->GetExactDist2d(reach.x, reach.y) < MIN_RECOVERY_STEP)
++        {
++            // An asymmetric path can end at our own position; retrace its first nearby waypoint.
++            auto const step = std::find_if(back.GetPath().rbegin(), back.GetPath().rend(), [this](auto const& point)
++                                           { return bot->GetExactDist2d(point.x, point.y) >= MIN_RECOVERY_STEP; });
++            if (step == back.GetPath().rend() || bot->GetExactDist2d(step->x, step->y) > OFF_NAVMESH_STEP ||
++                !bot->IsWithinLOS(step->x, step->y, step->z))
++                return false;
++            reach = *step;
++        }
+         float const across = bot->GetExactDist2d(reach.x, reach.y);
+         // Down a drop a player would jump: the floor under Taldaram's platform rim lies 9 yd below it, and four of the
+         // group stood on the rim ten minutes for want of a way at their own height (run 2100).
+         float const rise = reach.z - bot->GetPositionZ();
+-        if (across < 2.0f || across > OFF_NAVMESH_SEARCH || rise >= OFF_NAVMESH_STEP_HEIGHT ||
++        if (across < MIN_RECOVERY_STEP || across > OFF_NAVMESH_SEARCH || rise >= OFF_NAVMESH_STEP_HEIGHT ||
+             rise <= -OFF_NAVMESH_DROP)
+             return false;
+         bot->GetMotionMaster()->MovePoint(0, reach.x, reach.y, reach.z, FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false, true);
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 692952fb..4b09da92 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -788,6 +788,8 @@ void PlayerbotAI::UpdateAIInternal([[maybe_unused]] uint32 elapsed, bool minimal
+ 
+         ChatReplyAction::ChatReplyDo(bot, it->m_type, it->m_guid1, it->m_msg, it->m_chanName, it->m_name);
+         it = chatReplies.erase(it);
++        // Yield to combat and movement even if replies keep queuing more chat.
++        break;
+     }
+ 
+     HandleCommands();
+@@ -1522,20 +1524,22 @@ void PlayerbotAI::HandleBotOutgoingPacket(WorldPacket const& packet)
+                 {
+                     time_t lastChat = GetAiObjectContext()->GetValue<time_t>("last said", "chat")->Get();
+                     bool isPaused = time(0) < lastChat;
+-                    bool isFromFreeBot = false;
+                     sCharacterCache->GetCharacterNameByGuid(guid1, name);
+                     uint32 accountId = sCharacterCache->GetCharacterAccountIdByGuid(guid1);
+-                    isFromFreeBot = sPlayerbotAIConfig.IsInRandomAccountList(accountId);
++                    Player* sender = ObjectAccessor::FindPlayer(guid1);
++                    // Owned and headless bots need the same chat cooldown as random bots.
++                    bool const isFromBot = sPlayerbotAIConfig.IsInRandomAccountList(accountId) ||
++                                           (sender && !IsRealPlayer(sender) && !IsSelfBot(sender));
+                     bool isMentioned = message.find(bot->GetName()) != std::string::npos;
+ 
+                     // ChatChannelSource chatChannelSource = GetChatChannelSource(bot, msgtype, chanName);
+ 
+-                    // random bot speaks, chat CD
+-                    if (isFromFreeBot && isPaused)
++                    // Bot messages share a chat cooldown.
++                    if (isFromBot && isPaused)
+                         return;
+ 
+                     // BG: react only if mentioned or if not channel and real player spoke
+-                    if (bot->InBattleground() && !(isMentioned || (msgtype != CHAT_MSG_CHANNEL && !isFromFreeBot)))
++                    if (bot->InBattleground() && !(isMentioned || (msgtype != CHAT_MSG_CHANNEL && !isFromBot)))
+                         return;
+ 
+                     if (HasGameClientMaster() && guid1 != GetMaster()->GetGUID())
+@@ -1556,13 +1560,13 @@ void PlayerbotAI::HandleBotOutgoingPacket(WorldPacket const& packet)
+                     }
+                     else
+                     {
+-                        if (isFromFreeBot && urand(0, 20))
++                        if (isFromBot && urand(0, 20))
+                             return;
+ 
+                         // if (msgtype == CHAT_MSG_GUILD && (!sPlayerbotAIConfig.GuildRepliesRate || urand(1, 100) >=
+                         // sPlayerbotAIConfig.GuildRepliesRate)) return;
+ 
+-                        if (!isFromFreeBot)
++                        if (!isFromBot)
+                         {
+                             if (!isMentioned && urand(0, 4))
+                                 return;
+@@ -3997,7 +4001,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, Unit* target, Item* itemTarget)
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+@@ -4267,7 +4272,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, float x, float y, float z, Item* ite
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;

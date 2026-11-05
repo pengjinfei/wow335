@@ -1,0 +1,54 @@
+chat-diag enqueue bot=Hpbvcranfive pending=1 from=Hpbvcrdnfive type=7 random_account=false
+chat-diag drain bot=Hpbvcranfive initial=1 processed=1 pending=1 elapsed_ms=1 from=Hpbvcrdnfive type=7
+chat-diag enqueue bot=Hpbvcrcnfive pending=1 from=Hpbvcranfive type=17 random_account=false
+chat-diag enqueue bot=Hpbvcrbnfive pending=1 from=Hpbvcranfive type=17 random_account=false
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcrbnfive type=17 random_account=false
+chat-diag drain bot=Hpbvcrbnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcranfive type=17
+chat-diag drain bot=Hpbvcrcnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcranfive type=17
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrbnfive type=17
+chat-diag enqueue bot=Hpbvcranfive pending=1 from=Hpbvcrbnfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcranfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrcnfive pending=1 from=Hpbvcranfive type=4 random_account=false
+chat-diag drain bot=Hpbvcranfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrbnfive type=4
+chat-diag enqueue bot=Hpbvcrdnfive pending=2 from=Hpbvcrcnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrcnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcranfive type=4
+chat-diag drain bot=Hpbvcrdnfive initial=2 processed=1 pending=2 elapsed_ms=0 from=Hpbvcranfive type=4
+chat-diag enqueue bot=Hpbvcrcnfive pending=1 from=Hpbvcrdnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrcnfive type=4
+chat-diag enqueue bot=Hpbvcrenfive pending=1 from=Hpbvcrcnfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcrcnfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcranfive pending=1 from=Hpbvcrcnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrcnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrdnfive type=4
+chat-diag drain bot=Hpbvcranfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrcnfive type=4
+chat-diag enqueue bot=Hpbvcrenfive pending=2 from=Hpbvcrdnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrcnfive type=4
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrcnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrbnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrenfive initial=2 processed=1 pending=2 elapsed_ms=0 from=Hpbvcrdnfive type=4
+chat-diag enqueue bot=Hpbvcrdnfive pending=2 from=Hpbvcrenfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrenfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrcnfive type=4
+chat-diag enqueue bot=Hpbvcrenfive pending=1 from=Hpbvcrbnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrbnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag enqueue bot=Hpbvcrenfive pending=2 from=Hpbvcrdnfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrcnfive pending=2 from=Hpbvcrdnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrdnfive initial=2 processed=1 pending=2 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag drain bot=Hpbvcrcnfive initial=2 processed=1 pending=2 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag enqueue bot=Hpbvcranfive pending=1 from=Hpbvcrcnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrcnfive initial=1 processed=1 pending=1 elapsed_ms=1 from=Hpbvcrdnfive type=4
+chat-diag enqueue bot=Hpbvcrbnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrenfive initial=3 processed=1 pending=3 elapsed_ms=0 from=Hpbvcrbnfive type=4
+chat-diag drain bot=Hpbvcranfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrcnfive type=4
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrenfive initial=2 processed=1 pending=2 elapsed_ms=0 from=Hpbvcrdnfive type=4
+chat-diag enqueue bot=Hpbvcranfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag enqueue bot=Hpbvcrenfive pending=1 from=Hpbvcrbnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrbnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag drain bot=Hpbvcranfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag enqueue bot=Hpbvcrdnfive pending=1 from=Hpbvcrenfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrenfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrbnfive type=4
+chat-diag enqueue bot=Hpbvcrenfive pending=1 from=Hpbvcrdnfive type=4 random_account=false
+chat-diag drain bot=Hpbvcrdnfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrenfive type=4
+chat-diag drain bot=Hpbvcrenfive initial=1 processed=1 pending=1 elapsed_ms=0 from=Hpbvcrdnfive type=4

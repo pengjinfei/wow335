@@ -1,0 +1,86 @@
+playerbots exec Hsmfiyanfive nc -dungeon run
+AC> playerbots exec Hsmfiydnfive nc -follow,-stay,-loot,-gather
+AC> playerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiyanfive: 'nc -dungeon run' sent
+AC> Hsmfiydnfive: 'nc -follow,-stay,-loot,-gather' sent
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> AttemptRunner: re-applied dungeon run strategy on Hsmfiyanfive
+playerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> playerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> chat-diag source bot=Hsmfiydnfive sender=Hsmfiyenfive recognized=true paused=false pending=0
+chat-diag source bot=Hsmfiycnfive sender=Hsmfiyenfive recognized=true paused=false pending=0
+chat-diag source bot=Hsmfiybnfive sender=Hsmfiyenfive recognized=true paused=false pending=0
+chat-diag source bot=Hsmfiyanfive sender=Hsmfiyenfive recognized=true paused=false pending=0
+chat-diag source bot=Hsmfiyanfive sender=Hsmfiyenfive recognized=true paused=false pending=0
+playerbots inspect Hsmfiydnfive strategy
+AC> playerbots inspect Hsmfiydnfive action
+AC> playerbots inspect Hsmfiydnfive movement
+AC> playerbotsHsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, food, force rebuff, mount, nc, pvp, quest, wotlk-up
+AC>  inspect HsmHsmfiydnfive: |A:suggest dungeon - USELESS|A:suggest trade - USELESS|A:rpg mount anim - USELESS|A:check mount state - USELESS|A:apply oil - PREREQ|A:apply oil - OK|--- AI Tick ---|T:timer|PUSH:check mount state - 1.000000 (trigger)|A:check mount state - USELESS|no actions executed|--- AI Tick ---|T:timer|PUSH:check mount state - 1.000000 (trigger)|A:check mount state - USELESS|no actions executed|--- AI Tick ---|T:timer|PUSH:check mount state - 1.000000 (trigger)|A:check mount state - USELESS|no actions executed
+AC> fiydnfiHsmfiydnfive: 505.345 -336.836 112.207 575 4.79912
+AC> ve position
+AC> raidtest path Hsmfiydnfive 505.34 -336.84 112.21 509.067 -344.996 110.197 
+<ve 505.34 -336.84 112.21 509.067 -344.996 110.197 p                          oints
+AC> raidtest path Hsmfiydnfive 505.34 -336.84 112.21 520 -332.1 109.62 points
+AC> Hsmfiydnfive: 505.345 -336.836 112.207 575 5.20207 |Utgarde Pinnacle|
+AC> path map=575 from=(505.3,-336.8,112.21) to=(509.1,-345.0,110.20) type=0x01 points=4 length=9.5 min_z=110.20 end=(509.1,-345.0,110.20) end_gap2d=0.0
+path_point 0 505.34 -336.84 112.21
+path_point 1 507.19 -340.39 112.27
+path_point 2 509.03 -343.94 110.59
+path_point 3 509.07 -345.00 110.20
+AC> path map=575 from=(505.3,-336.8,112.21) to=(520.0,-332.1,109.62) type=0x01 points=6 length=20.6 min_z=109.52 end=(520.0,-332.1,109.62) end_gap2d=0.0
+path_point 0 505.34 -336.84 112.21
+path_point 1 508.97 -334.85 111.05
+path_point 2 508.05 -330.95 109.52
+path_point 3 512.03 -331.34 109.63
+path_point 4 516.01 -331.72 109.63
+path_point 5 520.00 -332.10 109.62
+AC> Random Bots Stats: 5 online
+Bots level:
+    80..80: 5 alliance, 0 horde
+Bots race:
+    Human: 2, avg lvl: 80
+    Dwarf: 2, avg lvl: 80
+    Draenei: 1, avg lvl: 80
+Bots class:
+    paladin: 1, avg lvl: 80
+    rogue: 1, avg lvl: 80
+    priest: 1, avg lvl: 80
+    shaman: 1, avg lvl: 80
+    mage: 1, avg lvl: 80
+Bots role:
+    tank: 1, heal: 1, dps: 3
+Bots status:
+    Active: 5
+    Moving: 0
+    In flight: 0
+    On mount: 0
+    In combat: 0
+    In BG: 0
+    In Rest: 0
+    Dead: 0
+Bots rpg status:
+    Idle: 5, Rest: 0, GoGrind: 0, GoCamp: 0, MoveRandom: 0, MoveNpc: 0, DoQuest: 0, TravelFlight: 0, OutdoorPvP: 0, DoGather: 0
+Bots total quests:
+    Accepted: 0, Completed: 0, Rewarded: 0, Dropped: 0, Abandoned: 0
+Bots engine:
+    Non-combat: 5, Combat: 0, Dead: 0
+playerbots exec Hsmfiydnfive go 509.067;-344.996;110.197
+AC> Hsmfiydnfive: 'go 509.067;-344.996;110.197' sent
+AC> playerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> playerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> playerbots exec Hsmfiydnfive go 520.0;-332.1;109.62
+AC> Hsmfiydnfive: 'go 520.0;-332.1;109.62' sent
+AC> playerbots exec Hsmfiydnfive nc +follow,+loot,+gather,-stay
+AC> Hsmfiydnfive: 'nc +follow,+loot,+gather,-stay' sent
+AC> playerbots inspect Hsmfiydnfive strategy
+AC> raidtest stop
+AC> Hsmfiydnfive: Strategies: attack tagged, bdps, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, wotlk-up
+AC> AttemptRunner: attempt aborted by request (run stopped by request)
+Orchestrator: stop requested - run 'heroic-up-run-h5g' will finish after current attempt serializes
+stop issued -> run='heroic-up-run-h5g' state=ATTEMPT_RUNNING runId=2479 attempts=0/1 kills=0 wipes=0 timeouts=0 | attempt seq=1 id=1788429702 stage=done elapsed=466327ms hp_min=100% result=aborted notes=''
+AC> 

@@ -1,0 +1,36 @@
+{
+  "reviewed_head": "46c6c853f86808f3198f626b709a6d799fbb2f6e",
+  "checked_at": "2026-11-05T13:30:52.186690",
+  "checks": [
+    {
+      "check": "check_chat_work.py",
+      "exit_code": 0,
+      "stdout": "PASS: headless bot cooldown identity; real/selfbot preserved; reentrant backlog 20000 -> 1 reply per update; future/empty queues\n",
+      "stderr": ""
+    },
+    {
+      "check": "check_food_gate.py",
+      "exit_code": 0,
+      "stdout": "PASS: both real source gates reject passive regen; food/drink wait preserved; standing/other interrupt/no-regen cases\n",
+      "stderr": ""
+    },
+    {
+      "check": "check_nav_recovery.py",
+      "exit_code": 0,
+      "stdout": "PASS: captured UP reverse route recovers; normal-only/LOS/6yd/height/drop guards; old partial route behavior and empty path preserved\n",
+      "stderr": ""
+    },
+    {
+      "check": "changed-lines-clang-format",
+      "exit_code": 0,
+      "stdout": "clang-format did not modify any files\n",
+      "stderr": ""
+    },
+    {
+      "check": "diff-check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

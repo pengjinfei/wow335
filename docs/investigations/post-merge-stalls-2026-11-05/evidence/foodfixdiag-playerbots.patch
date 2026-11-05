@@ -1,0 +1,185 @@
+diff --git a/data/dungeon-routes/619-ahnkahet.route b/data/dungeon-routes/619-ahnkahet.route
+index 01c4f48d..6be0ced6 100644
+--- a/data/dungeon-routes/619-ahnkahet.route
++++ b/data/dungeon-routes/619-ahnkahet.route
+@@ -202,3 +202,16 @@ object 709 692.5 -783.9 18.0 entry=193094  # ancient device 2
+ object 714 655.7 -719.0 18.0 entry=193093  # ancient device 1
+ summoned 1815 378.0 -708.0 -16.1 radius=20 entry=30114 hold=366.2,-729.8,-16.2  # Jedoga's Twilight Initiates
+ boss 1830 372.3 -705.3 -0.6 radius=0.0 entry=29310 spawns=131953 hold=366.2,-729.8,-16.2  # 1xJedoga Shadowseeker
++
++# Walk the existing ramp after Taldaram: a direct move to the Twilight hold drops onto an isolated ledge.
++wait 947 509.4 -840.9 11.6 ms=1
++wait 963 508.2 -851.6 11.4 ms=1
++wait 983 520.5 -866.1 11.4 ms=1
++wait 1003 540.2 -866.0 11.3 ms=1
++wait 1020 551.0 -871.8 8.0 ms=1
++wait 1037 544.5 -882.6 3.8 ms=1
++wait 1054 531.5 -873.3 -0.1 ms=1
++wait 1071 519.7 -862.4 -6.1 ms=1
++wait 1088 511.9 -849.3 -12.1 ms=1
++wait 1105 511.8 -833.3 -17.5 ms=1
++wait 1122 506.9 -818.9 -23.8 ms=1
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 87a51c8e..8319b77f 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -17,6 +17,7 @@
+ #include "PullStrategy.h"
+ #include "RtiTargetValue.h"
+ #include "ScriptMgr.h"
++#include "SpellAuraEffects.h"
+ #include "Playerbots.h"
+ 
+ bool DungeonRunAdvanceAction::isUseful()
+@@ -123,6 +124,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                 }
+                 canRegroup = canRegroup && !member->IsInCombat();
+                 if ((member->IsSitState() &&
++                     (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                      (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN))) ||
+                     member->GetHealthPct() < READY_HEALTH_PCT ||
+                     (member->getPowerType() == POWER_MANA && member->GetMaxPower(POWER_MANA) > 0 &&
+@@ -1489,6 +1491,20 @@ bool DungeonRunAdvanceAction::GroupReady(std::string& reason, Player*& dead, Pla
+             if (!member->IsInCombat() || OnlyPassAttackers(*pass, member))
+                 continue;
+         }
++        if (member->IsSitState() && member->GetHealthPct() >= 99.9f &&
++            (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN)) &&
++            (member->getPowerType() != POWER_MANA || member->GetPowerPct(POWER_MANA) >= 99.9f))
++        {
++            LOG_INFO("playerbots", "ready-diag map={} member={} hp={} mana={} sitting={} seat_interrupt={}",
++                     member->GetMapId(), member->GetName(), member->GetHealthPct(),
++                     member->GetPowerPct(POWER_MANA), member->IsSitState(),
++                     bool(member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED));
++            for (AuraType const type : {SPELL_AURA_MOD_POWER_REGEN, SPELL_AURA_MOD_REGEN})
++                for (AuraEffect const* effect : member->GetAuraEffectsByType(type))
++                    LOG_INFO("playerbots", "ready-diag member={} spell={} aura={} duration={} interrupt={}",
++                             member->GetName(), effect->GetId(), uint32(type), effect->GetBase()->GetDuration(),
++                             effect->GetSpellInfo()->AuraInterruptFlags);
++        }
+         // "In combat" only counts while something actually attacks the member: a combat flag that lingers with no
+         // attacker kept the leader waiting for five minutes on Utgarde Keep's stairs (run 1806).
+         if (!member->IsAlive() || (member->IsInCombat() && !member->getAttackers().empty()))
+@@ -1503,7 +1519,9 @@ bool DungeonRunAdvanceAction::GroupReady(std::string& reason, Player*& dead, Pla
+         }
+         // Sitting to eat or drink: a healer still drinking at 72% mana was left 36 yd behind and the tank fought the
+         // next pack alone (run 1927).
++        // Require the standing interrupt flag so passive MP5 buffs cannot hold the group.
+         else if (member->IsSitState() &&
++                 (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                  (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN)))
+             reason = Acore::StringFormat("{} eating or drinking", member->GetName());
+         else if (member != bot && _held.count(member->GetGUID()))
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 692952fb..2735caaa 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -777,6 +777,9 @@ void PlayerbotAI::UpdateAIInternal([[maybe_unused]] uint32 elapsed, bool minimal
+     ExternalEventHelper helper(aiObjectContext);
+ 
+     // chat replies
++    uint32 const chatStart = getMSTime();
++    uint32 chatProcessed = 0;
++    size_t const chatInitial = chatReplies.size();
+     for (auto it = chatReplies.begin(); it != chatReplies.end();)
+     {
+         time_t checkTime = it->m_time;
+@@ -787,7 +790,14 @@ void PlayerbotAI::UpdateAIInternal([[maybe_unused]] uint32 elapsed, bool minimal
+         }
+ 
+         ChatReplyAction::ChatReplyDo(bot, it->m_type, it->m_guid1, it->m_msg, it->m_chanName, it->m_name);
++        ++chatProcessed;
++        if (chatProcessed == 1 || chatProcessed % 1000 == 0)
++            LOG_INFO("playerbots", "chat-diag drain bot={} initial={} processed={} pending={} elapsed_ms={} from={} type={}",
++                     bot->GetName(), chatInitial, chatProcessed, chatReplies.size(),
++                     getMSTimeDiff(chatStart, getMSTime()), it->m_name, it->m_type);
+         it = chatReplies.erase(it);
++        // Yield to combat and movement even if replies keep queuing more chat.
++        break;
+     }
+ 
+     HandleCommands();
+@@ -1522,20 +1532,25 @@ void PlayerbotAI::HandleBotOutgoingPacket(WorldPacket const& packet)
+                 {
+                     time_t lastChat = GetAiObjectContext()->GetValue<time_t>("last said", "chat")->Get();
+                     bool isPaused = time(0) < lastChat;
+-                    bool isFromFreeBot = false;
+                     sCharacterCache->GetCharacterNameByGuid(guid1, name);
+                     uint32 accountId = sCharacterCache->GetCharacterAccountIdByGuid(guid1);
+-                    isFromFreeBot = sPlayerbotAIConfig.IsInRandomAccountList(accountId);
++                    Player* sender = ObjectAccessor::FindPlayer(guid1);
++                    // Owned and headless bots need the same chat cooldown as random bots.
++                    bool const isFromBot = sPlayerbotAIConfig.IsInRandomAccountList(accountId) ||
++                                           (sender && !IsRealPlayer(sender) && !IsSelfBot(sender));
++                    if (sender && !IsRealPlayer(sender))
++                        LOG_INFO("playerbots", "chat-diag source bot={} sender={} recognized={} paused={} pending={}",
++                                 bot->GetName(), sender->GetName(), isFromBot, isPaused, chatReplies.size());
+                     bool isMentioned = message.find(bot->GetName()) != std::string::npos;
+ 
+                     // ChatChannelSource chatChannelSource = GetChatChannelSource(bot, msgtype, chanName);
+ 
+                     // random bot speaks, chat CD
+-                    if (isFromFreeBot && isPaused)
++                    if (isFromBot && isPaused)
+                         return;
+ 
+                     // BG: react only if mentioned or if not channel and real player spoke
+-                    if (bot->InBattleground() && !(isMentioned || (msgtype != CHAT_MSG_CHANNEL && !isFromFreeBot)))
++                    if (bot->InBattleground() && !(isMentioned || (msgtype != CHAT_MSG_CHANNEL && !isFromBot)))
+                         return;
+ 
+                     if (HasGameClientMaster() && guid1 != GetMaster()->GetGUID())
+@@ -1556,13 +1571,13 @@ void PlayerbotAI::HandleBotOutgoingPacket(WorldPacket const& packet)
+                     }
+                     else
+                     {
+-                        if (isFromFreeBot && urand(0, 20))
++                        if (isFromBot && urand(0, 20))
+                             return;
+ 
+                         // if (msgtype == CHAT_MSG_GUILD && (!sPlayerbotAIConfig.GuildRepliesRate || urand(1, 100) >=
+                         // sPlayerbotAIConfig.GuildRepliesRate)) return;
+ 
+-                        if (!isFromFreeBot)
++                        if (!isFromBot)
+                         {
+                             if (!isMentioned && urand(0, 4))
+                                 return;
+@@ -3997,7 +4012,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, Unit* target, Item* itemTarget)
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+@@ -4267,7 +4283,8 @@ bool PlayerbotAI::CastSpell(uint32 spellId, float x, float y, float z, Item* ite
+         Item* item = itemTarget ? itemTarget : aiObjectContext->GetValue<Item*>("item for spell", spellId)->Get();
+         targets.SetItemTarget(item);
+ 
+-        if (bot->GetTradeData())
++        // A trade window must not defer an imbue on our own weapon.
++        if (bot->GetTradeData() && (!item || item->GetOwnerGUID() != bot->GetGUID()))
+         {
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+@@ -6523,7 +6540,16 @@ bool PlayerbotAI::IsInRealGuild()
+     return PlayerbotGuildMgr::instance().IsRealGuild(bot->GetGuildId());
+ }
+ 
+-void PlayerbotAI::QueueChatResponse(const ChatQueuedReply chatReply) { chatReplies.push_back(std::move(chatReply)); }
++void PlayerbotAI::QueueChatResponse(const ChatQueuedReply chatReply)
++{
++    chatReplies.push_back(std::move(chatReply));
++    size_t const pending = chatReplies.size();
++    if ((pending & (pending - 1)) == 0)
++        LOG_INFO("playerbots", "chat-diag enqueue bot={} pending={} from={} type={} random_account={}",
++                 bot->GetName(), pending, chatReply.m_name, chatReply.m_type,
++                 sPlayerbotAIConfig.IsInRandomAccountList(sCharacterCache->GetCharacterAccountIdByGuid(
++                     ObjectGuid(HighGuid::Player, chatReply.m_guid1))));
++}
+ 
+ bool PlayerbotAI::EqualLowercaseName(std::string s1, std::string s2)
+ {

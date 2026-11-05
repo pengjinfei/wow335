@@ -1,8 +1,16 @@
 # 新会话接手
 
-更新：2026-09-26。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
+更新：2026-11-05。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
 
-## 当前 campaign：英雄岩石大厅 / Tribunal of Ages（回归调查）
+## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
+
+### 2026-11-05 共享停滞修复（13:54 已收尾，优先于下方历史）
+
+- 管理库/playerbots新分支 `codex/post-merge-stalls-1105`；playerbots HEAD=`46c6c853`、tracked clean，五项改动各自提交（上轮自身附魔/AK坡道，本轮聊天/饮食/导航），未推送。core main=`162f697b6`、raidtest dev=`ab1ce4e`未改；管理库原有混合改动仍保留。
+- 本轮机制已验证：每次更新最多生成一条回复、非随机账号AI bot进入既有bot冷却；两处吃喝门禁排除无站起中断位的被动恢复；孤立点沿已有近距且有LOS的反向路径邻点正常步行回退。-j4构建、源码条件断言、C++ linter及改动行格式通过；原175.6秒未直接复现，不冒称彻底根治。
+- 独立完整批次：旧UP观测D1 **2/3**；HoS聊天修复控制B1与饮食修正B2均 **1/5（3wipe/1aborted）**，B2尚无本轮导航修改；UP最终U1 **2/5（3wipe、无入口卡死中止）**。不混入旧sync1104b的UP2/4、HoS0/4，C1/C2/F1/F2/F3永久排除整本分母；不能据小样本宣称胜率收益或稳定。
+- **当前无在飞测试**：最后自然finished_at=13:54:12；八个worldserver及本轮FIFO/caffeinate已停、八库未闭合均0，MySQL保留。最终ws-postmerge-stalls-1105 SHA9e0b0fe4…；源码/路线/配置/binary指纹不变，155份开场快照一致且有效。
+- 下一步候选：HoS视线外Shaper持有战斗却无攻击目标（BACKLOG #28），再分别处理Krystallus/Tribunal及UP斯卡迪/伊米隆崩盘；#27原长耗时调用链仍保留追踪。完整固定清单、终态、恢复核对见[共享停滞记录](investigations/post-merge-stalls-2026-11-05/README.md)。编译继续遵循后续用户授权，默认-j4；不自动同步上游或更改装备/cheat。
 
 先读：
 
@@ -92,9 +100,9 @@
 
 逐库重新确认 status、branch、HEAD；子仓库也遵守各自 `AGENTS.md`。
 
-| 仓库 | 期望提交（接手时） |
+| 仓库 | 2026-11-05 核实的 HEAD（工作树仍须另查） |
 |---|---|
-| 管理库 | `main` 最新 |
-| azerothcore-wotlk | `9c3e797ea`（`main`，= `mine/main`） |
-| mod-playerbots | `5ca3f2f7`（`main`，= `mine/main`） |
-| mod-raidtest | `5f8c6d7b`（`dev`，= `origin/dev`） |
+| 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
+| azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
+| mod-playerbots | `46c6c853`（`codex/post-merge-stalls-1105`，五项修复分开提交，tracked clean） |
+| mod-raidtest | `ab1ce4e`（`dev`，tracked clean；既有未跟踪 AK -cc 场景） |

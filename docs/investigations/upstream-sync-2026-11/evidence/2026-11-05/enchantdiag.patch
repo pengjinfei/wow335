@@ -1,0 +1,24 @@
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 692952fb..ae947a75 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -3999,6 +3999,9 @@ bool PlayerbotAI::CastSpell(uint32 spellId, Unit* target, Item* itemTarget)
+ 
+         if (bot->GetTradeData())
+         {
++            LOG_DEBUG("playerbots", "item-spell deferred bot={} spell={} item={} own={} trader={}",
++                bot->GetName(), spellId, item ? item->GetEntry() : 0,
++                item && item->GetOwnerGUID() == bot->GetGUID(), bot->GetTrader()->GetName());
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+             // if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && HasGameClientMaster()))
+@@ -4269,6 +4272,9 @@ bool PlayerbotAI::CastSpell(uint32 spellId, float x, float y, float z, Item* ite
+ 
+         if (bot->GetTradeData())
+         {
++            LOG_DEBUG("playerbots", "item-spell deferred bot={} spell={} item={} own={} trader={}",
++                bot->GetName(), spellId, item ? item->GetEntry() : 0,
++                item && item->GetOwnerGUID() == bot->GetGUID(), bot->GetTrader()->GetName());
+             bot->GetTradeData()->SetSpell(spellId);
+             delete spell;
+             return true;
