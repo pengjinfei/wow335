@@ -1,0 +1,54 @@
+<stdin>:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "HoSStrategy.h"
+^
+<stdin>:17:54: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("ground slam",
+                                                     ^
+<stdin>:18:10: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("shatter spread", ACTION_RAID + 5) }));
+         ^
+<stdin>:18:56: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("shatter spread", ACTION_RAID + 5) }));
+                                                       ^
+<stdin>:23:24: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("tribunal ranged los regain",
+                       ^
+<stdin>:23:69: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("tribunal ranged los regain",
+                                                                    ^
+<stdin>:24:10: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal ranged los regain", ACTION_RAID + 4) }));
+         ^
+<stdin>:24:68: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal ranged los regain", ACTION_RAID + 4) }));
+                                                                   ^
+<stdin>:27:69: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("tribunal ranged idle probe",
+                                                                    ^
+<stdin>:28:10: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+         ^
+<stdin>:28:74: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+                                                                         ^
+<stdin>:32:24: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("tribunal searing gaze",
+                       ^
+<stdin>:32:64: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("tribunal searing gaze",
+                                                               ^
+<stdin>:33:10: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+         ^
+<stdin>:33:74: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+                                                                         ^
+<stdin>:37:57: error: code should be clang-formatted [-Wclang-format-violations]
+    triggers.push_back(new TriggerNode("lightning ring",
+                                                        ^
+<stdin>:38:10: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("avoid lightning ring", ACTION_RAID + 5) }));
+         ^
+<stdin>:38:62: error: code should be clang-formatted [-Wclang-format-violations]
+        { NextAction("avoid lightning ring", ACTION_RAID + 5) }));
+                                                             ^

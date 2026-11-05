@@ -1,0 +1,76 @@
+diff --git a/src/Ai/Dungeon/HoS/HoSActions.cpp b/src/Ai/Dungeon/HoS/HoSActions.cpp
+index 649e99f9..41c721a9 100644
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -24,7 +24,10 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+     if (boss->GetVictim() == bot)
+         return false;
+ 
+-    float radius = 40.0f;
++    bool const slammed = bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM);
++    if (!slammed && !PlayerbotAI::IsRanged(bot) && !PlayerbotAI::IsHeal(bot))
++        return false;
++    float const radius = slammed ? 40.0f : 20.0f;
+     Unit* closestMember = nullptr;
+ 
+     GuidVector members = AI_VALUE(GuidVector, "group members");
+@@ -107,9 +110,10 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+     LOG_INFO("playerbots",
+              "krystallus-spread app_ms={} bot={} pos=({:.2f},{:.2f},{:.2f}) boss_dist={:.2f} "
+              "nearest={:.2f} range_rejected={} ground_rejected={} best={:.2f} "
+-             "dest=({:.2f},{:.2f}) moved={}",
++             "dest=({:.2f},{:.2f}) moved={} slammed={} speed={:.2f} can_move={}",
+              getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bossDistance,
+-             nearest, rangeRejected, groundRejected, bestScore, bestX, bestY, moved);
++             nearest, rangeRejected, groundRejected, bestScore, bestX, bestY, moved, slammed, bot->GetSpeed(MOVE_RUN),
++             botAI->CanMove());
+     return moved;
+ }
+ 
+diff --git a/src/Ai/Dungeon/HoS/HoSStrategy.cpp b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+index 1e473db2..15c61688 100644
+--- a/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -14,8 +14,7 @@ void WotlkDungeonHoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ 
+     // Krystallus
+     // TODO: I think bots need to dismiss pets on this, or they nuke players they are standing close to
+-    triggers.push_back(new TriggerNode("ground slam",
+-        { NextAction("shatter spread", ACTION_RAID + 5) }));
++    triggers.push_back(new TriggerNode("ground slam"));
+ 
+     // Tribunal of Ages
+     // Ranged DPS whose attacker list was emptied by LOS filtering walks back toward
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.cpp b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+index 15d7100c..c12c1988 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -17,7 +17,15 @@ bool KrystallusGroundSlamTrigger::IsActive()
+ 
+     // Check both of these... the spell is applied first, debuff later.
+     // Neither is active for the full duration so we need to trigger off both
+-    return bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM);
++    return bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM) ||
++           (boss->IsInCombat() && boss->GetVictim() != bot && (PlayerbotAI::IsRanged(bot) || PlayerbotAI::IsHeal(bot)));
++}
++
++std::vector<NextAction> KrystallusGroundSlamTrigger::getHandlers()
++{
++    bool const slammed = bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM);
++    // Establish spacing before the slowing stacks, without taking priority over normal healing.
++    return {NextAction("shatter spread", slammed ? ACTION_RAID + 5 : ACTION_NORMAL + 1)};
+ }
+ 
+ bool SjonnirLightningRingTrigger::IsActive()
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.h b/src/Ai/Dungeon/HoS/HoSTriggers.h
+index ede11609..99b8cb00 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -37,6 +37,7 @@ class KrystallusGroundSlamTrigger : public Trigger
+ public:
+     KrystallusGroundSlamTrigger(PlayerbotAI* botAI) : Trigger(botAI, "krystallus ground slam") {}
+     bool IsActive() override;
++    std::vector<NextAction> getHandlers() override;
+ };
+ 
+ class SjonnirLightningRingTrigger : public Trigger

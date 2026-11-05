@@ -40,6 +40,8 @@ def analyze(phase, realm):
     spread = []
     pattern = r'app_ms=(\d+) bot=(\S+) pos=\(([^)]+)\) boss_dist=([\d.]+) nearest=([\d.]+) range_rejected=(\d+) ground_rejected=(\d+) best=([-\d.]+) dest=\(([^)]+)\) moved=(true|false)'
     for line in (ROOT / f'{phase}-realm{realm}-spread.txt').read_text().splitlines():
+        if not line.strip():
+            continue
         match = re.search(pattern, line)
         assert match, line
         spread.append(dict(app_ms=int(match[1]), bot=match[2], pos=list(map(float, match[3].split(','))),
@@ -54,7 +56,9 @@ def analyze(phase, realm):
     profile = json.loads((ROOT / f'{phase}-realm{realm}-pmon.json').read_text())
     assert profile['timeUnit'] == 'microseconds'
     pmon = [r for m in profile['metrics'] if m['type'] == 'Action' for r in m['rows'] if r['name'] == 'shatter spread']
-    assert len(pmon) == 1
+    assert len(pmon) <= 1
+    if not pmon:
+        pmon = [dict(name='shatter spread', count=0, totalTime=0, avgTime=None, maxTime=None, observed=False)]
     priest = [h for h in hits if h['target'] == 'priest_disc']
     return dict(phase=phase, realm=realm, terminal=(ROOT / f'{phase}-realm{realm}-terminal.tsv').read_text().strip(),
                 roles=roles, hits=hits, deaths=deaths, healer_max_single_hit=max([h['damage'] for h in priest], default=0),

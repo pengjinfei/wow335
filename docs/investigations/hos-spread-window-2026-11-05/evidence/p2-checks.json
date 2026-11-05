@@ -1,0 +1,31 @@
+{
+  "source": "f5822ae5",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "4ab9f3",
+        "wall_time_seconds": 0.529911042,
+        "exit_code": 0,
+        "original_token_count": 64,
+        "output": "MATRIX: 432 finite states, 331 old accepted destinations preserved, 29 newly admitted improvements\nPASS: 469 real-action cases; outside-range=admitted without moving farther from boss; pending peer destination separated; floor/victim/move guards preserved\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "9cd1f9",
+        "wall_time_seconds": 1.26258925,
+        "exit_code": 0,
+        "original_token_count": 127,
+        "output": "clang-format did not modify any files\nStarting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n"
+      }
+    }
+  ],
+  "actual_function_check_command": [
+    "python3",
+    "docs/investigations/hos-spread-window-2026-11-05/evidence/check_window.py",
+    "--corrections"
+  ],
+  "notes": "Captured successful pre-P2 build checks; real final source function bodies, finite matrix against pinned eec60cb6. No new run needed during N3."
+}

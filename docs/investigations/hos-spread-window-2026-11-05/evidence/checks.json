@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "python3",
+      "apps/codestyle/codestyle-cpp.py"
+    ],
+    "exit": 0,
+    "stdout": "Starting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "clang-format",
+      "--binary",
+      "/opt/homebrew/bin/clang-format",
+      "--diff",
+      "8c8d5e27",
+      "--",
+      "src/Ai/Dungeon/HoS/HoSActions.cpp",
+      "src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+      "src/Ai/Dungeon/HoS/HoSTriggers.h",
+      "src/Ai/Dungeon/HoS/HoSStrategy.cpp"
+    ],
+    "exit": 0,
+    "stdout": "clang-format did not modify any files\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "8c8d5e27",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "test": "33 actual spread/trigger/handler function-body assertions",
+    "exit": 0,
+    "phase": "before P1 build; see check_window.py for reproducible checks"
+  }
+]

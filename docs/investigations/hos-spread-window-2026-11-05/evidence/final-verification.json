@@ -1,0 +1,126 @@
+{
+  "at": "2026-11-05T23:05:43.750276",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "world_processes": [],
+  "own_helpers_stopped": [
+    78646,
+    78547,
+    85429,
+    85835,
+    86364,
+    86730,
+    87062,
+    85386,
+    57731,
+    57676,
+    67303,
+    67933,
+    68436,
+    68905,
+    69279,
+    67258,
+    88669,
+    89514,
+    90231,
+    90963,
+    91303,
+    88627
+  ],
+  "final_inputs_unchanged": true,
+  "baseline_config_count": 32,
+  "baseline_configs_unchanged": true,
+  "source_maps": {
+    "p1": {
+      "commit": "eec60cb6",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    },
+    "n1": {
+      "commit": "eec60cb6",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    },
+    "p2": {
+      "commit": "f5822ae5",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    },
+    "n2": {
+      "commit": "f5822ae5",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    },
+    "n3": {
+      "commit": "f5822ae5",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    }
+  },
+  "binary_hashes": {
+    "p1": "acd5998bfa026e929c77e63373d851d2798b44296b1aa8cec4903a6f8463519e",
+    "n1": "acd5998bfa026e929c77e63373d851d2798b44296b1aa8cec4903a6f8463519e",
+    "p2": "d42946ea28b8268d8a782430cde8e2ae703ba5d74c928b3231adfe624a378471",
+    "n2": "d42946ea28b8268d8a782430cde8e2ae703ba5d74c928b3231adfe624a378471",
+    "n3": "d42946ea28b8268d8a782430cde8e2ae703ba5d74c928b3231adfe624a378471"
+  },
+  "roster_snapshots_valid_baseline": 85,
+  "removed_archived_generated_root_pmon": true,
+  "repositories": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "106ab680c6c0b30ae1bc90422d91735eaf4a86c4",
+      "status": "M docs/START-HERE.md\n M docs/investigations/hos-shatter-spread-2026-11-05/evidence/analyze.py\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/bosses/heroic-ak-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh\n?? docs/investigations/hos-spread-window-2026-11-05/\n?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md\n?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc\n?? scripts/ab-arms-geo.py\n?? scripts/ab-arms.sh\n?? scripts/ak-cascade.py\n?? scripts/ak-cc-check.py\n?? scripts/ak-combat-dps.py\n?? scripts/ak-mob-overheal.py\n?? scripts/ak-pull-size.py\n?? scripts/ak-twilight-chain.py\n?? scripts/ak-wipe-geo.sh\n?? scripts/batch-summary.sh\n?? scripts/build-variant.sh\n?? scripts/clone-realm-dbs.sh\n?? scripts/make-realm.sh\n?? scripts/peak-crawlers.sh\n?? scripts/prune-raidtest-events.sh\n?? scripts/pullback-diag.sh\n?? scripts/restart_realm.sh\n?? scripts/sync-realm-ports.sh"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": "?? sync.sh\n?? sync.since"
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "f5822ae5d8a6ab1f2c8d1a21052c2e47e872abdb",
+      "status": ""
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+    }
+  },
+  "mysql_left_running": true
+}

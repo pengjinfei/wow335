@@ -4,6 +4,15 @@
 
 ## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
 
+### 2026-11-05 HoS实际间距/窗口（23:04五场整本已收尾）
+
+- playerbots `codex/post-merge-stalls-1105` HEAD=`f5822ae5`（tracked clean）：eec60cb6提前散开11/65阶段，f5822ae5补坦克角色保持与一致评分，候选仍严格改善当前间距；地板/步长/圈外门禁保留。469个函数体检查/-j4/规范通过，未推送。
+- P1与最终P2检查点均0死；P2实测33次非victim角色坦克保持、坦克散开移动0、一条新评分准入、治疗无正数碎裂。第一阶段N1整本2/5（Krystallus1wipe、Tribunal2wipe）已自然闭合，所有失败保留、不混算。
+- **N2整批环境失效**：20:39合盖睡眠（caffeinate仍持有断言），20:59:15五场同秒入口aborted，约1077秒world diff、尚无Krystallus覆盖。原5条全留，0个有效验收样本，不计最终修复胜败；22:06:31已清服务/helper并确认八库未闭合0。
+- 用户确认保持开盖后，独立N3固定五场原入口整本 **3 kill/2 wipe**（前置、Tribunal），同f5822ae5/P2/N2完全相同binary、原Heroic/heroic5gear-n5talents-v2/cheat0/路线/4500秒。失败未替换，不混算其他批次；四场完成Krystallus，治疗碎裂死亡0/4，但最高同次14,809、两场法师仍被坦克碎裂击杀，安全散开未全面验收。
+- N3实测117条准备移动接受、306条victim为空的角色坦克保持、坦克散开接受0、新评分准入9；moved=true不等于抵达，坦克正常击退保留。下一项两次法师死亡的实际移动/石化窗口，再处理Tribunal护卫压力。#32与[完整报告](investigations/hos-spread-window-2026-11-05/README.md)列逐场失败/死亡及覆盖限制。
+- **无在飞测试**：23:04:44全批自然收尾；最终复核八库未闭合0、八端口及world/helper无残留，MySQL保留；85份快照匹配原基线，源码/binary/路线/八套配置不变，N3无睡眠中断。core162f697b6、raidtest cfc87ac未改，三个源码库tracked clean、未推送，管理库原混合改动保留。
+
 ### 2026-11-05 HoS火元素门禁（18:51已收尾）
 
 - playerbots `codex/post-merge-stalls-1105` HEAD=`8c8d5e27`：391ef267补纯执行观测，8c8d5e27让七种原召唤动作也识别当前选中的活Krystallus。D0捕获本人威胁表空/combat=false仍选中boss，旧倍率1且召唤OK，已排除动作别名漏配；不改共享选敌、职业/散开/地形或配置。
@@ -138,5 +147,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `8c8d5e27`（`codex/post-merge-stalls-1105`，Krystallus召唤门禁已修，安全间距未验收，tracked clean） |
+| mod-playerbots | `f5822ae5`（`codex/post-merge-stalls-1105`，HoS提前散开/角色坦克保持/一致评分，最终整本3/5、安全散开未全面验收，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |
