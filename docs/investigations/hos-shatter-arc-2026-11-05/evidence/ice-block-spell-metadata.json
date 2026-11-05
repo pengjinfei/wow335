@@ -1,0 +1,110 @@
+{
+  "dbc_sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+  "fields": 234,
+  "records": {
+    "45438": {
+      "name": "Ice Block",
+      "attributes": [
+        327680,
+        32768,
+        2097152,
+        0,
+        0,
+        0,
+        0,
+        1048576
+      ],
+      "duration_index": 1,
+      "effects": [
+        6,
+        6,
+        6
+      ],
+      "aura_types": [
+        12,
+        39,
+        39
+      ]
+    },
+    "50810": {
+      "name": "Shatter",
+      "attributes": [
+        0,
+        268435592,
+        4,
+        536870912,
+        0,
+        0,
+        0,
+        0
+      ],
+      "duration_index": 0,
+      "effects": [
+        77,
+        0,
+        0
+      ],
+      "aura_types": [
+        0,
+        0,
+        0
+      ]
+    },
+    "50811": {
+      "name": "Shatter",
+      "attributes": [
+        0,
+        524424,
+        536870916,
+        536871168,
+        0,
+        64,
+        0,
+        0
+      ],
+      "duration_index": 0,
+      "effects": [
+        2,
+        0,
+        0
+      ],
+      "aura_types": [
+        0,
+        0,
+        0
+      ]
+    },
+    "61547": {
+      "name": "Shatter",
+      "attributes": [
+        0,
+        524424,
+        536870916,
+        536871168,
+        0,
+        64,
+        0,
+        0
+      ],
+      "duration_index": 0,
+      "effects": [
+        2,
+        0,
+        0
+      ],
+      "aura_types": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "ice_block_duration_raw": [
+    1,
+    10000,
+    0,
+    10000
+  ],
+  "duration_dbc_sha256": "caa2cbec7fa711bba180af10c253ab0d111609ec2bda1c354fef09e54bc279e4",
+  "interpretation": "Current core IgnoresSchoolImmunityFromFriendlyCaster skips school immunity unless immunity aura has SPELL_ATTR1_IMMUNITY_TO_HOSTILE_AND_FRIENDLY_EFFECTS (0x10000). Ice Block AttributesEx=0x8000 lacks that flag. This explains vulnerability to friendly-caster Shatter even if active; historical aura removal time is not observed."
+}

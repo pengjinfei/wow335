@@ -1,8 +1,17 @@
 # 新会话接手
 
-更新：2026-11-05。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
+更新：2026-11-06。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
 
-## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
+## 当前 campaign：HoS 碎裂实际散开与移动落点
+
+### 2026-11-06 HoS法师碎裂侧移（00:14五场整本已收尾）
+
+- playerbots `codex/post-merge-stalls-1105`/`bba8a50f`：只在原12直线候选全无改善时，将越界候选投影到原范围内侧，尝试侧移；保持地板/当前间距/活动终点/MoveTo守卫。580个实际函数体检查、-j4构建、CPP linter/改动行格式通过；未推送。
+- 原N3 realm1能移动却9次无候选，几何复现支持边界侧移；两个高度合格历史点均完整导航。realm2地刺低血后冰箱，整个窗口不能移动且没有50833/50812；当前核心友方免疫规则另列，未修改或取消保命技能。
+- 固定P1 realm7/run2483自然kill/181.665秒/0死，35条arc请求接受、28条后续2秒执行观测距请求≤1码、治疗最大同次4,619；两个历史高度合格点均完整导航。23:35:50已清服务/helper、八库未闭合0、指纹不变；检查点永久排除整本分母。
+- 同一冻结版本N1固定五场原入口整本 **1 kill/4 wipe**（前置1、Krystallus1、Tribunal2），唯一通关零死亡，失败未替换、不与P1/旧N3混算。四场Krystallus暴露、三场完成，法师直接碎裂死亡0/4，治疗仍1/4、最高同次14,105；**安全散开未验收**。N1接受110条arc请求、85条后续2秒执行观测距请求≤1码，坦克散开接受0。
+- **下一项实际导航落点参与间距评分/准入**：治疗失败现场spline终点偏离请求3.348码，原生PathGenerator虽为NORMAL仍复现3.4码偏差；首轮准备间距仍有不足。保留地板/正常技能，不把moved=true当安全抵达。#33与[完整记录](investigations/hos-shatter-arc-2026-11-05/README.md)列逐场失败、冰箱边界和探针。
+- **无在飞测试**：11-06 00:14:59自然全收尾，八库未闭合0、八端口/world/helper无残留，MySQL保留。30份快照valid/cheat0匹配基线、32个原配置及冻结源码/binary/路线不变、N1无睡眠中断。core162f697b6、raidtest cfc87ac未改，三个源码库tracked clean、未推送，管理库既有混合改动保留。
 
 ### 2026-11-05 HoS实际间距/窗口（23:04五场整本已收尾）
 
@@ -147,5 +156,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `f5822ae5`（`codex/post-merge-stalls-1105`，HoS提前散开/角色坦克保持/一致评分，最终整本3/5、安全散开未全面验收，tracked clean） |
+| mod-playerbots | `bba8a50f`（`codex/post-merge-stalls-1105`，HoS边界侧移候选，最终整本1/5、安全散开未验收，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |

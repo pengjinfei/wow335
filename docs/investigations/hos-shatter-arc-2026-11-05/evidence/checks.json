@@ -1,0 +1,33 @@
+{
+  "source": "bba8a50f004db29c065d49876f8d05b4a1588431",
+  "commands": [
+    "SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk python3 docs/investigations/hos-shatter-arc-2026-11-05/evidence/check_arc.py",
+    "git clang-format --diff HEAD -- src/Ai/Dungeon/HoS/HoSActions.cpp (before source commit)",
+    "python3 apps/codestyle/codestyle-cpp.py",
+    "SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk MTHREADS=4 cmake --build var/build/obj --target worldserver -j4"
+  ],
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5de2db",
+        "wall_time_seconds": 3.552422,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "8e984e",
+        "wall_time_seconds": 0.991395916,
+        "exit_code": 0,
+        "original_token_count": 127,
+        "output": "clang-format did not modify any files\nStarting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n"
+      }
+    }
+  ],
+  "build": "completed with exit 0; see p1-build.log; no configuration or upstream change",
+  "format": "full-file baseline/current identical preexisting diagnostic snippets, 42 lines each"
+}

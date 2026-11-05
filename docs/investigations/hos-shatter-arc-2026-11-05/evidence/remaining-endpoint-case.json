@@ -1,0 +1,20 @@
+{
+  "realm": 3,
+  "run": 2496,
+  "event": "781420\tstate\t1142\t0\t0\t0\t0\tfall_detect:pos=983.09,806.75,194.25 prev_z=198.39 floor_z=194.25 motion_type=8 spline=true spline_dest=981.83,802.97,195.32 falling_flag=false last_move=(978.78,804.35,193.34) issuer=shatter spread age_ms=14",
+  "action_log": "krystallus-spread app_ms=793091 bot=Wxiwgdbnfive pos=(983.11,806.85,194.22) boss_dist=15.45 nearest=3.34 range_rejected=0 ground_rejected=4 best=8.14 dest=(978.78,804.35) moved=true slammed=true speed=7.56 can_move=true score_before=3.34 arc=false boss_pos=(990.97,793.55,201.26)",
+  "request_xy": [
+    978.78,
+    804.35
+  ],
+  "observed_spline_destination": [
+    981.83,
+    802.97,
+    195.32
+  ],
+  "end_gap2d": 3.347670832086154,
+  "static_probe": "remaining-movement-probes.txt",
+  "interpretation": "The observed spline endpoint differs from the scored requested point; static path probe reproduces NORMAL with a 3.4 yd end gap. This does not prove the entire wipe is caused by that one request.",
+  "clock_alignment_note": "Matching action app_ms=793091 to the fall observation rel_ms=781420 and last_move age_ms=14 estimates app_minus_rel=11685ms, subject to action/event timestamp rounding; no direct subtraction of unrelated clock origins.",
+  "first_arc_record_rel_ms_estimate": 802510
+}

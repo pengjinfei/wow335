@@ -1,0 +1,1511 @@
+[
+  {
+    "phase": "p1",
+    "realm": 7,
+    "terminal": "2483\t2026-11-05 23:35:41\t1788429706\tkill\t181665\t0",
+    "roles": {
+      "1155": "shaman_elemental",
+      "1153": "rogue_assassination",
+      "1154": "mage_fire",
+      "1152": "priest_disc",
+      "1151": "paladin_prot"
+    },
+    "hits": [
+      {
+        "ms": 130161,
+        "source": "paladin_prot",
+        "target": "rogue_assassination",
+        "damage": 0,
+        "distance_2d": 28.38,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      },
+      {
+        "ms": 130161,
+        "source": "shaman_elemental",
+        "target": "rogue_assassination",
+        "damage": 1346,
+        "distance_2d": 24.5,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      },
+      {
+        "ms": 130161,
+        "source": "rogue_assassination",
+        "target": "paladin_prot",
+        "damage": 1266,
+        "distance_2d": 28.38,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      },
+      {
+        "ms": 130161,
+        "source": "rogue_assassination",
+        "target": "shaman_elemental",
+        "damage": 3346,
+        "distance_2d": 24.5,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      },
+      {
+        "ms": 130161,
+        "source": "rogue_assassination",
+        "target": "priest_disc",
+        "damage": 4619,
+        "distance_2d": 25.24,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      },
+      {
+        "ms": 130161,
+        "source": "priest_disc",
+        "target": "rogue_assassination",
+        "damage": 4266,
+        "distance_2d": 25.24,
+        "position_ages_ms": [
+          25,
+          25
+        ]
+      }
+    ],
+    "deaths": [],
+    "healer_max_single_hit": 4619,
+    "healer_pulse_totals": {
+      "130161": 4619
+    },
+    "min_map599_z": 193.34,
+    "spread_records": 153,
+    "outside35": [
+      {
+        "app_ms": 133217,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          964.42,
+          747.2,
+          208.65
+        ],
+        "boss_distance": 39.95,
+        "nearest": 21.44,
+        "range_rejected": 6,
+        "ground_rejected": 8,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 133865,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          956.62,
+          745.1,
+          206.54
+        ],
+        "boss_distance": 48.03,
+        "nearest": 26.37,
+        "range_rejected": 6,
+        "ground_rejected": 6,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 134511,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.45,
+          744.79,
+          205.52
+        ],
+        "boss_distance": 49.25,
+        "nearest": 24.47,
+        "range_rejected": 6,
+        "ground_rejected": 3,
+        "best": 22.14,
+        "dest": [
+          954.45,
+          749.37
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 135159,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          954.45,
+          749.37,
+          205.05
+        ],
+        "boss_distance": 49.24,
+        "nearest": 20.19,
+        "range_rejected": 6,
+        "ground_rejected": 4,
+        "best": 17.91,
+        "dest": [
+          954.06,
+          752.3
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 135806,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.64,
+          753.13,
+          203.4
+        ],
+        "boss_distance": 47.57,
+        "nearest": 17.99,
+        "range_rejected": 6,
+        "ground_rejected": 2,
+        "best": 18.86,
+        "dest": [
+          955.47,
+          755.79
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 136456,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.47,
+          755.79,
+          202.71
+        ],
+        "boss_distance": 47.56,
+        "nearest": 21.15,
+        "range_rejected": 7,
+        "ground_rejected": 3,
+        "best": 21.72,
+        "dest": [
+          955.45,
+          758.23
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 137101,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.45,
+          758.23,
+          201.96
+        ],
+        "boss_distance": 47.55,
+        "nearest": 22.8,
+        "range_rejected": 7,
+        "ground_rejected": 3,
+        "best": 23.11,
+        "dest": [
+          955.55,
+          760.46
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 137751,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.55,
+          760.46,
+          201.26
+        ],
+        "boss_distance": 47.54,
+        "nearest": 23.46,
+        "range_rejected": 6,
+        "ground_rejected": 3,
+        "best": 23.75,
+        "dest": [
+          955.72,
+          762.49
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 138393,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.72,
+          762.43,
+          200.65
+        ],
+        "boss_distance": 47.53,
+        "nearest": 24.37,
+        "range_rejected": 6,
+        "ground_rejected": 2,
+        "best": 24.54,
+        "dest": [
+          955.95,
+          764.28
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 139041,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.92,
+          763.97,
+          200.18
+        ],
+        "boss_distance": 47.52,
+        "nearest": 25.02,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 25.31,
+        "dest": [
+          956.57,
+          767.62
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 139688,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          955.94,
+          764.92,
+          199.96
+        ],
+        "boss_distance": 47.63,
+        "nearest": 25.2,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 25.53,
+        "dest": [
+          956.65,
+          768.49
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 146161,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          965.83,
+          766.24,
+          200.43
+        ],
+        "boss_distance": 36.32,
+        "nearest": 16.18,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 16.48,
+        "dest": [
+          968.33,
+          770.57
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 146809,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          965.83,
+          766.24,
+          200.43
+        ],
+        "boss_distance": 36.32,
+        "nearest": 16.18,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 16.48,
+        "dest": [
+          968.33,
+          770.57
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 153279,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          965.19,
+          770.34,
+          202.28
+        ],
+        "boss_distance": 36.61,
+        "nearest": 27.17,
+        "range_rejected": 6,
+        "ground_rejected": 12,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 153623,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1024.88,
+          741.75,
+          214.9
+        ],
+        "boss_distance": 38.89,
+        "nearest": 28.84,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 28.77,
+        "dest": [
+          1024.88,
+          746.75
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 153927,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          959.18,
+          769.9,
+          198.91
+        ],
+        "boss_distance": 42.63,
+        "nearest": 27.74,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 28.54,
+        "dest": [
+          959.18,
+          774.9
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 154272,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1024.88,
+          746.27,
+          213.01
+        ],
+        "boss_distance": 35.37,
+        "nearest": 28.14,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 29.96,
+        "dest": [
+          1024.88,
+          751.27
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 154575,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          959.18,
+          774.72,
+          198.0
+        ],
+        "boss_distance": 42.55,
+        "nearest": 28.4,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": 28.43,
+        "dest": [
+          961.68,
+          779.05
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 155222,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          959.18,
+          774.9,
+          197.97
+        ],
+        "boss_distance": 42.56,
+        "nearest": 28.69,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": 30.52,
+        "dest": [
+          959.7,
+          779.82
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 155874,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          960.64,
+          778.65,
+          197.53
+        ],
+        "boss_distance": 41.45,
+        "nearest": 29.1,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 29.63,
+        "dest": [
+          963.14,
+          782.98
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 156517,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          960.64,
+          778.65,
+          197.53
+        ],
+        "boss_distance": 41.45,
+        "nearest": 29.1,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 29.63,
+        "dest": [
+          963.14,
+          782.98
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 157164,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          963.53,
+          780.97,
+          197.43
+        ],
+        "boss_distance": 39.0,
+        "nearest": 28.24,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 29.56,
+        "dest": [
+          966.03,
+          785.3
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 157811,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          963.14,
+          782.98,
+          197.09
+        ],
+        "boss_distance": 39.83,
+        "nearest": 30.71,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 32.66,
+        "dest": [
+          965.64,
+          787.31
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 158459,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          964.28,
+          784.95,
+          196.85
+        ],
+        "boss_distance": 39.29,
+        "nearest": 31.75,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 33.85,
+        "dest": [
+          966.78,
+          789.28
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 159106,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          965.19,
+          786.53,
+          196.67
+        ],
+        "boss_distance": 38.94,
+        "nearest": 32.56,
+        "range_rejected": 6,
+        "ground_rejected": 2,
+        "best": 33.1,
+        "dest": [
+          967.69,
+          790.86
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 159754,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          965.64,
+          787.38,
+          196.51
+        ],
+        "boss_distance": 38.83,
+        "nearest": 33.17,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 33.9,
+        "dest": [
+          966.78,
+          789.94
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 175292,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          964.36,
+          788.14,
+          197.47
+        ],
+        "boss_distance": 38.23,
+        "nearest": 34.07,
+        "range_rejected": 6,
+        "ground_rejected": 6,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 175491,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1004.43,
+          739.19,
+          212.99
+        ],
+        "boss_distance": 39.03,
+        "nearest": 32.47,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 32.55,
+        "dest": [
+          1008.21,
+          739.7
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 175783,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.77,
+          758.95,
+          212.11
+        ],
+        "boss_distance": 38.6,
+        "nearest": 34.06,
+        "range_rejected": 7,
+        "ground_rejected": 1,
+        "best": 35.61,
+        "dest": [
+          1034.77,
+          763.95
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 176142,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1007.89,
+          740.6,
+          213.31
+        ],
+        "boss_distance": 38.08,
+        "nearest": 31.64,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 176432,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1033.11,
+          760.14,
+          212.08
+        ],
+        "boss_distance": 36.57,
+        "nearest": 31.91,
+        "range_rejected": 7,
+        "ground_rejected": 3,
+        "best": 35.55,
+        "dest": [
+          1034.87,
+          763.74
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 176793,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1007.89,
+          740.6,
+          213.31
+        ],
+        "boss_distance": 38.08,
+        "nearest": 31.91,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 32.24,
+        "dest": [
+          1007.12,
+          740.48
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 177082,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1033.11,
+          760.14,
+          212.08
+        ],
+        "boss_distance": 36.57,
+        "nearest": 32.59,
+        "range_rejected": 7,
+        "ground_rejected": 3,
+        "best": 36.21,
+        "dest": [
+          1034.87,
+          763.74
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 177444,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1007.12,
+          740.48,
+          213.24
+        ],
+        "boss_distance": 38.07,
+        "nearest": 34.86,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 35.05,
+        "dest": [
+          1006.45,
+          740.39
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 177731,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 36.79,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 177881,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          952.07,
+          791.48,
+          194.96
+        ],
+        "boss_distance": 50.97,
+        "nearest": 39.24,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 41.68,
+        "dest": [
+          954.57,
+          795.81
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 178093,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1006.45,
+          740.39,
+          213.17
+        ],
+        "boss_distance": 38.06,
+        "nearest": 36.79,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 37.29,
+        "dest": [
+          1005.85,
+          740.33
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 178381,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 37.29,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 178744,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1005.85,
+          740.33,
+          213.12
+        ],
+        "boss_distance": 38.05,
+        "nearest": 37.29,
+        "range_rejected": 6,
+        "ground_rejected": 0,
+        "best": 37.75,
+        "dest": [
+          1003.14,
+          740.1
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 179032,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 38.73,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 179174,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          954.57,
+          795.81,
+          193.97
+        ],
+        "boss_distance": 49.93,
+        "nearest": 39.13,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 39.88,
+        "dest": [
+          958.9,
+          798.31
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 179394,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.14,
+          740.1,
+          212.88
+        ],
+        "boss_distance": 38.04,
+        "nearest": 37.9,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 179680,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 39.57,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 179822,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          957.11,
+          797.28,
+          193.79
+        ],
+        "boss_distance": 48.13,
+        "nearest": 39.46,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 40.56,
+        "dest": [
+          961.44,
+          799.78
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 180044,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.14,
+          740.1,
+          212.88
+        ],
+        "boss_distance": 38.04,
+        "nearest": 37.93,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 180329,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 39.57,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 180470,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          958.9,
+          798.31,
+          193.64
+        ],
+        "boss_distance": 46.93,
+        "nearest": 39.81,
+        "range_rejected": 6,
+        "ground_rejected": 1,
+        "best": 39.85,
+        "dest": [
+          963.23,
+          800.81
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 180695,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.14,
+          740.1,
+          212.88
+        ],
+        "boss_distance": 38.04,
+        "nearest": 37.96,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 180978,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 39.57,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 181118,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          960.79,
+          798.85,
+          193.69
+        ],
+        "boss_distance": 45.48,
+        "nearest": 39.77,
+        "range_rejected": 7,
+        "ground_rejected": 2,
+        "best": 41.1,
+        "dest": [
+          961.99,
+          801.02
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 181345,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.14,
+          740.1,
+          212.88
+        ],
+        "boss_distance": 38.04,
+        "nearest": 37.99,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 181628,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 39.57,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 181768,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          961.8,
+          799.14,
+          193.72
+        ],
+        "boss_distance": 44.71,
+        "nearest": 39.78,
+        "range_rejected": 7,
+        "ground_rejected": 2,
+        "best": 40.22,
+        "dest": [
+          963.0,
+          801.23
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 196297,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.07,
+          740.76,
+          215.25
+        ],
+        "boss_distance": 37.38,
+        "nearest": 33.93,
+        "range_rejected": 7,
+        "ground_rejected": 2,
+        "best": 35.02,
+        "dest": [
+          1007.96,
+          741.33
+        ],
+        "moved": false
+      },
+      {
+        "app_ms": 196653,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          962.32,
+          799.34,
+          193.4
+        ],
+        "boss_distance": 44.35,
+        "nearest": 38.9,
+        "range_rejected": 7,
+        "ground_rejected": 2,
+        "best": 39.2,
+        "dest": [
+          963.52,
+          801.39
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 196948,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          1003.17,
+          738.63,
+          212.87
+        ],
+        "boss_distance": 39.51,
+        "nearest": 35.04,
+        "range_rejected": 7,
+        "ground_rejected": 0,
+        "best": 35.41,
+        "dest": [
+          1007.5,
+          741.13
+        ],
+        "moved": true
+      },
+      {
+        "app_ms": 197215,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          1034.87,
+          763.74,
+          213.66
+        ],
+        "boss_distance": 36.56,
+        "nearest": 38.44,
+        "range_rejected": 6,
+        "ground_rejected": 7,
+        "best": -1.0,
+        "dest": [
+          0.0,
+          0.0
+        ],
+        "moved": false
+      }
+    ],
+    "all_range_rejected": 0,
+    "duplicate_destinations_within100ms": [],
+    "pmon": {
+      "name": "shatter spread",
+      "totalTime": 15518,
+      "count": 311,
+      "blocks": 0,
+      "minTime": 2,
+      "maxTime": 4622,
+      "avgTime": 49.897,
+      "percent": 3.011,
+      "timePerTick": 0.121,
+      "callsPerTick": 0.002
+    },
+    "run": 2483,
+    "attempt": 1788429706,
+    "full_hos_denominator": false,
+    "ground_slam_time_source": "observed boss spell 50827",
+    "ground_slam_snapshots": [
+      {
+        "ms": 121153,
+        "roles": {
+          "paladin_prot": {
+            "ms": 121134,
+            "map": 599,
+            "pos": [
+              1002.39,
+              764.79,
+              206.99
+            ],
+            "age_ms": 19,
+            "alive": true
+          },
+          "priest_disc": {
+            "ms": 121134,
+            "map": 599,
+            "pos": [
+              969.21,
+              748.49,
+              205.95
+            ],
+            "age_ms": 19,
+            "alive": true
+          },
+          "rogue_assassination": {
+            "ms": 121134,
+            "map": 599,
+            "pos": [
+              994.72,
+              754.09,
+              207.5
+            ],
+            "age_ms": 19,
+            "alive": true
+          },
+          "mage_fire": {
+            "ms": 121134,
+            "map": 599,
+            "pos": [
+              1005.42,
+              739.71,
+              213.08
+            ],
+            "age_ms": 19,
+            "alive": true
+          },
+          "shaman_elemental": {
+            "ms": 121134,
+            "map": 599,
+            "pos": [
+              985.0,
+              740.0,
+              211.22
+            ],
+            "age_ms": 19,
+            "alive": true
+          }
+        },
+        "healer_nearest_center2d": 17.927749440462375
+      },
+      {
+        "ms": 141359,
+        "roles": {
+          "paladin_prot": {
+            "ms": 141141,
+            "map": 599,
+            "pos": [
+              1001.19,
+              778.99,
+              205.7
+            ],
+            "age_ms": 218,
+            "alive": true
+          },
+          "priest_disc": {
+            "ms": 141141,
+            "map": 599,
+            "pos": [
+              968.33,
+              770.57,
+              199.73
+            ],
+            "age_ms": 218,
+            "alive": true
+          },
+          "rogue_assassination": {
+            "ms": 141141,
+            "map": 599,
+            "pos": [
+              994.52,
+              767.7,
+              204.77
+            ],
+            "age_ms": 218,
+            "alive": true
+          },
+          "mage_fire": {
+            "ms": 141141,
+            "map": 599,
+            "pos": [
+              1023.56,
+              744.35,
+              213.28
+            ],
+            "age_ms": 218,
+            "alive": true
+          },
+          "shaman_elemental": {
+            "ms": 141141,
+            "map": 599,
+            "pos": [
+              994.55,
+              739.41,
+              212.22
+            ],
+            "age_ms": 218,
+            "alive": true
+          }
+        },
+        "healer_nearest_center2d": 26.346783484896157
+      },
+      {
+        "ms": 163503,
+        "roles": {
+          "paladin_prot": {
+            "ms": 163149,
+            "map": 599,
+            "pos": [
+              1000.54,
+              786.79,
+              205.08
+            ],
+            "age_ms": 354,
+            "alive": true
+          },
+          "priest_disc": {
+            "ms": 163149,
+            "map": 599,
+            "pos": [
+              965.83,
+              787.74,
+              196.44
+            ],
+            "age_ms": 354,
+            "alive": true
+          },
+          "rogue_assassination": {
+            "ms": 163149,
+            "map": 599,
+            "pos": [
+              994.84,
+              771.93,
+              204.4
+            ],
+            "age_ms": 354,
+            "alive": true
+          },
+          "mage_fire": {
+            "ms": 163149,
+            "map": 599,
+            "pos": [
+              1032.74,
+              760.11,
+              212.03
+            ],
+            "age_ms": 354,
+            "alive": true
+          },
+          "shaman_elemental": {
+            "ms": 163149,
+            "map": 599,
+            "pos": [
+              1004.14,
+              742.76,
+              211.89
+            ],
+            "age_ms": 354,
+            "alive": true
+          }
+        },
+        "healer_nearest_center2d": 33.03840492517763
+      },
+      {
+        "ms": 184529,
+        "roles": {
+          "paladin_prot": {
+            "ms": 184156,
+            "map": 599,
+            "pos": [
+              1000.54,
+              786.79,
+              205.08
+            ],
+            "age_ms": 373,
+            "alive": true
+          },
+          "priest_disc": {
+            "ms": 184156,
+            "map": 599,
+            "pos": [
+              962.39,
+              799.31,
+              193.74
+            ],
+            "age_ms": 373,
+            "alive": true
+          },
+          "rogue_assassination": {
+            "ms": 184156,
+            "map": 599,
+            "pos": [
+              993.65,
+              773.66,
+              203.86
+            ],
+            "age_ms": 373,
+            "alive": true
+          },
+          "mage_fire": {
+            "ms": 184156,
+            "map": 599,
+            "pos": [
+              1034.87,
+              763.74,
+              213.66
+            ],
+            "age_ms": 373,
+            "alive": true
+          },
+          "shaman_elemental": {
+            "ms": 184156,
+            "map": 599,
+            "pos": [
+              1003.01,
+              741.99,
+              212.03
+            ],
+            "age_ms": 373,
+            "alive": true
+          }
+        },
+        "healer_nearest_center2d": 40.15187293265406
+      }
+    ],
+    "healer_stoned_ms": [
+      128153,
+      148360,
+      170503
+    ],
+    "elemental_shatter": [],
+    "preparation_records": 27,
+    "preparation_moves": 15,
+    "healer_shatter_bursts_250ms": [
+      {
+        "start_ms": 130161,
+        "end_ms": 130161,
+        "total_damage": 4619,
+        "hits": [
+          {
+            "ms": 130161,
+            "source": "rogue_assassination",
+            "target": "priest_disc",
+            "damage": 4619,
+            "distance_2d": 25.24,
+            "position_ages_ms": [
+              25,
+              25
+            ]
+          }
+        ]
+      }
+    ],
+    "tank_hold_records": [
+      "krystallus-tank-hold app_ms=133351 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=133996 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=134643 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=135290 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=135936 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=136582 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=137228 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=137875 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=138525 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=139168 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=139814 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=153394 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=154037 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=154686 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=155331 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=155977 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=156623 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=157269 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=157915 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=158564 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=159208 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=159855 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=175363 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=176009 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=176658 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=177304 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=177951 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=178598 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=179244 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=179891 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=180536 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=181183 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=181829 bot=Khwgjyanfive role_tank=true victim_is_self=false",
+      "krystallus-tank-hold app_ms=196692 bot=Khwgjyanfive role_tank=true victim_is_self=false"
+    ],
+    "tank_without_victim_holds": 34,
+    "tank_spread_moves": 0,
+    "new_score_admissions": [
+      "krystallus-spread app_ms=134511 bot=Khwgjybnfive pos=(955.45,744.79,205.52) boss_dist=49.25 nearest=24.47 range_rejected=6 ground_rejected=3 best=22.14 dest=(954.45,749.37) moved=true slammed=true speed=7.56 can_move=true score_before=21.47 arc=true boss_pos=(1003.00,757.58,207.94)",
+      "krystallus-spread app_ms=135159 bot=Khwgjybnfive pos=(954.45,749.37,205.05) boss_dist=49.24 nearest=20.19 range_rejected=6 ground_rejected=4 best=17.91 dest=(954.06,752.30) moved=true slammed=true speed=7.56 can_move=true score_before=17.14 arc=true boss_pos=(1003.00,757.58,207.94)",
+      "krystallus-spread app_ms=153380 bot=Khwgjyenfive pos=(994.44,738.92,212.83) boss_dist=34.82 nearest=26.40 range_rejected=6 ground_rejected=0 best=25.43 dest=(997.40,738.26) moved=true slammed=true speed=7.56 can_move=true score_before=23.31 arc=true boss_pos=(1001.70,772.98,206.12)",
+      "krystallus-spread app_ms=153623 bot=Khwgjydnfive pos=(1024.88,741.75,214.90) boss_dist=38.89 nearest=28.84 range_rejected=6 ground_rejected=1 best=28.77 dest=(1024.88,746.75) moved=true slammed=true speed=7.56 can_move=true score_before=27.71 arc=false boss_pos=(1001.70,772.98,206.12)",
+      "krystallus-spread app_ms=178997 bot=Khwgjycnfive pos=(971.12,760.31,202.82) boss_dist=34.99 nearest=38.82 range_rejected=7 ground_rejected=4 best=37.90 dest=(971.10,760.34) moved=true slammed=true speed=6.44 can_move=true score_before=37.86 arc=true boss_pos=(1001.25,778.09,205.76)"
+    ]
+  }
+]
