@@ -1,0 +1,42 @@
+src/Ai/Dungeon/HoS/HoSActions.cpp:22:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:22:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:22:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:74:29: error: code should be clang-formatted [-Wclang-format-violations]
+        float const ground = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);
+                            ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:78:40: error: code should be clang-formatted [-Wclang-format-violations]
+        if (ground <= INVALID_HEIGHT || ground < std::min(bot->GetPositionZ(), boss->GetPositionZ()) - SPREAD_MAX_DROP ||
+                                       ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:119:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:119:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:119:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:162:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                          ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:162:113: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                                                                                                                ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:180:31: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                              ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:180:107: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                          ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:188:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                          ^
+src/Ai/Dungeon/HoS/HoSActions.cpp:188:103: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                      ^

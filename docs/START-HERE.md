@@ -4,6 +4,14 @@
 
 ## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
 
+### 2026-11-05 HoS碎裂实际散开（18:19已收尾）
+
+- playerbots `codex/post-merge-stalls-1105` HEAD=`e72ee064`：1b9459a6补执行观测，e72ee064修圈外不得更远/避开队友活动spline终点；core162f697b6、raidtest cfc87ac未改，三个源码库tracked clean、未推送。18个实际函数体断言、-j4构建/linter/改动行格式通过；整文件既有格式警告留证。
+- S0一场仅观测，证实全12候选范围拒绝及治疗/法师同时选相同终点；固定S1五场正常规则房间单boss **4/5（1wipe）**，不混入HoS整本分母、不量化胜率改善。S1未记录全范围拒绝、100ms内同时相同终点或16,727单击，但五场均有碎裂减员、治疗两场死亡，**安全散开尚未验收**。
+- 实际致死队友间距约13–18码，已脱离旧0.6/1.8码重叠；唯一wipe治疗还被火元素额外碎裂15,400，同次总28,567。另一治疗同次21,190；不能用单击下降替代总风险。30份开场快照valid/cheat0、规范指纹匹配基线，原装备/难度/前置不变。
+- **无在飞测试**：18:19:42全部自然闭合并停worldserver/helper，八库未闭合0，最终只读复核及源码/binary/配置指纹不变，MySQL保留。管理库原有混合改动保留。
+- **下一步**：火元素召唤门禁漏过额外碎裂，再处理有限地形/运动窗口内的实际安全间距，随后固定版整本回归；保留防跌落规则。#30与[本轮报告](investigations/hos-shatter-spread-2026-11-05/README.md)列逐场终态/死亡证据；旧N1整本3/5不与此单boss4/5混算。
+
 ### 2026-11-05 HoS地板外快捷路径判据（17:49已收尾）
 
 - playerbots `codex/post-merge-stalls-1105` HEAD=`ddca2ff6`：仅修正SearchForBestPath深层地板fallback，排除误作完整导航的0x11快捷路径；raidtest独立`codex/hos-knockback-floor-1105`/cfc87ac只读collision探针。core main162f697b6无源码改动，本轮核心空分支已清理。两模块tracked clean，未推送。
@@ -122,5 +130,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `ddca2ff6`（`codex/post-merge-stalls-1105`，地板外快捷路径判据已修，tracked clean） |
+| mod-playerbots | `e72ee064`（`codex/post-merge-stalls-1105`，碎裂散开两处阻塞已修，安全间距未验收，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |
