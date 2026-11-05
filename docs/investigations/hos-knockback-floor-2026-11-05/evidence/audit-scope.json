@@ -1,0 +1,40 @@
+{
+  "position_query": "SELECT rel_ms,source_guid,detail FROM raidtest_events WHERE attempt_id=<attempt> AND event_type='state' AND source_guid BETWEEN 1141 AND 1145 AND detail LIKE 'pos:%' AND value=599 ORDER BY rel_ms,id",
+  "position_value_is_map_id": true,
+  "low_threshold_case_indicator": 160,
+  "final_flush_only": true,
+  "death_field": "distinct roster members, not death event count",
+  "attempts": [
+    {
+      "realm": 6,
+      "run": 2480,
+      "attempt": 1788429703
+    },
+    {
+      "realm": 1,
+      "run": 2484,
+      "attempt": 1788429707
+    },
+    {
+      "realm": 2,
+      "run": 2476,
+      "attempt": 1788429699
+    },
+    {
+      "realm": 3,
+      "run": 2490,
+      "attempt": 1788429713
+    },
+    {
+      "realm": 4,
+      "run": 2492,
+      "attempt": 1788429716
+    },
+    {
+      "realm": 5,
+      "run": 2454,
+      "attempt": 1788429677
+    }
+  ],
+  "no_game_database_writes_used_for_audits": true
+}

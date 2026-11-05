@@ -1,0 +1,30 @@
+[  0%] Built target argon2
+[  0%] Built target sfmt
+[  0%] Built target Detour
+[  0%] Built target fmt
+[  1%] Built target libsidecar
+[  1%] Built target gsoap
+[  1%] Built target revision.h
+[  3%] Built target g3dlib
+[  6%] Built target common
+[  8%] Built target database
+[  9%] Built target shared
+[ 27%] Built target game
+[ 60%] Built target scripts
+[ 60%] Building CXX object modules/CMakeFiles/modules.dir/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp.o
+[ 60%] Building CXX object modules/CMakeFiles/modules.dir/mod-raidtest/src/Command/RaidTestCommandScript.cpp.o
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:97:17: warning: enumeration values 'GameObject', 'AreaTrigger', and 'Self' not handled in switch [-Wswitch]
+   97 |         switch (t)
+      |                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:97:17: note: add missing switch cases
+   97 |         switch (t)
+      |                 ^
+   98 |         {
+   99 |         case EncounterTrigger::Pull: return "pull";
+  100 |         case EncounterTrigger::Summon: return "summon";
+  101 |         }
+1 warning generated.
+[ 60%] Linking CXX static library libmodules.a
+[ 98%] Built target modules
+[100%] Linking CXX executable worldserver
+[100%] Built target worldserver

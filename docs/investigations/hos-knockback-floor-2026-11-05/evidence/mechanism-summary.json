@@ -1,0 +1,53 @@
+{
+  "old_search_file_sha256": {
+    "c1be01d8": "e414fda56c8495aee4775837c0c6c2032eafe6f7f1523ad8d326a4d08f7b4f5c",
+    "e7f8a2c0": "e414fda56c8495aee4775837c0c6c2032eafe6f7f1523ad8d326a4d08f7b4f5c"
+  },
+  "captured_ai_request": {
+    "from": [
+      958.14,
+      741.05,
+      207.82
+    ],
+    "to": [
+      956.69,
+      736.26,
+      207.82
+    ],
+    "normal_path_type": "0x11",
+    "normal_path_end": [
+      956.69,
+      736.26,
+      207.82
+    ],
+    "vmap_floor_to": -200000,
+    "terrain_to_approx": -0.001088240025310938,
+    "los": false
+  },
+  "collision_end": [
+    958.1,
+    740.94,
+    207.97
+  ],
+  "captured_knockback_from_unsupported_point": {
+    "from": [
+      956.93,
+      737.06,
+      207.82
+    ],
+    "to": [
+      949.51,
+      723.95,
+      207.82
+    ],
+    "type": "0x11",
+    "collision_z": 0
+  },
+  "actual_function_assertion": {
+    "old_admits_deep_floor_shortcut": true,
+    "new_admits_deep_floor_shortcut": false,
+    "cases_passed": 13
+  },
+  "historical_exact_call_telemetry_available": false,
+  "forced_actor_movement_used": false
+}

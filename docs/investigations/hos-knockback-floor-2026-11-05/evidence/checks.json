@@ -1,0 +1,79 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "actual-path-fallback",
+      "chunk_id": "ef7dfd",
+      "wall_time_seconds": 0.561838125,
+      "exit_code": 0,
+      "original_token_count": 28,
+      "output": "PASS: 13 actual-body cases; no-nav deep-floor shortcut rejected; valid ground/navmesh and boundaries preserved\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "playerbots-linter",
+      "chunk_id": "f86ab5",
+      "wall_time_seconds": 1.196360083,
+      "exit_code": 0,
+      "original_token_count": 117,
+      "output": "Starting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "raidtest-linter",
+      "chunk_id": "0c8e39",
+      "wall_time_seconds": 0.004603083,
+      "exit_code": 0,
+      "original_token_count": 117,
+      "output": "Starting AzerothCore CPP Codestyle check...\n \nPlease read the C++ Code Standards for AzerothCore:\nhttps://www.azerothcore.org/wiki/cpp-code-standards\n \n\nMultiple blank lines check : Passed\nTrailing whitespace check : Passed\nGetCounter() check : Passed\nMisc codestyle check : Passed\nGetTypeId() check : Passed\nNpcFlagHelpers check : Passed\nItemFlagHelpers check : Passed\nItemTemplateFlagHelpers check : Passed\nQualifier alignment check : Passed\n\nEverything looks good\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "playerbots-format",
+      "chunk_id": "65fab2",
+      "wall_time_seconds": 0.086075041,
+      "exit_code": 0,
+      "original_token_count": 10,
+      "output": "clang-format did not modify any files\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "raidtest-format",
+      "chunk_id": "b908d6",
+      "wall_time_seconds": 0.068731167,
+      "exit_code": 0,
+      "original_token_count": 10,
+      "output": "clang-format did not modify any files\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "playerbots-whitespace",
+      "chunk_id": "1e0ebb",
+      "wall_time_seconds": 0.000007,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "raidtest-whitespace",
+      "chunk_id": "af9603",
+      "wall_time_seconds": 0.00000825,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+]

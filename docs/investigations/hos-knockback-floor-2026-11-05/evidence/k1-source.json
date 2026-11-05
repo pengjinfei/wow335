@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-05T17:01:50.205898",
+  "repos": {
+    "azerothcore-wotlk": {
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "delta": ""
+    },
+    "azerothcore-wotlk/modules/mod-playerbots": {
+      "head": "e7f8a2c02e338e00db564ae50a7ab213920bf006",
+      "delta": "diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp\nindex 1bae26c1..d11f88b4 100644\n--- a/src/Ai/Base/Actions/MovementActions.cpp\n+++ b/src/Ai/Base/Actions/MovementActions.cpp\n@@ -1999,7 +1999,8 @@ const Movement::PointsArray MovementAction::SearchForBestPath(float x, float y,\n         direct.CalculatePath(x, y, z);\n         Movement::PointsArray const& points = direct.GetPath();\n         uint32 const type = direct.GetPathType();\n-        if ((type & PATHFIND_NORMAL) && !(type & (PATHFIND_INCOMPLETE | PATHFIND_NOPATH)) && !points.empty())\n+        if ((type & PATHFIND_NORMAL) && !(type & (PATHFIND_INCOMPLETE | PATHFIND_NOPATH | PATHFIND_NOT_USING_PATH)) &&\n+            !points.empty())\n         {\n             G3D::Vector3 const& end = points.back();\n             if (std::hypot(end.x - x, end.y - y) < 3.0f && std::abs(end.z - z) < 5.0f)\n"
+    },
+    "azerothcore-wotlk/modules/mod-raidtest": {
+      "head": "ab1ce4ed11ecf2958ac51f870e68c175ab37ad0b",
+      "delta": "diff --git a/README.md b/README.md\nindex b912bad..a54e2f5 100644\n--- a/README.md\n+++ b/README.md\n@@ -31,8 +31,11 @@ AzerothCore 3.3.5 WotLK Playerbot fork \u7684\u81ea\u52a8\u5316\u56e2\u961f\u526f\u672c\u9a8c\u8bc1\u6a21\u5757\uff1a\n .raidtest report naxx-patchwerk --last 3\n .raidtest compare 1 2\n .raidtest dump <attempt_id> --json                   # \u4e8b\u4ef6\u660e\u7ec6\uff0c\u4e0a\u9650 2000 \u884c\n+.raidtest path <player> <x1> <y1> <z1> <x2> <y2> <z2> [points|collision]\n ```\n \n+`path`\u53ea\u8bfb\u8ba1\u7b97\u73a9\u5bb6\u6240\u5728\u5730\u56fe\u7684\u8def\u5f84\uff1b`points`\u5217\u51fa\u666e\u901a\u8def\u5f84\u70b9\uff0c`collision`\u62a5\u544a\u51fb\u9000\u6240\u7528\u7684raycast\u7ec8\u70b9\u548cCheckCollisionAndGetValidCoords\u4fee\u6b63\u540e\u7684\u7ec8\u70b9\u3002\u63a2\u9488\u4e0d\u79fb\u52a8\u6216\u66f4\u6539\u89d2\u8272\uff1b\u4e24\u79cd\u9644\u52a0\u6a21\u5f0f\u4e92\u65a5\u3002\n+\n \u7ebf\u7a0b\u8bf4\u660e\uff1a\u6240\u6709\u547d\u4ee4 handler \u5728\u4e16\u754c\u7ebf\u7a0b\u6267\u884c\uff08\u63a7\u5236\u53f0/RA \u547d\u4ee4\u7ecf World::ProcessCliCommands\n \u6392\u961f\u5230\u4e3b\u5faa\u73af\uff09\u3002run \u53ea\u7ecf RequestRun \u8bb0\u8d26\uff0c\u7531 orchestrator \u7684\u4e0b\u4e00\u4e16\u754c tick \u542f\u52a8\uff0c\n \u547d\u4ee4\u5c42\u672c\u8eab\u4e0d\u963b\u585e\u4e16\u754c\u5faa\u73af\u3002\ndiff --git a/src/Command/RaidTestCommandScript.cpp b/src/Command/RaidTestCommandScript.cpp\nindex 07a8195..cb84b37 100644\n--- a/src/Command/RaidTestCommandScript.cpp\n+++ b/src/Command/RaidTestCommandScript.cpp\n@@ -306,9 +306,10 @@ bool RaidTestCommandScript::HandlePathCommand(ChatHandler* handler, char const*\n     std::vector<std::string> tokens = TokenizeArgs(args ? args : \"\");\n     // \"points\" as an eighth argument lists every point as well: a route skeleton where the travel-node graph has no\n     // path (Utgarde Pinnacle's entrance, Gortok and Ymiron are not linked to one another).\n-    if (tokens.size() != 7 && !(tokens.size() == 8 && tokens[7] == \"points\"))\n+    if (tokens.size() != 7 && !(tokens.size() == 8 && (tokens[7] == \"points\" || tokens[7] == \"collision\")))\n     {\n-        handler->SendSysMessage(\"usage: .raidtest path <player in the map> <x1> <y1> <z1> <x2> <y2> <z2> [points]\");\n+        handler->SendSysMessage(\n+            \"usage: .raidtest path <player in the map> <x1> <y1> <z1> <x2> <y2> <z2> [points|collision]\");\n         return true;\n     }\n \n@@ -331,7 +332,9 @@ bool RaidTestCommandScript::HandlePathCommand(ChatHandler* handler, char const*\n         v[i] = *value;\n     }\n \n+    bool const collision = tokens.size() == 8 && tokens[7] == \"collision\";\n     PathGenerator path(owner);\n+    path.SetUseRaycast(collision);\n     path.CalculatePath(v[0], v[1], v[2], v[3], v[4], v[5], false);\n     Movement::PointsArray const& points = path.GetPath();\n     float length = 0.0f;\n@@ -347,7 +350,14 @@ bool RaidTestCommandScript::HandlePathCommand(ChatHandler* handler, char const*\n     handler->PSendSysMessage(\"path map={} from=({:.1f},{:.1f},{:.2f}) to=({:.1f},{:.1f},{:.2f}) type=0x{:02X} points={} \"\n         \"length={:.1f} min_z={:.2f} end=({:.1f},{:.1f},{:.2f}) end_gap2d={:.1f}\", owner->GetMapId(), v[0], v[1], v[2],\n         v[3], v[4], v[5], uint32(path.GetPathType()), points.size(), length, minZ, end.x, end.y, end.z, endGap);\n-    if (tokens.size() == 8)\n+    if (collision)\n+    {\n+        float x = v[3], y = v[4], z = v[5];\n+        bool const valid = owner->GetMap()->CheckCollisionAndGetValidCoords(owner, v[0], v[1], v[2], x, y, z, false);\n+        handler->PSendSysMessage(\"collision valid={} end=({:.2f},{:.2f},{:.2f}) raycast_z={:.2f}\", valid, x, y, z,\n+                                 end.z);\n+    }\n+    if (tokens.size() == 8 && tokens[7] == \"points\")\n         for (size_t i = 0; i < points.size(); ++i)\n             handler->PSendSysMessage(\"path_point {} {:.2f} {:.2f} {:.2f}\", i, points[i].x, points[i].y, points[i].z);\n     return true;\n"
+    }
+  },
+  "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  }
+}

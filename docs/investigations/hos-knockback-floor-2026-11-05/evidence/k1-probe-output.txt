@@ -1,0 +1,37 @@
+.9
+[0mraidtest los 599 956.93 737.06 207.82 949.51 723.95 207.82
+AC> los map=599 from=(956.9,737.1,207.82) to=(949.5,724.0,207.82) dist2d=15.1 los=true vmap_floor_from=-200000.00 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+AC> [36mtribunal-ranged-probe app_ms=31749 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=2.2 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1151.2,797.4,195.9
+[0mraidtest path Wxiwgdanfive 956.93 737.06 207.82 949.51 723.95 207.82 colli<ve 956.93 737.06 207.82 949.51 723.95 207.82 collis                          ion
+AC> path map=599 from=(956.9,737.1,207.82) to=(949.5,724.0,207.82) type=0x11 points=2 length=15.1 min_z=207.82 end=(949.5,724.0,207.82) end_gap2d=0.0
+collision valid=true end=(949.51,723.95,-0.00) raycast_z=207.82
+AC> [36mtribunal-ranged-probe app_ms=32108 bot=Wxiwgddnfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=7.4 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1152.8,804.4,195.9
+[0mraidtest path Wxiwgdanfive 958.14 741.05 207.82 949.51 723.95 207.82 colli<ve 958.14 741.05 207.82 949.51 723.95 207.82 collis                          ion
+AC> path map=599 from=(958.1,741.0,207.82) to=(949.5,724.0,207.82) type=0x11 points=2 length=19.2 min_z=207.82 end=(949.5,724.0,207.82) end_gap2d=0.0
+collision valid=true end=(958.07,740.92,208.00) raycast_z=207.82
+AC> [36mtribunal-ranged-probe app_ms=33027 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=2.2 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1151.2,797.4,195.9
+[0m[36mtribunal-ranged-probe app_ms=33386 bot=Wxiwgddnfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=7.4 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1152.8,804.4,195.9
+[0mraidtest path Wxiwgdanfive 956.69 736.26 207.82 949.51 723.95 207.82 colli<ve 956.69 736.26 207.82 949.51 723.95 207.82 collis                          ion
+AC> path map=599 from=(956.7,736.3,207.82) to=(949.5,724.0,207.82) type=0x11 points=2 length=14.3 min_z=207.82 end=(949.5,724.0,207.82) end_gap2d=0.0
+collision valid=true end=(949.51,723.95,-0.00) raycast_z=207.82
+AC> [36mtribunal-ranged-probe app_ms=34309 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=2.2 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1151.2,797.4,195.9
+[0m[36mtribunal-ranged-probe app_ms=34668 bot=Wxiwgddnfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=7.4 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1152.8,804.4,195.9
+[0mraidtest path Wxiwgdanfive 1000 760 208 1005 760 208 collision
+AC> path map=599 from=(1000.0,760.0,208.00) to=(1005.0,760.0,208.00) type=0x01 points=2 length=5.1 min_z=207.12 end=(1005.0,760.0,208.01) end_gap2d=0.0
+collision valid=true end=(1005.00,760.00,208.01) raycast_z=208.01
+AC> [36mtribunal-ranged-probe app_ms=35591 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=2.2 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1151.2,797.4,195.9
+[0m[36mtribunal-ranged-probe app_ms=35947 bot=Wxiwgddnfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=7.4 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1152.8,804.4,195.9
+[0mraidtest path Wxiwgdanfive 956.93 737.06 207.82 949.51 723.95 207.82 point<ve 956.93 737.06 207.82 949.51 723.95 207.82 points                          
+AC> path map=599 from=(956.9,737.1,207.82) to=(949.5,724.0,207.82) type=0x11 points=2 length=15.1 min_z=207.82 end=(949.5,724.0,207.82) end_gap2d=0.0
+path_point 0 956.93 737.06 207.82
+path_point 1 949.51 723.95 207.82
+AC> raidtest path Wxiwgdanfive 958.14 741.05 207.82 956.69 736.26 207.82 point<ve 958.14 741.05 207.82 956.69 736.26 207.82 points                          
+AC> path map=599 from=(958.1,741.0,207.82) to=(956.7,736.3,207.82) type=0x11 points=2 length=5.0 min_z=207.82 end=(956.7,736.3,207.82) end_gap2d=0.0
+path_point 0 958.14 741.05 207.82
+path_point 1 956.69 736.26 207.82
+AC> [36mtribunal-ranged-probe app_ms=37226 bot=Wxiwgddnfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=7.4 current_los=true victim=27960 casting=0 moving=false mgen=0 pos=1152.8,804.4,195.9
+[0m[36mtribunal-ranged-probe app_ms=37511 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27960 current_dist=2.2 current_los=true victim=27960 casting=60043 moving=false mgen=0 pos=1151.2,797.4,195.9
+[0mraidtest path Wxiwgdanfive 958.14 741.05 207.82 956.69 736.26 207.82 colli<ve 958.14 741.05 207.82 956.69 736.26 207.82 collis                          ion
+AC> path map=599 from=(958.1,741.0,207.82) to=(956.7,736.3,207.82) type=0x11 points=2 length=5.0 min_z=207.82 end=(956.7,736.3,207.82) end_gap2d=0.0
+collision valid=true end=(958.10,740.94,207.97) raycast_z=207.82
+AC> 

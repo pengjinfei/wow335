@@ -796,3 +796,7 @@ CombatEventBus会批量写入事件；运行中数据库的最新位置可能落
 ## 2026-11-05：临时NC命令会持久化，先核实共享数据库
 
 `playerbots exec <bot> nc ...`会通过PlayerbotRepository保存该角色整套co/nc/dead/manual值，普通策略恢复命令不保证数据库回到原始字节状态。本机各realm角色库独立，但PlayerbotsDatabaseInfo共同指向`acore_playerbots`，不能凭realm号猜数据库后缀。诊断前备份目标GUID完整key/value（含空值），结束先用普通命令恢复开关、软停止等终态并停服，再仅撤销自己写入的该GUID设置，逐行比对原快照。没有实际修改的候选不做数据库写入；不接触战斗属性、NPC或测试终态。HoS D1的清理校验曾错误假定数据库后缀，纠正配置核对后精确恢复，原失败与更正保留于[本轮证据](../investigations/hos-combat-holder-2026-11-05/README.md)。
+
+## 2026-11-05：NORMAL是位标志，不足以证明路径使用导航网格
+
+HoS旧逃跑终点没有碰撞地板，地形在z≈0，PathGenerator返回NORMAL|NOT_USING_PATH（0x11）并保留请求的z207。只检查NORMAL位，会把不使用navmesh的直线当作完整导航，在深层地板回退中误放行。先用只读路径/碰撞和地形数据区分“真实navmesh高度被覆盖”与“原本无支撑快捷路”，再限定修复；正常地面快捷路仍可用，不能全局禁0x11或给空中保留虚构地板。代码条件断言与实战无落层是不同证据层，后者不能替代原调用链复现。见[本轮调查](../investigations/hos-knockback-floor-2026-11-05/README.md)。

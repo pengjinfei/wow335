@@ -1,0 +1,584 @@
+0	combat_start	0	0	0	0	0	bus start
+0	state	0	0	0	0	0	phase=route_start
+249	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+249	state	1141	0	0	0	599	tank_strategies:0:Strategies: attack tagged, barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist, wotlk-hos
+249	state	1141	0	0	0	599	tank_actions:0:|S:+bthreat|S:+tank assist|S:+pull|S:+barmor|S:+bsanc|S:+cure|S:+nc|S:+food|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+mount|S:+emote|S:+bthreat|S:+tank assist|S:+pull|S:+ba
+249	state	1141	0	0	0	599	tank_actions:1:rmor|S:+bsanc|S:+cure|S:+nc|S:+food|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+mount|S:+emote|S:+attack tagged|S:+wotlk-hos|S:+dungeon run
+499	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+749	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+999	state	1142	0	0	0	599	heal_strategies:0:Strategies: attack tagged, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos
+999	state	1142	0	0	0	599	heal_actions:0:|S:+dps assist|S:+cure|S:+rshadow|S:+nc|S:+food|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+buff|S:+mount|S:+emote|S:+save mana|S:+dps assist|S:+cure|S:+rshadow|S:+nc|S:+food
+999	state	1142	0	0	0	599	heal_actions:1:|S:+chat|S:+follow|S:+default|S:+force rebuff|S:+quest|S:+loot|S:+gather|S:+duel|S:+pvp|S:+buff|S:+mount|S:+emote|S:+save mana|S:+attack tagged|S:+wotlk-hos|S:-attack tagged|S:+attack tagged
+999	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+999	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+999	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+999	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+999	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+999	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+999	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+999	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+999	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+999	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+999	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+999	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+1249	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+1500	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+1752	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+1999	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+1999	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+1999	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+1999	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+1999	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+1999	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+1999	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+1999	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+1999	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+1999	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+1999	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+2003	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+2253	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+2503	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+2758	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+2999	state	1142	0	0	0	599	heal_actions:0:|A:follow - USELESS|no actions executed
+2999	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+2999	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+2999	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+2999	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+2999	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+2999	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+2999	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57968 left_ms=2542 mt=1
+2999	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+2999	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+2999	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+2999	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+3005	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+3257	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+3370	spell	1145	0	58792	0	0	cast:cast_ms=0
+3370	spell	1145	0	58790	0	0	cast:cast_ms=0
+3506	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+3756	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+3999	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+3999	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+3999	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+3999	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+3999	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+3999	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+3999	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57968 left_ms=1542 mt=1
+3999	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+3999	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=42985 left_ms=2151 mt=1
+3999	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+3999	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17205/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+4006	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+4006	state	1141	0	0	0	599	tank_strategies:0:Strategies: barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist, wotlk-hos
+4006	state	1141	0	0	0	599	tank_actions:0:|A:reset botAI - OK|S:+dungeon run
+4259	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+4507	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+4758	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+4998	state	1141	0	0	0	0	route_progress:along=0 pos=1153.2,806.2,195.9 alive=5/5 combat=false
+4999	state	1142	0	0	0	599	heal_actions:0:|PUSH:apply oil - 1.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:loot roll - PREREQ|A:loot roll - FAILED|A:vampiric embrace - IMPOSSIBLE|A:suggest what to do - USELESS|A
+4999	state	1142	0	0	0	599	heal_actions:1::add gathering loot - PREREQ|A:add gathering loot - FAILED|A:add all loot - PREREQ|A:add all loot - OK
+4999	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+4999	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+4999	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+4999	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+4999	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+4999	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+4999	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57968 left_ms=542 mt=1
+4999	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+4999	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=42985 left_ms=1151 mt=1
+4999	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+4999	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17255/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+5010	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+5260	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+5514	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+5543	spell	1143	0	57968	0	0	cast:cast_ms=3000
+5761	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+6000	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+6000	state	1141	0	0	0	599	pos:1153.24,806.16,195.94
+6000	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+6000	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+6000	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+6000	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+6000	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+6000	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+6000	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=19503/19503 in_combat=false alive=true casting=42985 left_ms=150 mt=1
+6000	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+6000	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17305/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+6012	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+6150	spell	1144	0	42985	0	0	cast:cast_ms=2736
+6261	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+6511	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=true tank=true mt=true explicit=false entry=0
+6511	state	1141	0	0	0	599	tank_actions:0:|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+6761	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=true tank=true mt=true explicit=false entry=0
+7001	state	1142	0	0	0	599	heal_actions:0:|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:vampiric embrace - IMPOSSIBLE|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:suggest dungeon - USELESS|A:suggest trade - USEL
+7001	state	1142	0	0	0	599	heal_actions:1:ESS|A:check mount state - USELESS|A:rpg mount anim - USELESS|A:apply oil - PREREQ|A:apply oil - OK
+7001	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+7001	state	1141	0	0	0	599	pos:1153.21,801.00,195.94
+7001	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+7001	state	1142	0	0	0	599	pos:1153.24,806.16,195.94
+7001	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+7001	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+7001	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+7001	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+7001	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17148/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+7001	state	1145	0	0	0	599	pos:1153.24,806.16,195.94
+7001	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17356/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+7011	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=true tank=true mt=true explicit=false entry=0
+7261	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+7512	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+7693	spell	1144	1145	54646	0	0	cast:cast_ms=0 miss=0 reflect=0
+7763	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+7763	state	1141	0	0	0	599	tank_actions:0:|A:add all loot - OK
+8003	state	1142	0	0	0	599	heal_actions:0:|A:add all loot - PREREQ|A:add all loot - FAILED|A:suggest dungeon - USELESS|A:suggest trade - USELESS|A:follow - PREREQ|A:follow - OK
+8003	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+8003	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+8003	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+8003	state	1142	0	0	0	599	pos:1153.21,805.29,195.94
+8003	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+8003	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+8003	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57973 left_ms=2578 mt=1
+8003	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+8003	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16985/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+8003	state	1145	0	0	0	599	pos:1153.60,799.73,195.94
+8003	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17406/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+8013	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+8263	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+8516	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+8770	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+9003	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+9003	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+9003	state	1141	0	0	0	599	resource:hp=26874/26874 power_type=0 power=6469/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+9003	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+9003	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+9003	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+9003	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57973 left_ms=1578 mt=1
+9003	state	1144	0	0	0	599	pos:1153.24,806.16,195.94
+9003	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17011/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+9003	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+9003	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+9017	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+9267	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+9521	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=0 moving=false tank=true mt=true explicit=false entry=0
+9633	spell	1141	0	68066	0	0	cast:cast_ms=0
+9633	spell	1141	1141	67480	0	0	cast:cast_ms=0 miss=0 reflect=0
+9633	spell	1141	1141	20911	0	0	cast:cast_ms=0 miss=0 reflect=0
+9771	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+9771	state	1141	0	0	0	599	tank_actions:0:
+9998	state	1141	0	0	0	0	route_progress:along=16 pos=1153.2,800.0,195.9 alive=5/5 combat=false
+10005	state	1142	0	0	0	599	heal_actions:0:|A:check mount state - USELESS|A:rpg mount anim - USELESS|A:apply oil - PREREQ|A:apply oil - OK
+10005	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+10005	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+10005	state	1141	0	0	0	599	resource:hp=26874/28894 power_type=0 power=6162/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+10005	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+10005	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+10005	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+10005	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=57973 left_ms=576 mt=1
+10005	state	1144	0	0	0	599	pos:1153.99,802.68,195.94
+10005	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17038/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+10005	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+10005	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+10029	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+10273	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+10522	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+10581	spell	1143	0	57973	0	0	cast:cast_ms=3000
+10772	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+11006	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+11006	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+11006	state	1141	0	0	0	599	resource:hp=26874/28894 power_type=0 power=6162/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+11006	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+11006	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+11006	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+11006	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+11006	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+11006	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17064/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+11006	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+11006	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+11022	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+11273	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+11523	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26874 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+11774	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+12006	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+12006	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+12006	state	1141	0	0	0	599	resource:hp=26933/28894 power_type=0 power=6162/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+12006	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+12006	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+12006	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+12006	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+12006	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+12006	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17091/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+12006	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+12006	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+12024	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+12278	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+12524	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+12524	state	1141	0	0	0	599	tank_actions:0:|--- AI Tick ---|T:dungeon run|T:timer|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull ac
+12524	state	1141	0	0	0	599	tank_actions:1:tion - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+12774	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+13009	state	1142	0	0	0	599	heal_actions:0:|no actions executed
+13009	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+13009	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+13009	state	1141	0	0	0	599	resource:hp=26933/28894 power_type=0 power=6162/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+13009	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+13009	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+13009	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+13009	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+13009	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+13009	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17125/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+13009	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+13009	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+13030	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+13276	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+13527	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26933 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+13779	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26992 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+14010	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+14010	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+14010	state	1141	0	0	0	599	resource:hp=26992/28894 power_type=0 power=6162/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+14010	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+14010	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+14010	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+14010	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+14010	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+14010	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17178/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+14010	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+14010	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+14029	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26992 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+14281	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26992 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+14531	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26992 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+14782	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=26992 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+14782	state	1141	0	0	0	599	tank_actions:0:|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK
+14998	state	1141	0	0	0	0	route_progress:along=16 pos=1153.2,800.0,195.9 alive=5/5 combat=false
+15010	state	1141	0	0	0	0	team_stage:out_of_combat alive=5/5 in_combat=0
+15010	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+15010	state	1141	0	0	0	599	resource:hp=26992/28894 power_type=0 power=6165/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+15010	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+15010	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+15010	state	1143	0	0	0	599	pos:1153.24,806.16,195.94
+15010	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+15010	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+15010	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17231/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+15010	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+15010	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1
+15782	state	1141	0	0	0	599	tank_state:engine=1 combat=false alive=true hp=27051 victim=0 melee=false select=1141 moving=false tank=true mt=true explicit=false entry=0
+16003	state	124	1145	0	27963	0	creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=19.35 pos=1153.07,775.57,195.05 nearest_member=19.35 origin:spawn_id=126709 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+16003	state	112	1145	0	27960	0	creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=16.89 pos=1156.11,778.17,195.06 nearest_member=16.89 origin:spawn_id=126693 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+16003	state	111	1145	0	27960	0	creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=17.14 pos=1149.98,778.11,195.06 nearest_member=17.14 origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+16011	state	1142	0	0	0	599	heal_actions:0:|no actions executed|--- AI Tick ---|T:timer|T:vampiric embrace|PUSH:check mount state - 1.000000 (trigger)|PUSH:add gathering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:vampiric embrace -
+16011	state	1142	0	0	0	599	heal_actions:1: 16.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:vampiric embrace - IMPOSSIBLE|A:add gathering loot - PREREQ|A:add gathering loot - FAILED|A:check mount state - USELESS|
+16011	state	1142	0	0	0	599	heal_actions:2:A:follow - USELESS|no actions executed
+16011	state	1141	0	0	0	1	team_stage:fighting alive=5/5 in_combat=1
+16011	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+16011	state	1141	0	0	0	599	resource:hp=27051/28894 power_type=0 power=6173/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+16011	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+16011	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+16011	state	1143	0	0	0	599	pos:1151.55,802.03,195.94
+16011	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+16011	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+16011	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17284/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+16011	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+16011	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17436/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+16647	spell	1145	0	58774	0	0	cast:cast_ms=0 dst=1151.47,799.89,195.94
+16782	state	1141	112	0	0	599	tank_state:engine=0 combat=false alive=true hp=27051 victim=112 melee=true select=112 moving=false tank=true mt=true explicit=false entry=27960
+16782	state	1141	112	0	0	599	tank_strategies:0:Strategies: avoid aoe, barmor, boost, bthreat, cast time, chat, cure, default, duel, formation, potions, prot, pull, pull back, racials, tank assist, tank face, wotlk-hos
+16782	state	1141	112	0	0	599	tank_actions:0:|S:+bthreat|S:+barmor|S:+cure|S:+tank face|S:+wotlk-hos
+17011	state	1142	0	0	0	599	heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos
+17011	state	1142	0	0	0	599	heal_actions:0:|S:+racials|S:+chat|S:+default|S:+cast time|S:+potions|S:+duel|S:+boost|S:+avoid aoe|S:+formation|S:+disc|S:+dps assist|S:+cure|S:+save mana|S:+healer dps|S:+racials|S:+chat|S:+default|S:+cast time|S:+potions|S:+duel|S:+
+17011	state	1142	0	0	0	599	heal_actions:1:boost|S:+avoid aoe|S:+formation|S:+disc|S:+dps assist|S:+cure|S:+save mana|S:+healer dps|S:+wotlk-hos|S:-healer dps
+17011	state	1141	0	0	0	1	team_stage:fighting alive=5/5 in_combat=1
+17011	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+17011	state	1141	0	0	0	599	resource:hp=27051/28894 power_type=0 power=6187/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1
+17011	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+17011	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1
+17011	state	1143	0	0	0	599	pos:1150.42,799.28,195.94
+17011	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1
+17011	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+17011	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=17344/19503 in_combat=false alive=true casting=0 left_ms=0 mt=1
+17011	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+17011	state	1145	0	0	0	599	resource:hp=16289/16289 power_type=0 power=17286/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+17378	damage	1141	112	67485	0	1312	
+17378	spell	1141	112	67485	0	0	cast:cast_ms=0 miss=0 reflect=0
+17378	spell	1141	112	62124	0	0	cast:cast_ms=0 miss=0 reflect=0
+17378	spell	1141	0	54428	0	0	cast:cast_ms=0
+17429	spell	1143	1141	57934	0	0	cast:cast_ms=0 miss=0 reflect=0
+17430	spell	1144	111	55360	0	0	cast:cast_ms=0 miss=0 reflect=0
+17431	spell	1143	0	61922	0	0	cast:cast_ms=0
+17431	spell	1143	0	11305	0	0	cast:cast_ms=0
+17782	state	1141	112	0	0	599	tank_state:engine=0 combat=true alive=true hp=27051 victim=112 melee=true select=112 moving=false tank=true mt=true explicit=false entry=27960
+17782	state	1141	112	0	0	599	tank_actions:0:|PUSH:reach melee - 21.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default)|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (def
+17782	state	1141	112	0	0	599	tank_actions:1:ault)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:divine plea
+17782	state	1141	112	0	0	599	tank_actions:2: - PREREQ|A:divine plea - OK
+17914	damage	111	1145	0	27960	2821	origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+17914	spell	1145	0	57961	0	0	cast:cast_ms=0
+17927	spell	1145	0	63283	0	0	cast:cast_ms=0
+17927	spell	1145	0	57722	0	0	cast:cast_ms=0 dst=1155.94,795.89,195.53
+17927	spell	1145	0	58753	0	0	cast:cast_ms=0 dst=1151.70,795.66,195.53
+17927	spell	1145	0	58774	0	0	cast:cast_ms=0 dst=1151.47,799.89,195.94
+17927	spell	1145	0	3738	0	0	cast:cast_ms=0 dst=1155.70,800.13,195.94
+17927	spell	1145	0	66842	0	0	cast:cast_ms=0
+17933	spell	1142	112	5019	0	0	cast:cast_ms=0 miss=0 reflect=0
+18011	state	1142	0	0	0	599	heal_actions:0:|A:combat formation move - FAILED|A:shoot - PREREQ|A:shoot - OK
+18011	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+18011	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+18011	state	1141	0	0	0	599	resource:hp=27051/28894 power_type=0 power=6077/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+18011	state	1142	0	0	0	599	pos:1152.99,799.27,195.94
+18011	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19588/19588 in_combat=true alive=true casting=5019 left_ms=0 mt=1
+18011	state	1143	0	0	0	599	pos:1150.42,799.28,195.94
+18011	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=90/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+18011	state	1144	0	0	0	599	pos:1154.69,799.37,195.94
+18011	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16681/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+18011	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+18011	state	1145	0	0	0	599	resource:hp=13468/16289 power_type=0 power=16126/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+18016	spell	1141	0	31980	0	0	cast:cast_ms=0
+18016	spell	1141	111	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+18016	spell	1141	124	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+18016	spell	1141	1145	31789	0	0	cast:cast_ms=0 miss=0 reflect=0
+18067	state	1142	112	5019	0	0	cast_cancel:by_self=false cast_ms=0 remaining_ms=0
+18067	spell	1142	1145	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+18067	spell	1142	1145	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+18067	spell	1142	1145	48113	0	0	cast:cast_ms=0 miss=0 reflect=0
+18148	damage	112	1141	0	27960	2250	origin:spawn_id=126693 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+18148	spell	1141	0	20132	0	0	cast:cast_ms=0
+18156	damage	1141	112	0	0	394	
+18156	spell	1141	112	31803	0	0	cast:cast_ms=0 miss=0 reflect=0
+18156	spell	1141	0	63521	0	0	cast:cast_ms=0
+18187	damage	1142	112	5019	0	673	
+18566	spell	1145	0	64701	0	0	cast:cast_ms=0
+18566	spell	1145	0	16166	0	0	cast:cast_ms=0
+18708	damage	1143	112	0	0	218	
+18708	spell	1143	1141	57933	0	0	cast:cast_ms=0 miss=0 reflect=0
+18708	spell	1143	0	59628	0	0	cast:cast_ms=0
+18783	state	1141	111	0	0	599	tank_state:engine=0 combat=true alive=true hp=24801 victim=111 melee=true select=111 moving=false tank=true mt=true explicit=false entry=27960
+18783	state	1141	111	0	0	599	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank assist - PR
+18783	state	1141	111	0	0	599	tank_actions:1:EREQ|A:tank assist - OK
+18806	damage	1143	112	0	0	727	
+18806	damage	1143	112	57965	0	787	
+18806	spell	1143	112	57965	0	0	cast:cast_ms=0 miss=0 reflect=0
+18806	spell	1143	0	51637	0	0	cast:cast_ms=0
+19011	state	1142	0	0	0	599	heal_actions:0:|T:enemy too close for spell|T:party member almost full health|PUSH:flee - 39.000000 (trigger)|PUSH:prayer of mending on party - 12.000000 (trigger)|PUSH:renew on party - 11.000000 (trigger)|PUSH:avoid aoe - 90.000000 (d
+19011	state	1142	0	0	0	599	heal_actions:1:efault)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:flee - PREREQ|A:flee - OK
+19011	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+19011	state	1141	0	0	0	599	pos:1153.20,800.00,195.94
+19011	state	1141	0	0	0	599	resource:hp=24801/28894 power_type=0 power=6096/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+19011	state	1142	0	0	0	599	pos:1152.61,800.61,195.94
+19011	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=19150/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+19011	state	1143	0	0	0	599	pos:1151.46,795.96,195.53
+19011	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+19011	state	1144	0	0	0	599	pos:1155.28,803.56,195.94
+19011	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16726/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+19011	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+19011	state	1145	0	0	0	599	resource:hp=13468/16289 power_type=0 power=16195/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+19017	spell	124	1145	35010	27963	0	origin:spawn_id=126709 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0
+19755	damage	1141	111	0	0	415	
+19755	spell	1141	111	31803	0	0	cast:cast_ms=0 miss=0 reflect=0
+19755	spell	1141	0	63521	0	0	cast:cast_ms=0
+19787	state	1141	111	0	0	599	tank_state:engine=0 combat=true alive=true hp=24801 victim=111 melee=true select=111 moving=false tank=true mt=true explicit=false entry=27960
+19787	state	1141	111	0	0	599	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank face - PRER
+19787	state	1141	111	0	0	599	tank_actions:1:EQ|A:tank face - OK
+19847	damage	1145	112	59159	0	4029	
+19847	spell	1145	0	16246	0	0	cast:cast_ms=0
+19847	spell	1145	1144	54648	0	0	cast:cast_ms=0 miss=0 reflect=0
+19847	damage	1145	111	59159	0	2031	
+19847	spell	1145	0	59159	0	0	cast:cast_ms=0
+19890	damage	124	1145	35010	27963	5660	origin:spawn_id=126709 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+19890	spell	1145	1141	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+19890	spell	1145	1141	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+19890	state	1142	1145	0	0	3148	heal:receiver_hp=10956 receiver_max_hp=16289 healer_power=19227/19588 healer_power_type=0
+19890	spell	1145	0	33110	0	0	cast:cast_ms=0
+19921	damage	111	1141	59035	27960	2693	origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+19921	spell	1141	1145	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+19921	spell	1141	1145	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+19921	state	1142	1141	0	0	3148	heal:receiver_hp=25256 receiver_max_hp=28894 healer_power=19230/19588 healer_power_type=0
+19921	spell	1141	0	31786	0	0	cast:cast_ms=0
+19921	spell	1141	0	33110	0	0	cast:cast_ms=0
+19921	spell	111	1141	59035	27960	0	origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=0 miss=0 reflect=0
+19972	damage	1143	112	0	0	424	
+19972	spell	1143	112	45176	0	0	cast:cast_ms=0 miss=0 reflect=0
+19972	spell	1143	112	57970	0	0	cast:cast_ms=0 miss=0 reflect=0
+19972	spell	1143	0	51637	0	0	cast:cast_ms=0
+19982	spell	1142	1145	48068	0	0	cast:cast_ms=0 miss=0 reflect=0
+19992	damage	1144	112	42917	0	733	
+19992	damage	1144	111	42917	0	722	
+19992	spell	1144	0	42917	0	0	cast:cast_ms=0
+20001	state	1141	0	0	0	0	route_progress:along=16 pos=1151.6,796.8,195.9 alive=5/5 combat=true
+20013	state	1142	0	0	0	599	heal_actions:0:|A:renew on party - PREREQ|PUSH:remove shadowform - 11.002000 (prereq)|PUSH:renew on party - 11.001000 (again)|A:remove shadowform - USELESS|A:renew on party - OK
+20013	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+20013	state	1141	0	0	0	599	pos:1151.58,796.79,195.94
+20013	state	1141	0	0	0	599	resource:hp=25256/28894 power_type=0 power=6271/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+20013	state	1142	0	0	0	599	pos:1151.62,804.08,195.94
+20013	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=18648/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+20013	state	1143	0	0	0	599	pos:1151.81,796.02,195.60
+20013	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+20013	state	1144	0	0	0	599	pos:1155.39,804.32,195.94
+20013	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16543/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+20013	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+20013	state	1145	0	0	0	599	resource:hp=10956/16289 power_type=0 power=17436/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+20150	spell	1141	0	57319	0	0	cast:cast_ms=0
+20435	damage	1144	111	55360	0	1257	
+20454	spell	1144	111	12654	0	0	cast:cast_ms=0 miss=0 reflect=0
+20558	damage	1143	112	0	0	408	
+20558	damage	1143	112	57965	0	761	
+20558	spell	1143	112	57965	0	0	cast:cast_ms=0 miss=0 reflect=0
+20571	spell	1141	111	48827	0	0	cast:cast_ms=0 miss=0 reflect=0
+20713	damage	1141	111	48827	0	4078	
+20713	spell	1141	111	63529	0	0	cast:cast_ms=0 miss=0 reflect=0
+20714	spell	1141	0	28093	0	0	cast:cast_ms=0
+20714	damage	1141	112	48827	0	1854	
+20714	spell	1141	112	63529	0	0	cast:cast_ms=0 miss=0 reflect=0
+20786	state	1141	111	0	0	599	tank_state:engine=0 combat=true alive=true hp=25256 victim=111 melee=true select=111 moving=false tank=true mt=true explicit=false entry=27960
+20786	state	1141	111	0	0	599	tank_actions:0:|A:avenger's shield - OK
+21013	state	1142	0	0	0	599	heal_actions:0:|A:avoid aoe - USELESS|A:prayer of mending on party - USELESS|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - IMPOSSIBLE|no actions executed
+21013	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+21013	state	1141	0	0	0	599	pos:1151.58,796.79,195.94
+21013	state	1141	0	0	0	599	resource:hp=25256/28894 power_type=0 power=5335/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+21013	state	1142	0	0	0	599	pos:1151.62,804.08,195.94
+21013	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=18735/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+21013	state	1143	0	0	0	599	pos:1153.57,796.33,195.94
+21013	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+21013	state	1144	0	0	0	599	pos:1155.39,804.32,195.94
+21013	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16587/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+21013	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+21013	state	1145	0	0	0	599	resource:hp=10956/16289 power_type=0 power=17436/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+21128	damage	1145	111	49271	0	6314	
+21128	spell	1145	0	16246	0	0	cast:cast_ms=0
+21128	spell	1145	1144	54648	0	0	cast:cast_ms=0 miss=0 reflect=0
+21128	damage	1145	112	49271	0	4405	
+21128	spell	1145	1144	54648	0	0	cast:cast_ms=0 miss=0 reflect=0
+21128	spell	1145	111	49271	0	0	cast:cast_ms=0 miss=0 reflect=0
+21149	damage	1141	112	31803	0	78	
+21239	damage	1143	112	0	0	199	
+21260	damage	1143	112	48665	0	751	
+21260	damage	1143	112	57965	0	735	
+21260	spell	1143	112	57965	0	0	cast:cast_ms=0 miss=0 reflect=0
+21260	spell	1143	112	48665	0	0	cast:cast_ms=0 miss=0 reflect=0
+21260	damage	1143	112	48664	0	506	
+21260	spell	1143	112	45176	0	0	cast:cast_ms=0 miss=0 reflect=0
+21260	spell	1143	112	57970	0	0	cast:cast_ms=0 miss=0 reflect=0
+21260	spell	1143	112	48664	0	0	cast:cast_ms=0 miss=0 reflect=0
+21260	spell	1143	112	48666	0	0	cast:cast_ms=0 miss=0 reflect=0
+21753	spell	1142	111	5019	0	0	cast:cast_ms=0 miss=0 reflect=0
+21791	state	1141	124	0	0	599	tank_state:engine=0 combat=true alive=true hp=25256 victim=124 melee=true select=124 moving=false tank=true mt=true explicit=false entry=27963
+21791	state	1141	124	0	0	599	tank_actions:0:|A:pull action - USELESS|A:avoid aoe - USELESS|A:tank assist - PREREQ|A:tank assist - OK
+21909	spell	1144	124	55360	0	0	cast:cast_ms=0 miss=0 reflect=0
+21925	damage	111	1141	0	27960	2307	origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+21929	damage	1145	111	0	0	438	
+21929	damage	1145	111	10444	0	702	
+21929	spell	1145	1144	54648	0	0	cast:cast_ms=0 miss=0 reflect=0
+21929	spell	1145	111	10444	0	0	cast:cast_ms=0 miss=0 reflect=0
+22015	state	1142	0	0	0	599	heal_actions:0:|A:shoot - USELESS|no actions executed
+22015	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+22015	state	1141	0	0	0	599	pos:1151.66,795.40,195.78
+22015	state	1141	0	0	0	599	resource:hp=22949/28894 power_type=0 power=5354/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+22015	state	1142	0	0	0	599	pos:1151.62,804.08,195.94
+22015	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=18823/19588 in_combat=true alive=true casting=5019 left_ms=0 mt=1
+22015	state	1143	0	0	0	599	pos:1153.57,796.33,195.94
+22015	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=53/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+22015	state	1144	0	0	0	599	pos:1155.39,804.32,195.94
+22015	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=15914/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+22015	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+22015	state	1145	0	0	0	599	resource:hp=10956/16289 power_type=0 power=16904/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+22039	damage	1142	111	5019	0	484	
+22152	damage	112	1141	0	27960	1947	origin:spawn_id=126693 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+22312	damage	1143	112	0	0	364	
+22312	damage	1143	112	57965	0	740	
+22312	spell	1143	112	57965	0	0	cast:cast_ms=0 miss=0 reflect=0
+22409	damage	1145	111	49233	0	1092	
+22409	spell	1145	111	49233	0	0	cast:cast_ms=0 miss=0 reflect=0
+22447	damage	1144	111	12654	0	251	
+22447	spell	1144	0	67545	0	0	cast:cast_ms=0
+22478	spell	1141	124	20186	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	damage	1141	124	31804	0	684	
+22478	spell	1141	124	54499	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	spell	1141	124	54499	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	spell	1141	0	63521	0	0	cast:cast_ms=0
+22478	spell	1141	124	68055	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	spell	1141	0	60795	0	0	cast:cast_ms=0
+22478	spell	1141	124	31804	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	spell	1141	124	68055	0	0	cast:cast_ms=0 miss=0 reflect=0
+22478	spell	1141	0	60795	0	0	cast:cast_ms=0
+22478	spell	1141	124	53408	0	0	cast:cast_ms=0 miss=0 reflect=0
+22508	damage	1143	112	0	0	217	
+22751	damage	1141	111	31803	0	89	
+22791	state	1141	124	0	0	599	tank_state:engine=0 combat=true alive=true hp=21002 victim=124 melee=true select=124 moving=false tank=true mt=true explicit=false entry=27963
+22791	state	1141	124	0	0	599	tank_actions:0:
+22964	damage	1143	112	57970	0	394	
+22977	state	1142	1145	0	0	1381	heal:receiver_hp=12337 receiver_max_hp=16289 healer_power=18907/19588 healer_power_type=0
+23016	state	1142	0	0	0	599	heal_actions:0:|A:shoot - USELESS|no actions executed|--- AI Tick ---|T:party member almost full health|PUSH:prayer of mending on party - 12.000000 (trigger)|PUSH:renew on party - 11.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default
+23016	state	1142	0	0	0	599	heal_actions:1:)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:prayer of mending on party - USELESS|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formati
+23016	state	1142	0	0	0	599	heal_actions:2:on move - FAILED|A:shoot - USELESS|no actions executed
+23016	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+23016	state	1141	0	0	0	599	pos:1151.93,790.50,195.04
+23016	state	1141	0	0	0	599	resource:hp=21002/28894 power_type=0 power=5153/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+23016	state	1142	0	0	0	599	pos:1151.62,804.08,195.94
+23016	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=18911/19588 in_combat=true alive=true casting=5019 left_ms=0 mt=1
+23016	state	1143	0	0	0	599	pos:1153.57,796.33,195.94
+23016	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=63/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+23016	state	1144	0	0	0	599	pos:1155.39,804.32,195.94
+23016	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=16024/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+23016	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+23016	state	1145	0	0	0	599	resource:hp=12337/16289 power_type=0 power=16584/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1
+23158	damage	1141	111	0	0	306	
+23158	damage	1141	111	42463	0	34	
+23158	spell	1141	111	42463	0	0	cast:cast_ms=0 miss=0 reflect=0
+23158	spell	1141	111	31803	0	0	cast:cast_ms=0 miss=0 reflect=0
+23158	spell	1141	0	63521	0	0	cast:cast_ms=0
+23167	state	1142	111	5019	0	0	cast_cancel:by_self=false cast_ms=0 remaining_ms=0
+23167	spell	1142	1141	48068	0	0	cast:cast_ms=0 miss=0 reflect=0
+23179	spell	1143	0	14181	0	0	cast:cast_ms=0
+23179	spell	1143	112	14157	0	0	cast:cast_ms=0 miss=0 reflect=0
+23179	spell	1143	112	6774	0	0	cast:cast_ms=0 miss=0 reflect=0
+23179	spell	124	1141	35010	27963	0	origin:spawn_id=126709 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0
+23434	damage	1144	111	55360	0	1257	
+23534	damage	124	1141	35010	27963	4632	origin:spawn_id=126709 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+23604	damage	1143	112	0	0	216	
+23655	spell	1144	111	12654	0	0	cast:cast_ms=0 miss=0 reflect=0
+23787	state	1141	111	0	0	599	tank_state:engine=0 combat=true alive=true hp=16370 victim=111 melee=true select=111 moving=false tank=true mt=true explicit=false entry=27960
+23787	state	1141	111	0	0	599	tank_actions:0:|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|no actions executed
+23810	damage	1143	112	0	0	375	
+23827	spell	1144	112	55360	0	0	cast:cast_ms=0 miss=0 reflect=0
+23934	damage	111	1141	0	27960	471	origin:spawn_id=126692 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+23934	spell	1141	0	57319	0	0	cast:cast_ms=0
+24015	state	1142	0	0	0	599	heal_actions:0:|no actions executed
+24015	state	1141	0	0	0	5	team_stage:fighting alive=5/5 in_combat=5
+24015	state	1141	0	0	0	599	pos:1151.93,790.50,195.04
+24015	state	1141	0	0	0	599	resource:hp=15899/28894 power_type=0 power=5623/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1
+24015	state	1142	0	0	0	599	pos:1151.62,804.08,195.94
+24015	state	1142	0	0	0	599	resource:hp=16110/16110 power_type=0 power=18408/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+24015	state	1143	0	0	0	599	pos:1153.57,796.33,195.94
+24015	state	1143	0	0	0	599	resource:hp=18524/18524 power_type=3 power=73/100 in_combat=true alive=true casting=0 left_ms=0 mt=1
+24015	state	1144	0	0	0	599	pos:1155.39,804.32,195.94
+24015	state	1144	0	0	0	599	resource:hp=15593/15593 power_type=0 power=15350/19503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+24015	state	1145	0	0	0	599	pos:1153.70,797.89,195.94
+24015	state	1145	0	0	0	599	resource:hp=12337/16289 power_type=0 power=16653/17436 in_combat=true alive=true casting=60043 left_ms=823 mt=1
+24149	damage	1141	112	31803	0	78	
+24161	spell	1141	0	57319	0	0	cast:cast_ms=0
+24161	spell	112	1141	59035	27960	0	origin:spawn_id=126693 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=0 miss=4 reflect=0
+24394	spell	1141	0	48952	0	0	cast:cast_ms=0
+24444	state	1142	1141	0	0	1290	heal:receiver_hp=17189 receiver_max_hp=28894 healer_power=17780/19588 healer_power_type=0
+24444	spell	1141	0	31786	0	0	cast:cast_ms=0
+24444	spell	1142	1141	56160	0	0	cast:cast_ms=0 miss=0 reflect=0
+24444	spell	1142	0	59891	0	0	cast:cast_ms=0
+24444	spell	1142	0	68066	0	0	cast:cast_ms=0
+24444	spell	1144	0	68066	0	0	cast:cast_ms=0
+24444	spell	1143	0	68066	0	0	cast:cast_ms=0
+24444	spell	1145	0	68066	0	0	cast:cast_ms=0
+24444	spell	1141	0	68066	0	0	cast:cast_ms=0
+24444	spell	1142	0	63944	0	0	cast:cast_ms=0
+24444	spell	1142	1141	48066	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	damage	1143	112	48665	0	1745	
+24455	spell	1143	112	14189	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	spell	1143	0	51637	0	0	cast:cast_ms=0
+24455	spell	1143	112	48665	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	damage	1143	112	48664	0	1234	
+24455	spell	1143	0	51637	0	0	cast:cast_ms=0
+24455	spell	1143	112	45176	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	spell	1143	112	57970	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	spell	1143	112	48664	0	0	cast:cast_ms=0 miss=0 reflect=0
+24455	spell	1143	112	48666	0	0	cast:cast_ms=0 miss=0 reflect=0
+24505	damage	1143	112	0	0	195	
+24709	damage	1145	111	49233	0	641	
+24787	state	1141	111	0	0	599	tank_state:engine=0 combat=true alive=true hp=17189 victim=111 melee=true select=111 moving=false tank=true mt=true explicit=false entry=27960
+24787	state	1141	111	0	0	599	tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:loot roll - PREREQ|A:loot roll - FAILED|A:avoid aoe - USELESS|A:tank face - PREREQ|A
+24787	state	1141	111	0	0	599	tank_actions:1::tank face - FAILED|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 25.003000 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 25.006001 (alt)|A:judgement of light - IMPOSSIBLE|A:holy shield 
+24787	state	1141	111	0	0	599	tank_actions:2:- PREREQ|A:holy shield - OK
+24839	spell	1145	111	60043	0	0	cast:cast_ms=1149 miss=0 reflect=0
+24912	damage	1144	124	55360	0	1368	
+24951	combat_end	0	0	0	0	0	bus end

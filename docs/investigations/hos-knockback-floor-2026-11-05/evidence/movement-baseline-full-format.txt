@@ -1,0 +1,210 @@
+<stdin>:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "MovementActions.h"
+^
+<stdin>:50:111: error: code should be clang-formatted [-Wclang-format-violations]
+void LogIngvarMove(PlayerbotAI* botAI, Player* bot, std::string const& action, uint32 mapId, float x, float y,
+                                                                                                              ^
+<stdin>:51:28: error: code should be clang-formatted [-Wclang-format-violations]
+                   float z, MovementPriority priority, char const* route)
+                           ^
+<stdin>:58:115: error: code should be clang-formatted [-Wclang-format-violations]
+              "Ingvar diagnostic: move submit bot={} action={} route={} map={} destination=({:.2f},{:.2f},{:.2f}) priority={}",
+                                                                                                                  ^
+<stdin>:61:2: error: code should be clang-formatted [-Wclang-format-violations]
+} // namespace
+ ^
+<stdin>:68:94: error: code should be clang-formatted [-Wclang-format-violations]
+void MovementAction::RecordLastMovement(uint32 mapId, float x, float y, float z, float delay,
+                                                                                             ^
+<stdin>:77:119: error: code should be clang-formatted [-Wclang-format-violations]
+// Off the navmesh no path starts: Taldaram's lowered platform is a game object, and after him four of the group stood on
+                                                                                                                      ^
+<stdin>:77:122: error: code should be clang-formatted [-Wclang-format-violations]
+// Off the navmesh no path starts: Taldaram's lowered platform is a game object, and after him four of the group stood on
+                                                                                                                         ^
+<stdin>:78:1: error: code should be clang-formatted [-Wclang-format-violations]
+// it for ten minutes, every move to the hold point below refused (Ahn'kahet, run 2056; the leader's own way off it
+^
+<stdin>:184:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} refused dest=({:.1f},{:.1f},{:.1f}) from=({:.1f},{:.1f},{:.1f}) dist2d={:.1f} dz={:.1f}",
+                               ^
+<stdin>:184:127: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} refused dest=({:.1f},{:.1f},{:.1f}) from=({:.1f},{:.1f},{:.1f}) dist2d={:.1f} dz={:.1f}",
+                                                                                                                              ^
+<stdin>:185:117: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetName(), getName(), x, y, z, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), dist2d, dz);
+                                                                                                                    ^
+<stdin>:250:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} lifted dest=({:.1f},{:.1f}) z {:.1f}->{:.1f} (ground from z {:.1f})",
+                               ^
+<stdin>:404:33: error: code should be clang-formatted [-Wclang-format-violations]
+    bool disableMoveSplinePath =
+                                ^
+<stdin>:405:57: error: code should be clang-formatted [-Wclang-format-violations]
+        sPlayerbotAIConfig.DisableMoveSplinePath >= 2 ||
+                                                        ^
+<stdin>:486:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "floor-guard bot={} action={} path under the map refused dest=({:.1f},{:.1f},"
+                                       ^
+<stdin>:487:51: error: code should be clang-formatted [-Wclang-format-violations]
+                          "{:.1f}) path z {:.1f}", bot->GetName(), getName(), x, y, z, modifiedZ);
+                                                  ^
+<stdin>:498:78: error: code should be clang-formatted [-Wclang-format-violations]
+                                    std::fabs(bot->GetPositionZ() - floor) <=
+                                                                             ^
+<stdin>:502:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "floor-guard bot={} action={} path ends below floor dest=({:.1f},{:.1f}) "
+                                           ^
+<stdin>:503:62: error: code should be clang-formatted [-Wclang-format-violations]
+                              "z {:.1f} path z {:.1f} -> {}", bot->GetName(), getName(), x, y, z, modifiedZ,
+                                                             ^
+<stdin>:503:109: error: code should be clang-formatted [-Wclang-format-violations]
+                              "z {:.1f} path z {:.1f} -> {}", bot->GetName(), getName(), x, y, z, modifiedZ,
+                                                                                                            ^
+<stdin>:669:114: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     LOG_DEBUG("playerbots", "ServerFacade::instance().IsDistanceGreaterThan(totalDistance, maxDist * 3)");
+                                                                                                                 ^
+<stdin>:669:130: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     LOG_DEBUG("playerbots", "ServerFacade::instance().IsDistanceGreaterThan(totalDistance, maxDist * 3)");
+                                                                                                                                 ^
+<stdin>:670:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     return false;
+    ^
+<stdin>:688:117: error: code should be clang-formatted [-Wclang-format-violations]
+    //     path.CalculatePath(movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), false);
+                                                                                                                    ^
+<stdin>:688:125: error: code should be clang-formatted [-Wclang-format-violations]
+    //     path.CalculatePath(movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), false);
+                                                                                                                            ^
+<stdin>:689:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     PathType type = path.GetPathType();
+    ^
+<stdin>:689:47: error: code should be clang-formatted [-Wclang-format-violations]
+    //     PathType type = path.GetPathType();
+                                              ^
+<stdin>:690:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     Movement::PointsArray const& points = path.GetPath();
+    ^
+<stdin>:752:96: error: code should be clang-formatted [-Wclang-format-violations]
+    //             return bot->TeleportTo(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                               ^
+<stdin>:752:125: error: code should be clang-formatted [-Wclang-format-violations]
+    //             return bot->TeleportTo(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                            ^
+<stdin>:753:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //             movePosition.GetPositionZ(), movePosition.GetOrientation(), 0);
+    ^
+<stdin>:884:119: error: code should be clang-formatted [-Wclang-format-violations]
+    //         CreateWp(bot, movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), 0, 2334, true);
+                                                                                                                      ^
+<stdin>:948:98: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), startPosition.getAngleTo(movePosition));
+                                                                                                 ^
+<stdin>:970:99: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                  ^
+<stdin>:970:128: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                               ^
+<stdin>:971:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), generatePath); WaitForReach(startPosition.distance(movePosition));
+    ^
+<stdin>:971:55: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), generatePath); WaitForReach(startPosition.distance(movePosition));
+                                                      ^
+<stdin>:972:92: error: code should be clang-formatted [-Wclang-format-violations]
+    //     // LOG_DEBUG("playerbots", "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+                                                                                           ^
+<stdin>:1018:108: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), Position(movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                           ^
+<stdin>:1018:137: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), Position(movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                                        ^
+<stdin>:1019:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+    ^
+<stdin>:1019:47: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+                                              ^
+<stdin>:1019:123: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+                                                                                                                          ^
+<stdin>:1020:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+    ^
+<stdin>:1020:36: error: code should be clang-formatted [-Wclang-format-violations]
+    //     "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+                                   ^
+<stdin>:1132:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Ingvar diagnostic: reach-melee bot={} moved={} bot_dist={:.2f} "
+                               ^
+<stdin>:1132:98: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Ingvar diagnostic: reach-melee bot={} moved={} bot_dist={:.2f} "
+                                                                                                 ^
+<stdin>:1133:107: error: code should be clang-formatted [-Wclang-format-violations]
+                                   "requested_dist={:.2f} boss_moving={} endpoint=({:.2f},{:.2f},{:.2f}) "
+                                                                                                          ^
+<stdin>:1209:39: error: code should be clang-formatted [-Wclang-format-violations]
+bool MovementAction::IsMovingAllowed()
+                                      ^
+<stdin>:1210:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:1211:29: error: code should be clang-formatted [-Wclang-format-violations]
+    return botAI->CanMove();
+                            ^
+<stdin>:1387:34: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                 ^
+<stdin>:1387:138: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                                         ^
+<stdin>:1396:106: error: code should be clang-formatted [-Wclang-format-violations]
+        && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target->GetPositionX(),
+                                                                                                         ^
+<stdin>:1396:130: error: code should be clang-formatted [-Wclang-format-violations]
+        && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target->GetPositionX(),
+                                                                                                                                 ^
+<stdin>:1464:115: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ServerFacade::instance().IsDistanceGreaterOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                  ^
+<stdin>:1487:109: error: code should be clang-formatted [-Wclang-format-violations]
+                        return MoveTo(longMove.GetMapId(), longMove.GetPositionX(), longMove.GetPositionY(), longMove.GetPositionZ());
+                                                                                                            ^
+<stdin>:1511:112: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                               ^
+<stdin>:1521:34: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                 ^
+<stdin>:1521:138: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                                         ^
+<stdin>:2264:71: error: code should be clang-formatted [-Wclang-format-violations]
+        if (sPlayerbotAIConfig.AoeAvoidSpellWhitelist.find(spellId) !=
+                                                                      ^
+<stdin>:2378:25: error: code should be clang-formatted [-Wclang-format-violations]
+        bool isTanking = (!currentTarget->isFrozen()
+                        ^
+<stdin>:2378:53: error: code should be clang-formatted [-Wclang-format-violations]
+        bool isTanking = (!currentTarget->isFrozen()
+                                                    ^
+<stdin>:2831:39: error: code should be clang-formatted [-Wclang-format-violations]
+Unit* BossRearFlankAction::GetTarget()
+                                      ^
+<stdin>:2832:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:2833:54: error: code should be clang-formatted [-Wclang-format-violations]
+    return AI_VALUE2(Unit*, "find target", bossName);
+                                                     ^
+<stdin>:3121:48: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                               ^
+<stdin>:3121:50: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                                 ^
+<stdin>:3121:123: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                                                                                                          ^

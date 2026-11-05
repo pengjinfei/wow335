@@ -1,0 +1,161 @@
+912882	spell	1143	0	50836	0	0	cast:cast_ms=0
+912984	spell	1141	0	8326	0	0	cast:cast_ms=0
+912984	state	1141	0	0	0	571	teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1030.9,756.8,212.0) options=0 target=none alive=false
+912984	spell	1141	0	836	0	0	cast:cast_ms=0
+912985	spell	1141	0	55164	0	0	cast:cast_ms=0
+913019	state	1141	0	0	0	571	tank_state:engine=1 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+913019	state	1141	0	0	0	571	tank_strategies:0:Strategies: barmor, bsanc, bthreat, chat, cure, default, duel, dungeon run, emote, follow, food, force rebuff, gather, loot, mount, nc, pull, pvp, quest, tank assist
+913019	state	1141	0	0	0	571	tank_actions:0:|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run advance - OK|--- AI Tick ---|T:dungeon run|T:timer|PUSH:dungeon run advance - 30.000000 (trigger)|PUSH:add gat
+913019	state	1141	0	0	0	571	tank_actions:1:hering loot - 5.000000 (trigger)|PUSH:check mount state - 1.000000 (trigger)|PUSH:follow - 1.000000 (default)|PUSH:pull action - 105.000000 (default)|A:pull action - USELESS|A:dungeon run advance - PREREQ|A:dungeon run a
+913019	state	1141	0	0	0	571	tank_actions:2:dvance - OK|S:-wotlk-hos
+913273	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+913273	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+913273	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+913273	state	1142	0	0	0	599	pos:991.73,781.36,202.73
+913273	state	1142	0	0	0	599	resource:hp=0/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+913273	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+913273	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=84/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+913273	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+913273	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+913273	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+913273	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+913424	damage	1143	92	48672	0	283	
+913883	spell	1143	0	50836	0	0	cast:cast_ms=0
+914019	state	1141	0	0	0	571	tank_state:engine=1 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+914273	state	1142	0	0	0	599	heal_actions:0:|T:dead|PUSH:find corpse - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:find corpse - USELESS|A:follow - USELESS|no actions executed
+914273	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+914273	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+914273	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+914273	state	1142	0	0	0	599	pos:991.73,781.36,202.73
+914273	state	1142	0	0	0	599	resource:hp=0/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+914273	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+914273	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=94/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+914273	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+914273	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+914273	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+914273	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+914882	spell	1143	0	50836	0	0	cast:cast_ms=0
+915020	state	1141	0	0	0	571	tank_state:engine=1 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+915057	state	1141	0	0	0	0	route_progress:along=2121 pos=9021.6,-1166.6,1058.8 alive=1/5 combat=true
+915152	damage	1143	92	57970	0	197	
+915275	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+915275	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+915275	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+915275	state	1142	0	0	0	599	pos:991.73,781.36,202.73
+915275	state	1142	0	0	0	599	resource:hp=0/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+915275	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+915275	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+915275	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+915275	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+915275	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+915275	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+915431	damage	1143	92	48672	0	283	
+915883	spell	1143	0	50836	0	0	cast:cast_ms=0
+915999	spell	1142	0	8326	0	0	cast:cast_ms=0
+915999	state	1142	0	0	0	571	teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(991.7,781.4,202.7) options=0 target=none alive=false
+915999	spell	1142	0	836	0	0	cast:cast_ms=0
+915999	spell	1142	0	55164	0	0	cast:cast_ms=0
+916020	state	1141	0	0	0	571	tank_state:engine=1 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+916273	state	1142	0	0	0	571	heal_strategies:0:Strategies: attack tagged, buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana
+916273	state	1142	0	0	0	571	heal_actions:0:|PUSH:follow - 1.000000 (default)|A:renew on party - PREREQ|PUSH:remove shadowform - 33.001999 (prereq)|PUSH:renew on party - 33.000999 (again)|A:remove shadowform - USELESS|A:renew on party - OK|S:-wotlk-hos
+916273	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+916273	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+916273	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+916273	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+916273	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+916273	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+916273	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+916273	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+916273	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+916273	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+916273	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+916881	spell	1143	0	50812	0	0	cast:cast_ms=0
+916881	spell	1143	0	50836	0	0	cast:cast_ms=0
+917022	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+917022	state	1141	0	0	0	571	tank_strategies:0:Strategies: chat, dead, default, follow
+917022	state	1141	0	0	0	571	tank_actions:0:|PUSH:find corpse - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:auto release - PREREQ|A:auto release - OK
+917273	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+917273	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+917273	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+917273	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+917273	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+917273	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+917273	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+917273	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+917273	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+917273	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+917273	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+917429	damage	1143	92	48672	0	283	
+918022	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+918159	damage	1143	92	57970	0	197	
+918274	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+918274	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+918274	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+918274	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+918274	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+918274	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+918274	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+918274	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+918274	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+918274	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+918274	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+918889	spell	1143	0	61547	0	0	cast:cast_ms=0
+919022	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+919274	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+919274	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+919274	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+919274	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+919274	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+919274	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+919274	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+919274	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+919274	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+919274	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+919274	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+919430	damage	1143	92	48672	0	283	
+920025	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+920025	state	1141	0	0	0	571	tank_actions:0:|PUSH:find corpse - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:auto release - PREREQ|A:auto release - OK|--- AI Tick ---|T:often|T:dead|T:check mount state|PUSH:auto release - 100.000000 (trigger)|PUSH:find 
+920025	state	1141	0	0	0	571	tank_actions:1:corpse - 100.000000 (trigger)|PUSH:check mount state - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:auto release - USELESS|A:find corpse - USELESS|A:check mount state - USELESS|A:follow - USELESS|no actions ex
+920025	state	1141	0	0	0	571	tank_actions:2:ecuted
+920056	state	1141	0	0	0	0	route_progress:along=2121 pos=9021.6,-1166.6,1058.8 alive=1/5 combat=true
+920274	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+920274	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+920274	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+920274	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+920274	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+920274	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+920274	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+920274	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+920274	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+920274	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+920274	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+921022	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+921274	state	1142	0	0	0	571	heal_strategies:0:Strategies: chat, dead, default, follow
+921274	state	1142	0	0	0	571	heal_actions:0:|T:dead|PUSH:find corpse - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:find corpse - USELESS|A:follow - USELESS|no actions executed|--- AI Tick ---|T:often|T:dead|PUSH:auto release - 100.000000 (trigger)|PUSH
+921274	state	1142	0	0	0	571	heal_actions:1::find corpse - 100.000000 (trigger)|PUSH:follow - 1.000000 (default)|A:auto release - PREREQ|A:auto release - OK
+921274	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+921274	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+921274	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+921274	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+921274	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+921274	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+921274	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+921274	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+921274	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+921274	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+921274	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+922022	state	1141	0	0	0	571	tank_state:engine=2 combat=false alive=false hp=1 victim=0 melee=false select=0 moving=false tank=true mt=false explicit=false entry=0
+922274	state	1141	0	0	0	1	team_stage:fighting alive=1/5 in_combat=1
+922274	state	1141	0	0	0	571	pos:9021.61,-1166.62,1058.80
+922274	state	1141	0	0	0	571	resource:hp=1/24524 power_type=0 power=0/5569 in_combat=false alive=false casting=0 left_ms=0 mt=0
+922274	state	1142	0	0	0	571	pos:9021.61,-1166.62,1058.80
+922274	state	1142	0	0	0	571	resource:hp=1/13890 power_type=0 power=0/18553 in_combat=false alive=false casting=0 left_ms=0 mt=0
+922274	state	1143	0	0	0	599	pos:989.81,739.68,211.77
+922274	state	1143	0	0	0	599	resource:hp=102/18524 power_type=3 power=100/100 in_combat=true alive=true casting=0 left_ms=0 mt=0
+922274	state	1144	0	0	0	599	pos:988.08,817.15,191.12
+922274	state	1144	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=0
+922274	state	1145	0	0	0	599	pos:984.82,801.54,196.51
+922274	state	1145	0	0	0	599	resource:hp=0/14149 power_type=0 power=0/16446 in_combat=false alive=false casting=0 left_ms=0 mt=0
+922475	damage	92	1143	0	27977	5521	origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0
+922475	death	1143	92	0	0	0	death_snapshot:unit_pos=989.81,739.68,211.77 unit_target=none unit_move=0 killer_pos=998.19,744.23,211.02 killer_target=none
+922480	combat_end	0	0	0	0	0	bus end

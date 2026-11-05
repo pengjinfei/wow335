@@ -1,0 +1,454 @@
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:22:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "RaidTestCommandScript.h"
+^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:52:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:53:122: error: code should be clang-formatted [-Wclang-format-violations]
+    // 简易参数切词：双引号内的空白不分割（本命令面没有需要引号的参数值，仅兜底）。
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:54:67: error: code should be clang-formatted [-Wclang-format-violations]
+    std::vector<std::string> TokenizeArgs(std::string const& text)
+                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:55:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:56:41: error: code should be clang-formatted [-Wclang-format-violations]
+        std::vector<std::string> tokens;
+                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:57:25: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string cur;
+                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:58:29: error: code should be clang-formatted [-Wclang-format-violations]
+        bool quoted = false;
+                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:59:28: error: code should be clang-formatted [-Wclang-format-violations]
+        for (char c : text)
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:60:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:61:26: error: code should be clang-formatted [-Wclang-format-violations]
+            if (c == '"')
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:62:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:63:34: error: code should be clang-formatted [-Wclang-format-violations]
+                quoted = !quoted;
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:64:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:65:77: error: code should be clang-formatted [-Wclang-format-violations]
+            else if (!quoted && std::isspace(static_cast<unsigned char>(c)))
+                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:66:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:67:34: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!cur.empty())
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:68:18: error: code should be clang-formatted [-Wclang-format-violations]
+                {
+                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:69:43: error: code should be clang-formatted [-Wclang-format-violations]
+                    tokens.push_back(cur);
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:70:33: error: code should be clang-formatted [-Wclang-format-violations]
+                    cur.clear();
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:71:18: error: code should be clang-formatted [-Wclang-format-violations]
+                }
+                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:72:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:73:17: error: code should be clang-formatted [-Wclang-format-violations]
+            else
+                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:74:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:75:26: error: code should be clang-formatted [-Wclang-format-violations]
+                cur += c;
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:76:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:77:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:78:26: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!cur.empty())
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:79:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:80:35: error: code should be clang-formatted [-Wclang-format-violations]
+            tokens.push_back(cur);
+                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:81:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:82:23: error: code should be clang-formatted [-Wclang-format-violations]
+        return tokens;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:83:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:85:47: error: code should be clang-formatted [-Wclang-format-violations]
+    char const* GearProfileName(GearProfile g)
+                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:86:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:87:19: error: code should be clang-formatted [-Wclang-format-violations]
+        switch (g)
+                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:89:32: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::None: return "none";
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:90:32: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::Epic:  return "epic";
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:90:48: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::Epic:  return "epic";
+                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:91:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:92:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return "?";
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:93:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:95:48: error: code should be clang-formatted [-Wclang-format-violations]
+    char const* TriggerName(EncounterTrigger t)
+                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:96:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:97:19: error: code should be clang-formatted [-Wclang-format-violations]
+        switch (t)
+                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:99:37: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Pull: return "pull";
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:100:39: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Summon: return "summon";
+                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:100:56: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Summon: return "summon";
+                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:101:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:102:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return "?";
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:103:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:105:98: error: code should be clang-formatted [-Wclang-format-violations]
+    // 状态摘要/事件 detail 的风险字符转义（dump --json 与 status --json 用）。
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:106:49: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string JsonEscape(std::string const& s)
+                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:107:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:108:25: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string out;
+                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:109:35: error: code should be clang-formatted [-Wclang-format-violations]
+        out.reserve(s.size() + 8);
+                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:110:25: error: code should be clang-formatted [-Wclang-format-violations]
+        for (char c : s)
+                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:111:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:112:23: error: code should be clang-formatted [-Wclang-format-violations]
+            switch (c)
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:114:22: error: code should be clang-formatted [-Wclang-format-violations]
+            case '"':  out += "\\\""; break;
+                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:114:38: error: code should be clang-formatted [-Wclang-format-violations]
+            case '"':  out += "\\\""; break;
+                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:115:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\\': out += "\\\\"; break;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:115:38: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\\': out += "\\\\"; break;
+                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:116:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\n': out += "\\n";  break;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:116:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\n': out += "\\n";  break;
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:117:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\r': out += "\\r";  break;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:117:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\r': out += "\\r";  break;
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:118:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\t': out += "\\t";  break;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:118:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\t': out += "\\t";  break;
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:128:23: error: code should be clang-formatted [-Wclang-format-violations]
+                break;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:129:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:130:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:131:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return out;
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:132:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:134:96: error: code should be clang-formatted [-Wclang-format-violations]
+    // 一行事件 JSON（dump --json；对照 schema §6 十列）。target_guid 等可空列
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:135:66: error: code should be clang-formatted [-Wclang-format-violations]
+    // 在读出时为 0，这里转成 JSON null 保持语义。
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:136:45: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string JsonEvent(EventRow const& r)
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:137:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:138:36: error: code should be clang-formatted [-Wclang-format-violations]
+        return Acore::StringFormat(
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:139:81: error: code should be clang-formatted [-Wclang-format-violations]
+            "{{\"id\":{},\"attempt_id\":{},\"rel_ms\":{},\"event_type\":\"{}\","
+                                                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:140:88: error: code should be clang-formatted [-Wclang-format-violations]
+            "\"source_guid\":{},\"target_guid\":{},\"spell_id\":{},\"actor_entry\":{},"
+                                                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:141:48: error: code should be clang-formatted [-Wclang-format-violations]
+            "\"value\":{},\"detail\":\"{}\"}}",
+                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:142:53: error: code should be clang-formatted [-Wclang-format-violations]
+            r.id, r.attemptId, r.relMs, r.eventType,
+                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:143:26: error: code should be clang-formatted [-Wclang-format-violations]
+            r.sourceGuid,
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:144:79: error: code should be clang-formatted [-Wclang-format-violations]
+            r.targetGuid ? std::to_string(r.targetGuid) : std::string("null"),
+                                                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:145:46: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, JsonEscape(r.detail));
+                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:145:69: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, JsonEscape(r.detail));
+                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:146:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:148:93: error: code should be clang-formatted [-Wclang-format-violations]
+    // 一行事件的人类可读形式（dump 默认；source 0 = 无施动者哨兵）。
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:149:49: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string ReadableEvent(EventRow const& r)
+                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:150:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:151:36: error: code should be clang-formatted [-Wclang-format-violations]
+        return Acore::StringFormat(
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:152:89: error: code should be clang-formatted [-Wclang-format-violations]
+            "rel_ms={:>6} type={} src={} tgt={} spell={} entry={} value={} detail='{}'",
+                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:153:21: error: code should be clang-formatted [-Wclang-format-violations]
+            r.relMs, r.eventType, r.sourceGuid, r.targetGuid,
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:153:62: error: code should be clang-formatted [-Wclang-format-violations]
+            r.relMs, r.eventType, r.sourceGuid, r.targetGuid,
+                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:154:57: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, r.detail);
+                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:156:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:167:20: error: code should be clang-formatted [-Wclang-format-violations]
+            {"run",      HandleRunCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:167:43: error: code should be clang-formatted [-Wclang-format-violations]
+            {"run",      HandleRunCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:168:23: error: code should be clang-formatted [-Wclang-format-violations]
+            {"status",   HandleStatusCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:168:46: error: code should be clang-formatted [-Wclang-format-violations]
+            {"status",   HandleStatusCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:169:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"stop",     HandleStopCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:169:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"stop",     HandleStopCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:170:23: error: code should be clang-formatted [-Wclang-format-violations]
+            {"report",   HandleReportCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:170:46: error: code should be clang-formatted [-Wclang-format-violations]
+            {"report",   HandleReportCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:171:24: error: code should be clang-formatted [-Wclang-format-violations]
+            {"compare",  HandleCompareCommand,  SEC_ADMINISTRATOR, Console::Yes},
+                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:171:47: error: code should be clang-formatted [-Wclang-format-violations]
+            {"compare",  HandleCompareCommand,  SEC_ADMINISTRATOR, Console::Yes},
+                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:172:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"dump",     HandleDumpCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:172:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"dump",     HandleDumpCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:174:20: error: code should be clang-formatted [-Wclang-format-violations]
+            {"los",      HandleLosCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:174:43: error: code should be clang-formatted [-Wclang-format-violations]
+            {"los",      HandleLosCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:175:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"path",     HandlePathCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:175:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"path",     HandlePathCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:181:24: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:181:47: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:181:60: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:228:34: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("observe session started on '{}' - sampling only, no orchestration. "
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:228:103: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("observe session started on '{}' - sampling only, no orchestration. "
+                                                                                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:229:74: error: code should be clang-formatted [-Wclang-format-violations]
+                                 "stop it with `.raidtest observe stop`", tokens[1]);
+                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:290:21: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const los = tree.isInLineOfSight(v[0], v[1], v[2] + 2.0f, v[3], v[4], v[5] + 2.0f,
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:290:92: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const los = tree.isInLineOfSight(v[0], v[1], v[2] + 2.0f, v[3], v[4], v[5] + 2.0f,
+                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:297:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("los map={} from=({:.1f},{:.1f},{:.2f}) to=({:.1f},{:.1f},{:.2f}) dist2d={:.1f} los={} "
+                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:298:108: error: code should be clang-formatted [-Wclang-format-violations]
+        "vmap_floor_from={:.2f} vmap_floor_to={:.2f} liquid_to={} liquid_level={:.2f} liquid_floor={:.2f}", *mapId,
+                                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:298:116: error: code should be clang-formatted [-Wclang-format-violations]
+        "vmap_floor_from={:.2f} vmap_floor_to={:.2f} liquid_to={} liquid_level={:.2f} liquid_floor={:.2f}", *mapId,
+                                                                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:350:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("path map={} from=({:.1f},{:.1f},{:.2f}) to=({:.1f},{:.1f},{:.2f}) type=0x{:02X} points={} "
+                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:351:82: error: code should be clang-formatted [-Wclang-format-violations]
+        "length={:.1f} min_z={:.2f} end=({:.1f},{:.1f},{:.2f}) end_gap2d={:.1f}", owner->GetMapId(), v[0], v[1], v[2],
+                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:351:119: error: code should be clang-formatted [-Wclang-format-violations]
+        "length={:.1f} min_z={:.2f} end=({:.1f},{:.1f},{:.2f}) end_gap2d={:.1f}", owner->GetMapId(), v[0], v[1], v[2],
+                                                                                                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:352:83: error: code should be clang-formatted [-Wclang-format-violations]
+        v[3], v[4], v[5], uint32(path.GetPathType()), points.size(), length, minZ, end.x, end.y, end.z, endGap);
+                                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:380:37: error: code should be clang-formatted [-Wclang-format-violations]
+            handler->SendSysMessage("no scenarios registered (expected conf/mod-raidtest-scenario-*.conf "
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:411:84: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("  engage       = ({:.2f}, {:.2f}, {:.2f}, O={:.2f})",
+                                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:412:28: error: code should be clang-formatted [-Wclang-format-violations]
+        pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation());
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:443:102: error: code should be clang-formatted [-Wclang-format-violations]
+                handler->PSendSysMessage("invalid --attempts value '{}' (positive integer expected)",
+                                                                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:455:104: error: code should be clang-formatted [-Wclang-format-violations]
+            handler->PSendSysMessage("unknown option '{}' (expected --attempts N or --force-recreate)",
+                                                                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:468:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("queued run '{}' (attempts={}{}) - starts on the next world tick; "
+                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:484:85: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("{{\"status\":\"{}\",\"running\":{},\"idle\":{}}}",
+                                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:485:32: error: code should be clang-formatted [-Wclang-format-violations]
+            JsonEscape(status),
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:486:49: error: code should be clang-formatted [-Wclang-format-violations]
+            orch.IsRunning() ? "true" : "false",
+                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:492:29: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->SendSysMessage("hint: run queues/starts on the world tick; `stop` cancels a pending "
+                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:528:98: error: code should be clang-formatted [-Wclang-format-violations]
+                handler->PSendSysMessage("invalid --last value '{}' (positive integer expected)",
+                                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:570:45: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string avgDur = row.attemptRows
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:575:59: error: code should be clang-formatted [-Wclang-format-violations]
+            row.runId, row.attemptsTotal, row.attemptRows,
+                                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:583:45: error: code should be clang-formatted [-Wclang-format-violations]
+        runIds.size(), planTotal, rowsTotal,
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:623:45: error: code should be clang-formatted [-Wclang-format-violations]
+    auto avgTime = [](RunReportRow const& r)
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:624:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:625:68: error: code should be clang-formatted [-Wclang-format-violations]
+        return r.attemptRows ? r.durationSumMs / r.attemptRows : 0;
+                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:628:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:629:83: error: code should be clang-formatted [-Wclang-format-violations]
+        return r.bossHpRows ? double(r.bossHpMinSum) / double(r.bossHpRows) : 0.0;
+                                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:637:68: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("  {:<16} {:>14} {:>14}", "kill/wipe",
+                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:638:62: error: code should be clang-formatted [-Wclang-format-violations]
+        Acore::StringFormat("{}/{}", a.killRows, a.wipeRows),
+                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:701:96: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("(dump capped at {} rows; attempt {} has at least this many)",
+                                                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:712:33: error: code should be clang-formatted [-Wclang-format-violations]
+void AddRaidTestCommandScripts()
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:713:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Command/RaidTestCommandScript.cpp:714:33: error: code should be clang-formatted [-Wclang-format-violations]
+    new RaidTestCommandScript();
+                                ^

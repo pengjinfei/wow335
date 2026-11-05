@@ -1,0 +1,454 @@
+<stdin>:22:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "RaidTestCommandScript.h"
+^
+<stdin>:52:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:53:122: error: code should be clang-formatted [-Wclang-format-violations]
+    // 简易参数切词：双引号内的空白不分割（本命令面没有需要引号的参数值，仅兜底）。
+<stdin>:54:67: error: code should be clang-formatted [-Wclang-format-violations]
+    std::vector<std::string> TokenizeArgs(std::string const& text)
+                                                                  ^
+<stdin>:55:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:56:41: error: code should be clang-formatted [-Wclang-format-violations]
+        std::vector<std::string> tokens;
+                                        ^
+<stdin>:57:25: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string cur;
+                        ^
+<stdin>:58:29: error: code should be clang-formatted [-Wclang-format-violations]
+        bool quoted = false;
+                            ^
+<stdin>:59:28: error: code should be clang-formatted [-Wclang-format-violations]
+        for (char c : text)
+                           ^
+<stdin>:60:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:61:26: error: code should be clang-formatted [-Wclang-format-violations]
+            if (c == '"')
+                         ^
+<stdin>:62:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:63:34: error: code should be clang-formatted [-Wclang-format-violations]
+                quoted = !quoted;
+                                 ^
+<stdin>:64:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+<stdin>:65:77: error: code should be clang-formatted [-Wclang-format-violations]
+            else if (!quoted && std::isspace(static_cast<unsigned char>(c)))
+                                                                            ^
+<stdin>:66:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:67:34: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!cur.empty())
+                                 ^
+<stdin>:68:18: error: code should be clang-formatted [-Wclang-format-violations]
+                {
+                 ^
+<stdin>:69:43: error: code should be clang-formatted [-Wclang-format-violations]
+                    tokens.push_back(cur);
+                                          ^
+<stdin>:70:33: error: code should be clang-formatted [-Wclang-format-violations]
+                    cur.clear();
+                                ^
+<stdin>:71:18: error: code should be clang-formatted [-Wclang-format-violations]
+                }
+                 ^
+<stdin>:72:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+<stdin>:73:17: error: code should be clang-formatted [-Wclang-format-violations]
+            else
+                ^
+<stdin>:74:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:75:26: error: code should be clang-formatted [-Wclang-format-violations]
+                cur += c;
+                         ^
+<stdin>:76:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+<stdin>:77:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:78:26: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!cur.empty())
+                         ^
+<stdin>:79:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:80:35: error: code should be clang-formatted [-Wclang-format-violations]
+            tokens.push_back(cur);
+                                  ^
+<stdin>:81:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:82:23: error: code should be clang-formatted [-Wclang-format-violations]
+        return tokens;
+                      ^
+<stdin>:83:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:85:47: error: code should be clang-formatted [-Wclang-format-violations]
+    char const* GearProfileName(GearProfile g)
+                                              ^
+<stdin>:86:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:87:19: error: code should be clang-formatted [-Wclang-format-violations]
+        switch (g)
+                  ^
+<stdin>:89:32: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::None: return "none";
+                               ^
+<stdin>:90:32: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::Epic:  return "epic";
+                               ^
+<stdin>:90:48: error: code should be clang-formatted [-Wclang-format-violations]
+        case GearProfile::Epic:  return "epic";
+                                               ^
+<stdin>:91:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:92:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return "?";
+                   ^
+<stdin>:93:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:95:48: error: code should be clang-formatted [-Wclang-format-violations]
+    char const* TriggerName(EncounterTrigger t)
+                                               ^
+<stdin>:96:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:97:19: error: code should be clang-formatted [-Wclang-format-violations]
+        switch (t)
+                  ^
+<stdin>:99:37: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Pull: return "pull";
+                                    ^
+<stdin>:100:39: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Summon: return "summon";
+                                      ^
+<stdin>:100:56: error: code should be clang-formatted [-Wclang-format-violations]
+        case EncounterTrigger::Summon: return "summon";
+                                                       ^
+<stdin>:101:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:102:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return "?";
+                   ^
+<stdin>:103:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:105:98: error: code should be clang-formatted [-Wclang-format-violations]
+    // 状态摘要/事件 detail 的风险字符转义（dump --json 与 status --json 用）。
+<stdin>:106:49: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string JsonEscape(std::string const& s)
+                                                ^
+<stdin>:107:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:108:25: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string out;
+                        ^
+<stdin>:109:35: error: code should be clang-formatted [-Wclang-format-violations]
+        out.reserve(s.size() + 8);
+                                  ^
+<stdin>:110:25: error: code should be clang-formatted [-Wclang-format-violations]
+        for (char c : s)
+                        ^
+<stdin>:111:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:112:23: error: code should be clang-formatted [-Wclang-format-violations]
+            switch (c)
+                      ^
+<stdin>:114:22: error: code should be clang-formatted [-Wclang-format-violations]
+            case '"':  out += "\\\""; break;
+                     ^
+<stdin>:114:38: error: code should be clang-formatted [-Wclang-format-violations]
+            case '"':  out += "\\\""; break;
+                                     ^
+<stdin>:115:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\\': out += "\\\\"; break;
+                      ^
+<stdin>:115:38: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\\': out += "\\\\"; break;
+                                     ^
+<stdin>:116:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\n': out += "\\n";  break;
+                      ^
+<stdin>:116:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\n': out += "\\n";  break;
+                                    ^
+<stdin>:117:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\r': out += "\\r";  break;
+                      ^
+<stdin>:117:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\r': out += "\\r";  break;
+                                    ^
+<stdin>:118:23: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\t': out += "\\t";  break;
+                      ^
+<stdin>:118:37: error: code should be clang-formatted [-Wclang-format-violations]
+            case '\t': out += "\\t";  break;
+                                    ^
+<stdin>:128:23: error: code should be clang-formatted [-Wclang-format-violations]
+                break;
+                      ^
+<stdin>:129:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+<stdin>:130:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:131:20: error: code should be clang-formatted [-Wclang-format-violations]
+        return out;
+                   ^
+<stdin>:132:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:134:96: error: code should be clang-formatted [-Wclang-format-violations]
+    // 一行事件 JSON（dump --json；对照 schema §6 十列）。target_guid 等可空列
+<stdin>:135:66: error: code should be clang-formatted [-Wclang-format-violations]
+    // 在读出时为 0，这里转成 JSON null 保持语义。
+<stdin>:136:45: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string JsonEvent(EventRow const& r)
+                                            ^
+<stdin>:137:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:138:36: error: code should be clang-formatted [-Wclang-format-violations]
+        return Acore::StringFormat(
+                                   ^
+<stdin>:139:81: error: code should be clang-formatted [-Wclang-format-violations]
+            "{{\"id\":{},\"attempt_id\":{},\"rel_ms\":{},\"event_type\":\"{}\","
+                                                                                ^
+<stdin>:140:88: error: code should be clang-formatted [-Wclang-format-violations]
+            "\"source_guid\":{},\"target_guid\":{},\"spell_id\":{},\"actor_entry\":{},"
+                                                                                       ^
+<stdin>:141:48: error: code should be clang-formatted [-Wclang-format-violations]
+            "\"value\":{},\"detail\":\"{}\"}}",
+                                               ^
+<stdin>:142:53: error: code should be clang-formatted [-Wclang-format-violations]
+            r.id, r.attemptId, r.relMs, r.eventType,
+                                                    ^
+<stdin>:143:26: error: code should be clang-formatted [-Wclang-format-violations]
+            r.sourceGuid,
+                         ^
+<stdin>:144:79: error: code should be clang-formatted [-Wclang-format-violations]
+            r.targetGuid ? std::to_string(r.targetGuid) : std::string("null"),
+                                                                              ^
+<stdin>:145:46: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, JsonEscape(r.detail));
+                                             ^
+<stdin>:145:69: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, JsonEscape(r.detail));
+                                                                    ^
+<stdin>:146:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:148:93: error: code should be clang-formatted [-Wclang-format-violations]
+    // 一行事件的人类可读形式（dump 默认；source 0 = 无施动者哨兵）。
+<stdin>:149:49: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string ReadableEvent(EventRow const& r)
+                                                ^
+<stdin>:150:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:151:36: error: code should be clang-formatted [-Wclang-format-violations]
+        return Acore::StringFormat(
+                                   ^
+<stdin>:152:89: error: code should be clang-formatted [-Wclang-format-violations]
+            "rel_ms={:>6} type={} src={} tgt={} spell={} entry={} value={} detail='{}'",
+                                                                                        ^
+<stdin>:153:21: error: code should be clang-formatted [-Wclang-format-violations]
+            r.relMs, r.eventType, r.sourceGuid, r.targetGuid,
+                    ^
+<stdin>:153:62: error: code should be clang-formatted [-Wclang-format-violations]
+            r.relMs, r.eventType, r.sourceGuid, r.targetGuid,
+                                                             ^
+<stdin>:154:57: error: code should be clang-formatted [-Wclang-format-violations]
+            r.spellId, r.actorEntry, r.value, r.detail);
+                                                        ^
+<stdin>:156:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+<stdin>:167:20: error: code should be clang-formatted [-Wclang-format-violations]
+            {"run",      HandleRunCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                   ^
+<stdin>:167:43: error: code should be clang-formatted [-Wclang-format-violations]
+            {"run",      HandleRunCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                                          ^
+<stdin>:168:23: error: code should be clang-formatted [-Wclang-format-violations]
+            {"status",   HandleStatusCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                      ^
+<stdin>:168:46: error: code should be clang-formatted [-Wclang-format-violations]
+            {"status",   HandleStatusCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                                             ^
+<stdin>:169:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"stop",     HandleStopCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+<stdin>:169:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"stop",     HandleStopCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+<stdin>:170:23: error: code should be clang-formatted [-Wclang-format-violations]
+            {"report",   HandleReportCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                      ^
+<stdin>:170:46: error: code should be clang-formatted [-Wclang-format-violations]
+            {"report",   HandleReportCommand,   SEC_ADMINISTRATOR, Console::Yes},
+                                             ^
+<stdin>:171:24: error: code should be clang-formatted [-Wclang-format-violations]
+            {"compare",  HandleCompareCommand,  SEC_ADMINISTRATOR, Console::Yes},
+                       ^
+<stdin>:171:47: error: code should be clang-formatted [-Wclang-format-violations]
+            {"compare",  HandleCompareCommand,  SEC_ADMINISTRATOR, Console::Yes},
+                                              ^
+<stdin>:172:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"dump",     HandleDumpCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+<stdin>:172:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"dump",     HandleDumpCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+<stdin>:174:20: error: code should be clang-formatted [-Wclang-format-violations]
+            {"los",      HandleLosCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                   ^
+<stdin>:174:43: error: code should be clang-formatted [-Wclang-format-violations]
+            {"los",      HandleLosCommand,      SEC_ADMINISTRATOR, Console::Yes},
+                                          ^
+<stdin>:175:21: error: code should be clang-formatted [-Wclang-format-violations]
+            {"path",     HandlePathCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                    ^
+<stdin>:175:44: error: code should be clang-formatted [-Wclang-format-violations]
+            {"path",     HandlePathCommand,     SEC_ADMINISTRATOR, Console::Yes},
+                                           ^
+<stdin>:181:24: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                       ^
+<stdin>:181:47: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                                              ^
+<stdin>:181:60: error: code should be clang-formatted [-Wclang-format-violations]
+            {"observe",  HandleObserveCommand,  SEC_PLAYER,        Console::No},
+                                                           ^
+<stdin>:228:34: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("observe session started on '{}' - sampling only, no orchestration. "
+                                 ^
+<stdin>:228:103: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("observe session started on '{}' - sampling only, no orchestration. "
+                                                                                                      ^
+<stdin>:229:74: error: code should be clang-formatted [-Wclang-format-violations]
+                                 "stop it with `.raidtest observe stop`", tokens[1]);
+                                                                         ^
+<stdin>:290:21: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const los = tree.isInLineOfSight(v[0], v[1], v[2] + 2.0f, v[3], v[4], v[5] + 2.0f,
+                    ^
+<stdin>:290:92: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const los = tree.isInLineOfSight(v[0], v[1], v[2] + 2.0f, v[3], v[4], v[5] + 2.0f,
+                                                                                           ^
+<stdin>:297:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("los map={} from=({:.1f},{:.1f},{:.2f}) to=({:.1f},{:.1f},{:.2f}) dist2d={:.1f} los={} "
+                             ^
+<stdin>:298:108: error: code should be clang-formatted [-Wclang-format-violations]
+        "vmap_floor_from={:.2f} vmap_floor_to={:.2f} liquid_to={} liquid_level={:.2f} liquid_floor={:.2f}", *mapId,
+                                                                                                           ^
+<stdin>:298:116: error: code should be clang-formatted [-Wclang-format-violations]
+        "vmap_floor_from={:.2f} vmap_floor_to={:.2f} liquid_to={} liquid_level={:.2f} liquid_floor={:.2f}", *mapId,
+                                                                                                                   ^
+<stdin>:347:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("path map={} from=({:.1f},{:.1f},{:.2f}) to=({:.1f},{:.1f},{:.2f}) type=0x{:02X} points={} "
+                             ^
+<stdin>:348:82: error: code should be clang-formatted [-Wclang-format-violations]
+        "length={:.1f} min_z={:.2f} end=({:.1f},{:.1f},{:.2f}) end_gap2d={:.1f}", owner->GetMapId(), v[0], v[1], v[2],
+                                                                                 ^
+<stdin>:348:119: error: code should be clang-formatted [-Wclang-format-violations]
+        "length={:.1f} min_z={:.2f} end=({:.1f},{:.1f},{:.2f}) end_gap2d={:.1f}", owner->GetMapId(), v[0], v[1], v[2],
+                                                                                                                      ^
+<stdin>:349:83: error: code should be clang-formatted [-Wclang-format-violations]
+        v[3], v[4], v[5], uint32(path.GetPathType()), points.size(), length, minZ, end.x, end.y, end.z, endGap);
+                                                                                  ^
+<stdin>:370:37: error: code should be clang-formatted [-Wclang-format-violations]
+            handler->SendSysMessage("no scenarios registered (expected conf/mod-raidtest-scenario-*.conf "
+                                    ^
+<stdin>:401:84: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("  engage       = ({:.2f}, {:.2f}, {:.2f}, O={:.2f})",
+                                                                                   ^
+<stdin>:402:28: error: code should be clang-formatted [-Wclang-format-violations]
+        pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation());
+                           ^
+<stdin>:433:102: error: code should be clang-formatted [-Wclang-format-violations]
+                handler->PSendSysMessage("invalid --attempts value '{}' (positive integer expected)",
+                                                                                                     ^
+<stdin>:445:104: error: code should be clang-formatted [-Wclang-format-violations]
+            handler->PSendSysMessage("unknown option '{}' (expected --attempts N or --force-recreate)",
+                                                                                                       ^
+<stdin>:458:30: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("queued run '{}' (attempts={}{}) - starts on the next world tick; "
+                             ^
+<stdin>:474:85: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("{{\"status\":\"{}\",\"running\":{},\"idle\":{}}}",
+                                                                                    ^
+<stdin>:475:32: error: code should be clang-formatted [-Wclang-format-violations]
+            JsonEscape(status),
+                               ^
+<stdin>:476:49: error: code should be clang-formatted [-Wclang-format-violations]
+            orch.IsRunning() ? "true" : "false",
+                                                ^
+<stdin>:482:29: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->SendSysMessage("hint: run queues/starts on the world tick; `stop` cancels a pending "
+                            ^
+<stdin>:518:98: error: code should be clang-formatted [-Wclang-format-violations]
+                handler->PSendSysMessage("invalid --last value '{}' (positive integer expected)",
+                                                                                                 ^
+<stdin>:560:45: error: code should be clang-formatted [-Wclang-format-violations]
+        std::string avgDur = row.attemptRows
+                                            ^
+<stdin>:565:59: error: code should be clang-formatted [-Wclang-format-violations]
+            row.runId, row.attemptsTotal, row.attemptRows,
+                                                          ^
+<stdin>:573:45: error: code should be clang-formatted [-Wclang-format-violations]
+        runIds.size(), planTotal, rowsTotal,
+                                            ^
+<stdin>:613:45: error: code should be clang-formatted [-Wclang-format-violations]
+    auto avgTime = [](RunReportRow const& r)
+                                            ^
+<stdin>:614:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:615:68: error: code should be clang-formatted [-Wclang-format-violations]
+        return r.attemptRows ? r.durationSumMs / r.attemptRows : 0;
+                                                                   ^
+<stdin>:618:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:619:83: error: code should be clang-formatted [-Wclang-format-violations]
+        return r.bossHpRows ? double(r.bossHpMinSum) / double(r.bossHpRows) : 0.0;
+                                                                                  ^
+<stdin>:627:68: error: code should be clang-formatted [-Wclang-format-violations]
+    handler->PSendSysMessage("  {:<16} {:>14} {:>14}", "kill/wipe",
+                                                                   ^
+<stdin>:628:62: error: code should be clang-formatted [-Wclang-format-violations]
+        Acore::StringFormat("{}/{}", a.killRows, a.wipeRows),
+                                                             ^
+<stdin>:691:96: error: code should be clang-formatted [-Wclang-format-violations]
+        handler->PSendSysMessage("(dump capped at {} rows; attempt {} has at least this many)",
+                                                                                               ^
+<stdin>:702:33: error: code should be clang-formatted [-Wclang-format-violations]
+void AddRaidTestCommandScripts()
+                                ^
+<stdin>:703:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:704:33: error: code should be clang-formatted [-Wclang-format-violations]
+    new RaidTestCommandScript();
+                                ^

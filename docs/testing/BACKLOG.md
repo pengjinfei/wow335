@@ -274,3 +274,9 @@
 B2 realm3/run2488零死卡点：Shaper27965/spawn126719距坦克5.5码、LOS=false、path=0x04，坦克combat=true/victim=0。已确认选敌缓存按LOS过滤为空，而路线Trigger与Action usefulness同时被原始攻击者非空挡住；playerbots c1be01d8统一两处准入，最终e7f8a2c0复用AI_VALUE_REF避免复制，保留GroupReady、攻击检查和既有15秒普通步行恢复。源码条件/缓存等价断言、-j4构建及规范检查通过。
 
 H1固定c1be01d8完整五场2/5（3wipe），旧46c6c853独立C1一场0/1；不能从小样本确认收益。现场有已有恢复段尝试，但不是原近距Shaper复现，旧目标静态坐标无vmap地板、双向部分路径仍是未验收边界。D1/D2另列且永久排除完整分母，最终结果与恢复见[本轮调查](../investigations/hos-combat-holder-2026-11-05/README.md)。下一步须捕获异常持有者形成前后的NPC位置/移动/伤害与真实恢复结果，再决定是否存在正常规则的移动修复；不先假设击退根因、不清combat、不删怪、不由raidtest代打。
+
+### 29. HoS治疗落层前无地板快捷路被当作完整导航（bot，判据已修、历史链未现场重演，2026-11-05）
+
+H1 realm3/run2489治疗从z208落到z0、治疗/恢复失效。K0/K1只读重放确认旧flee目标无碰撞地板、底层地形约0，普通路径0x11；核心碰撞可从平台内截回边缘，不应保留虚构高度。playerbots ddca2ff6仅在SearchForBestPath深层地板回退mask排除NOT_USING_PATH，13个实际函数体断言、-j4构建/规范通过；核心击退未改。
+
+固定N1完整候选五场3/5（2wipe），C2旧版独立0/1，均自然闭合；六场map599最低记录z≥184.65，未记录旧地下形态，不从小样本量化收益，也不称历史整条击退链已重演。两次候选失败治疗都被单次Shatter16,727击杀，后续优先实际散开/既有召唤物碎裂；不全局禁逃跑或击退。所有服务/helper停、八库未闭合0；[结论与固定证据](../investigations/hos-knockback-floor-2026-11-05/README.md)。

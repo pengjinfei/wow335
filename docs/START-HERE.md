@@ -4,6 +4,14 @@
 
 ## 当前 campaign：共享停滞修复收尾 → HoS 视线外战斗停滞
 
+### 2026-11-05 HoS地板外快捷路径判据（17:49已收尾）
+
+- playerbots `codex/post-merge-stalls-1105` HEAD=`ddca2ff6`：仅修正SearchForBestPath深层地板fallback，排除误作完整导航的0x11快捷路径；raidtest独立`codex/hos-knockback-floor-1105`/cfc87ac只读collision探针。core main162f697b6无源码改动，本轮核心空分支已清理。两模块tracked clean，未推送。
+- 原旧flee目标无碰撞地板、底层地形约0，普通路径却保留207高度；核心collision会从平台内截回边缘，故不修改正常击退或保留虚构地板。13个实际函数体断言、-j4构建、linter及改动行格式通过；不能据此声称历史原始调用已逐毫秒复现。
+- **完整批次已闭合**：N1最终候选五场3/5（2wipe均由Krystallus碎裂减员起始，其中一场领队恢复冻结）；C2旧e7f8a2c0独立一场0/1。全部自然终态，不替换、不与H1/C1或K0/K1诊断混算，不能由小样本推断胜率收益。六场最低map599记录z均≥184.65，未记录旧z≈0形态；不是全体落层机制根治结论。
+- **无在飞测试**：17:49:17八库未闭合0，无worldserver/relay，本轮caffeinate已停，MySQL保留。40份快照valid/cheat=0且匹配基线，源码/binary/八套配置/路线指纹不变。
+- **下一步**：Shatter实际散开不足（两次候选失败治疗都被单次16,727击杀），再核对既有召唤物额外碎裂；保留防跌落/攻击门禁。#29判据已修，历史完整落层链及#28异常持有者几何仍留现场边界。固定版本、逐场终态和证据见[落层调查](investigations/hos-knockback-floor-2026-11-05/README.md)。
+
 ### 2026-11-05 HoS视线外战斗持有（15:43已收尾）
 
 - 两处恢复准入条件冲突已修：选敌按LOS过滤，原始攻击者非空却同时挡住路线Trigger/isUseful。playerbots `codex/post-merge-stalls-1105` HEAD=`e7f8a2c0`、tracked clean；c1be01d8修准入，e7f8a2c0改用已有RefGet避免向量复制。源码门禁/缓存等价断言、-j4构建及规范检查通过，未推送。
@@ -114,5 +122,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `e7f8a2c0`（`codex/post-merge-stalls-1105`，新增准入/引用读取两提交，tracked clean） |
-| mod-raidtest | `ab1ce4e`（`dev`，tracked clean；既有未跟踪 AK -cc 场景） |
+| mod-playerbots | `ddca2ff6`（`codex/post-merge-stalls-1105`，地板外快捷路径判据已修，tracked clean） |
+| mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |

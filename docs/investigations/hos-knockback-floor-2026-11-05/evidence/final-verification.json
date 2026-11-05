@@ -1,0 +1,92 @@
+{
+  "at": "2026-11-05T17:49:17.299445",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": "",
+  "world_processes": [],
+  "relay_processes": [],
+  "fingerprints_unchanged": true,
+  "repos_before_management_commit": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "a5d38923d1cfc6e4ff20f06ea359ba092f8f7121",
+      "tracked_status": "M docs/START-HERE.md\n M docs/testing/BACKLOG.md\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/bosses/heroic-ak-run/README.md\n M docs/testing/bosses/heroic-hos-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "tracked_status": ""
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "ddca2ff6f8ea5097df6885a1837a41ec40ea944e",
+      "tracked_status": ""
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "tracked_status": ""
+    }
+  },
+  "counts": {
+    "n1": {
+      "kill": 3,
+      "wipe": 2
+    },
+    "c2": {
+      "wipe": 1
+    }
+  },
+  "diagnostics_excluded": [
+    "k0",
+    "k1"
+  ],
+  "cohort_closure": {
+    "at": "2026-11-05T17:47:13.749339",
+    "unfinished": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "listeners": "",
+    "input_fingerprints_unchanged": true,
+    "stopped_helpers": [
+      16683,
+      17020,
+      17351,
+      17697,
+      18206,
+      18546,
+      16644
+    ]
+  },
+  "low_position_is_case_specific_indicator_not_general_physics_rule": true,
+  "owned_caffeinate_checks": {
+    "k0": {
+      "pid": 3669,
+      "running": false
+    },
+    "k1": {
+      "pid": 12434,
+      "running": false
+    },
+    "cohort": {
+      "pid": 16644,
+      "running": false
+    }
+  },
+  "helper_check_at": "2026-11-05T17:52:43.255499"
+}

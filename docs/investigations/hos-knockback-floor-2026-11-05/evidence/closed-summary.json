@@ -1,0 +1,396 @@
+[
+  {
+    "phase": "c2",
+    "realm": 6,
+    "run": 2480,
+    "attempt": 1788429703,
+    "started_at": "2026-11-05 17:04:24",
+    "binary": "ws-hos-knockback-k0-1105",
+    "binary_sha256": "b5e50eb501560fadcd340be3a9e974dc661d624cc4fbdf1161ce93b0c7543126",
+    "playerbots_source": "e7f8a2c0",
+    "closed": true,
+    "finished_at": "2026-11-05 17:19:47",
+    "result": "wipe",
+    "duration_ms": 922481,
+    "deaths_field": 5,
+    "notes": "",
+    "first_roster_death_ms": 853682,
+    "last_roster_death_ms": 922475,
+    "roster_death_events": 6,
+    "roster_min_z": {
+      "1141": 185.87,
+      "1142": 185.41,
+      "1143": 185.95,
+      "1144": 185.69,
+      "1145": 185.63
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 26,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 853682,
+        "victim": 1144,
+        "killer": 1145
+      },
+      {
+        "rel_ms": 853682,
+        "victim": 1142,
+        "killer": 198
+      },
+      {
+        "rel_ms": 853682,
+        "victim": 1145,
+        "killer": 198
+      },
+      {
+        "rel_ms": 889592,
+        "victim": 1145,
+        "killer": 92
+      },
+      {
+        "rel_ms": 906975,
+        "victim": 1141,
+        "killer": 92
+      },
+      {
+        "rel_ms": 922475,
+        "victim": 1143,
+        "killer": 92
+      }
+    ],
+    "damage_window_rel_ms": [
+      802475,
+      922475
+    ],
+    "damage_window": [
+      "15438\t61547\t6\t40802\t832564\t853682",
+      "27977\t0\t13\t32035\t811565\t922475",
+      "27966\t0\t14\t27947\t830854\t904183",
+      "27977\t59744\t9\t27413\t813546\t900728",
+      "27977\t59750\t5\t14139\t818548\t904871",
+      "27977\t59742\t9\t12814\t817874\t909992",
+      "27973\t0\t22\t4320\t827212\t869201",
+      "27974\t0\t4\t485\t838256\t858854"
+    ]
+  },
+  {
+    "phase": "n1",
+    "realm": 1,
+    "run": 2484,
+    "attempt": 1788429707,
+    "started_at": "2026-11-05 17:04:38",
+    "binary": "ws-hos-knockback-k1-1105",
+    "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+    "playerbots_source": "ddca2ff6",
+    "closed": true,
+    "finished_at": "2026-11-05 17:47:02",
+    "result": "kill",
+    "duration_ms": 2543932,
+    "deaths_field": 2,
+    "notes": "boss state completion",
+    "first_roster_death_ms": 234265,
+    "last_roster_death_ms": 2537688,
+    "roster_death_events": 6,
+    "roster_min_z": {
+      "1141": 185.68,
+      "1142": 185.53,
+      "1143": 185.5,
+      "1144": 185.2,
+      "1145": 185.67
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 59,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 804813,
+        "victim": 1145,
+        "killer": 1144
+      }
+    ],
+    "damage_window_rel_ms": [
+      2423932,
+      2543932
+    ],
+    "damage_window": [
+      "27978\t59849\t25\t42507\t2509135\t2538684",
+      "27978\t59844\t12\t40990\t2488201\t2530763",
+      "27978\t0\t14\t20736\t2483576\t2543517",
+      "27963\t59152\t3\t19672\t2432828\t2433000",
+      "27978\t59845\t7\t19475\t2496819\t2529409",
+      "27960\t42724\t3\t14506\t2429932\t2439541",
+      "27963\t35010\t3\t12831\t2430401\t2439928",
+      "27982\t59851\t6\t4802\t2492403\t2497891",
+      "27960\t0\t4\t2183\t2425125\t2441941",
+      "27962\t0\t4\t1721\t2431118\t2441141",
+      "27979\t59852\t5\t806\t2507669\t2521333",
+      "28384\t0\t1\t56\t2431607\t2431607",
+      "27960\t59035\t1\t0\t2427525\t2427525",
+      "27963\t0\t1\t0\t2445642\t2445642"
+    ]
+  },
+  {
+    "phase": "n1",
+    "realm": 2,
+    "run": 2476,
+    "attempt": 1788429699,
+    "started_at": "2026-11-05 17:04:51",
+    "binary": "ws-hos-knockback-k1-1105",
+    "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+    "playerbots_source": "ddca2ff6",
+    "closed": true,
+    "finished_at": "2026-11-05 17:19:50",
+    "result": "wipe",
+    "duration_ms": 898081,
+    "deaths_field": 5,
+    "notes": "",
+    "first_roster_death_ms": 785597,
+    "last_roster_death_ms": 898078,
+    "roster_death_events": 6,
+    "roster_min_z": {
+      "1141": 185.17,
+      "1142": 185.65,
+      "1143": 185.37,
+      "1144": 185.68,
+      "1145": 184.65
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 29,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 785597,
+        "victim": 1142,
+        "killer": 1144
+      },
+      {
+        "rel_ms": 785598,
+        "victim": 1144,
+        "killer": 1145
+      },
+      {
+        "rel_ms": 864214,
+        "victim": 1145,
+        "killer": 92
+      },
+      {
+        "rel_ms": 864529,
+        "victim": 1143,
+        "killer": 92
+      },
+      {
+        "rel_ms": 884723,
+        "victim": 1141,
+        "killer": 92
+      }
+    ],
+    "damage_window_rel_ms": [
+      778078,
+      898078
+    ],
+    "damage_window": [
+      "27977\t59750\t7\t37422\t789778\t884723",
+      "27977\t59742\t10\t21503\t792620\t888101",
+      "27977\t59744\t6\t15688\t792731\t882699",
+      "27977\t0\t9\t8036\t789223\t882387",
+      "27966\t0\t6\t6129\t847556\t879888",
+      "27973\t0\t2\t498\t896069\t898078",
+      "27974\t0\t1\t48\t872194\t872194"
+    ]
+  },
+  {
+    "phase": "n1",
+    "realm": 3,
+    "run": 2490,
+    "attempt": 1788429713,
+    "started_at": "2026-11-05 17:05:05",
+    "binary": "ws-hos-knockback-k1-1105",
+    "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+    "playerbots_source": "ddca2ff6",
+    "closed": true,
+    "finished_at": "2026-11-05 17:46:15",
+    "result": "kill",
+    "duration_ms": 2469869,
+    "deaths_field": 4,
+    "notes": "boss state completion",
+    "first_roster_death_ms": 417938,
+    "last_roster_death_ms": 1868232,
+    "roster_death_events": 5,
+    "roster_min_z": {
+      "1141": 185.28,
+      "1142": 185.49,
+      "1143": 185.43,
+      "1144": 185.13,
+      "1145": 185.28
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 42,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 777601,
+        "victim": 1144,
+        "killer": 1142
+      }
+    ],
+    "damage_window_rel_ms": [
+      2349869,
+      2469869
+    ],
+    "damage_window": [
+      "27978\t59844\t11\t35601\t2428133\t2467596",
+      "27963\t59152\t4\t25833\t2353098\t2353343",
+      "27978\t59849\t12\t23572\t2450967\t2467403",
+      "27978\t0\t15\t20088\t2422840\t2469205",
+      "27978\t59845\t8\t17634\t2438039\t2469746",
+      "27963\t35010\t2\t4794\t2351423\t2357285",
+      "27960\t59035\t1\t2336\t2355227\t2355227",
+      "27979\t59852\t5\t2278\t2445885\t2462195",
+      "27962\t0\t2\t2077\t2350997\t2355410",
+      "27960\t42724\t1\t0\t2350418\t2350418"
+    ]
+  },
+  {
+    "phase": "n1",
+    "realm": 4,
+    "run": 2492,
+    "attempt": 1788429716,
+    "started_at": "2026-11-05 17:05:19",
+    "binary": "ws-hos-knockback-k1-1105",
+    "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+    "playerbots_source": "ddca2ff6",
+    "closed": true,
+    "finished_at": "2026-11-05 17:27:32",
+    "result": "wipe",
+    "duration_ms": 1333283,
+    "deaths_field": 4,
+    "notes": "leader dead or outside the instance, route progress frozen",
+    "first_roster_death_ms": 858359,
+    "last_roster_death_ms": 976989,
+    "roster_death_events": 4,
+    "roster_min_z": {
+      "1141": 185.46,
+      "1142": 185.64,
+      "1143": 185.32,
+      "1144": 185.58,
+      "1145": 185.3
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 38,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 858359,
+        "victim": 1142,
+        "killer": 1145
+      },
+      {
+        "rel_ms": 869141,
+        "victim": 1143,
+        "killer": 46
+      },
+      {
+        "rel_ms": 952632,
+        "victim": 1141,
+        "killer": 92
+      },
+      {
+        "rel_ms": 976989,
+        "victim": 1144,
+        "killer": 92
+      }
+    ],
+    "damage_window_rel_ms": [
+      856989,
+      976989
+    ],
+    "damage_window": [
+      "27977\t59750\t6\t31796\t863452\t976989",
+      "27977\t0\t13\t25195\t861475\t966335",
+      "27966\t0\t2\t12496\t866155\t869141",
+      "27977\t59742\t7\t11397\t868789\t955847",
+      "27977\t59744\t3\t4095\t889546\t952338",
+      "27973\t0\t8\t2821\t858185\t866552"
+    ]
+  },
+  {
+    "phase": "n1",
+    "realm": 5,
+    "run": 2454,
+    "attempt": 1788429677,
+    "started_at": "2026-11-05 17:05:32",
+    "binary": "ws-hos-knockback-k1-1105",
+    "binary_sha256": "2cf55c1fe1e0455cbcea6fd371cf271e339facd333e45e9b67badd53d66e1ccc",
+    "playerbots_source": "ddca2ff6",
+    "closed": true,
+    "finished_at": "2026-11-05 17:44:43",
+    "result": "kill",
+    "duration_ms": 2350431,
+    "deaths_field": 3,
+    "notes": "boss state completion",
+    "first_roster_death_ms": 895875,
+    "last_roster_death_ms": 1250156,
+    "roster_death_events": 4,
+    "roster_min_z": {
+      "1141": 185.63,
+      "1142": 184.94,
+      "1143": 185.21,
+      "1144": 184.89,
+      "1145": 185.7
+    },
+    "low_position_threshold": 160,
+    "low_position_samples": 0,
+    "first_low_position": null,
+    "krystallus_damage_coverage": true,
+    "ground_slam_aura_cast_events": 33,
+    "krystallus_roster_deaths": [
+      {
+        "rel_ms": 895875,
+        "victim": 1144,
+        "killer": 1143
+      },
+      {
+        "rel_ms": 918140,
+        "victim": 1142,
+        "killer": 1145
+      },
+      {
+        "rel_ms": 950244,
+        "victim": 1143,
+        "killer": 92
+      }
+    ],
+    "damage_window_rel_ms": [
+      2230431,
+      2350431
+    ],
+    "damage_window": [
+      "27978\t59844\t9\t36185\t2299396\t2338298",
+      "27978\t59849\t14\t29429\t2322651\t2346940",
+      "27963\t59152\t4\t24563\t2250828\t2251021",
+      "27978\t0\t14\t11952\t2298846\t2350170",
+      "27978\t59845\t6\t10332\t2311788\t2312465",
+      "27963\t35010\t3\t8852\t2236081\t2248265",
+      "27962\t0\t4\t7137\t2234497\t2249167",
+      "27962\t59025\t3\t4745\t2233719\t2236653",
+      "27979\t59852\t6\t3084\t2320764\t2339038",
+      "27960\t0\t3\t3023\t2235110\t2243122",
+      "27960\t42724\t1\t2230\t2245130\t2245130",
+      "28384\t15801\t1\t2165\t2246154\t2246154",
+      "27960\t59035\t1\t1888\t2249136\t2249136",
+      "27982\t59851\t1\t806\t2304935\t2304935",
+      "28384\t0\t2\t90\t2240559\t2242562"
+    ]
+  }
+]

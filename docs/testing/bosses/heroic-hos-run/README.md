@@ -1,5 +1,11 @@
 # 英雄岩石大厅整本通关（本机，2026-10-07/08）
 
+## 2026-11-05 地板外快捷路径判据（17:49已收尾）
+
+playerbots ddca2ff6仅修复SearchForBestPath深层地板fallback：0x11是未使用navmesh的快捷路，不能用它证明无碰撞地板上的请求高度可达。旧flee目标只读重放确认该形态，核心collision从平台内会截回边缘，保留核心正常击退。13个实际源码体断言、-j4构建、linter/改动行格式通过；raidtest cfc87ac只加只读探针。
+
+固定N1候选五场 **3/5（2wipe）**，C2旧e7f8a2c0独立一场 **0/1**，全部自然闭合、不替换/混算、不从n=1对照量化改善。两次候选失败均由Krystallus碎裂起始（治疗单次16,727；一场随后领队恢复冻结）。六场完整map599位置审计最低z均≥184.65，未记录旧地下存活形态，但不能称原整条落层机制已现场验收。40份快照valid/cheat=0、匹配原基线；17:49:17八库未闭合0、全部测试服务/helper停。下一项Shatter实际散开，兼顾既有召唤物碎裂，不取消地形防护。版本、坐标输出与逐场死亡窗口见[本轮调查](../../../investigations/hos-knockback-floor-2026-11-05/README.md)。
+
 ## 2026-11-05 视线外持有者准入修复
 
 原终态engine=1是非战斗AI引擎、combat=true是角色标记；可攻击列表因LOS为空，原始getAttackers却同时挡住路线Trigger/isUseful。c1be01d8统一两处门禁读已有缓存，保留GroupReady等待、攻击LOS与既有15秒步行恢复；最终e7f8a2c0仅再用RefGet避免向量复制，结果/刷新语义等价。H1固定c1be01d8五场 **2/5（3wipe）**；旧46c6c853独立C1一场 **0/1 Krystallus wipe**，均原Heroic/heroic5gear-n5talents-v2/cheat=0入口、无人工干预、自然闭合，不混同上轮B1/B2。H1失败为Krystallus两场（含领队死亡恢复冻结）与Tribunal一场；未从小样本断言胜率改善。
