@@ -1,0 +1,1985 @@
+{
+  "guard": 242,
+  "spawn": {
+    "index": 12560,
+    "ms": 446287,
+    "kind": "state",
+    "source": 242,
+    "target": 0,
+    "spell": 0,
+    "entry": 27983,
+    "value": 599,
+    "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+  },
+  "selected": {
+    "index": 13477,
+    "ms": 465703,
+    "kind": "state",
+    "source": 831,
+    "target": 242,
+    "spell": 0,
+    "entry": 0,
+    "value": 599,
+    "detail": "tank_state:engine=0 combat=true alive=true hp=1381 victim=242 melee=true select=242 moving=false tank=true mt=true explicit=false entry=27983"
+  },
+  "tank_death": {
+    "index": 13499,
+    "ms": 465732,
+    "kind": "death",
+    "source": 831,
+    "target": 233,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "death_snapshot:unit_pos=951.93,374.91,207.38 unit_target=none unit_move=0 killer_pos=949.38,373.82,207.42 killer_target=none"
+  },
+  "spells": {
+    "sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+    "rows": {
+      "31789": {
+        "recovery_ms": 8000,
+        "category_ms": 0,
+        "range_index": 5
+      },
+      "62124": {
+        "recovery_ms": 8000,
+        "category_ms": 0,
+        "range_index": 4
+      }
+    }
+  },
+  "ranges": {
+    "sha256": "82d261be5e42d90f62a13642a3fd8f421fe1b0056ad8ed7dea73cdf4f8c8cb7f",
+    "rows": {
+      "4": [
+        0.0,
+        0.0,
+        30.0,
+        30.0
+      ],
+      "5": [
+        0.0,
+        0.0,
+        40.0,
+        40.0
+      ]
+    }
+  },
+  "samples": [
+    {
+      "event_ms": 446287,
+      "teammate": 835,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 12520,
+              "ms": 445691,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:945.73,372.29,207.42"
+            },
+            {
+              "index": 12528,
+              "ms": 445691,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:921.56,361.89,203.71"
+            }
+          ],
+          "center_distance_3d": 26.57,
+          "vmap_probe": "los_1"
+        },
+        {
+          "samples": [
+            {
+              "index": 12577,
+              "ms": 446694,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12585,
+              "ms": 446694,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:927.51,364.44,204.33"
+            }
+          ],
+          "center_distance_3d": 24.2,
+          "vmap_probe": "los_2"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 5631
+        },
+        "62124": {
+          "last_cast": {
+            "index": 12386,
+            "ms": 442865,
+            "kind": "spell",
+            "source": 831,
+            "target": 231,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 4578
+        }
+      }
+    },
+    {
+      "event_ms": 449944,
+      "teammate": 833,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 12733,
+              "ms": 449697,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12737,
+              "ms": 449697,
+              "kind": "state",
+              "source": 833,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:942.30,384.16,207.19"
+            }
+          ],
+          "center_distance_3d": 12.56,
+          "vmap_probe": "los_3"
+        },
+        {
+          "samples": [
+            {
+              "index": 12794,
+              "ms": 450696,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12798,
+              "ms": 450696,
+              "kind": "state",
+              "source": 833,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:942.30,384.16,207.19"
+            }
+          ],
+          "center_distance_3d": 12.56,
+          "vmap_probe": "los_3"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 1974
+        },
+        "62124": {
+          "last_cast": {
+            "index": 12386,
+            "ms": 442865,
+            "kind": "spell",
+            "source": 831,
+            "target": 231,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 921
+        }
+      }
+    },
+    {
+      "event_ms": 451944,
+      "teammate": 835,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 12840,
+              "ms": 451697,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12848,
+              "ms": 451697,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:932.34,366.51,205.92"
+            }
+          ],
+          "center_distance_3d": 18.8,
+          "vmap_probe": "los_4"
+        },
+        {
+          "samples": [
+            {
+              "index": 12880,
+              "ms": 452698,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12888,
+              "ms": 452698,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:932.34,366.51,205.92"
+            }
+          ],
+          "center_distance_3d": 18.8,
+          "vmap_probe": "los_4"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 12386,
+            "ms": 442865,
+            "kind": "spell",
+            "source": 831,
+            "target": 231,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        }
+      }
+    },
+    {
+      "event_ms": 455104,
+      "teammate": 834,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 12985,
+              "ms": 454699,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 12991,
+              "ms": 454699,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        },
+        {
+          "samples": [
+            {
+              "index": 13041,
+              "ms": 455700,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 13047,
+              "ms": 455700,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 12902,
+            "ms": 452882,
+            "kind": "spell",
+            "source": 831,
+            "target": 240,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 5778
+        }
+      }
+    },
+    {
+      "event_ms": 457112,
+      "teammate": 834,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 13077,
+              "ms": 456701,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 13083,
+              "ms": 456701,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        },
+        {
+          "samples": [
+            {
+              "index": 13126,
+              "ms": 457702,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 13132,
+              "ms": 457702,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 12902,
+            "ms": 452882,
+            "kind": "spell",
+            "source": 831,
+            "target": 240,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 3770
+        }
+      }
+    },
+    {
+      "event_ms": 461324,
+      "teammate": 834,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 13269,
+              "ms": 460703,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 13275,
+              "ms": 460703,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        },
+        {
+          "samples": [
+            {
+              "index": 13311,
+              "ms": 461704,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:949.56,373.91,207.42"
+            },
+            {
+              "index": 13317,
+              "ms": 461704,
+              "kind": "state",
+              "source": 834,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:924.58,349.82,203.71"
+            }
+          ],
+          "center_distance_3d": 34.9,
+          "vmap_probe": "los_5"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 13301,
+            "ms": 461324,
+            "kind": "spell",
+            "source": 831,
+            "target": 241,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 8000
+        }
+      }
+    },
+    {
+      "event_ms": 465608,
+      "teammate": 835,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 13446,
+              "ms": 464704,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:951.20,374.60,207.39"
+            },
+            {
+              "index": 13454,
+              "ms": 464704,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:943.66,366.51,207.42"
+            }
+          ],
+          "center_distance_3d": 11.06,
+          "vmap_probe": "los_6"
+        },
+        {
+          "samples": [
+            {
+              "index": 13486,
+              "ms": 465703,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:951.93,374.91,207.38"
+            },
+            {
+              "index": 13494,
+              "ms": 465703,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:943.66,366.51,207.42"
+            }
+          ],
+          "center_distance_3d": 11.79,
+          "vmap_probe": "los_7"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 13301,
+            "ms": 461324,
+            "kind": "spell",
+            "source": 831,
+            "target": 241,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 3716
+        }
+      }
+    },
+    {
+      "event_ms": 465703,
+      "teammate": 835,
+      "positions": [
+        {
+          "samples": [
+            {
+              "index": 13486,
+              "ms": 465703,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:951.93,374.91,207.38"
+            },
+            {
+              "index": 13494,
+              "ms": 465703,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:943.66,366.51,207.42"
+            }
+          ],
+          "center_distance_3d": 11.79,
+          "vmap_probe": "los_7"
+        },
+        {
+          "samples": [
+            {
+              "index": 13518,
+              "ms": 466704,
+              "kind": "state",
+              "source": 831,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:951.93,374.91,207.38"
+            },
+            {
+              "index": 13526,
+              "ms": 466704,
+              "kind": "state",
+              "source": 835,
+              "target": 0,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "pos:943.66,366.51,207.42"
+            }
+          ],
+          "center_distance_3d": 11.79,
+          "vmap_probe": "los_7"
+        }
+      ],
+      "nominal_cooldowns": {
+        "31789": {
+          "last_cast": {
+            "index": 12431,
+            "ms": 443918,
+            "kind": "spell",
+            "source": 831,
+            "target": 835,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 0
+        },
+        "62124": {
+          "last_cast": {
+            "index": 13301,
+            "ms": 461324,
+            "kind": "spell",
+            "source": 831,
+            "target": 241,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "nominal_remaining_ms": 3621
+        }
+      }
+    }
+  ],
+  "probes": {
+    "los_1": "raidtest los 599 945.73 372.29 207.42 921.56 361.89 203.71",
+    "los_2": "raidtest los 599 949.56 373.91 207.42 927.51 364.44 204.33",
+    "los_3": "raidtest los 599 949.56 373.91 207.42 942.30 384.16 207.19",
+    "los_4": "raidtest los 599 949.56 373.91 207.42 932.34 366.51 205.92",
+    "los_5": "raidtest los 599 949.56 373.91 207.42 924.58 349.82 203.71",
+    "los_6": "raidtest los 599 951.20 374.60 207.39 943.66 366.51 207.42",
+    "los_7": "raidtest los 599 951.93 374.91 207.38 943.66 366.51 207.42"
+  },
+  "late_tank_actions": [
+    {
+      "index": 12569,
+      "ms": 446694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6672 victim=232 melee=true select=232 moving=false tank=true mt=true explicit=false entry=27984"
+    },
+    {
+      "index": 12570,
+      "ms": 446694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=false orientation=0.399"
+    },
+    {
+      "index": 12571,
+      "ms": 446694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12572,
+      "ms": 446694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:healing potion - IMPOSSIBLE|PUSH:food - 21.006001 (alt)|A:food - IMPOSSIBLE|A:divine plea - USELESS|A:use trinket - PREREQ|A:use trinket - OK"
+    },
+    {
+      "index": 12610,
+      "ms": 447694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=7786 victim=232 melee=true select=232 moving=false tank=true mt=true explicit=false entry=27984"
+    },
+    {
+      "index": 12611,
+      "ms": 447694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=false orientation=0.399"
+    },
+    {
+      "index": 12612,
+      "ms": 447694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12613,
+      "ms": 447694,
+      "kind": "state",
+      "source": 831,
+      "target": 232,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:consecration - OK"
+    },
+    {
+      "index": 12649,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=11611 victim=240 melee=true select=240 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12650,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=2.303"
+    },
+    {
+      "index": 12651,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12652,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:tank assist - 50.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default)|PUSH:combat formation move - 10.000000 (default)|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (def"
+    },
+    {
+      "index": 12653,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:ault)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:consecratio"
+    },
+    {
+      "index": 12654,
+      "ms": 448695,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:2:n - IMPOSSIBLE|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "index": 12725,
+      "ms": 449697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=13141 victim=240 melee=true select=240 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12726,
+      "ms": 449697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=2.303"
+    },
+    {
+      "index": 12727,
+      "ms": 449697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12728,
+      "ms": 449697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:hammer of the righteous - USELESS|A:melee - PREREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 12784,
+      "ms": 450696,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=14766 victim=240 melee=true select=240 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12785,
+      "ms": 450696,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=2.303"
+    },
+    {
+      "index": 12786,
+      "ms": 450696,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12787,
+      "ms": 450696,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:reach melee - FAILED|A:use trinket - PREREQ|A:use trinket - FAILED|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - USELESS|A:hammer of the righteous - USELESS|A:melee - PR"
+    },
+    {
+      "index": 12788,
+      "ms": 450696,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:EREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 12831,
+      "ms": 451697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=12566 victim=240 melee=true select=240 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12832,
+      "ms": 451697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=2.303"
+    },
+    {
+      "index": 12833,
+      "ms": 451697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12834,
+      "ms": 451697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:holy shield - IMPOSSIBLE|A:avenging wrath - IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee - FAILED|A:use trinket - PREREQ|A:use trinket - F"
+    },
+    {
+      "index": 12835,
+      "ms": 451697,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:AILED|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - USELESS|A:hammer of the righteous - USELESS|A:melee - PREREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 12871,
+      "ms": 452698,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=12566 victim=240 melee=true select=240 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12872,
+      "ms": 452698,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=2.303"
+    },
+    {
+      "index": 12873,
+      "ms": 452698,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12874,
+      "ms": 452698,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:avenging wrath - IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee - FAILED|A:use trinket - PREREQ|A:use trinket - FAILED|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - USE"
+    },
+    {
+      "index": 12875,
+      "ms": 452698,
+      "kind": "state",
+      "source": 831,
+      "target": 240,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:LESS|A:hammer of the righteous - USELESS|A:melee - PREREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 12923,
+      "ms": 453697,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=10291 victim=241 melee=true select=241 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 12924,
+      "ms": 453697,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 12925,
+      "ms": 453697,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12926,
+      "ms": 453697,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:lay on hands on party - IMPOSSIBLE|A:avoid aoe - USELESS|A:consecration - USELESS|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "index": 12976,
+      "ms": 454699,
+      "kind": "state",
+      "source": 831,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=9887 victim=0 melee=false select=831 moving=false tank=true mt=true explicit=false entry=0"
+    },
+    {
+      "index": 12977,
+      "ms": 454699,
+      "kind": "state",
+      "source": 831,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 12978,
+      "ms": 454699,
+      "kind": "state",
+      "source": 831,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 12979,
+      "ms": 454699,
+      "kind": "state",
+      "source": 831,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:"
+    },
+    {
+      "index": 13033,
+      "ms": 455700,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=5872 victim=233 melee=true select=233 moving=false tank=true mt=true explicit=false entry=27985"
+    },
+    {
+      "index": 13034,
+      "ms": 455700,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13035,
+      "ms": 455700,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13036,
+      "ms": 455700,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:drop target - PREREQ|A:drop target - OK"
+    },
+    {
+      "index": 13069,
+      "ms": 456701,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=5872 victim=233 melee=true select=233 moving=false tank=true mt=true explicit=false entry=27985"
+    },
+    {
+      "index": 13070,
+      "ms": 456701,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13071,
+      "ms": 456701,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13072,
+      "ms": 456701,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|A:reset - UNKNOWN|no actions executed"
+    },
+    {
+      "index": 13118,
+      "ms": 457702,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=5359 victim=233 melee=true select=233 moving=false tank=true mt=true explicit=false entry=27985"
+    },
+    {
+      "index": 13119,
+      "ms": 457702,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13120,
+      "ms": 457702,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13121,
+      "ms": 457702,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:judgement of wisdom - PREREQ|A:judgement of wisdom - OK"
+    },
+    {
+      "index": 13181,
+      "ms": 458703,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6895 victim=233 melee=true select=233 moving=false tank=true mt=true explicit=false entry=27985"
+    },
+    {
+      "index": 13182,
+      "ms": 458703,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13183,
+      "ms": 458703,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13184,
+      "ms": 458703,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:judgement of light - IMPOSSIBLE|A:divine sacrifice - IMPOSSIBLE|A:holy shield - USELESS|A:healthstone - IMPOSSIBLE|PUSH:healing potion - 21.003000 (alt)|A:healing potion - IMPOSSIBLE|PUSH:food - 21.006001 (alt)|A:food"
+    },
+    {
+      "index": 13185,
+      "ms": 458703,
+      "kind": "state",
+      "source": 831,
+      "target": 233,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1: - IMPOSSIBLE|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - IMPOSSIBLE|A:hammer of the righteous - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 13233,
+      "ms": 459702,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6756 victim=241 melee=true select=241 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 13234,
+      "ms": 459702,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13235,
+      "ms": 459702,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13236,
+      "ms": 459702,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:avoid aoe - USELESS|A:consecration - IMPOSSIBLE|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "index": 13261,
+      "ms": 460703,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6756 victim=241 melee=true select=241 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 13262,
+      "ms": 460703,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13263,
+      "ms": 460703,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13264,
+      "ms": 460703,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - USELESS|A:hammer of the righteous - USELESS|A:melee - PREREQ|A:melee - FAILED|no actions executed"
+    },
+    {
+      "index": 13303,
+      "ms": 461704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=10366 victim=241 melee=true select=241 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 13304,
+      "ms": 461704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13305,
+      "ms": 461704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13306,
+      "ms": 461704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:avoid aoe - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - PREREQ|A:hand of reckoning - OK"
+    },
+    {
+      "index": 13338,
+      "ms": 462704,
+      "kind": "state",
+      "source": 831,
+      "target": 231,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=10366 victim=231 melee=true select=231 moving=false tank=true mt=true explicit=false entry=27984"
+    },
+    {
+      "index": 13339,
+      "ms": 462704,
+      "kind": "state",
+      "source": 831,
+      "target": 231,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13340,
+      "ms": 462704,
+      "kind": "state",
+      "source": 831,
+      "target": 231,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13341,
+      "ms": 462704,
+      "kind": "state",
+      "source": 831,
+      "target": 231,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:tank assist - OK"
+    },
+    {
+      "index": 13392,
+      "ms": 463704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=8707 victim=241 melee=true select=241 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 13393,
+      "ms": 463704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=64.078 melee_range=false facing=true orientation=3.604"
+    },
+    {
+      "index": 13394,
+      "ms": 463704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13395,
+      "ms": 463704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:judgement of light - 26.006001 (alt)|A:judgement of light - IMPOSSIBLE|A:divine sacrifice - IMPOSSIBLE|A:holy shield - USELESS|A:avenging wrath - IMPOSSIBLE|A:reach melee - USELESS|A:use trinket - PREREQ|A:use trin"
+    },
+    {
+      "index": 13396,
+      "ms": 463704,
+      "kind": "state",
+      "source": 831,
+      "target": 241,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:ket - FAILED|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shield of righteousness - PREREQ|A:shield of righteousness - OK"
+    },
+    {
+      "index": 13435,
+      "ms": 464704,
+      "kind": "state",
+      "source": 831,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6094 victim=249 melee=true select=249 moving=true tank=true mt=true explicit=false entry=27984"
+    },
+    {
+      "index": 13436,
+      "ms": 464704,
+      "kind": "state",
+      "source": 831,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=65.789 melee_range=false facing=false orientation=0.399"
+    },
+    {
+      "index": 13437,
+      "ms": 464704,
+      "kind": "state",
+      "source": 831,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13438,
+      "ms": 464704,
+      "kind": "state",
+      "source": 831,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:divine sacrifice - IMPOSSIBLE|A:holy shield - IMPOSSIBLE|A:avenging wrath - IMPOSSIBLE|A:healthstone - IMPOSSIBLE|PUSH:healing potion - 21.003000 (alt)|A:healing potion - IMPOSSIBLE|PUSH:food - 21.006001 (alt)|A:food "
+    },
+    {
+      "index": 13439,
+      "ms": 464704,
+      "kind": "state",
+      "source": 831,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:- IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee - OK"
+    },
+    {
+      "index": 13477,
+      "ms": 465703,
+      "kind": "state",
+      "source": 831,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=1381 victim=242 melee=true select=242 moving=false tank=true mt=true explicit=false entry=27983"
+    },
+    {
+      "index": 13478,
+      "ms": 465703,
+      "kind": "state",
+      "source": 831,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_range:boss_dist=66.556 melee_range=false facing=true orientation=3.836"
+    },
+    {
+      "index": 13479,
+      "ms": 465703,
+      "kind": "state",
+      "source": 831,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_ownership:group=7 registered=true loot_group=0 has_loot=false tapped=false attack_tagged=false master=0"
+    },
+    {
+      "index": 13480,
+      "ms": 465703,
+      "kind": "state",
+      "source": 831,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:pull action - USELESS|A:lay on hands on party - IMPOSSIBLE|A:lay on hands - IMPOSSIBLE|A:divine shield - IMPOSSIBLE|PUSH:divine protection - 90.002998 (alt)|A:divine protection - IMPOSSIBLE|A:avoid aoe - USELESS|A:con"
+    },
+    {
+      "index": 13481,
+      "ms": 465703,
+      "kind": "state",
+      "source": 831,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:secration - IMPOSSIBLE|A:tank assist - PREREQ|A:tank assist - OK"
+    }
+  ],
+  "guard_events": [
+    {
+      "index": 12559,
+      "ms": 446287,
+      "kind": "spell",
+      "source": 242,
+      "target": 98,
+      "spell": 51774,
+      "entry": 27983,
+      "value": 0,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "index": 12560,
+      "ms": 446287,
+      "kind": "state",
+      "source": 242,
+      "target": 0,
+      "spell": 0,
+      "entry": 27983,
+      "value": 599,
+      "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 12561,
+      "ms": 446287,
+      "kind": "state",
+      "source": 242,
+      "target": 835,
+      "spell": 0,
+      "entry": 27983,
+      "value": 0,
+      "detail": "creature_engage:victim=Jxbrvmenfive victim_entry=0 victim_member=true victim_dist=39.38 pos=943.09,401.38,206.16 nearest_member=25.25 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 12745,
+      "ms": 449944,
+      "kind": "damage",
+      "source": 242,
+      "target": 833,
+      "spell": 0,
+      "entry": 27983,
+      "value": 1629,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 12819,
+      "ms": 451224,
+      "kind": "spell",
+      "source": 242,
+      "target": 835,
+      "spell": 22120,
+      "entry": 27983,
+      "value": 0,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "index": 12822,
+      "ms": 451560,
+      "kind": "damage",
+      "source": 242,
+      "target": 835,
+      "spell": 22120,
+      "entry": 27983,
+      "value": 2323,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 12862,
+      "ms": 451944,
+      "kind": "damage",
+      "source": 242,
+      "target": 835,
+      "spell": 0,
+      "entry": 27983,
+      "value": 2697,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13017,
+      "ms": 455104,
+      "kind": "damage",
+      "source": 242,
+      "target": 834,
+      "spell": 0,
+      "entry": 27983,
+      "value": 3378,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13098,
+      "ms": 457112,
+      "kind": "damage",
+      "source": 242,
+      "target": 834,
+      "spell": 0,
+      "entry": 27983,
+      "value": 4192,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13471,
+      "ms": 465608,
+      "kind": "damage",
+      "source": 242,
+      "target": 835,
+      "spell": 0,
+      "entry": 27983,
+      "value": 3283,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13543,
+      "ms": 467618,
+      "kind": "damage",
+      "source": 242,
+      "target": 835,
+      "spell": 0,
+      "entry": 27983,
+      "value": 2844,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13544,
+      "ms": 467619,
+      "kind": "death",
+      "source": 835,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=943.66,366.51,207.42 unit_target=none unit_move=0 killer_pos=941.01,365.13,207.23 killer_target=none"
+    },
+    {
+      "index": 13623,
+      "ms": 469618,
+      "kind": "damage",
+      "source": 242,
+      "target": 833,
+      "spell": 0,
+      "entry": 27983,
+      "value": 0,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13716,
+      "ms": 471624,
+      "kind": "damage",
+      "source": 242,
+      "target": 833,
+      "spell": 0,
+      "entry": 27983,
+      "value": 4025,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13773,
+      "ms": 473629,
+      "kind": "damage",
+      "source": 242,
+      "target": 833,
+      "spell": 0,
+      "entry": 27983,
+      "value": 4650,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "index": 13774,
+      "ms": 473629,
+      "kind": "death",
+      "source": 833,
+      "target": 242,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=932.30,357.86,203.79 unit_target=none unit_move=0 killer_pos=932.80,360.71,204.60 killer_target=none"
+    },
+    {
+      "index": 13809,
+      "ms": 473876,
+      "kind": "state",
+      "source": 242,
+      "target": 0,
+      "spell": 0,
+      "entry": 27983,
+      "value": 4,
+      "detail": "creature_evade:reason=4 pos=932.03,359.37,204.26 home_dist=43.48 nearest_member=0.00 members_in_combat=0/5 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 co_evade=[27984 931.4,357.5,203.9 unreachable=false co"
+    }
+  ]
+}
