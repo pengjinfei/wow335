@@ -1,0 +1,220 @@
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+index b5bf57b3..aa93c336 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -5,13 +5,20 @@
+  */
+ 
+ #include "PaladinActions.h"
++
++#include <algorithm>
++
+ #include "AiFactory.h"
++#include "Creature.h"
+ #include "Event.h"
+ #include "GenericBuffUtils.h"
++#include "Log.h"
+ #include "PaladinGreaterBlessingAction.h"
+ #include "PaladinHelper.h"
+ #include "Playerbots.h"
+ #include "SharedDefines.h"
++#include "SpellMgr.h"
++#include "Timer.h"
+ 
+ static bool IsBlessingTargetCandidate(Player* bot, Player* player)
+ {
+@@ -593,9 +600,40 @@ namespace
+ {
+     // 正义防御 31789 的施法距离
+     constexpr float RIGHTEOUS_DEFENSE_RANGE = 30.0f;
++    constexpr uint32 NPC_TRIBUNAL_PROTECTOR = 27983;
++    constexpr uint32 SPELL_RIGHTEOUS_DEFENSE_EFFECT = 31790;
++    constexpr uint32 SPELL_HAND_OF_RECKONING = 62124;
+ }
+ 
+-Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI)
++bool ai::paladin::IsTribunalTauntTraceEnabled(Player* bot)
++{
++    return bot->GetMapId() == 599 && bot->IsInCombat() &&
++           sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE) && PlayerbotAI::IsTank(bot);
++}
++
++void ai::paladin::TraceTribunalTauntCast(Player* bot, Unit* target, uint32 spellId, bool possible, uint32 traceTime)
++{
++    LOG_TRACE("playerbots.tribunaltaunt",
++              "tribunal-taunt-cast app_ms={} instance={} tank={} spell={} target={} possible={} "
++              "cd_ms={} gcd_ms={} hor_cd_ms={} hor_gcd_ms={}",
++              traceTime, bot->GetInstanceId(), bot->GetGUID().GetCounter(), spellId,
++              target ? target->GetGUID().GetCounter() : 0, possible, bot->GetSpellCooldownDelay(spellId),
++              bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(spellId)),
++              bot->GetSpellCooldownDelay(SPELL_HAND_OF_RECKONING),
++              bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(SPELL_HAND_OF_RECKONING)));
++}
++
++bool CastHandOfReckoningAction::isPossible()
++{
++    bool const possible = CastSpellAction::isPossible();
++    if (ai::paladin::IsTribunalTauntTraceEnabled(bot))
++        if (Unit* target = GetTarget(); target && target->GetEntry() == NPC_TRIBUNAL_PROTECTOR)
++            ai::paladin::TraceTribunalTauntCast(bot, target, SPELL_HAND_OF_RECKONING, possible, getMSTime());
++
++    return possible;
++}
++
++Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 traceTime)
+ {
+     Player* bot = botAI->GetBot();
+     if (!bot || !bot->IsInCombat())
+@@ -610,38 +648,46 @@ Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI)
+ 
+     std::unordered_map<Unit*, uint32> pressure;
+ 
+-    GuidVector attackers = AI_VALUE(GuidVector, "attackers");
+-    for (ObjectGuid const& guid : attackers)
++    auto const reject = [&](Unit* attacker, Unit* victim) -> char const*
+     {
+-        Unit* attacker = botAI->GetUnit(guid);
+         if (!attacker || !attacker->IsAlive())
+-            continue;
++            return "unavailable";
+ 
+         // 当前目标掉仇恨由 "lose aggro" → 制裁之手 那条路管，这里不重复占冷却
+         if (attacker == currentTarget)
+-            continue;
++            return "current_target";
+ 
+-        Unit* victim = attacker->GetVictim();
+         if (!victim || victim == bot || !victim->IsAlive())
+-            continue;
++            return "no_living_teammate";
+ 
+         Player* member = victim->ToPlayer();
+         if (!member || !group->IsMember(member->GetGUID()))
+-            continue;
++            return "outside_group";
+ 
+         // 另一个坦克挨打是分工，不是需要救的队友：天启四骑士副坦每 8 秒嘲讽里文戴尔，主坦防骑约 1 秒后
+         // 就对副坦放正义防御把他拽回来（run 1730 连续 5 次），全团因此一起吃两个前排的印记。
+         if (PlayerbotAI::IsTank(member))
+-            continue;
++            return "other_tank";
+ 
+         // 只认贴身打人的近战怪，远程施法者接不走
+         if (!attacker->IsWithinMeleeRange(victim))
+-            continue;
++            return "outside_melee";
++
++        if (!bot->IsWithinDistInMap(member, RIGHTEOUS_DEFENSE_RANGE))
++            return "teammate_range";
++        if (!bot->IsWithinLOSInMap(member))
++            return "teammate_los";
+ 
+-        if (!bot->IsWithinDistInMap(member, RIGHTEOUS_DEFENSE_RANGE) || !bot->IsWithinLOSInMap(member))
+-            continue;
++        return nullptr;
++    };
+ 
+-        ++pressure[member];
++    GuidVector const attackers = AI_VALUE(GuidVector, "attackers");
++    for (ObjectGuid const& guid : attackers)
++    {
++        Unit* attacker = botAI->GetUnit(guid);
++        Unit* victim = attacker ? attacker->GetVictim() : nullptr;
++        if (!reject(attacker, victim))
++            ++pressure[victim];
+     }
+ 
+     Unit* best = nullptr;
+@@ -657,6 +703,33 @@ Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI)
+         }
+     }
+ 
++    if (traceTime)
++    {
++        std::list<Creature*> guards;
++        bot->GetCreatureListWithEntryInGrid(guards, NPC_TRIBUNAL_PROTECTOR, sPlayerbotAIConfig.SightDistance);
++        for (Creature* guard : guards)
++        {
++            Unit* victim = guard->GetVictim();
++            if (!guard->IsAlive() || !victim || !group->IsMember(victim->GetGUID()))
++                continue;
++
++            bool const listed = std::find(attackers.begin(), attackers.end(), guard->GetGUID()) != attackers.end();
++            char const* reason = listed ? reject(guard, victim) : "not_in_attackers";
++            auto const votes = pressure.find(victim);
++            LOG_TRACE("playerbots.tribunaltaunt",
++                      "tribunal-taunt-candidate app_ms={} instance={} tank={} guard={} victim={} current={} "
++                      "listed={} gate={} pressure={} hp_pct={:.1f} chosen={} chosen_pressure={} chosen_hp_pct={:.1f} "
++                      "guard_dist={:.2f} guard_los={} victim_dist={:.2f} victim_los={} rd_aura={} hor_aura={}",
++                      traceTime, bot->GetInstanceId(), bot->GetGUID().GetCounter(), guard->GetGUID().GetCounter(),
++                      victim->GetGUID().GetCounter(), currentTarget ? currentTarget->GetGUID().GetCounter() : 0, listed,
++                      reason ? reason : "eligible", votes == pressure.end() ? 0 : votes->second, victim->GetHealthPct(),
++                      best ? best->GetGUID().GetCounter() : 0, bestCount, best ? best->GetHealthPct() : 0.0f,
++                      bot->GetDistance(guard), bot->IsWithinLOSInMap(guard), bot->GetDistance(victim),
++                      bot->IsWithinLOSInMap(victim), guard->HasAura(SPELL_RIGHTEOUS_DEFENSE_EFFECT, bot->GetGUID()),
++                      guard->HasAura(SPELL_HAND_OF_RECKONING, bot->GetGUID()));
++        }
++    }
++
+     return best;
+ }
+ 
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.h b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+index 9e7cf12e..6c4acdee 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -264,6 +264,7 @@ class CastHandOfReckoningAction : public CastSpellAction
+ {
+ public:
+     CastHandOfReckoningAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "hand of reckoning") {}
++    bool isPossible() override;
+ };
+ 
+ class CastRighteousDefenseAction : public CastSpellAction
+@@ -451,7 +452,9 @@ namespace ai::paladin
+ // 返回最该被正义防御接走的队友：身上贴着近战小怪、且那些小怪不是坦克当前目标的队友；
+ // 多个候选时取身上小怪最多的（正义防御一次能拉 3 只），再取血量低的。没有则 nullptr。
+ // 只认近战怪：远程施法者（毒疗者的毒箭齐射一类）被嘲讽 3 秒后照样转回去，伤害又是 AOE，嘲讽接不走。
+-Unit* SelectMeleeAggroedPartyMember(PlayerbotAI* botAI);
++Unit* SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 traceTime = 0);
++bool IsTribunalTauntTraceEnabled(Player* bot);
++void TraceTribunalTauntCast(Player* bot, Unit* target, uint32 spellId, bool possible, uint32 traceTime);
+ }
+ 
+ #endif
+diff --git a/src/Ai/Class/Paladin/PaladinTriggers.cpp b/src/Ai/Class/Paladin/PaladinTriggers.cpp
+index 8a9c4291..73dd5908 100644
+--- a/src/Ai/Class/Paladin/PaladinTriggers.cpp
++++ b/src/Ai/Class/Paladin/PaladinTriggers.cpp
+@@ -5,11 +5,13 @@
+  */
+ 
+ #include "PaladinTriggers.h"
++
+ #include "GenericBuffUtils.h"
+ #include "PaladinActions.h"
+ #include "PaladinGreaterBlessingAction.h"
+ #include "PaladinHelper.h"
+ #include "Playerbots.h"
++#include "Timer.h"
+ 
+ bool SealTrigger::IsActive()
+ {
+@@ -92,8 +94,15 @@ Unit* PartyMemberMeleeAggroTrigger::GetTarget()
+ 
+ bool PartyMemberMeleeAggroTrigger::IsActive()
+ {
+-    Unit* target = GetTarget();
+-    return target && botAI->CanCastSpell("righteous defense", target);
++    uint32 const traceTime = ai::paladin::IsTribunalTauntTraceEnabled(bot) ? getMSTime() : 0;
++    Unit* target = traceTime ? ai::paladin::SelectMeleeAggroedPartyMember(botAI, traceTime) : GetTarget();
++    bool const possible = target && botAI->CanCastSpell("righteous defense", target);
++    if (traceTime)
++    {
++        constexpr uint32 SPELL_RIGHTEOUS_DEFENSE = 31789;
++        ai::paladin::TraceTribunalTauntCast(bot, target, SPELL_RIGHTEOUS_DEFENSE, possible, traceTime);
++    }
++    return possible;
+ }
+ 
+ bool NotSensingUndeadTrigger::IsActive()
