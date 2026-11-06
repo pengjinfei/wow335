@@ -1,0 +1,623 @@
+{
+  "realm": 1,
+  "run": 2492,
+  "offset_ms": 11006,
+  "clock_anchor": [
+    [
+      "896266",
+      "state",
+      "1145",
+      "0",
+      "0",
+      "0",
+      "0",
+      "fall_detect:pos=953.45,802.39,192.12 prev_z=196.50 floor_z=192.12 motion_type=17 spline=true spline_dest=955.86,804.28,191.72 falling_flag=false last_move=(955.86,804.28,191.72) issuer=shatter spread age_ms=42"
+    ],
+    "krystallus-spread app_ms=907230 bot=Wxiwgdenfive pos=(953.21,802.19,192.16) boss_dist=45.10 nearest=25.76 range_rejected=7 ground_rejected=0 best=27.11 dest=(955.86,804.28) moved=true slammed=true speed=7.56 can_move=true score_before=25.76 arc=false boss_pos=(992.30,779.71,203.21) path_rejected=0 request=(957.54,804.69,191.68) nav_z=191.72 spline_end=(955.86,804.28,191.72) step=5.0"
+  ],
+  "estimated_slam_ms": 761355,
+  "grip_ms": 763355,
+  "slow_ticks_ms": [
+    764353,
+    765354,
+    766356,
+    767353,
+    768353
+  ],
+  "stone_ms": 768353,
+  "shatter_ms": 770359,
+  "moves": {
+    "mage": [
+      {
+        "at_ms": 762773,
+        "remaining_ms": 5580,
+        "start": [
+          965.97,
+          773.78,
+          198.8
+        ],
+        "end": [
+          965.97,
+          768.78,
+          199.76
+        ],
+        "chord_yd": 5.091325956958556,
+        "launch_speed": 7.56,
+        "log": "krystallus-spread app_ms=773779 bot=Wxiwgddnfive pos=(965.97,773.78,198.80) boss_dist=41.09 nearest=23.85 range_rejected=6 ground_rejected=0 best=27.75 dest=(965.97,768.78) moved=true slammed=true speed=7.56 can_move=true score_before=23.85 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(965.97,768.78,199.76) nav_z=199.76 spline_end=(965.97,768.78,199.76) step=5.0"
+      },
+      {
+        "at_ms": 764051,
+        "remaining_ms": 4302,
+        "start": [
+          965.97,
+          768.78,
+          199.76
+        ],
+        "end": [
+          968.47,
+          764.45,
+          201.25
+        ],
+        "chord_yd": 5.217183148021487,
+        "launch_speed": 7.56,
+        "log": "krystallus-spread app_ms=775057 bot=Wxiwgddnfive pos=(965.97,768.78,199.76) boss_dist=41.06 nearest=26.06 range_rejected=7 ground_rejected=0 best=27.75 dest=(968.47,764.45) moved=true slammed=true speed=7.56 can_move=true score_before=26.06 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(968.47,764.45,201.25) nav_z=201.25 spline_end=(968.47,764.45,201.25) step=5.0"
+      },
+      {
+        "at_ms": 765329,
+        "remaining_ms": 3024,
+        "start": [
+          968.47,
+          764.45,
+          201.25
+        ],
+        "end": [
+          970.97,
+          760.12,
+          202.87
+        ],
+        "chord_yd": 5.255787286411082,
+        "launch_speed": 3.78,
+        "log": "krystallus-spread app_ms=776335 bot=Wxiwgddnfive pos=(968.47,764.45,201.25) boss_dist=39.06 nearest=22.78 range_rejected=6 ground_rejected=1 best=25.19 dest=(970.97,760.12) moved=true slammed=true speed=3.78 can_move=true score_before=22.78 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(970.97,760.12,202.87) nav_z=202.87 spline_end=(970.97,760.12,202.87) step=5.0"
+      },
+      {
+        "at_ms": 767246,
+        "remaining_ms": 1107,
+        "start": [
+          970.97,
+          760.12,
+          202.87
+        ],
+        "end": [
+          973.47,
+          755.79,
+          204.41
+        ],
+        "chord_yd": 5.231682329805617,
+        "launch_speed": 3.02,
+        "log": "krystallus-spread app_ms=778252 bot=Wxiwgddnfive pos=(970.97,760.12,202.87) boss_dist=37.63 nearest=22.97 range_rejected=6 ground_rejected=2 best=25.91 dest=(973.47,755.79) moved=true slammed=true speed=3.02 can_move=true score_before=22.97 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(973.47,755.79,204.41) nav_z=204.41 spline_end=(973.47,755.79,204.41) step=5.0",
+        "ideal_budget_yd": 1.8331399999999998,
+        "observed_chord_yd": 1.827429889215989,
+        "constant_speed_eta_floor_s": 1.7323451423197407,
+        "unstoned_eta_floor_s": 3.357690284639481
+      }
+    ],
+    "shaman": [
+      {
+        "at_ms": 762272,
+        "remaining_ms": 6081,
+        "start": [
+          981.81,
+          794.67,
+          197.79
+        ],
+        "end": [
+          982.03,
+          791.41,
+          198.63
+        ],
+        "chord_yd": 3.373662698018277,
+        "launch_speed": 7.56,
+        "log": "krystallus-spread app_ms=773278 bot=Wxiwgdenfive pos=(981.81,794.67,197.79) boss_dist=34.49 nearest=3.77 range_rejected=6 ground_rejected=1 best=5.46 dest=(982.03,791.41) moved=true slammed=true speed=7.56 can_move=true score_before=3.77 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(981.81,789.67,198.37) nav_z=198.63 spline_end=(982.03,791.41,198.63) step=5.0"
+      },
+      {
+        "at_ms": 762914,
+        "remaining_ms": 5439,
+        "start": [
+          982.03,
+          791.41,
+          198.63
+        ],
+        "end": [
+          984.53,
+          787.08,
+          200.34
+        ],
+        "chord_yd": 5.2842217970103595,
+        "launch_speed": 7.56,
+        "log": "krystallus-spread app_ms=773920 bot=Wxiwgdenfive pos=(982.03,791.41,198.63) boss_dist=32.18 nearest=6.99 range_rejected=4 ground_rejected=2 best=9.72 dest=(984.53,787.08) moved=true slammed=true speed=7.56 can_move=true score_before=6.99 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=1 request=(984.53,787.08,200.34) nav_z=200.34 spline_end=(984.53,787.08,200.34) step=5.0"
+      },
+      {
+        "at_ms": 764192,
+        "remaining_ms": 4161,
+        "start": [
+          984.53,
+          787.08,
+          200.34
+        ],
+        "end": [
+          982.03,
+          782.75,
+          200.21
+        ],
+        "chord_yd": 5.00157975043889,
+        "launch_speed": 7.56,
+        "log": "krystallus-spread app_ms=775198 bot=Wxiwgdenfive pos=(984.53,787.08,200.34) boss_dist=27.56 nearest=14.05 range_rejected=0 ground_rejected=4 best=18.87 dest=(982.03,782.75) moved=true slammed=true speed=7.56 can_move=true score_before=14.05 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(982.03,782.75,200.21) nav_z=200.21 spline_end=(982.03,782.75,200.21) step=5.0"
+      },
+      {
+        "at_ms": 765473,
+        "remaining_ms": 2880,
+        "start": [
+          982.03,
+          782.75,
+          200.21
+        ],
+        "end": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "chord_yd": 2.508804496169439,
+        "launch_speed": 4.54,
+        "log": "krystallus-spread app_ms=776479 bot=Wxiwgdenfive pos=(982.03,782.75,200.21) boss_dist=27.54 nearest=19.21 range_rejected=0 ground_rejected=3 best=20.96 dest=(982.03,780.25) moved=true slammed=true speed=4.54 can_move=true score_before=19.21 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(982.03,780.25,200.42) nav_z=200.42 spline_end=(982.03,780.25,200.42) step=2.5"
+      },
+      {
+        "at_ms": 767392,
+        "remaining_ms": 961,
+        "start": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "end": [
+          979.53,
+          780.25,
+          199.8
+        ],
+        "chord_yd": 2.575732905407696,
+        "launch_speed": 1.51,
+        "log": "krystallus-spread app_ms=778398 bot=Wxiwgdenfive pos=(982.03,780.25,200.42) boss_dist=26.57 nearest=21.97 range_rejected=0 ground_rejected=3 best=22.09 dest=(979.53,780.25) moved=true slammed=true speed=1.51 can_move=true score_before=21.97 arc=false boss_pos=(1006.97,771.08,207.21) path_rejected=0 request=(979.53,780.25,199.80) nav_z=199.80 spline_end=(979.53,780.25,199.80) step=2.5",
+        "ideal_budget_yd": 1.45111,
+        "observed_chord_yd": 1.4527904184705742,
+        "constant_speed_eta_floor_s": 1.7057833810646992,
+        "unstoned_eta_floor_s": 1.7057833810646992
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "ms": 759241,
+      "mage": [
+        980.19,
+        772.84,
+        201.06
+      ],
+      "shaman": [
+        980.11,
+        793.51,
+        198.04
+      ],
+      "spacing_2d_yd": 20.67015481315992
+    },
+    {
+      "ms": 760241,
+      "mage": [
+        980.19,
+        772.84,
+        201.06
+      ],
+      "shaman": [
+        980.11,
+        793.51,
+        198.04
+      ],
+      "spacing_2d_yd": 20.67015481315992
+    },
+    {
+      "ms": 761241,
+      "mage": [
+        980.19,
+        772.84,
+        201.06
+      ],
+      "shaman": [
+        983.72,
+        793.76,
+        198.8
+      ],
+      "spacing_2d_yd": 21.215732370106814
+    },
+    {
+      "ms": 762241,
+      "mage": [
+        969.26,
+        773.57,
+        201.55
+      ],
+      "shaman": [
+        981.81,
+        794.67,
+        197.79
+      ],
+      "spacing_2d_yd": 24.55020366514288
+    },
+    {
+      "ms": 763241,
+      "mage": [
+        965.97,
+        770.31,
+        199.45
+      ],
+      "shaman": [
+        984.36,
+        791.12,
+        199.43
+      ],
+      "spacing_2d_yd": 27.771355746524186
+    },
+    {
+      "ms": 764242,
+      "mage": [
+        966.66,
+        767.58,
+        200.16
+      ],
+      "shaman": [
+        984.34,
+        786.76,
+        200.33
+      ],
+      "spacing_2d_yd": 26.085528555120373
+    },
+    {
+      "ms": 765243,
+      "mage": [
+        968.47,
+        764.45,
+        201.25
+      ],
+      "shaman": [
+        982.03,
+        782.75,
+        200.21
+      ],
+      "spacing_2d_yd": 22.776382504691057
+    },
+    {
+      "ms": 766244,
+      "mage": [
+        970.11,
+        761.61,
+        202.31
+      ],
+      "shaman": [
+        982.03,
+        780.25,
+        200.42
+      ],
+      "spacing_2d_yd": 22.125460447186146
+    },
+    {
+      "ms": 767243,
+      "mage": [
+        970.97,
+        760.12,
+        202.87
+      ],
+      "shaman": [
+        982.03,
+        780.25,
+        200.42
+      ],
+      "spacing_2d_yd": 22.968249824485945
+    },
+    {
+      "ms": 768243,
+      "mage": [
+        971.77,
+        758.74,
+        203.37
+      ],
+      "shaman": [
+        980.78,
+        780.25,
+        200.11
+      ],
+      "spacing_2d_yd": 23.320810449038845
+    },
+    {
+      "ms": 769245,
+      "mage": [
+        971.84,
+        758.61,
+        203.42
+      ],
+      "shaman": [
+        980.62,
+        780.25,
+        200.07
+      ],
+      "spacing_2d_yd": 23.3533295270717
+    },
+    {
+      "ms": 770245,
+      "mage": [
+        971.84,
+        758.61,
+        203.42
+      ],
+      "shaman": [
+        980.62,
+        780.25,
+        200.07
+      ],
+      "spacing_2d_yd": 23.3533295270717
+    }
+  ],
+  "mage_hp_samples": [
+    [
+      "759241",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=15593/15593 power_type=0 power=13992/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "760241",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=15593/15593 power_type=0 power=14118/16503 in_combat=true alive=true casting=42833 left_ms=1879 mt=1"
+    ],
+    [
+      "761241",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=15593/15593 power_type=0 power=14184/16503 in_combat=true alive=true casting=42833 left_ms=879 mt=1"
+    ],
+    [
+      "762241",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=15593/15593 power_type=0 power=14315/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "763241",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=11651/15593 power_type=0 power=14381/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "764242",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=11300/15593 power_type=0 power=13904/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "765243",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=11300/15593 power_type=0 power=13928/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "766244",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=10525/15593 power_type=0 power=13233/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "767243",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=10525/15593 power_type=0 power=13257/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "768243",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=4215/15593 power_type=0 power=13060/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "769245",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=4215/15593 power_type=0 power=12469/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ],
+    [
+      "770245",
+      "state",
+      "1144",
+      "0",
+      "0",
+      "0",
+      "599",
+      "resource:hp=788/15593 power_type=0 power=9089/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    ]
+  ],
+  "mage_damage": [
+    [
+      "762653",
+      "damage",
+      "92",
+      "1144",
+      "59742",
+      "27977",
+      "3942",
+      "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "763313",
+      "damage",
+      "80",
+      "1144",
+      "0",
+      "27973",
+      "351",
+      "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "765253",
+      "damage",
+      "79",
+      "1144",
+      "0",
+      "27973",
+      "412",
+      "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "765313",
+      "damage",
+      "80",
+      "1144",
+      "0",
+      "27973",
+      "363",
+      "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "767248",
+      "damage",
+      "46",
+      "1144",
+      "0",
+      "27966",
+      "5473",
+      "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "767259",
+      "damage",
+      "79",
+      "1144",
+      "0",
+      "27973",
+      "466",
+      "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "767319",
+      "damage",
+      "80",
+      "1144",
+      "0",
+      "27973",
+      "371",
+      "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "768728",
+      "damage",
+      "78",
+      "1144",
+      "0",
+      "27973",
+      "0",
+      "origin:spawn_id=126776 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "769255",
+      "damage",
+      "46",
+      "1144",
+      "0",
+      "27966",
+      "2560",
+      "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "769265",
+      "damage",
+      "79",
+      "1144",
+      "0",
+      "27973",
+      "438",
+      "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "769326",
+      "damage",
+      "80",
+      "1144",
+      "0",
+      "27973",
+      "429",
+      "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "770359",
+      "damage",
+      "1145",
+      "1144",
+      "61547",
+      "0",
+      "7563",
+      ""
+    ]
+  ],
+  "death": [
+    "770359",
+    "death",
+    "1144",
+    "1145",
+    "0",
+    "0",
+    "0",
+    "death_snapshot:unit_pos=971.84,758.61,203.42 unit_target=none unit_move=0 killer_pos=980.62,780.25,200.07 killer_target=GUID Full: 0xf130006d3e00002e Type: Creature Entry: 27966  Low: 46"
+  ],
+  "death_spacing_2d_yd": 23.3533295270717,
+  "mage_end_vs_shaman_death_2d_yd": 25.483604533111116,
+  "both_scored_endpoints_2d_yd": 25.199507931703767
+}
