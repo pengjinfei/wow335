@@ -1,0 +1,149 @@
+{
+  "realm": 1,
+  "run": 2493,
+  "anchors": [
+    {
+      "offset_ms": 10926,
+      "event": [
+        "816234",
+        "state",
+        "1143",
+        "0",
+        "0",
+        "0",
+        "0",
+        "fall_detect:pos=991.93,789.33,202.12 prev_z=207.01 floor_z=202.17 motion_type=17 spline=true spline_dest=994.17,785.45,203.09 falling_flag=false last_move=(994.17,785.45,203.09) issuer=shatter spread age_ms=65"
+      ],
+      "spread": "krystallus-spread app_ms=827095 bot=Wxiwgdcnfive pos=(991.67,789.78,202.02) boss_dist=23.14 nearest=12.05 range_rejected=0 ground_rejected=7 best=16.82 dest=(994.17,785.45) moved=true slammed=true speed=8.05 can_move=true score_before=12.05 arc=false boss_pos=(1004.25,770.34,206.77) path_rejected=0 request=(994.17,785.45,203.09) nav_z=203.09 spline_end=(994.17,785.45,203.09) stone_ms=-1 budget=0.00 reachable=(994.17,785.45,203.09) step=5.0"
+    },
+    {
+      "offset_ms": 10926,
+      "event": [
+        "860245",
+        "state",
+        "1144",
+        "0",
+        "0",
+        "0",
+        "0",
+        "fall_detect:pos=980.52,799.28,196.28 prev_z=201.71 floor_z=196.30 motion_type=17 spline=true spline_dest=979.60,799.00,196.17 falling_flag=false last_move=(979.60,799.00,196.17) issuer=shatter spread age_ms=297"
+      ],
+      "spread": "krystallus-spread app_ms=870874 bot=Wxiwgddnfive pos=(982.65,799.95,196.53) boss_dist=54.93 nearest=23.49 range_rejected=6 ground_rejected=0 best=23.91 dest=(979.60,799.00) moved=true slammed=true speed=7.56 can_move=true score_before=23.49 arc=true boss_pos=(997.15,746.97,210.13) path_rejected=2 request=(979.50,798.97,196.16) nav_z=196.17 spline_end=(979.60,799.00,196.17) stone_ms=-1 budget=0.00 reachable=(979.60,799.00,196.17) step=5.0"
+    },
+    {
+      "offset_ms": 10927,
+      "event": [
+        "948266",
+        "state",
+        "1145",
+        "0",
+        "0",
+        "0",
+        "0",
+        "fall_detect:pos=949.96,761.76,200.48 prev_z=204.80 floor_z=200.41 motion_type=17 spline=true spline_dest=949.96,758.29,202.04 falling_flag=false last_move=(949.96,758.29,202.04) issuer=shatter spread age_ms=209"
+      ],
+      "spread": "krystallus-spread app_ms=958984 bot=Wxiwgdenfive pos=(949.96,763.29,200.10) boss_dist=50.05 nearest=38.48 range_rejected=6 ground_rejected=0 best=38.84 dest=(949.96,758.29) moved=true slammed=true speed=7.56 can_move=true score_before=38.48 arc=false boss_pos=(995.66,742.89,211.15) path_rejected=0 request=(949.96,758.29,202.04) nav_z=202.04 spline_end=(949.96,758.29,202.04) stone_ms=-1 budget=0.00 reachable=(949.96,758.29,202.04) step=5.0"
+    }
+  ],
+  "debuff": [
+    "839108",
+    "spell",
+    "1142",
+    "0",
+    "50833",
+    "0",
+    "0",
+    "cast:cast_ms=0"
+  ],
+  "stoned": [
+    "844108",
+    "spell",
+    "1142",
+    "0",
+    "50812",
+    "0",
+    "0",
+    "cast:cast_ms=0"
+  ],
+  "last_move": "krystallus-spread app_ms=853686 bot=Wxiwgdbnfive pos=(991.11,780.59,202.63) boss_dist=21.68 nearest=20.84 range_rejected=0 ground_rejected=2 best=23.38 dest=(991.11,775.59) moved=true slammed=true speed=3.02 can_move=true score_before=20.84 arc=false boss_pos=(1000.57,761.09,207.10) path_rejected=0 request=(991.11,775.59,203.01) nav_z=203.01 spline_end=(991.11,775.59,203.01) stone_ms=1348 budget=2.56 reachable=(991.11,778.03,202.82) step=5.0",
+  "dispatch_rel_ms": 842760,
+  "predicted": [
+    991.11,
+    778.03,
+    202.82
+  ],
+  "observed": [
+    "844241",
+    "state",
+    "1142",
+    "0",
+    "0",
+    "0",
+    "599",
+    "pos:991.11,778.04,202.82"
+  ],
+  "error_3d_yd": 0.009999999999990905,
+  "incoming_damage": [
+    [
+      "841952",
+      "damage",
+      "46",
+      "1142",
+      "0",
+      "27966",
+      "7270",
+      "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    ],
+    [
+      "844619",
+      "damage",
+      "213",
+      "1142",
+      "0",
+      "27974",
+      "143",
+      "origin:spawn_id=0 summoner=GUID Full: 0xf130006d3e00002e Type: Creature Entry: 27966  Low: 46"
+    ],
+    [
+      "846113",
+      "damage",
+      "1143",
+      "1142",
+      "61547",
+      "0",
+      "1971",
+      ""
+    ],
+    [
+      "846113",
+      "damage",
+      "1144",
+      "1142",
+      "61547",
+      "0",
+      "4760",
+      ""
+    ],
+    [
+      "846113",
+      "damage",
+      "1145",
+      "1142",
+      "61547",
+      "0",
+      "3075",
+      ""
+    ]
+  ],
+  "fatal_total": 9806,
+  "last_hp": [
+    "845240",
+    "state",
+    "1142",
+    "0",
+    "0",
+    "0",
+    "599",
+    "resource:hp=9792/16110 power_type=0 power=16306/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+  ]
+}

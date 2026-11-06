@@ -4,6 +4,13 @@
 
 ## 当前 campaign：HoS 碎裂实际散开与移动落点
 
+### 2026-11-06 HoS石化前可达点评分（15:38 五场整本已收尾）
+
+- playerbots `1051c16d` 用 50833 周期和 50836 层数推算移动预算，按候选及队友石化前预计位置评分，保留能改善间距的部分移动。四线程构建、定向检查及规范通过。P1 零死亡击杀。
+- 固定入口整本 **3/5 通关**，前置和 Krystallus 各一次团灭。四场接战 Krystallus，三场击杀；三场进入 Tribunal 均通过。217 次带窗口派发含 38 次部分路径评分，13 次可比站位采样误差均在 1 码内。
+- 安全散开未验收。run2493 治疗末步预测与实测相差约 0.01 码，仍在先被小怪压血后承受 9,806 碎裂死亡。下一轮先用 Tribunal 检查点观察护卫被接手后的实际攻击对象，前置相同技能重复首杀单独追踪。[完整回归及证据](investigations/hos-shatter-reachable-2026-11-06/README.md)。
+- 15:38:21 八库自然全闭合，测试服务与 helper 已停，30 份快照匹配原基线，32 份配置与冻结输入指纹一致。
+
 ### 2026-11-06 HoS法师石化窗口回放
 
 - realm1/run2492 法师最后一步距石化 1.107 秒，终点直线距离 5.23 码，按途中减速只可走约 1.83 码，符合采样。法师碎裂时距萨满 23.35 码，石化期间被小怪再打 3,427，碎裂前最后采样只剩 788 血，随后承受 7,563 碎裂死亡。
@@ -175,5 +182,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `a5dd4a4c`（`codex/post-merge-stalls-1105`，HoS 短步，整本 2/5，tracked clean） |
+| mod-playerbots | `1051c16d`（`codex/post-merge-stalls-1105`，HoS 石化前可达点评分，整本 3/5，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |

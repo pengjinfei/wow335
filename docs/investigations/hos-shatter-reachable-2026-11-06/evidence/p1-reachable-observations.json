@@ -1,0 +1,2202 @@
+[
+  {
+    "summary": {
+      "file": "p1-realm7-spread.txt",
+      "evaluations": 96,
+      "accepted": 75,
+      "accepted_arc": 22,
+      "rejected_paths": 35,
+      "projected_over_1yd": 0,
+      "max_projection_xy": 0.4459820624195472,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 59,
+      "timed_evaluations": 61,
+      "timed_moves": 43,
+      "clipped_moves": 9,
+      "clipped_with_stoned_probe": 2,
+      "clipped_with_stoned_probe_within_1yd": 2,
+      "clipped_outside_range": 0,
+      "healer_peak": 0,
+      "direct_shatter_deaths": [],
+      "terminal": "2486\t2026-11-06 14:54:09\t1788429709\tkill\t158964\t0",
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 9526,
+        "count": 270,
+        "blocks": 0,
+        "minTime": 1,
+        "maxTime": 209,
+        "avgTime": 35.281,
+        "percent": 1.99,
+        "timePerTick": 0.084,
+        "callsPerTick": 0.002
+      }
+    },
+    "timed_moves": [
+      {
+        "app_ms": 121683,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          987.96,
+          752.6,
+          207.01
+        ],
+        "end": [
+          992.29,
+          755.1,
+          206.8
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.29,
+          755.1,
+          206.8
+        ],
+        "spline_end": [
+          992.29,
+          755.1,
+          206.8
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 21.79,
+        "speed": 8.05,
+        "before": 16.89,
+        "window_ms": 4545,
+        "budget": 20.49,
+        "reachable": [
+          992.29,
+          755.1,
+          206.8
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.004298152588369,
+        "current_range": 13.387804151540289,
+        "reachable_range": 8.575779847920588
+      },
+      {
+        "app_ms": 122304,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1009.75,
+          741.73,
+          213.19
+        ],
+        "end": [
+          1014.75,
+          741.73,
+          213.69
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          1014.75,
+          741.73,
+          213.69
+        ],
+        "spline_end": [
+          1014.75,
+          741.73,
+          213.69
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 26.14,
+        "speed": 6.05,
+        "before": 21.99,
+        "window_ms": 3924,
+        "budget": 14.66,
+        "reachable": [
+          1014.75,
+          741.73,
+          213.69
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.024937810560445,
+        "current_range": 17.408977569058997,
+        "reachable_range": 20.45171141982986
+      },
+      {
+        "app_ms": 122330,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          992.29,
+          755.1,
+          206.8
+        ],
+        "end": [
+          990.12,
+          756.35,
+          206.07
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          990.12,
+          756.35,
+          206.07
+        ],
+        "spline_end": [
+          990.12,
+          756.35,
+          206.07
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 23.41,
+        "speed": 6.44,
+        "before": 22.12,
+        "window_ms": 3897,
+        "budget": 15.44,
+        "reachable": [
+          990.12,
+          756.35,
+          206.07
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 2.6085053191434837,
+        "current_range": 8.575779847920588,
+        "reachable_range": 10.613434882261268
+      },
+      {
+        "app_ms": 122513,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          973.53,
+          739.17,
+          210.97
+        ],
+        "end": [
+          969.2,
+          741.67,
+          208.31
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          969.2,
+          741.67,
+          208.31
+        ],
+        "spline_end": [
+          969.2,
+          741.67,
+          208.31
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 25.56,
+        "speed": 6.05,
+        "before": 23.88,
+        "window_ms": 3714,
+        "budget": 13.39,
+        "reachable": [
+          969.2,
+          741.67,
+          208.31
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.663435353210925,
+        "current_range": 32.31628846263141,
+        "reachable_range": 34.894747455741815
+      },
+      {
+        "app_ms": 122980,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          990.12,
+          756.35,
+          206.07
+        ],
+        "end": [
+          994.45,
+          753.85,
+          207.53
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          994.45,
+          753.85,
+          207.53
+        ],
+        "spline_end": [
+          994.45,
+          753.85,
+          207.53
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 22.82,
+        "speed": 6.44,
+        "before": 22.3,
+        "window_ms": 3247,
+        "budget": 11.25,
+        "reachable": [
+          994.45,
+          753.85,
+          207.53
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.208694654133642,
+        "current_range": 10.613434882261268,
+        "reachable_range": 6.863767187193893
+      },
+      {
+        "app_ms": 123598,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1014.75,
+          741.73,
+          213.69
+        ],
+        "end": [
+          1019.75,
+          741.73,
+          214.21
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          1019.75,
+          741.73,
+          214.21
+        ],
+        "spline_end": [
+          1019.75,
+          741.73,
+          214.21
+        ],
+        "observed_gap_2s": 0.15999999999996817,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 28.05,
+        "speed": 4.54,
+        "before": 23.64,
+        "window_ms": 2629,
+        "budget": 7.39,
+        "reachable": [
+          1019.75,
+          741.73,
+          214.21
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.026967276599283,
+        "current_range": 20.45171141982986,
+        "reachable_range": 24.15517542888064
+      },
+      {
+        "app_ms": 124280,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          994.45,
+          753.85,
+          207.53
+        ],
+        "end": [
+          993.2,
+          751.68,
+          208.03
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          993.2,
+          751.68,
+          208.03
+        ],
+        "spline_end": [
+          993.2,
+          751.68,
+          208.03
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 25.77,
+        "speed": 3.22,
+        "before": 24.6,
+        "window_ms": 1951,
+        "budget": 4.67,
+        "reachable": [
+          993.2,
+          751.68,
+          208.03
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 2.5537031934037118,
+        "current_range": 6.863767187193893,
+        "reachable_range": 9.005803684291598
+      },
+      {
+        "app_ms": 124464,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          969.2,
+          741.67,
+          208.31
+        ],
+        "end": [
+          969.27,
+          741.31,
+          208.39
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          969.27,
+          741.31,
+          208.39
+        ],
+        "spline_end": [
+          969.27,
+          741.31,
+          208.39
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 26.09,
+        "speed": 3.02,
+        "before": 26.0,
+        "window_ms": 1763,
+        "budget": 3.82,
+        "reachable": [
+          969.27,
+          741.31,
+          208.39
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.375366487582467,
+        "current_range": 34.894747455741815,
+        "reachable_range": 34.98753635224984
+      },
+      {
+        "app_ms": 124892,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1019.59,
+          741.73,
+          214.19
+        ],
+        "end": [
+          1024.59,
+          741.73,
+          214.83
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 1,
+        "request": [
+          1024.59,
+          741.73,
+          214.83
+        ],
+        "spline_end": [
+          1024.59,
+          741.73,
+          214.83
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 30.46,
+        "speed": 3.02,
+        "before": 28.12,
+        "window_ms": 1335,
+        "budget": 2.53,
+        "reachable": [
+          1022.1,
+          741.73,
+          214.46
+        ],
+        "step": 5.0,
+        "clipped": true,
+        "scored_chord": 2.5244801445049947,
+        "current_range": 24.02939241845287,
+        "reachable_range": 26.04590178895712
+      },
+      {
+        "app_ms": 125114,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          969.27,
+          741.31,
+          208.39
+        ],
+        "end": [
+          968.83,
+          742.24,
+          208.06
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          968.83,
+          742.24,
+          208.06
+        ],
+        "spline_end": [
+          968.83,
+          742.24,
+          208.06
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 26.14,
+        "speed": 3.02,
+        "before": 26.09,
+        "window_ms": 1113,
+        "budget": 1.85,
+        "reachable": [
+          968.83,
+          742.24,
+          208.06
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 1.0804628637764724,
+        "current_range": 34.98753635224984,
+        "reachable_range": 34.99134750191822
+      },
+      {
+        "app_ms": 125573,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          993.2,
+          751.68,
+          208.03
+        ],
+        "end": [
+          995.7,
+          751.68,
+          208.41
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.73,
+          756.62,
+          207.73
+        ],
+        "path_rejected": 0,
+        "request": [
+          995.7,
+          751.68,
+          208.41
+        ],
+        "spline_end": [
+          995.7,
+          751.68,
+          208.41
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 26.77,
+        "speed": 1.61,
+        "before": 26.13,
+        "window_ms": 654,
+        "budget": 1.05,
+        "reachable": [
+          994.24,
+          751.68,
+          208.19
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 1.052235715037236,
+        "current_range": 9.005803684291598,
+        "reachable_range": 8.156206225936215
+      },
+      {
+        "app_ms": 143853,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          962.83,
+          768.61,
+          199.38
+        ],
+        "end": [
+          965.33,
+          772.94,
+          198.86
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          965.33,
+          772.94,
+          198.86
+        ],
+        "spline_end": [
+          965.33,
+          772.94,
+          198.86
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.08,
+        "speed": 7.56,
+        "before": 28.93,
+        "window_ms": 4856,
+        "budget": 21.59,
+        "reachable": [
+          965.33,
+          772.94,
+          198.86
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.026857865506079,
+        "current_range": 36.86122081537725,
+        "reachable_range": 34.59552716754005
+      },
+      {
+        "app_ms": 143947,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          966.08,
+          739.86,
+          208.56
+        ],
+        "end": [
+          965.8,
+          740.21,
+          208.06
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          965.8,
+          740.21,
+          208.06
+        ],
+        "spline_end": [
+          965.8,
+          740.21,
+          208.06
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 29.06,
+        "speed": 7.56,
+        "before": 28.93,
+        "window_ms": 4762,
+        "budget": 20.88,
+        "reachable": [
+          965.8,
+          740.21,
+          208.06
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 0.6714908785680296,
+        "current_range": 44.42448198910144,
+        "reachable_range": 44.40970727217196
+      },
+      {
+        "app_ms": 144313,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1022.0,
+          744.76,
+          213.88
+        ],
+        "end": [
+          1024.5,
+          749.09,
+          212.39
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          1024.5,
+          749.09,
+          212.39
+        ],
+        "spline_end": [
+          1024.5,
+          749.09,
+          212.39
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.91,
+        "speed": 7.56,
+        "before": 30.06,
+        "window_ms": 4397,
+        "budget": 18.12,
+        "reachable": [
+          1024.5,
+          749.09,
+          212.39
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.217183148021582,
+        "current_range": 32.877934849987106,
+        "reachable_range": 31.754818531995973
+      },
+      {
+        "app_ms": 144377,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          992.66,
+          751.29,
+          208.07
+        ],
+        "end": [
+          992.66,
+          756.29,
+          206.48
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.66,
+          756.29,
+          206.48
+        ],
+        "spline_end": [
+          992.66,
+          756.29,
+          206.48
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.25,
+        "speed": 8.05,
+        "before": 29.06,
+        "window_ms": 4334,
+        "budget": 18.79,
+        "reachable": [
+          992.66,
+          756.29,
+          206.48
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.2467227866545425,
+        "current_range": 18.970643109815793,
+        "reachable_range": 14.44594406745372
+      },
+      {
+        "app_ms": 144597,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          965.8,
+          740.21,
+          208.06
+        ],
+        "end": [
+          963.96,
+          742.54,
+          207.29
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          963.96,
+          742.54,
+          207.29
+        ],
+        "spline_end": [
+          963.96,
+          742.54,
+          207.29
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 30.42,
+        "speed": 7.56,
+        "before": 29.74,
+        "window_ms": 4113,
+        "budget": 15.97,
+        "reachable": [
+          963.96,
+          742.54,
+          207.29
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 3.067148512869792,
+        "current_range": 44.40970727217196,
+        "reachable_range": 44.4073169646625
+      },
+      {
+        "app_ms": 145154,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          965.33,
+          772.94,
+          198.86
+        ],
+        "end": [
+          967.83,
+          777.27,
+          198.44
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          967.83,
+          777.27,
+          198.44
+        ],
+        "spline_end": [
+          967.83,
+          777.27,
+          198.44
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.87,
+        "speed": 6.05,
+        "before": 30.42,
+        "window_ms": 3555,
+        "budget": 12.43,
+        "reachable": [
+          967.83,
+          777.27,
+          198.44
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.01749937717977,
+        "current_range": 34.59552716754005,
+        "reachable_range": 32.93856706051435
+      },
+      {
+        "app_ms": 145248,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          963.96,
+          742.54,
+          207.29
+        ],
+        "end": [
+          965.08,
+          741.12,
+          207.79
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          965.08,
+          741.12,
+          207.79
+        ],
+        "spline_end": [
+          965.08,
+          741.12,
+          207.79
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.48,
+        "speed": 6.05,
+        "before": 30.92,
+        "window_ms": 3463,
+        "budget": 11.87,
+        "reachable": [
+          965.08,
+          741.12,
+          207.79
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 1.8763794925333985,
+        "current_range": 44.4073169646625,
+        "reachable_range": 44.38621632894607
+      },
+      {
+        "app_ms": 145606,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1024.5,
+          749.09,
+          212.39
+        ],
+        "end": [
+          1026.63,
+          753.62,
+          211.59
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          1027.0,
+          753.42,
+          210.28
+        ],
+        "spline_end": [
+          1026.63,
+          753.62,
+          211.59
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.42059481689618744,
+        "initial_spline_gap": 0.0,
+        "best": 34.08,
+        "speed": 6.05,
+        "before": 32.64,
+        "window_ms": 3103,
+        "budget": 9.69,
+        "reachable": [
+          1026.63,
+          753.62,
+          211.59
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.069299754403974,
+        "current_range": 31.754818531995973,
+        "reachable_range": 30.976566949873607
+      },
+      {
+        "app_ms": 145899,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          965.08,
+          741.12,
+          207.79
+        ],
+        "end": [
+          962.58,
+          745.45,
+          206.1
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          962.58,
+          745.45,
+          206.1
+        ],
+        "spline_end": [
+          962.58,
+          745.45,
+          206.1
+        ],
+        "observed_gap_2s": 0.07211102550927727,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.49,
+        "speed": 4.54,
+        "before": 31.48,
+        "window_ms": 2813,
+        "budget": 8.22,
+        "reachable": [
+          962.58,
+          745.45,
+          206.1
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.277783625727787,
+        "current_range": 44.38621632894607,
+        "reachable_range": 43.90357274755663
+      },
+      {
+        "app_ms": 146319,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          992.66,
+          756.29,
+          206.48
+        ],
+        "end": [
+          993.91,
+          754.12,
+          207.36
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          993.91,
+          754.12,
+          207.36
+        ],
+        "spline_end": [
+          993.91,
+          754.12,
+          207.36
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 31.86,
+        "speed": 4.83,
+        "before": 31.25,
+        "window_ms": 2390,
+        "budget": 6.71,
+        "reachable": [
+          993.91,
+          754.12,
+          207.36
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 2.6543925858847377,
+        "current_range": 14.44594406745372,
+        "reachable_range": 15.879310438428991
+      },
+      {
+        "app_ms": 146454,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          967.83,
+          777.27,
+          198.44
+        ],
+        "end": [
+          966.18,
+          778.96,
+          197.98
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          966.18,
+          778.96,
+          197.98
+        ],
+        "spline_end": [
+          966.18,
+          778.96,
+          197.98
+        ],
+        "observed_gap_2s": 0.05656854249503313,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 32.99,
+        "speed": 4.54,
+        "before": 31.87,
+        "window_ms": 2255,
+        "budget": 5.69,
+        "reachable": [
+          966.18,
+          778.96,
+          197.98
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 2.406283441326165,
+        "current_range": 32.93856706051435,
+        "reachable_range": 34.984605185710016
+      },
+      {
+        "app_ms": 146901,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1026.63,
+          753.62,
+          211.59
+        ],
+        "end": [
+          1030.75,
+          756.37,
+          212.11
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          1030.96,
+          756.12,
+          211.9
+        ],
+        "spline_end": [
+          1030.75,
+          756.37,
+          212.11
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.32649655434631353,
+        "initial_spline_gap": 0.0,
+        "best": 34.74,
+        "speed": 3.02,
+        "before": 32.73,
+        "window_ms": 1808,
+        "budget": 3.96,
+        "reachable": [
+          1028.52,
+          757.09,
+          211.79
+        ],
+        "step": 5.0,
+        "clipped": true,
+        "scored_chord": 3.9563872409054834,
+        "current_range": 30.976566949873607,
+        "reachable_range": 31.15896821141538
+      },
+      {
+        "app_ms": 147105,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          966.22,
+          778.92,
+          197.99
+        ],
+        "end": [
+          965.98,
+          778.29,
+          198.06
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          965.98,
+          778.29,
+          198.06
+        ],
+        "spline_end": [
+          965.98,
+          778.29,
+          198.06
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.02,
+        "speed": 3.02,
+        "before": 32.96,
+        "window_ms": 1605,
+        "budget": 3.34,
+        "reachable": [
+          965.98,
+          778.29,
+          198.06
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 0.67779052811322,
+        "current_range": 34.93481071939566,
+        "reachable_range": 34.9906916193436
+      },
+      {
+        "app_ms": 147195,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          962.64,
+          745.34,
+          206.14
+        ],
+        "end": [
+          962.54,
+          745.51,
+          206.07
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          962.54,
+          745.51,
+          206.07
+        ],
+        "spline_end": [
+          962.54,
+          745.51,
+          206.07
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 32.53,
+        "speed": 3.02,
+        "before": 32.48,
+        "window_ms": 1515,
+        "budget": 3.07,
+        "reachable": [
+          962.54,
+          745.51,
+          206.07
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.20928449536453883,
+        "current_range": 43.91181390013401,
+        "reachable_range": 43.90538121916271
+      },
+      {
+        "app_ms": 147615,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          993.91,
+          754.12,
+          207.36
+        ],
+        "end": [
+          995.16,
+          751.96,
+          208.24
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          995.16,
+          751.96,
+          208.24
+        ],
+        "spline_end": [
+          995.16,
+          751.96,
+          208.24
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 32.98,
+        "speed": 3.22,
+        "before": 32.53,
+        "window_ms": 1094,
+        "budget": 1.91,
+        "reachable": [
+          994.81,
+          752.56,
+          208.0
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 1.911334612253994,
+        "current_range": 15.879310438428991,
+        "reachable_range": 17.062734247476335
+      },
+      {
+        "app_ms": 147755,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          965.98,
+          778.29,
+          198.06
+        ],
+        "end": [
+          966.14,
+          778.85,
+          197.99
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          966.14,
+          778.85,
+          197.99
+        ],
+        "spline_end": [
+          966.14,
+          778.85,
+          197.99
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.05,
+        "speed": 1.51,
+        "before": 32.96,
+        "window_ms": 955,
+        "budget": 1.44,
+        "reachable": [
+          966.14,
+          778.85,
+          197.99
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 0.5866003750425455,
+        "current_range": 34.9906916193436,
+        "reachable_range": 34.991514685706385
+      },
+      {
+        "app_ms": 147843,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          962.54,
+          745.51,
+          206.07
+        ],
+        "end": [
+          962.46,
+          745.66,
+          206.01
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          962.46,
+          745.66,
+          206.01
+        ],
+        "spline_end": [
+          962.46,
+          745.66,
+          206.01
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 32.7,
+        "speed": 1.51,
+        "before": 32.66,
+        "window_ms": 866,
+        "budget": 1.31,
+        "reachable": [
+          962.46,
+          745.66,
+          206.01
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.18027756377314902,
+        "current_range": 43.90538121916271,
+        "reachable_range": 43.89345509298626
+      },
+      {
+        "app_ms": 148492,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          962.46,
+          745.66,
+          206.01
+        ],
+        "end": [
+          961.81,
+          746.75,
+          205.62
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          999.69,
+          768.91,
+          206.05
+        ],
+        "path_rejected": 0,
+        "request": [
+          961.81,
+          746.75,
+          205.62
+        ],
+        "spline_end": [
+          961.81,
+          746.75,
+          205.62
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.08,
+        "speed": 1.51,
+        "before": 32.98,
+        "window_ms": 217,
+        "budget": 0.33,
+        "reachable": [
+          962.3,
+          745.93,
+          205.91
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 0.3293933818400352,
+        "current_range": 43.89345509298626,
+        "reachable_range": 43.88727036396782,
+        "stoned_probe_ms": 149141,
+        "stoned_probe": [
+          962.3,
+          745.9,
+          205.9
+        ],
+        "stoned_probe_error_2d": 0.029999999999972715
+      },
+      {
+        "app_ms": 164742,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          958.2,
+          748.91,
+          204.73
+        ],
+        "end": [
+          957.93,
+          749.3,
+          204.6
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 1,
+        "request": [
+          957.93,
+          749.3,
+          204.6
+        ],
+        "spline_end": [
+          957.93,
+          749.3,
+          204.6
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 32.9,
+        "speed": 7.56,
+        "before": 32.71,
+        "window_ms": 4258,
+        "budget": 17.07,
+        "reachable": [
+          957.93,
+          749.3,
+          204.6
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.4918333050943579,
+        "current_range": 50.235124166264356,
+        "reachable_range": 50.22734812828571
+      },
+      {
+        "app_ms": 165035,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1022.47,
+          748.41,
+          212.41
+        ],
+        "end": [
+          1024.97,
+          752.74,
+          212.23
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          1024.97,
+          752.74,
+          212.23
+        ],
+        "spline_end": [
+          1024.97,
+          752.74,
+          212.23
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.81,
+        "speed": 6.05,
+        "before": 32.96,
+        "window_ms": 3964,
+        "budget": 14.9,
+        "reachable": [
+          1024.97,
+          752.74,
+          212.23
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.0031290209228425,
+        "current_range": 38.126342599310576,
+        "reachable_range": 36.5658761689092
+      },
+      {
+        "app_ms": 165392,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          957.93,
+          749.3,
+          204.6
+        ],
+        "end": [
+          957.7,
+          749.65,
+          204.49
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 1,
+        "request": [
+          957.7,
+          749.65,
+          204.49
+        ],
+        "spline_end": [
+          957.7,
+          749.65,
+          204.49
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.07,
+        "speed": 6.05,
+        "before": 32.9,
+        "window_ms": 3607,
+        "budget": 12.74,
+        "reachable": [
+          957.7,
+          749.65,
+          204.49
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.4330127018921832,
+        "current_range": 50.22734812828571,
+        "reachable_range": 50.21408666898161
+      },
+      {
+        "app_ms": 165774,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          990.26,
+          755.41,
+          206.39
+        ],
+        "end": [
+          991.51,
+          753.24,
+          207.27
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          991.51,
+          753.24,
+          207.27
+        ],
+        "spline_end": [
+          991.51,
+          753.24,
+          207.27
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.2,
+        "speed": 6.44,
+        "before": 33.07,
+        "window_ms": 3227,
+        "budget": 11.12,
+        "reachable": [
+          991.51,
+          753.24,
+          207.27
+        ],
+        "step": 2.5,
+        "clipped": false,
+        "scored_chord": 2.6543925858847377,
+        "current_range": 24.52832036646622,
+        "reachable_range": 26.19124472032591
+      },
+      {
+        "app_ms": 166042,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          957.7,
+          749.65,
+          204.49
+        ],
+        "end": [
+          957.48,
+          749.97,
+          204.39
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          957.48,
+          749.97,
+          204.39
+        ],
+        "spline_end": [
+          957.48,
+          749.97,
+          204.39
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 33.8,
+        "speed": 4.54,
+        "before": 33.63,
+        "window_ms": 2958,
+        "budget": 8.88,
+        "reachable": [
+          957.48,
+          749.97,
+          204.39
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.400998753115329,
+        "current_range": 50.21408666898161,
+        "reachable_range": 50.2130271941455
+      },
+      {
+        "app_ms": 166331,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1024.97,
+          752.74,
+          212.23
+        ],
+        "end": [
+          1027.47,
+          757.07,
+          211.66
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          1027.47,
+          757.07,
+          211.66
+        ],
+        "spline_end": [
+          1027.47,
+          757.07,
+          211.66
+        ],
+        "observed_gap_2s": 0.11661903789689743,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 36.16,
+        "speed": 4.54,
+        "before": 33.46,
+        "window_ms": 2668,
+        "budget": 7.57,
+        "reachable": [
+          1027.47,
+          757.07,
+          211.66
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.0322758270985455,
+        "current_range": 36.5658761689092,
+        "reachable_range": 35.6441636176247
+      },
+      {
+        "app_ms": 166420,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          991.51,
+          753.24,
+          207.27
+        ],
+        "end": [
+          991.51,
+          748.24,
+          208.87
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          991.51,
+          748.24,
+          208.87
+        ],
+        "spline_end": [
+          991.51,
+          748.24,
+          208.87
+        ],
+        "observed_gap_2s": 0.13999999999998636,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.0,
+        "speed": 4.83,
+        "before": 33.66,
+        "window_ms": 2579,
+        "budget": 7.63,
+        "reachable": [
+          991.51,
+          748.24,
+          208.87
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 5.249761899362674,
+        "current_range": 26.19124472032591,
+        "reachable_range": 31.020659245090194
+      },
+      {
+        "app_ms": 166617,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          963.53,
+          783.28,
+          197.07
+        ],
+        "end": [
+          963.8,
+          784.92,
+          196.82
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          963.8,
+          784.92,
+          196.82
+        ],
+        "spline_end": [
+          963.8,
+          784.92,
+          196.82
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.42,
+        "speed": 4.54,
+        "before": 33.85,
+        "window_ms": 2383,
+        "budget": 6.27,
+        "reachable": [
+          963.8,
+          784.92,
+          196.82
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 1.6807736313971449,
+        "current_range": 35.69926749948801,
+        "reachable_range": 35.69608662024454
+      },
+      {
+        "app_ms": 167267,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          963.8,
+          784.92,
+          196.82
+        ],
+        "end": [
+          963.67,
+          784.12,
+          196.94
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 1,
+        "request": [
+          963.67,
+          784.12,
+          196.94
+        ],
+        "spline_end": [
+          963.67,
+          784.12,
+          196.94
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.61,
+        "speed": 3.02,
+        "before": 34.42,
+        "window_ms": 1732,
+        "budget": 3.73,
+        "reachable": [
+          963.67,
+          784.12,
+          196.94
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.8193289937503293,
+        "current_range": 35.69608662024454,
+        "reachable_range": 35.68628448017532
+      },
+      {
+        "app_ms": 167341,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          957.48,
+          749.97,
+          204.39
+        ],
+        "end": [
+          957.29,
+          750.27,
+          204.29
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          957.29,
+          750.27,
+          204.29
+        ],
+        "spline_end": [
+          957.29,
+          750.27,
+          204.29
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.22,
+        "speed": 3.02,
+        "before": 34.03,
+        "window_ms": 1659,
+        "budget": 3.5,
+        "reachable": [
+          957.29,
+          750.27,
+          204.29
+        ],
+        "step": 5.0,
+        "clipped": false,
+        "scored_chord": 0.3689173349139239,
+        "current_range": 50.2130271941455,
+        "reachable_range": 50.20129480401878
+      },
+      {
+        "app_ms": 167626,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1027.41,
+          756.97,
+          211.66
+        ],
+        "end": [
+          1028.93,
+          759.19,
+          211.67
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          1028.93,
+          759.19,
+          211.67
+        ],
+        "spline_end": [
+          1028.93,
+          759.19,
+          211.67
+        ],
+        "observed_gap_2s": 0.16643316977109524,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 38.84,
+        "speed": 3.02,
+        "before": 36.85,
+        "window_ms": 1373,
+        "budget": 2.64,
+        "reachable": [
+          1028.9,
+          759.15,
+          211.67
+        ],
+        "step": 5.0,
+        "clipped": true,
+        "scored_chord": 2.6405681206891463,
+        "current_range": 35.656000897464715,
+        "reachable_range": 35.6371786200873
+      },
+      {
+        "app_ms": 167717,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          991.51,
+          748.38,
+          208.83
+        ],
+        "end": [
+          992.76,
+          746.21,
+          209.71
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.76,
+          746.21,
+          209.71
+        ],
+        "spline_end": [
+          992.76,
+          746.21,
+          209.71
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 35.62,
+        "speed": 3.22,
+        "before": 34.27,
+        "window_ms": 1282,
+        "budget": 2.52,
+        "reachable": [
+          992.7,
+          746.32,
+          209.66
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 2.5196428318315034,
+        "current_range": 30.88469685782913,
+        "reachable_range": 32.64228239569035
+      },
+      {
+        "app_ms": 168638,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          957.29,
+          750.27,
+          204.29
+        ],
+        "end": [
+          957.9,
+          749.41,
+          204.57
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 1,
+        "request": [
+          957.9,
+          749.41,
+          204.57
+        ],
+        "spline_end": [
+          957.9,
+          749.41,
+          204.57
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 34.82,
+        "speed": 1.51,
+        "before": 34.45,
+        "window_ms": 361,
+        "budget": 0.55,
+        "reachable": [
+          957.6,
+          749.84,
+          204.43
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 0.54827000647491,
+        "current_range": 50.20129480401878,
+        "reachable_range": 50.18789694737164,
+        "stoned_probe_ms": 169937,
+        "stoned_probe": [
+          957.6,
+          749.8,
+          204.4
+        ],
+        "stoned_probe_error_2d": 0.04000000000007731
+      },
+      {
+        "app_ms": 168920,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1028.84,
+          759.05,
+          211.67
+        ],
+        "end": [
+          1029.5,
+          760.14,
+          211.65
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.89,
+          778.37,
+          205.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          1029.5,
+          760.14,
+          211.65
+        ],
+        "spline_end": [
+          1029.5,
+          760.14,
+          211.65
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "best": 38.41,
+        "speed": 1.51,
+        "before": 38.32,
+        "window_ms": 79,
+        "budget": 0.12,
+        "reachable": [
+          1028.9,
+          759.15,
+          211.67
+        ],
+        "step": 2.5,
+        "clipped": true,
+        "scored_chord": 0.11661903789701442,
+        "current_range": 35.64077580524865,
+        "reachable_range": 35.6371786200873
+      }
+    ]
+  }
+]
