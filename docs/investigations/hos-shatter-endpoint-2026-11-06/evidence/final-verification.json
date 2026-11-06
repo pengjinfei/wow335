@@ -1,0 +1,79 @@
+{
+  "at": "2026-11-06T10:33:43.775546",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "world_processes": [],
+  "own_helpers_stopped": [
+    7489,
+    7449,
+    16023,
+    16407,
+    16976,
+    17290,
+    17648,
+    15962
+  ],
+  "final_inputs_unchanged": true,
+  "baseline_config_count": 32,
+  "baseline_configs_unchanged": true,
+  "source_maps": {
+    "p1": {
+      "commit": "5b2d05e",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    },
+    "n1": {
+      "commit": "5b2d05e",
+      "matches": {
+        "src/Ai/Dungeon/HoS/HoSActions.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSMultipliers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.h": true,
+        "src/Ai/Dungeon/HoS/HoSTriggers.cpp": true,
+        "src/Ai/Dungeon/HoS/HoSStrategy.cpp": true
+      }
+    }
+  },
+  "binary_hashes": {
+    "p1": "e36a56dbadd075fc27a65e6c7134c4c6a71029a3494e7c1a73a0d8b2ab08928c",
+    "n1": "e36a56dbadd075fc27a65e6c7134c4c6a71029a3494e7c1a73a0d8b2ab08928c"
+  },
+  "roster_snapshots_valid_baseline": 30,
+  "removed_archived_generated_root_pmon": true,
+  "repositories": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "c5c982a96362e0b57a3d5e8d6674d6bd465e123d",
+      "status": "M docs/START-HERE.md\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/bosses/heroic-ak-run/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh\n?? docs/investigations/hos-shatter-endpoint-2026-11-06/\n?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md\n?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc\n?? scripts/ab-arms-geo.py\n?? scripts/ab-arms.sh\n?? scripts/ak-cascade.py\n?? scripts/ak-cc-check.py\n?? scripts/ak-combat-dps.py\n?? scripts/ak-mob-overheal.py\n?? scripts/ak-pull-size.py\n?? scripts/ak-twilight-chain.py\n?? scripts/ak-wipe-geo.sh\n?? scripts/batch-summary.sh\n?? scripts/build-variant.sh\n?? scripts/clone-realm-dbs.sh\n?? scripts/make-realm.sh\n?? scripts/peak-crawlers.sh\n?? scripts/prune-raidtest-events.sh\n?? scripts/pullback-diag.sh\n?? scripts/restart_realm.sh\n?? scripts/sync-realm-ports.sh"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": "?? sync.sh\n?? sync.since"
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "5b2d05e78a45a6e68d51f6ddf7605303b7371fc4",
+      "status": ""
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+    }
+  },
+  "mysql_left_running": true
+}

@@ -1,0 +1,689 @@
+{
+  "source": "5b2d05e78a45a6e68d51f6ddf7605303b7371fc4",
+  "phase": "n1",
+  "fixed_runs": 5,
+  "kill": 3,
+  "wipe": 2,
+  "krystallus_coverage": 5,
+  "mage_direct_shatter_deaths": 1,
+  "healer_direct_shatter_deaths": 1,
+  "direct_shatter_deaths": [
+    {
+      "realm": 1,
+      "run": 2491,
+      "ms": 802267,
+      "victim": "priest_disc",
+      "killer": "shaman_elemental",
+      "detail": "death_snapshot:unit_pos=979.21,794.78,197.16 unit_target=none unit_move=0 killer_pos=987.32,811.69,193.18 killer_target=none",
+      "last_damage": {
+        "ms": 802267,
+        "type": "damage",
+        "source": 1145,
+        "target": 1142,
+        "spell": 61547,
+        "entry": 0,
+        "value": 7804,
+        "detail": ""
+      }
+    },
+    {
+      "realm": 1,
+      "run": 2491,
+      "ms": 867426,
+      "victim": "shaman_elemental",
+      "killer": "rogue_assassination",
+      "detail": "death_snapshot:unit_pos=1019.53,758.74,210.24 unit_target=none unit_move=0 killer_pos=997.03,739.85,212.79 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92",
+      "last_damage": {
+        "ms": 867426,
+        "type": "damage",
+        "source": 1143,
+        "target": 1145,
+        "spell": 61547,
+        "entry": 0,
+        "value": 1503,
+        "detail": ""
+      }
+    },
+    {
+      "realm": 2,
+      "run": 2483,
+      "ms": 773149,
+      "victim": "mage_fire",
+      "killer": "rogue_assassination",
+      "detail": "death_snapshot:unit_pos=962.42,766.13,200.13 unit_target=none unit_move=0 killer_pos=988.13,777.15,202.16 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92",
+      "last_damage": {
+        "ms": 773149,
+        "type": "damage",
+        "source": 1143,
+        "target": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 3361,
+        "detail": ""
+      }
+    }
+  ],
+  "healer_max_burst_250ms": 20380,
+  "tank_spread_moves": 0,
+  "tank_without_victim_holds": 351,
+  "elemental_shatter_events": 0,
+  "arc_accepted": 180,
+  "pmon": {
+    "calls": 2522,
+    "total_us": 90313,
+    "weighted_mean_us": 35.810071371927044,
+    "max_us": 3490,
+    "unobserved_realms": []
+  },
+  "realms": [
+    {
+      "realm": 1,
+      "run": 2491,
+      "attempt": 1788429714,
+      "terminal": "2491\t2026-11-06 10:27:49\t1788429714\tkill\t2265745\t3\tboss state completion",
+      "raw_deaths": [
+        {
+          "ms": 802267,
+          "victim": "priest_disc",
+          "killer": "shaman_elemental",
+          "detail": "death_snapshot:unit_pos=979.21,794.78,197.16 unit_target=none unit_move=0 killer_pos=987.32,811.69,193.18 killer_target=none",
+          "last_damage": {
+            "ms": 802267,
+            "type": "damage",
+            "source": 1145,
+            "target": 1142,
+            "spell": 61547,
+            "entry": 0,
+            "value": 7804,
+            "detail": ""
+          }
+        },
+        {
+          "ms": 867426,
+          "victim": "shaman_elemental",
+          "killer": "rogue_assassination",
+          "detail": "death_snapshot:unit_pos=1019.53,758.74,210.24 unit_target=none unit_move=0 killer_pos=997.03,739.85,212.79 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92",
+          "last_damage": {
+            "ms": 867426,
+            "type": "damage",
+            "source": 1143,
+            "target": 1145,
+            "spell": 61547,
+            "entry": 0,
+            "value": 1503,
+            "detail": ""
+          }
+        },
+        {
+          "ms": 1136172,
+          "victim": "rogue_assassination",
+          "killer": 91,
+          "detail": "death_snapshot:unit_pos=851.96,661.30,190.03 unit_target=none unit_move=0 killer_pos=858.81,658.50,190.13 killer_target=none",
+          "last_damage": {
+            "ms": 1136172,
+            "type": "damage",
+            "source": 91,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27975,
+            "value": 9650,
+            "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "healer_bursts": [
+        {
+          "start_ms": 802267,
+          "end_ms": 802267,
+          "total_damage": 20380,
+          "hits": [
+            {
+              "ms": 802267,
+              "source": "mage_fire",
+              "target": "priest_disc",
+              "damage": 12576,
+              "distance_2d": 9.49,
+              "position_ages_ms": [
+                768,
+                768
+              ]
+            },
+            {
+              "ms": 802267,
+              "source": "shaman_elemental",
+              "target": "priest_disc",
+              "damage": 7804,
+              "distance_2d": 18.75,
+              "position_ages_ms": [
+                768,
+                768
+              ]
+            }
+          ]
+        }
+      ],
+      "min_map599_z": 185.55,
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 11434,
+        "count": 282,
+        "blocks": 0,
+        "minTime": 1,
+        "maxTime": 2173,
+        "avgTime": 40.546,
+        "percent": 0.274,
+        "timePerTick": 0.007,
+        "callsPerTick": 0.0
+      }
+    },
+    {
+      "realm": 2,
+      "run": 2483,
+      "attempt": 1788429706,
+      "terminal": "2483\t2026-11-06 10:21:49\t1788429706\twipe\t1891509\t5",
+      "raw_deaths": [
+        {
+          "ms": 405362,
+          "victim": "shaman_elemental",
+          "killer": 30,
+          "detail": "death_snapshot:unit_pos=1060.96,668.65,202.22 unit_target=none unit_move=0 killer_pos=1040.66,663.42,201.79 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 405362,
+            "type": "damage",
+            "source": 30,
+            "target": 1145,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 6619,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 405443,
+          "victim": "priest_disc",
+          "killer": 30,
+          "detail": "death_snapshot:unit_pos=1065.44,665.92,202.83 unit_target=none unit_move=0 killer_pos=1040.66,663.42,201.79 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 405443,
+            "type": "damage",
+            "source": 30,
+            "target": 1142,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 7223,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 773149,
+          "victim": "mage_fire",
+          "killer": "rogue_assassination",
+          "detail": "death_snapshot:unit_pos=962.42,766.13,200.13 unit_target=none unit_move=0 killer_pos=988.13,777.15,202.16 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92",
+          "last_damage": {
+            "ms": 773149,
+            "type": "damage",
+            "source": 1143,
+            "target": 1144,
+            "spell": 61547,
+            "entry": 0,
+            "value": 3361,
+            "detail": ""
+          }
+        },
+        {
+          "ms": 1093147,
+          "victim": "paladin_prot",
+          "killer": 48,
+          "detail": "death_snapshot:unit_pos=901.19,661.56,196.41 unit_target=none unit_move=0 killer_pos=907.58,662.75,196.41 killer_target=none",
+          "last_damage": {
+            "ms": 1093147,
+            "type": "damage",
+            "source": 48,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27969,
+            "value": 1626,
+            "detail": "origin:spawn_id=126736 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 1844708,
+          "victim": "priest_disc",
+          "killer": 301,
+          "detail": "death_snapshot:unit_pos=929.24,362.07,204.26 unit_target=none unit_move=0 killer_pos=931.32,363.74,204.99 killer_target=none",
+          "last_damage": {
+            "ms": 1844708,
+            "type": "damage",
+            "source": 301,
+            "target": 1142,
+            "spell": 42724,
+            "entry": 27983,
+            "value": 6615,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1887722,
+          "victim": "paladin_prot",
+          "killer": 325,
+          "detail": "death_snapshot:unit_pos=953.16,376.15,206.53 unit_target=none unit_move=0 killer_pos=950.39,380.28,206.02 killer_target=none",
+          "last_damage": {
+            "ms": 1887722,
+            "type": "damage",
+            "source": 325,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27983,
+            "value": 528,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1889342,
+          "victim": "rogue_assassination",
+          "killer": 317,
+          "detail": "death_snapshot:unit_pos=953.40,374.17,207.30 unit_target=none unit_move=0 killer_pos=951.74,375.66,207.14 killer_target=none",
+          "last_damage": {
+            "ms": 1889342,
+            "type": "damage",
+            "source": 317,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27985,
+            "value": 10134,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1891251,
+          "victim": "shaman_elemental",
+          "killer": 327,
+          "detail": "death_snapshot:unit_pos=937.03,367.00,207.10 unit_target=none unit_move=0 killer_pos=932.21,367.00,206.01 killer_target=none",
+          "last_damage": {
+            "ms": 1891251,
+            "type": "damage",
+            "source": 327,
+            "target": 1145,
+            "spell": 59866,
+            "entry": 28265,
+            "value": 1455,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=1902936 trigger_pos=932.21,367.00,206.01 target_dist=2.31 target_moving=true target_pos=937.03,367.00,207.10"
+          }
+        },
+        {
+          "ms": 1891505,
+          "victim": "mage_fire",
+          "killer": 324,
+          "detail": "death_snapshot:unit_pos=936.96,362.45,206.06 unit_target=none unit_move=0 killer_pos=941.56,366.81,207.39 killer_target=none",
+          "last_damage": {
+            "ms": 1891505,
+            "type": "damage",
+            "source": 324,
+            "target": 1144,
+            "spell": 0,
+            "entry": 27983,
+            "value": 4467,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        }
+      ],
+      "healer_bursts": [
+        {
+          "start_ms": 773149,
+          "end_ms": 773149,
+          "total_damage": 3077,
+          "hits": [
+            {
+              "ms": 773149,
+              "source": "rogue_assassination",
+              "target": "priest_disc",
+              "damage": 3077,
+              "distance_2d": 27.03,
+              "position_ages_ms": [
+                931,
+                931
+              ]
+            }
+          ]
+        },
+        {
+          "start_ms": 795051,
+          "end_ms": 795051,
+          "total_damage": 0,
+          "hits": [
+            {
+              "ms": 795051,
+              "source": "rogue_assassination",
+              "target": "priest_disc",
+              "damage": 0,
+              "distance_2d": 27.24,
+              "position_ages_ms": [
+                827,
+                827
+              ]
+            }
+          ]
+        }
+      ],
+      "min_map599_z": 184.57,
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 19862,
+        "count": 589,
+        "blocks": 0,
+        "minTime": 1,
+        "maxTime": 3490,
+        "avgTime": 33.722,
+        "percent": 0.589,
+        "timePerTick": 0.014,
+        "callsPerTick": 0.0
+      }
+    },
+    {
+      "realm": 3,
+      "run": 2497,
+      "attempt": 1788429720,
+      "terminal": "2497\t2026-11-06 10:28:29\t1788429720\tkill\t2278157\t2\tboss state completion",
+      "raw_deaths": [
+        {
+          "ms": 821170,
+          "victim": "shaman_elemental",
+          "killer": 92,
+          "detail": "death_snapshot:unit_pos=938.13,814.58,189.90 unit_target=none unit_move=0 killer_pos=966.50,766.59,200.39 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 821170,
+            "type": "damage",
+            "source": 92,
+            "target": 1145,
+            "spell": 59750,
+            "entry": 27977,
+            "value": 5435,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 833401,
+          "victim": "shaman_elemental",
+          "killer": 54,
+          "detail": "death_snapshot:unit_pos=930.88,826.85,188.73 unit_target=none unit_move=0 killer_pos=932.61,828.64,188.54 killer_target=none",
+          "last_damage": {
+            "ms": 833401,
+            "type": "damage",
+            "source": 54,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27973,
+            "value": 264,
+            "detail": "origin:spawn_id=126751 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 1122916,
+          "victim": "rogue_assassination",
+          "killer": 91,
+          "detail": "death_snapshot:unit_pos=850.61,662.91,190.03 unit_target=none unit_move=0 killer_pos=856.82,667.51,190.06 killer_target=none",
+          "last_damage": {
+            "ms": 1122916,
+            "type": "damage",
+            "source": 91,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27975,
+            "value": 5045,
+            "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "healer_bursts": [
+        {
+          "start_ms": 749119,
+          "end_ms": 749119,
+          "total_damage": 0,
+          "hits": [
+            {
+              "ms": 749119,
+              "source": "paladin_prot",
+              "target": "priest_disc",
+              "damage": 0,
+              "distance_2d": 22.8,
+              "position_ages_ms": [
+                742,
+                742
+              ]
+            }
+          ]
+        }
+      ],
+      "min_map599_z": 184.26,
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 24461,
+        "count": 605,
+        "blocks": 0,
+        "minTime": 1,
+        "maxTime": 2207,
+        "avgTime": 40.431,
+        "percent": 0.582,
+        "timePerTick": 0.015,
+        "callsPerTick": 0.0
+      }
+    },
+    {
+      "realm": 4,
+      "run": 2499,
+      "attempt": 1788429723,
+      "terminal": "2499\t2026-11-06 10:30:45\t1788429723\tkill\t2400469\t3\tboss state completion",
+      "raw_deaths": [
+        {
+          "ms": 831226,
+          "victim": "rogue_assassination",
+          "killer": 92,
+          "detail": "death_snapshot:unit_pos=1001.74,782.03,205.64 unit_target=none unit_move=0 killer_pos=1005.66,775.27,206.73 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 831226,
+            "type": "damage",
+            "source": 92,
+            "target": 1143,
+            "spell": 59750,
+            "entry": 27977,
+            "value": 6251,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 852884,
+          "victim": "mage_fire",
+          "killer": 92,
+          "detail": "death_snapshot:unit_pos=955.75,787.98,195.72 unit_target=none unit_move=0 killer_pos=961.86,786.17,196.48 killer_target=none",
+          "last_damage": {
+            "ms": 852884,
+            "type": "damage",
+            "source": 92,
+            "target": 1144,
+            "spell": 0,
+            "entry": 27977,
+            "value": 5527,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "ms": 2398916,
+          "victim": "shaman_elemental",
+          "killer": 135,
+          "detail": "death_snapshot:unit_pos=1246.78,660.44,189.61 unit_target=none unit_move=0 killer_pos=1254.92,664.89,189.61 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 2398916,
+            "type": "damage",
+            "source": 135,
+            "target": 1145,
+            "spell": 59849,
+            "entry": 27978,
+            "value": 4378,
+            "detail": "origin:spawn_id=126792 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "healer_bursts": [
+        {
+          "start_ms": 826260,
+          "end_ms": 826260,
+          "total_damage": 0,
+          "hits": [
+            {
+              "ms": 826260,
+              "source": "mage_fire",
+              "target": "priest_disc",
+              "damage": 0,
+              "distance_2d": 25.44,
+              "position_ages_ms": [
+                11,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "min_map599_z": 185.06,
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 21691,
+        "count": 648,
+        "blocks": 0,
+        "minTime": 2,
+        "maxTime": 3054,
+        "avgTime": 33.474,
+        "percent": 0.454,
+        "timePerTick": 0.012,
+        "callsPerTick": 0.0
+      }
+    },
+    {
+      "realm": 5,
+      "run": 2461,
+      "attempt": 1788429684,
+      "terminal": "2461\t2026-11-06 10:20:39\t1788429684\twipe\t1782331\t5",
+      "raw_deaths": [
+        {
+          "ms": 1586054,
+          "victim": "shaman_elemental",
+          "killer": 249,
+          "detail": "death_snapshot:unit_pos=912.16,350.86,203.71 unit_target=none unit_move=0 killer_pos=914.16,355.44,203.71 killer_target=none",
+          "last_damage": {
+            "ms": 1586053,
+            "type": "damage",
+            "source": 249,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27983,
+            "value": 3808,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1754484,
+          "victim": "priest_disc",
+          "killer": 313,
+          "detail": "death_snapshot:unit_pos=926.99,371.46,205.82 unit_target=none unit_move=0 killer_pos=926.95,363.13,203.84 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "last_damage": {
+            "ms": 1754484,
+            "type": "damage",
+            "source": 313,
+            "target": 1142,
+            "spell": 42724,
+            "entry": 27983,
+            "value": 7267,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1776246,
+          "victim": "paladin_prot",
+          "killer": 328,
+          "detail": "death_snapshot:unit_pos=943.99,365.78,207.42 unit_target=none unit_move=0 killer_pos=943.99,365.77,207.42 killer_target=none",
+          "last_damage": {
+            "ms": 1776246,
+            "type": "damage",
+            "source": 328,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27983,
+            "value": 1735,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1778694,
+          "victim": "shaman_elemental",
+          "killer": 320,
+          "detail": "death_snapshot:unit_pos=921.90,355.60,203.71 unit_target=none unit_move=0 killer_pos=926.36,357.77,203.71 killer_target=none",
+          "last_damage": {
+            "ms": 1778694,
+            "type": "damage",
+            "source": 320,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27985,
+            "value": 3548,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "ms": 1780741,
+          "victim": "mage_fire",
+          "killer": 330,
+          "detail": "death_snapshot:unit_pos=940.22,341.87,203.71 unit_target=none unit_move=0 killer_pos=939.65,345.62,203.71 killer_target=none",
+          "last_damage": {
+            "ms": 1780741,
+            "type": "damage",
+            "source": 330,
+            "target": 1144,
+            "spell": 59866,
+            "entry": 28265,
+            "value": 499,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=1792426 trigger_pos=939.65,345.62,203.71 target_dist=1.30 target_moving=false target_pos=940.22,341.87,203.71"
+          }
+        },
+        {
+          "ms": 1782328,
+          "victim": "rogue_assassination",
+          "killer": 327,
+          "detail": "death_snapshot:unit_pos=934.56,362.87,205.56 unit_target=none unit_move=0 killer_pos=934.13,358.08,204.32 killer_target=none",
+          "last_damage": {
+            "ms": 1782328,
+            "type": "damage",
+            "source": 327,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27983,
+            "value": 5456,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        }
+      ],
+      "healer_bursts": [],
+      "min_map599_z": 185.56,
+      "pmon": {
+        "name": "shatter spread",
+        "totalTime": 12865,
+        "count": 398,
+        "blocks": 0,
+        "minTime": 2,
+        "maxTime": 2206,
+        "avgTime": 32.324,
+        "percent": 0.377,
+        "timePerTick": 0.01,
+        "callsPerTick": 0.0
+      }
+    }
+  ],
+  "endpoint_dispatch": {
+    "evaluations": 787,
+    "accepted": 478,
+    "accepted_arc": 180,
+    "rejected_paths": 253,
+    "projected_over_1yd": 12,
+    "initial_spline_mismatches": 0,
+    "observed_within_1yd_2s": 379,
+    "max_projection_xy": 2.5495097567964717
+  }
+}

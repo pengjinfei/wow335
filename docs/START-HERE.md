@@ -4,6 +4,13 @@
 
 ## 当前 campaign：HoS 碎裂实际散开与移动落点
 
+### 2026-11-06 HoS实际导航终点评分（10:30五场整本已收尾）
+
+- playerbots `codex/post-merge-stalls-1105`/`5b2d05e` 用 NORMAL 路径末点校验地板、步长、boss 范围和队友间距，派发所选路径。14 项定向检查、四线程增量构建、CPP linter 和改动行格式通过。
+- P1 realm7/run2484 自然击杀，226.910 秒，法师碎裂死亡一次，治疗最高同次 5,710。初始 spline 与评分终点一致 98/98。
+- 固定入口整本 **3 通关、2 次 Tribunal 团灭**。五场 Krystallus 击杀，478 次派发初始终点一致，379 次随后两秒内观测距终点不超过 1 码。治疗、法师和萨满各一次直接碎裂死亡，治疗最高同次 20,380。下一项核对 realm1 首轮准备、击退与石化窗口内三名施法者的实际间距和移动时机。[结果和证据](investigations/hos-shatter-endpoint-2026-11-06/README.md)。
+- 10:30:57 自然全闭合，八库未闭合 0，测试服务和 helper 已停。30 份快照匹配基线，原配置及冻结输入指纹通过。源码库 tracked clean，未推送。
+
 ### 2026-11-06 HoS法师碎裂侧移（00:14五场整本已收尾）
 
 - playerbots `codex/post-merge-stalls-1105`/`bba8a50f`：只在原12直线候选全无改善时，将越界候选投影到原范围内侧，尝试侧移；保持地板/当前间距/活动终点/MoveTo守卫。580个实际函数体检查、-j4构建、CPP linter/改动行格式通过；未推送。
@@ -156,5 +163,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `bba8a50f`（`codex/post-merge-stalls-1105`，HoS边界侧移候选，最终整本1/5、安全散开未验收，tracked clean） |
+| mod-playerbots | `5b2d05e`（`codex/post-merge-stalls-1105`，HoS 实际终点评分，整本 3/5，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |
