@@ -1,0 +1,282 @@
+{
+  "run": 2491,
+  "realm": 1,
+  "anchors": [
+    {
+      "fall_event": [
+        "794497",
+        "state",
+        "1142",
+        "0",
+        "0",
+        "0",
+        "0",
+        "fall_detect:pos=979.21,794.78,197.16 prev_z=201.41 floor_z=197.16 motion_type=0 spline=false spline_dest=0.00,0.00,0.00 falling_flag=false last_move=(979.21,794.78,197.16) issuer=shatter spread age_ms=532"
+      ],
+      "dispatch": "krystallus-spread app_ms=804740 bot=Wxiwgdbnfive pos=(981.38,794.38,197.75) boss_dist=33.18 nearest=9.45 range_rejected=4 ground_rejected=3 best=9.43 dest=(979.21,794.78) moved=true slammed=true speed=7.56 can_move=true score_before=7.72 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=1 request=(979.21,794.78,197.16) nav_z=197.16 spline_end=(979.21,794.78,197.16)",
+      "offset": 10775
+    },
+    {
+      "fall_event": [
+        "794500",
+        "state",
+        "1145",
+        "0",
+        "0",
+        "0",
+        "0",
+        "fall_detect:pos=982.84,809.56,193.23 prev_z=198.71 floor_z=193.23 motion_type=0 spline=false spline_dest=0.00,0.00,0.00 falling_flag=false last_move=(987.48,801.06,197.31) issuer=shatter spread age_ms=8294"
+      ],
+      "dispatch": "krystallus-spread app_ms=796980 bot=Wxiwgdenfive pos=(988.29,799.83,197.89) boss_dist=33.53 nearest=8.69 range_rejected=5 ground_rejected=6 best=9.66 dest=(987.48,801.06) moved=true slammed=false speed=7.56 can_move=true score_before=8.69 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(987.48,801.06,197.31) nav_z=197.31 spline_end=(987.48,801.06,197.31)",
+      "offset": 10774
+    }
+  ],
+  "estimated_slam_ms": 793257,
+  "debuff_ms": 795257,
+  "stoned_ms": 800257,
+  "shatter_ms": 802267,
+  "decisions": {
+    "healer": [
+      {
+        "relative_ms": 783770,
+        "moved": true,
+        "log": "krystallus-spread app_ms=794545 bot=Wxiwgdbnfive pos=(988.88,798.55,198.74) boss_dist=32.12 nearest=1.42 range_rejected=3 ground_rejected=6 best=6.32 dest=(988.88,793.55) moved=true slammed=false speed=7.56 can_move=true score_before=1.42 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(988.88,793.55,200.27) nav_z=200.27 spline_end=(988.88,793.55,200.27)"
+      },
+      {
+        "relative_ms": 785682,
+        "moved": true,
+        "log": "krystallus-spread app_ms=796457 bot=Wxiwgdbnfive pos=(988.88,793.55,200.27) boss_dist=27.83 nearest=6.32 range_rejected=0 ground_rejected=7 best=9.55 dest=(984.55,791.05) moved=true slammed=false speed=7.56 can_move=true score_before=6.32 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(984.55,791.05,199.50) nav_z=199.50 spline_end=(984.55,791.05,199.50)"
+      },
+      {
+        "relative_ms": 787594,
+        "moved": false,
+        "log": "krystallus-spread app_ms=798369 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 788870,
+        "moved": false,
+        "log": "krystallus-spread app_ms=799645 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 790144,
+        "moved": false,
+        "log": "krystallus-spread app_ms=800919 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 790779,
+        "moved": false,
+        "log": "krystallus-spread app_ms=801554 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 791415,
+        "moved": false,
+        "log": "krystallus-spread app_ms=802190 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 792052,
+        "moved": false,
+        "log": "krystallus-spread app_ms=802827 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 792691,
+        "moved": false,
+        "log": "krystallus-spread app_ms=803466 bot=Wxiwgdbnfive pos=(984.55,791.05,199.50) boss_dist=28.58 nearest=10.43 range_rejected=0 ground_rejected=4 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 793965,
+        "moved": true,
+        "log": "krystallus-spread app_ms=804740 bot=Wxiwgdbnfive pos=(981.38,794.38,197.75) boss_dist=33.18 nearest=9.45 range_rejected=4 ground_rejected=3 best=9.43 dest=(979.21,794.78) moved=true slammed=true speed=7.56 can_move=true score_before=7.72 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=1 request=(979.21,794.78,197.16) nav_z=197.16 spline_end=(979.21,794.78,197.16)"
+      },
+      {
+        "relative_ms": 794600,
+        "moved": false,
+        "log": "krystallus-spread app_ms=805375 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.43 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=7.56 can_move=true score_before=9.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 795239,
+        "moved": false,
+        "log": "krystallus-spread app_ms=806014 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.49 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=7.56 can_move=true score_before=9.49 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 795874,
+        "moved": false,
+        "log": "krystallus-spread app_ms=806649 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=7.56 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 796513,
+        "moved": false,
+        "log": "krystallus-spread app_ms=807288 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=6.05 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797148,
+        "moved": false,
+        "log": "krystallus-spread app_ms=807923 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=6.05 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797785,
+        "moved": false,
+        "log": "krystallus-spread app_ms=808560 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=4.54 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 798423,
+        "moved": false,
+        "log": "krystallus-spread app_ms=809198 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=3.02 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 799059,
+        "moved": false,
+        "log": "krystallus-spread app_ms=809834 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=3.02 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 799696,
+        "moved": false,
+        "log": "krystallus-spread app_ms=810471 bot=Wxiwgdbnfive pos=(979.21,794.78,197.16) boss_dist=34.99 nearest=9.50 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=1.51 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      }
+    ],
+    "mage": [
+      {
+        "relative_ms": 785164,
+        "moved": false,
+        "log": "krystallus-spread app_ms=795939 bot=Wxiwgddnfive pos=(994.95,786.37,203.49) boss_dist=18.53 nearest=9.40 range_rejected=0 ground_rejected=7 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=9.40 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 787719,
+        "moved": false,
+        "log": "krystallus-spread app_ms=798494 bot=Wxiwgddnfive pos=(994.95,786.37,203.49) boss_dist=18.53 nearest=9.62 range_rejected=0 ground_rejected=7 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=9.62 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 789637,
+        "moved": false,
+        "log": "krystallus-spread app_ms=800412 bot=Wxiwgddnfive pos=(994.95,786.37,203.49) boss_dist=18.53 nearest=9.62 range_rejected=0 ground_rejected=7 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=9.62 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 792195,
+        "moved": false,
+        "log": "krystallus-spread app_ms=802970 bot=Wxiwgddnfive pos=(994.95,786.37,203.49) boss_dist=18.53 nearest=9.62 range_rejected=0 ground_rejected=7 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=9.62 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 792836,
+        "moved": false,
+        "log": "krystallus-spread app_ms=803611 bot=Wxiwgddnfive pos=(994.95,786.37,203.49) boss_dist=18.53 nearest=9.62 range_rejected=0 ground_rejected=7 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=9.62 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 794753,
+        "moved": true,
+        "log": "krystallus-spread app_ms=805528 bot=Wxiwgddnfive pos=(987.79,798.69,198.14) boss_dist=32.78 nearest=9.43 range_rejected=5 ground_rejected=5 best=9.49 dest=(986.69,800.61) moved=true slammed=true speed=7.56 can_move=true score_before=9.43 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=1 request=(986.69,800.61,197.27) nav_z=197.27 spline_end=(986.69,800.61,197.27)"
+      },
+      {
+        "relative_ms": 795392,
+        "moved": true,
+        "log": "krystallus-spread app_ms=806167 bot=Wxiwgddnfive pos=(986.69,800.61,197.27) boss_dist=34.99 nearest=9.49 range_rejected=7 ground_rejected=5 best=9.50 dest=(986.70,800.61) moved=true slammed=true speed=7.56 can_move=true score_before=9.49 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=1 request=(986.70,800.61,197.28) nav_z=197.28 spline_end=(986.70,800.61,197.28)"
+      },
+      {
+        "relative_ms": 796031,
+        "moved": false,
+        "log": "krystallus-spread app_ms=806806 bot=Wxiwgddnfive pos=(986.70,800.61,197.28) boss_dist=34.99 nearest=9.50 range_rejected=7 ground_rejected=5 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=7.56 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 796670,
+        "moved": false,
+        "log": "krystallus-spread app_ms=807445 bot=Wxiwgddnfive pos=(986.70,800.61,197.28) boss_dist=34.99 nearest=9.50 range_rejected=7 ground_rejected=5 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=6.05 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797310,
+        "moved": false,
+        "log": "krystallus-spread app_ms=808085 bot=Wxiwgddnfive pos=(986.70,800.61,197.28) boss_dist=34.99 nearest=9.50 range_rejected=7 ground_rejected=5 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=4.54 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797949,
+        "moved": false,
+        "log": "krystallus-spread app_ms=808724 bot=Wxiwgddnfive pos=(986.70,800.61,197.28) boss_dist=34.99 nearest=9.50 range_rejected=7 ground_rejected=5 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=4.54 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 799870,
+        "moved": false,
+        "log": "krystallus-spread app_ms=810645 bot=Wxiwgddnfive pos=(986.70,800.61,197.28) boss_dist=34.99 nearest=9.50 range_rejected=7 ground_rejected=5 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=1.51 can_move=true score_before=9.50 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      }
+    ],
+    "shaman": [
+      {
+        "relative_ms": 786205,
+        "moved": true,
+        "log": "krystallus-spread app_ms=796980 bot=Wxiwgdenfive pos=(988.29,799.83,197.89) boss_dist=33.53 nearest=8.69 range_rejected=5 ground_rejected=6 best=9.66 dest=(987.48,801.06) moved=true slammed=false speed=7.56 can_move=true score_before=8.69 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(987.48,801.06,197.31) nav_z=197.31 spline_end=(987.48,801.06,197.31)"
+      },
+      {
+        "relative_ms": 787486,
+        "moved": false,
+        "log": "krystallus-spread app_ms=798261 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 788126,
+        "moved": false,
+        "log": "krystallus-spread app_ms=798901 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 788767,
+        "moved": false,
+        "log": "krystallus-spread app_ms=799542 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 789407,
+        "moved": false,
+        "log": "krystallus-spread app_ms=800182 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 790047,
+        "moved": false,
+        "log": "krystallus-spread app_ms=800822 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 791328,
+        "moved": false,
+        "log": "krystallus-spread app_ms=802103 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 792607,
+        "moved": false,
+        "log": "krystallus-spread app_ms=803382 bot=Wxiwgdenfive pos=(987.48,801.06,197.31) boss_dist=34.99 nearest=10.43 range_rejected=7 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=10.43 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 794528,
+        "moved": true,
+        "log": "krystallus-spread app_ms=805303 bot=Wxiwgdenfive pos=(982.84,809.56,193.23) boss_dist=44.69 nearest=11.95 range_rejected=7 ground_rejected=1 best=13.01 dest=(987.32,811.69) moved=true slammed=true speed=7.56 can_move=true score_before=11.95 arc=true boss_pos=(1004.26,770.35,206.76) path_rejected=2 request=(987.32,811.69,193.18) nav_z=193.18 spline_end=(987.32,811.69,193.18)"
+      },
+      {
+        "relative_ms": 795809,
+        "moved": false,
+        "log": "krystallus-spread app_ms=806584 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=7.56 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 796448,
+        "moved": false,
+        "log": "krystallus-spread app_ms=807223 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=6.05 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797087,
+        "moved": false,
+        "log": "krystallus-spread app_ms=807862 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=6.05 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 797728,
+        "moved": false,
+        "log": "krystallus-spread app_ms=808503 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=4.54 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 798369,
+        "moved": false,
+        "log": "krystallus-spread app_ms=809144 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=3.02 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 799008,
+        "moved": false,
+        "log": "krystallus-spread app_ms=809783 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=3.02 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      },
+      {
+        "relative_ms": 799649,
+        "moved": false,
+        "log": "krystallus-spread app_ms=810424 bot=Wxiwgdenfive pos=(987.32,811.69,193.18) boss_dist=44.68 nearest=11.09 range_rejected=6 ground_rejected=6 best=-1.00 dest=(0.00,0.00) moved=false slammed=true speed=1.51 can_move=true score_before=11.09 arc=false boss_pos=(1004.26,770.35,206.76) path_rejected=0 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00)"
+      }
+    ]
+  },
+  "healer_failed_after_slam": 9
+}

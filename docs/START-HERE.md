@@ -4,6 +4,13 @@
 
 ## 当前 campaign：HoS 碎裂实际散开与移动落点
 
+### 2026-11-06 HoS首轮碎裂短步（11:52 五场整本已收尾）
+
+- playerbots `codex/post-merge-stalls-1105`/`a5dd4a4c` 在原 5 码候选全无改善时试 2.5 码短步，仍使用实际路径末点评分与原地板约束。20 项定向检查、四线程构建、CPP linter 和改动行格式通过。P1 单 boss 自然击杀，零死亡。
+- 固定入口整本 **2/5 通关**，一场零死亡。一场在 Tribunal 团灭，两场在 Krystallus 前团灭。三场到达 Krystallus 并击杀，治疗直接碎裂死亡 0/3，最高同次 13,054，法师仍一次死于碎裂。
+- 49 次短步包含准备阶段 11 次、击退后 38 次，41 次在两秒内观测到距终点不超过 1 码。安全散开未验收。下一项把实际路径长度和预计用时与石化前剩余窗口对照，旧治疗点的 2.5 码末点实际绕行 7.3 码。[逐场结果与证据](investigations/hos-shatter-short-step-2026-11-06/README.md)。
+- 11:52:56 自然全闭合，八库未闭合 0，测试服务与 helper 已停。30 份快照匹配基线，32 份原配置与冻结输入指纹保持一致。
+
 ### 2026-11-06 HoS实际导航终点评分（10:30五场整本已收尾）
 
 - playerbots `codex/post-merge-stalls-1105`/`5b2d05e` 用 NORMAL 路径末点校验地板、步长、boss 范围和队友间距，派发所选路径。14 项定向检查、四线程增量构建、CPP linter 和改动行格式通过。
@@ -163,5 +170,5 @@
 |---|---|
 | 管理库 | `codex/post-merge-stalls-1105`（分支基点 `ff29676`；本轮证据另行提交，已有混合改动保留） |
 | azerothcore-wotlk | `162f697b6`（`main`，tracked clean） |
-| mod-playerbots | `5b2d05e`（`codex/post-merge-stalls-1105`，HoS 实际终点评分，整本 3/5，tracked clean） |
+| mod-playerbots | `a5dd4a4c`（`codex/post-merge-stalls-1105`，HoS 短步，整本 2/5，tracked clean） |
 | mod-raidtest | `cfc87ac`（`codex/hos-knockback-floor-1105`，只读collision探针，tracked clean；既有未跟踪 AK -cc 场景） |

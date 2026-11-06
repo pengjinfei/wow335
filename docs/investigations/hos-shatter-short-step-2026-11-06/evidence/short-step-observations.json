@@ -1,0 +1,2532 @@
+[
+  {
+    "summary": {
+      "file": "n1-realm1-spread.txt",
+      "evaluations": 223,
+      "accepted": 168,
+      "accepted_arc": 58,
+      "rejected_paths": 210,
+      "projected_over_1yd": 6,
+      "max_projection_xy": 1.990628041598943,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 128,
+      "short_accepted": 22,
+      "short_preparation": 6,
+      "short_within_1yd_2s": 17,
+      "first_slam_healer_spacing": 11.322985472038706,
+      "healer_peak_burst": 12665
+    },
+    "short_moves": [
+      {
+        "app_ms": 769106,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          994.56,
+          787.34,
+          203.07
+        ],
+        "end": [
+          994.56,
+          789.84,
+          202.87
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          994.56,
+          789.84,
+          202.87
+        ],
+        "spline_end": [
+          994.56,
+          789.84,
+          202.87
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 771657,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          994.56,
+          789.84,
+          202.87
+        ],
+        "end": [
+          992.39,
+          788.59,
+          202.35
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 2,
+        "request": [
+          992.39,
+          788.59,
+          202.35
+        ],
+        "spline_end": [
+          992.39,
+          788.59,
+          202.35
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 771658,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          980.11,
+          793.51,
+          198.04
+        ],
+        "end": [
+          979.85,
+          793.2,
+          199.77
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 1,
+        "request": [
+          979.85,
+          793.2,
+          199.77
+        ],
+        "spline_end": [
+          979.85,
+          793.2,
+          199.77
+        ],
+        "observed_gap_2s": 2.4499999999998865,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 776352,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1002.31,
+          782.5,
+          205.72
+        ],
+        "end": [
+          1003.56,
+          784.66,
+          205.83
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          1003.56,
+          784.66,
+          205.83
+        ],
+        "spline_end": [
+          1003.56,
+          784.66,
+          205.83
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 776479,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          982.03,
+          782.75,
+          200.21
+        ],
+        "end": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "spline_end": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 778398,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          982.03,
+          780.25,
+          200.42
+        ],
+        "end": [
+          979.53,
+          780.25,
+          199.8
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1006.97,
+          771.08,
+          207.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          979.53,
+          780.25,
+          199.8
+        ],
+        "spline_end": [
+          979.53,
+          780.25,
+          199.8
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 791844,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          978.12,
+          775.92,
+          200.07
+        ],
+        "end": [
+          975.95,
+          777.17,
+          199.46
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1001.65,
+          777.55,
+          205.86
+        ],
+        "path_rejected": 0,
+        "request": [
+          975.95,
+          777.17,
+          199.46
+        ],
+        "spline_end": [
+          975.95,
+          777.17,
+          199.46
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 794474,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          980.42,
+          801.34,
+          195.64
+        ],
+        "end": [
+          979.17,
+          803.5,
+          194.92
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1001.65,
+          777.55,
+          205.86
+        ],
+        "path_rejected": 3,
+        "request": [
+          979.17,
+          803.5,
+          194.92
+        ],
+        "spline_end": [
+          979.17,
+          803.5,
+          194.92
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 821925,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          988.02,
+          814.75,
+          192.58
+        ],
+        "end": [
+          985.52,
+          814.75,
+          191.74
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          991.47,
+          788.5,
+          202.02
+        ],
+        "path_rejected": 2,
+        "request": [
+          985.52,
+          814.75,
+          191.74
+        ],
+        "spline_end": [
+          985.52,
+          814.75,
+          191.74
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 885776,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          977.6,
+          771.18,
+          201.04
+        ],
+        "end": [
+          977.6,
+          773.68,
+          200.48
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          991.47,
+          788.5,
+          202.02
+        ],
+        "path_rejected": 0,
+        "request": [
+          977.6,
+          773.68,
+          200.48
+        ],
+        "spline_end": [
+          977.6,
+          773.68,
+          200.48
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 885858,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1019.28,
+          777.21,
+          209.11
+        ],
+        "end": [
+          1019.28,
+          779.71,
+          208.86
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          991.47,
+          788.5,
+          202.02
+        ],
+        "path_rejected": 0,
+        "request": [
+          1019.28,
+          779.71,
+          208.86
+        ],
+        "spline_end": [
+          1019.28,
+          779.71,
+          208.86
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 886413,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          977.6,
+          773.68,
+          200.48
+        ],
+        "end": [
+          976.35,
+          775.84,
+          199.82
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          991.47,
+          788.5,
+          202.02
+        ],
+        "path_rejected": 0,
+        "request": [
+          976.35,
+          775.84,
+          199.82
+        ],
+        "spline_end": [
+          976.35,
+          775.84,
+          199.82
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 904892,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          972.84,
+          778.61,
+          198.72
+        ],
+        "end": [
+          975.34,
+          778.61,
+          199.07
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          992.3,
+          779.71,
+          203.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          975.34,
+          778.61,
+          199.07
+        ],
+        "spline_end": [
+          975.34,
+          778.61,
+          199.07
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 908833,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1019.58,
+          780.61,
+          209.69
+        ],
+        "end": [
+          1018.33,
+          782.77,
+          208.47
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          992.3,
+          779.71,
+          203.21
+        ],
+        "path_rejected": 0,
+        "request": [
+          1018.33,
+          782.77,
+          208.47
+        ],
+        "spline_end": [
+          1018.33,
+          782.77,
+          208.47
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 929899,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1019.47,
+          771.88,
+          209.53
+        ],
+        "end": [
+          1021.34,
+          770.37,
+          210.4
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          993.65,
+          765.41,
+          205.03
+        ],
+        "path_rejected": 0,
+        "request": [
+          1021.63,
+          770.63,
+          210.96
+        ],
+        "spline_end": [
+          1021.34,
+          770.37,
+          210.4
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.3894868418829758,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 930537,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1021.34,
+          770.37,
+          210.4
+        ],
+        "end": [
+          1022.93,
+          768.6,
+          210.59
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          993.65,
+          765.41,
+          205.03
+        ],
+        "path_rejected": 0,
+        "request": [
+          1023.5,
+          769.12,
+          211.68
+        ],
+        "spline_end": [
+          1022.93,
+          768.6,
+          210.59
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.771556867638438,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 931176,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1022.93,
+          768.6,
+          210.59
+        ],
+        "end": [
+          1024.52,
+          766.86,
+          210.8
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          993.65,
+          765.41,
+          205.03
+        ],
+        "path_rejected": 0,
+        "request": [
+          1025.09,
+          767.35,
+          211.89
+        ],
+        "spline_end": [
+          1024.52,
+          766.86,
+          210.8
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.751664818918603,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 931918,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          964.89,
+          785.34,
+          196.84
+        ],
+        "end": [
+          965.47,
+          786.15,
+          196.75
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          993.65,
+          765.41,
+          205.03
+        ],
+        "path_rejected": 6,
+        "request": [
+          965.47,
+          786.15,
+          196.75
+        ],
+        "spline_end": [
+          965.47,
+          786.15,
+          196.75
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 945362,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          974.79,
+          773.75,
+          200.04
+        ],
+        "end": [
+          974.79,
+          776.25,
+          199.49
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          995.02,
+          750.92,
+          208.55
+        ],
+        "path_rejected": 0,
+        "request": [
+          974.79,
+          776.25,
+          199.49
+        ],
+        "spline_end": [
+          974.79,
+          776.25,
+          199.49
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 954323,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          983.22,
+          786.27,
+          200.07
+        ],
+        "end": [
+          982.78,
+          786.11,
+          199.97
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          995.02,
+          750.92,
+          208.55
+        ],
+        "path_rejected": 0,
+        "request": [
+          982.78,
+          786.11,
+          199.97
+        ],
+        "spline_end": [
+          982.78,
+          786.11,
+          199.97
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 971611,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          985.35,
+          786.83,
+          200.61
+        ],
+        "end": [
+          984.74,
+          786.65,
+          200.46
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          995.23,
+          748.74,
+          209.28
+        ],
+        "path_rejected": 0,
+        "request": [
+          984.74,
+          786.65,
+          200.46
+        ],
+        "spline_end": [
+          984.74,
+          786.65,
+          200.46
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 972669,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1025.44,
+          748.69,
+          212.13
+        ],
+        "end": [
+          1025.44,
+          751.19,
+          211.62
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          995.23,
+          748.74,
+          209.28
+        ],
+        "path_rejected": 0,
+        "request": [
+          1025.44,
+          751.19,
+          211.62
+        ],
+        "spline_end": [
+          1025.44,
+          751.19,
+          211.62
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      }
+    ]
+  },
+  {
+    "summary": {
+      "file": "n1-realm2-spread.txt",
+      "evaluations": 214,
+      "accepted": 135,
+      "accepted_arc": 33,
+      "rejected_paths": 356,
+      "projected_over_1yd": 7,
+      "max_projection_xy": 3.342005385992174,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 102,
+      "short_accepted": 21,
+      "short_preparation": 5,
+      "short_within_1yd_2s": 18,
+      "first_slam_healer_spacing": 21.573557889230973,
+      "healer_peak_burst": 13054
+    },
+    "short_moves": [
+      {
+        "app_ms": 749499,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          988.81,
+          796.21,
+          199.32
+        ],
+        "end": [
+          988.81,
+          798.71,
+          198.42
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1003.75,
+          770.0,
+          206.71
+        ],
+        "path_rejected": 1,
+        "request": [
+          988.81,
+          798.71,
+          198.42
+        ],
+        "spline_end": [
+          988.81,
+          798.71,
+          198.42
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 750779,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          988.81,
+          798.71,
+          198.42
+        ],
+        "end": [
+          986.65,
+          799.96,
+          197.48
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1003.75,
+          770.0,
+          206.71
+        ],
+        "path_rejected": 1,
+        "request": [
+          986.65,
+          799.96,
+          197.48
+        ],
+        "spline_end": [
+          986.65,
+          799.96,
+          197.48
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 760056,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          997.46,
+          783.95,
+          204.34
+        ],
+        "end": [
+          999.63,
+          785.2,
+          204.93
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1002.99,
+          769.93,
+          206.56
+        ],
+        "path_rejected": 1,
+        "request": [
+          999.63,
+          785.2,
+          204.93
+        ],
+        "spline_end": [
+          999.63,
+          785.2,
+          204.93
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 761331,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          999.63,
+          785.2,
+          204.93
+        ],
+        "end": [
+          1002.13,
+          785.2,
+          205.54
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1002.99,
+          769.93,
+          206.56
+        ],
+        "path_rejected": 0,
+        "request": [
+          1002.13,
+          785.2,
+          205.54
+        ],
+        "spline_end": [
+          1002.13,
+          785.2,
+          205.54
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 761969,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1002.13,
+          785.2,
+          205.54
+        ],
+        "end": [
+          1004.21,
+          785.9,
+          205.88
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1002.99,
+          769.93,
+          206.56
+        ],
+        "path_rejected": 0,
+        "request": [
+          1004.29,
+          786.45,
+          205.87
+        ],
+        "spline_end": [
+          1004.21,
+          785.9,
+          205.88
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.5557877292636672,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 763245,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1004.21,
+          785.9,
+          205.88
+        ],
+        "end": [
+          1004.21,
+          783.4,
+          206.02
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1002.99,
+          769.93,
+          206.56
+        ],
+        "path_rejected": 0,
+        "request": [
+          1004.21,
+          783.4,
+          206.02
+        ],
+        "spline_end": [
+          1004.21,
+          783.4,
+          206.02
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 778030,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          977.52,
+          785.3,
+          198.59
+        ],
+        "end": [
+          976.27,
+          787.46,
+          200.19
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          987.51,
+          768.71,
+          203.15
+        ],
+        "path_rejected": 4,
+        "request": [
+          976.27,
+          787.46,
+          200.19
+        ],
+        "spline_end": [
+          976.27,
+          787.46,
+          200.19
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 781756,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1011.74,
+          783.86,
+          207.38
+        ],
+        "end": [
+          1014.24,
+          783.86,
+          207.86
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          987.51,
+          768.71,
+          203.15
+        ],
+        "path_rejected": 0,
+        "request": [
+          1014.24,
+          783.86,
+          207.86
+        ],
+        "spline_end": [
+          1014.24,
+          783.86,
+          207.86
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 783035,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1014.24,
+          783.86,
+          207.86
+        ],
+        "end": [
+          1016.4,
+          782.61,
+          208.24
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          987.51,
+          768.71,
+          203.15
+        ],
+        "path_rejected": 0,
+        "request": [
+          1016.4,
+          782.61,
+          208.24
+        ],
+        "spline_end": [
+          1016.4,
+          782.61,
+          208.24
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 795988,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          979.35,
+          800.14,
+          195.77
+        ],
+        "end": [
+          976.85,
+          800.14,
+          196.3
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 3,
+        "request": [
+          976.85,
+          800.14,
+          196.3
+        ],
+        "spline_end": [
+          976.85,
+          800.14,
+          196.3
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 799830,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          979.28,
+          800.46,
+          195.66
+        ],
+        "end": [
+          976.78,
+          800.46,
+          195.57
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 4,
+        "request": [
+          976.78,
+          800.46,
+          195.57
+        ],
+        "spline_end": [
+          976.78,
+          800.46,
+          195.57
+        ],
+        "observed_gap_2s": 4.703668780856074,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 802198,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          996.58,
+          788.36,
+          203.68
+        ],
+        "end": [
+          994.41,
+          789.61,
+          202.84
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 1,
+        "request": [
+          994.41,
+          789.61,
+          202.84
+        ],
+        "spline_end": [
+          994.41,
+          789.61,
+          202.84
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 802393,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          978.51,
+          798.72,
+          196.82
+        ],
+        "end": [
+          976.34,
+          799.97,
+          196.47
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 2,
+        "request": [
+          976.34,
+          799.97,
+          196.47
+        ],
+        "spline_end": [
+          976.34,
+          799.97,
+          196.47
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 804110,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          994.41,
+          789.61,
+          202.84
+        ],
+        "end": [
+          996.58,
+          788.36,
+          203.68
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 1,
+        "request": [
+          996.58,
+          788.36,
+          203.68
+        ],
+        "spline_end": [
+          996.58,
+          788.36,
+          203.68
+        ],
+        "observed_gap_2s": 0.5371219600798509,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 804531,
+        "bot": "Wxiwgddnfive",
+        "pos": [
+          1012.13,
+          742.42,
+          213.36
+        ],
+        "end": [
+          1011.52,
+          741.52,
+          213.61
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          970.16,
+          769.58,
+          200.2
+        ],
+        "path_rejected": 1,
+        "request": [
+          1011.52,
+          741.52,
+          213.61
+        ],
+        "spline_end": [
+          1011.52,
+          741.52,
+          213.61
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 826943,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          969.6,
+          763.02,
+          201.81
+        ],
+        "end": [
+          971.76,
+          764.27,
+          201.63
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          956.99,
+          770.24,
+          198.82
+        ],
+        "path_rejected": 0,
+        "request": [
+          971.76,
+          764.27,
+          201.63
+        ],
+        "spline_end": [
+          971.76,
+          764.27,
+          201.63
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 847814,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          975.64,
+          787.34,
+          200.08
+        ],
+        "end": [
+          973.47,
+          788.59,
+          201.71
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          946.96,
+          770.74,
+          199.04
+        ],
+        "path_rejected": 4,
+        "request": [
+          973.47,
+          788.59,
+          201.71
+        ],
+        "spline_end": [
+          973.47,
+          788.59,
+          201.71
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 848640,
+        "bot": "Wxiwgddnfive",
+        "pos": [
+          983.8,
+          739.41,
+          212.0
+        ],
+        "end": [
+          983.27,
+          738.81,
+          212.81
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          946.96,
+          770.74,
+          199.04
+        ],
+        "path_rejected": 2,
+        "request": [
+          983.27,
+          738.81,
+          212.81
+        ],
+        "spline_end": [
+          983.27,
+          738.81,
+          212.81
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 850619,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          996.36,
+          764.79,
+          205.79
+        ],
+        "end": [
+          996.23,
+          763.86,
+          205.94
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          946.96,
+          770.74,
+          199.04
+        ],
+        "path_rejected": 0,
+        "request": [
+          996.23,
+          763.86,
+          205.94
+        ],
+        "spline_end": [
+          996.23,
+          763.86,
+          205.94
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 874175,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          942.98,
+          808.45,
+          191.09
+        ],
+        "end": [
+          943.98,
+          808.38,
+          191.02
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          940.14,
+          773.6,
+          198.6
+        ],
+        "path_rejected": 0,
+        "request": [
+          943.98,
+          808.38,
+          191.02
+        ],
+        "spline_end": [
+          943.98,
+          808.38,
+          191.02
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 874198,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          985.2,
+          760.19,
+          204.38
+        ],
+        "end": [
+          985.03,
+          759.67,
+          204.46
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          940.14,
+          773.6,
+          198.6
+        ],
+        "path_rejected": 0,
+        "request": [
+          985.03,
+          759.67,
+          204.46
+        ],
+        "spline_end": [
+          985.03,
+          759.67,
+          204.46
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      }
+    ]
+  },
+  {
+    "summary": {
+      "file": "n1-realm3-spread.txt",
+      "evaluations": 118,
+      "accepted": 97,
+      "accepted_arc": 10,
+      "rejected_paths": 27,
+      "projected_over_1yd": 1,
+      "max_projection_xy": 1.71723615149467,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 67,
+      "short_accepted": 6,
+      "short_preparation": 0,
+      "short_within_1yd_2s": 6,
+      "first_slam_healer_spacing": 4.530176596999256,
+      "healer_peak_burst": 9725
+    },
+    "short_moves": [
+      {
+        "app_ms": 741107,
+        "bot": "Wxiwgdcnfive",
+        "pos": [
+          1018.37,
+          777.65,
+          208.96
+        ],
+        "end": [
+          1019.62,
+          779.82,
+          209.37
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1003.9,
+          770.2,
+          206.71
+        ],
+        "path_rejected": 1,
+        "request": [
+          1019.62,
+          779.82,
+          209.37
+        ],
+        "spline_end": [
+          1019.62,
+          779.82,
+          209.37
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 781514,
+        "bot": "Wxiwgdenfive",
+        "pos": [
+          1017.11,
+          782.73,
+          208.32
+        ],
+        "end": [
+          1016.95,
+          783.52,
+          208.59
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          977.63,
+          775.69,
+          200.04
+        ],
+        "path_rejected": 0,
+        "request": [
+          1016.95,
+          783.52,
+          208.59
+        ],
+        "spline_end": [
+          1016.95,
+          783.52,
+          208.59
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 804379,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          995.72,
+          788.35,
+          203.39
+        ],
+        "end": [
+          996.97,
+          786.18,
+          203.99
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          976.11,
+          777.58,
+          199.41
+        ],
+        "path_rejected": 0,
+        "request": [
+          996.97,
+          786.18,
+          203.99
+        ],
+        "spline_end": [
+          996.97,
+          786.18,
+          203.99
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 805652,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          996.97,
+          786.18,
+          203.99
+        ],
+        "end": [
+          999.02,
+          786.94,
+          204.61
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          976.11,
+          777.58,
+          199.41
+        ],
+        "path_rejected": 0,
+        "request": [
+          999.13,
+          787.43,
+          204.6
+        ],
+        "spline_end": [
+          999.02,
+          786.94,
+          204.61
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.5021951811794897,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 807567,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          999.02,
+          786.94,
+          204.61
+        ],
+        "end": [
+          1001.41,
+          786.41,
+          205.33
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          976.11,
+          777.58,
+          199.41
+        ],
+        "path_rejected": 1,
+        "request": [
+          1001.52,
+          786.94,
+          205.33
+        ],
+        "spline_end": [
+          1001.41,
+          786.41,
+          205.33
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.5412947441090618,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 826044,
+        "bot": "Wxiwgdbnfive",
+        "pos": [
+          990.84,
+          793.79,
+          200.77
+        ],
+        "end": [
+          989.59,
+          795.96,
+          200.22
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          979.15,
+          777.04,
+          200.01
+        ],
+        "path_rejected": 0,
+        "request": [
+          989.59,
+          795.96,
+          200.22
+        ],
+        "spline_end": [
+          989.59,
+          795.96,
+          200.22
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      }
+    ]
+  },
+  {
+    "summary": {
+      "file": "n1-realm4-spread.txt",
+      "evaluations": 0,
+      "accepted": 0,
+      "accepted_arc": 0,
+      "rejected_paths": 0,
+      "projected_over_1yd": 0,
+      "max_projection_xy": null,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 0,
+      "short_accepted": 0,
+      "short_preparation": 0,
+      "short_within_1yd_2s": 0,
+      "first_slam_healer_spacing": null,
+      "healer_peak_burst": 0
+    },
+    "short_moves": []
+  },
+  {
+    "summary": {
+      "file": "n1-realm5-spread.txt",
+      "evaluations": 0,
+      "accepted": 0,
+      "accepted_arc": 0,
+      "rejected_paths": 0,
+      "projected_over_1yd": 0,
+      "max_projection_xy": null,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 0,
+      "short_accepted": 0,
+      "short_preparation": 0,
+      "short_within_1yd_2s": 0,
+      "first_slam_healer_spacing": null,
+      "healer_peak_burst": 0
+    },
+    "short_moves": []
+  },
+  {
+    "summary": {
+      "file": "p1-realm7-spread.txt",
+      "evaluations": 136,
+      "accepted": 83,
+      "accepted_arc": 40,
+      "rejected_paths": 74,
+      "projected_over_1yd": 1,
+      "max_projection_xy": 1.5762296786954972,
+      "initial_spline_mismatches": 0,
+      "observed_within_1yd_2s": 70,
+      "short_accepted": 18,
+      "short_preparation": 5,
+      "short_within_1yd_2s": 16,
+      "first_slam_healer_spacing": 19.92000251004005,
+      "healer_peak_burst": 0
+    },
+    "short_moves": [
+      {
+        "app_ms": 109999,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          985.0,
+          750.0,
+          207.56
+        ],
+        "end": [
+          985.0,
+          752.5,
+          206.71
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.33,
+          756.43,
+          207.6
+        ],
+        "path_rejected": 0,
+        "request": [
+          985.0,
+          752.5,
+          206.71
+        ],
+        "spline_end": [
+          985.0,
+          752.5,
+          206.71
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 113249,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          980.0,
+          752.5,
+          206.03
+        ],
+        "end": [
+          981.25,
+          754.67,
+          205.45
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 0,
+        "request": [
+          981.25,
+          754.67,
+          205.45
+        ],
+        "spline_end": [
+          981.25,
+          754.67,
+          205.45
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 113900,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          981.25,
+          754.67,
+          205.45
+        ],
+        "end": [
+          980.0,
+          756.83,
+          204.76
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 0,
+        "request": [
+          980.0,
+          756.83,
+          204.76
+        ],
+        "spline_end": [
+          980.0,
+          756.83,
+          204.76
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 117155,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          975.0,
+          756.83,
+          204.28
+        ],
+        "end": [
+          973.75,
+          759.0,
+          203.5
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 0,
+        "request": [
+          973.75,
+          759.0,
+          203.5
+        ],
+        "spline_end": [
+          973.75,
+          759.0,
+          203.5
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 118456,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          973.75,
+          759.0,
+          203.5
+        ],
+        "end": [
+          972.5,
+          761.16,
+          202.69
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 0,
+        "request": [
+          972.5,
+          761.16,
+          202.69
+        ],
+        "spline_end": [
+          972.5,
+          761.16,
+          202.69
+        ],
+        "observed_gap_2s": null,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": false
+      },
+      {
+        "app_ms": 125925,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1024.94,
+          741.73,
+          214.94
+        ],
+        "end": [
+          1025.87,
+          741.87,
+          215.06
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 3,
+        "request": [
+          1027.44,
+          741.73,
+          215.72
+        ],
+        "spline_end": [
+          1025.87,
+          741.87,
+          215.06
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 1.5762296786954972,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 126575,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1025.87,
+          741.87,
+          215.06
+        ],
+        "end": [
+          1028.37,
+          741.87,
+          215.55
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          1000.6,
+          754.95,
+          208.11
+        ],
+        "path_rejected": 4,
+        "request": [
+          1028.37,
+          741.87,
+          215.55
+        ],
+        "spline_end": [
+          1028.37,
+          741.87,
+          215.55
+        ],
+        "observed_gap_2s": 0.10999999999989996,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 142766,
+        "bot": "Khwgjybnfive",
+        "pos": [
+          1025.22,
+          741.78,
+          214.97
+        ],
+        "end": [
+          1025.51,
+          742.13,
+          214.64
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 1,
+        "request": [
+          1025.51,
+          742.13,
+          214.64
+        ],
+        "spline_end": [
+          1025.51,
+          742.13,
+          214.64
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 143177,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          959.87,
+          777.94,
+          197.57
+        ],
+        "end": [
+          959.66,
+          777.23,
+          197.65
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 2,
+        "request": [
+          959.66,
+          777.23,
+          197.65
+        ],
+        "spline_end": [
+          959.66,
+          777.23,
+          197.65
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 145782,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          959.66,
+          777.23,
+          197.65
+        ],
+        "end": [
+          959.83,
+          777.73,
+          197.59
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 0,
+        "request": [
+          959.83,
+          777.73,
+          197.59
+        ],
+        "spline_end": [
+          959.83,
+          777.73,
+          197.59
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 145951,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          992.98,
+          751.51,
+          208.05
+        ],
+        "end": [
+          991.73,
+          753.68,
+          207.17
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 0,
+        "request": [
+          991.73,
+          753.68,
+          207.17
+        ],
+        "spline_end": [
+          991.73,
+          753.68,
+          207.17
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 146600,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          991.73,
+          753.68,
+          207.17
+        ],
+        "end": [
+          991.73,
+          751.18,
+          207.97
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 0,
+        "request": [
+          991.73,
+          751.18,
+          207.97
+        ],
+        "spline_end": [
+          991.73,
+          751.18,
+          207.97
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 147249,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          991.73,
+          751.18,
+          207.97
+        ],
+        "end": [
+          992.98,
+          753.34,
+          207.47
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          998.69,
+          765.16,
+          206.29
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.98,
+          753.34,
+          207.47
+        ],
+        "spline_end": [
+          992.98,
+          753.34,
+          207.47
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 168010,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          990.81,
+          755.42,
+          206.47
+        ],
+        "end": [
+          992.97,
+          754.17,
+          207.2
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          996.05,
+          779.17,
+          204.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.97,
+          754.17,
+          207.2
+        ],
+        "spline_end": [
+          992.97,
+          754.17,
+          207.2
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 168546,
+        "bot": "Khwgjyenfive",
+        "pos": [
+          961.06,
+          779.44,
+          197.45
+        ],
+        "end": [
+          961.06,
+          779.43,
+          197.45
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          996.05,
+          779.17,
+          204.24
+        ],
+        "path_rejected": 3,
+        "request": [
+          961.06,
+          779.43,
+          197.45
+        ],
+        "spline_end": [
+          961.06,
+          779.43,
+          197.45
+        ],
+        "observed_gap_2s": 2.1292486937885378,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 169851,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          959.79,
+          743.37,
+          206.45
+        ],
+        "end": [
+          959.38,
+          743.81,
+          206.38
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          996.05,
+          779.17,
+          204.24
+        ],
+        "path_rejected": 0,
+        "request": [
+          959.38,
+          743.81,
+          206.38
+        ],
+        "spline_end": [
+          959.38,
+          743.81,
+          206.38
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 188754,
+        "bot": "Khwgjycnfive",
+        "pos": [
+          990.83,
+          753.19,
+          207.19
+        ],
+        "end": [
+          992.99,
+          754.44,
+          207.12
+        ],
+        "moved": true,
+        "arc": false,
+        "boss": [
+          995.78,
+          780.64,
+          204.03
+        ],
+        "path_rejected": 0,
+        "request": [
+          992.99,
+          754.44,
+          207.12
+        ],
+        "spline_end": [
+          992.99,
+          754.44,
+          207.12
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      },
+      {
+        "app_ms": 190782,
+        "bot": "Khwgjydnfive",
+        "pos": [
+          959.54,
+          744.85,
+          206.64
+        ],
+        "end": [
+          959.12,
+          745.29,
+          206.42
+        ],
+        "moved": true,
+        "arc": true,
+        "boss": [
+          995.78,
+          780.64,
+          204.03
+        ],
+        "path_rejected": 0,
+        "request": [
+          959.12,
+          745.29,
+          206.42
+        ],
+        "spline_end": [
+          959.12,
+          745.29,
+          206.42
+        ],
+        "observed_gap_2s": 0.0,
+        "projection_xy": 0.0,
+        "initial_spline_gap": 0.0,
+        "slammed": true
+      }
+    ]
+  }
+]
