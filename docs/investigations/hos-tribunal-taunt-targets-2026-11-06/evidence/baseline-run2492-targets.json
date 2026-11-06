@@ -1,0 +1,4931 @@
+{
+  "roles": {
+    "1141": "paladin_prot",
+    "1142": "priest_disc",
+    "1143": "rogue_assassination",
+    "1144": "mage_fire",
+    "1145": "shaman_elemental"
+  },
+  "summary": {
+    "guards": 33,
+    "guards_with_melee": 32,
+    "guards_without_taunt": 9,
+    "guards_without_taunt_hitting_nontank": 5,
+    "roster_melee_nontank": 26,
+    "roster_melee_tank": 95,
+    "guard_killed_roster": 5,
+    "guard_killed_roster_before_any_taunt": 1,
+    "taunts": 29,
+    "taunts_miss_zero": 29,
+    "first_melee_tank": 18,
+    "first_melee_none": 9,
+    "no_melee_next_taunt": 2,
+    "no_melee_guard_death": 4,
+    "no_melee_time_limit": 3,
+    "first_melee_nontank": 2,
+    "nontank_after_3s": 4,
+    "nontank_without_prior_tank_melee": 2,
+    "tank_then_nontank": 2
+  },
+  "guards": [
+    {
+      "guard": 253,
+      "spawn": {
+        "index": 43568,
+        "ms": 1689011,
+        "kind": "state",
+        "source": 253,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 43569,
+        "ms": 1689011,
+        "kind": "state",
+        "source": 253,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=81.36 pos=943.09,401.38,206.16 nearest_member=77.93 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 44095,
+        "ms": 1705048,
+        "kind": "state",
+        "source": 253,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 43828,
+          "ms": 1698859,
+          "kind": "damage",
+          "source": 253,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2108,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 43669,
+            "ms": 1693958,
+            "kind": "spell",
+            "source": 1141,
+            "target": 253,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 43828,
+              "ms": 1698859,
+              "kind": "damage",
+              "source": 253,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2108,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 43807,
+              "ms": 1698201,
+              "kind": "state",
+              "source": 1141,
+              "target": 253,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=253 melee=true select=253 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 43936,
+              "ms": 1701202,
+              "kind": "state",
+              "source": 1141,
+              "target": 253,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=19532 victim=253 melee=true select=253 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 254,
+      "spawn": {
+        "index": 43570,
+        "ms": 1689011,
+        "kind": "state",
+        "source": 254,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 43571,
+        "ms": 1689011,
+        "kind": "state",
+        "source": 254,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=81.36 pos=943.09,401.38,206.16 nearest_member=77.93 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 43925,
+        "ms": 1700988,
+        "kind": "state",
+        "source": 254,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 43667,
+            "ms": 1693958,
+            "kind": "spell",
+            "source": 1141,
+            "target": 254,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "next_taunt",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 43678,
+              "ms": 1694200,
+              "kind": "state",
+              "source": 1141,
+              "target": 254,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=254 melee=true select=254 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 43704,
+              "ms": 1695200,
+              "kind": "state",
+              "source": 1141,
+              "target": 254,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=254 melee=true select=254 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 43722,
+              "ms": 1696201,
+              "kind": "state",
+              "source": 1141,
+              "target": 254,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=254 melee=true select=254 moving=true tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        },
+        {
+          "taunt": {
+            "index": 43757,
+            "ms": 1697138,
+            "kind": "spell",
+            "source": 1141,
+            "target": 254,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 43758,
+              "ms": 1697202,
+              "kind": "state",
+              "source": 1141,
+              "target": 254,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=254 melee=true select=254 moving=true tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 255,
+      "spawn": {
+        "index": 43572,
+        "ms": 1689012,
+        "kind": "state",
+        "source": 255,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 43573,
+        "ms": 1689012,
+        "kind": "state",
+        "source": 255,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=81.36 pos=943.09,401.38,206.16 nearest_member=77.93 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 44063,
+        "ms": 1703965,
+        "kind": "state",
+        "source": 255,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 44010,
+          "ms": 1702866,
+          "kind": "damage",
+          "source": 255,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1968,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 43668,
+            "ms": 1693958,
+            "kind": "spell",
+            "source": 1141,
+            "target": 255,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 43829,
+              "ms": 1698942,
+              "kind": "damage",
+              "source": 1141,
+              "target": 255,
+              "spell": 0,
+              "entry": 0,
+              "value": 320,
+              "detail": ""
+            },
+            {
+              "index": 43906,
+              "ms": 1700542,
+              "kind": "damage",
+              "source": 1141,
+              "target": 255,
+              "spell": 0,
+              "entry": 0,
+              "value": 409,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 43843,
+              "ms": 1699201,
+              "kind": "state",
+              "source": 1141,
+              "target": 255,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=26786 victim=255 melee=true select=255 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 43885,
+              "ms": 1700203,
+              "kind": "state",
+              "source": 1141,
+              "target": 255,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=26281 victim=255 melee=true select=255 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 261,
+      "spawn": {
+        "index": 44260,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 261,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44261,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 261,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=76.38 pos=943.09,401.38,206.16 nearest_member=76.38 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 44612,
+        "ms": 1723758,
+        "kind": "state",
+        "source": 261,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 44473,
+          "ms": 1720609,
+          "kind": "damage",
+          "source": 261,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3097,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 44568,
+          "ms": 1722817,
+          "kind": "damage",
+          "source": 261,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 199,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 44342,
+          "ms": 1716660,
+          "kind": "spell",
+          "source": 261,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 44367,
+          "ms": 1717830,
+          "kind": "damage",
+          "source": 261,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 44338,
+            "ms": 1716490,
+            "kind": "spell",
+            "source": 1141,
+            "target": 261,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "shaman_elemental",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 44473,
+              "ms": 1720609,
+              "kind": "damage",
+              "source": 261,
+              "target": 1145,
+              "spell": 0,
+              "entry": 27983,
+              "value": 3097,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 44568,
+              "ms": 1722817,
+              "kind": "damage",
+              "source": 261,
+              "target": 1143,
+              "spell": 0,
+              "entry": 27983,
+              "value": 199,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [
+            {
+              "index": 44342,
+              "ms": 1716660,
+              "kind": "spell",
+              "source": 261,
+              "target": 1141,
+              "spell": 22120,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+            },
+            {
+              "index": 44367,
+              "ms": 1717830,
+              "kind": "damage",
+              "source": 261,
+              "target": 1141,
+              "spell": 22120,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "tank_melee_to_guard": [
+            {
+              "index": 44363,
+              "ms": 1717562,
+              "kind": "damage",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 363,
+              "detail": ""
+            },
+            {
+              "index": 44578,
+              "ms": 1723266,
+              "kind": "damage",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 347,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 44345,
+              "ms": 1717205,
+              "kind": "state",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=261 melee=true select=261 moving=true tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 44489,
+              "ms": 1721207,
+              "kind": "state",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=26467 victim=261 melee=true select=261 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 44543,
+              "ms": 1722208,
+              "kind": "state",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=25309 victim=261 melee=true select=261 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 44576,
+              "ms": 1723208,
+              "kind": "state",
+              "source": 1141,
+              "target": 261,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=22788 victim=261 melee=true select=261 moving=true tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": {
+            "index": 44473,
+            "ms": 1720609,
+            "kind": "damage",
+            "source": 261,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27983,
+            "value": 3097,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        }
+      ]
+    },
+    {
+      "guard": 262,
+      "spawn": {
+        "index": 44262,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 262,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44263,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 262,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=76.38 pos=943.09,401.38,206.16 nearest_member=76.38 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 44792,
+        "ms": 1728015,
+        "kind": "state",
+        "source": 262,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 44432,
+          "ms": 1719657,
+          "kind": "damage",
+          "source": 262,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1178,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 44533,
+          "ms": 1721659,
+          "kind": "damage",
+          "source": 262,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2193,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 44777,
+          "ms": 1727703,
+          "kind": "damage",
+          "source": 262,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 44339,
+            "ms": 1716490,
+            "kind": "spell",
+            "source": 1141,
+            "target": 262,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 44432,
+              "ms": 1719657,
+              "kind": "damage",
+              "source": 262,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1178,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 44533,
+              "ms": 1721659,
+              "kind": "damage",
+              "source": 262,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2193,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 44616,
+              "ms": 1724208,
+              "kind": "state",
+              "source": 1141,
+              "target": 262,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=19222 victim=262 melee=true select=262 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 263,
+      "spawn": {
+        "index": 44264,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 263,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44265,
+        "ms": 1712508,
+        "kind": "state",
+        "source": 263,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=76.38 pos=943.09,401.38,206.16 nearest_member=76.38 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 44720,
+        "ms": 1726443,
+        "kind": "state",
+        "source": 263,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 44476,
+          "ms": 1720831,
+          "kind": "damage",
+          "source": 263,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1249,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 44571,
+          "ms": 1722839,
+          "kind": "damage",
+          "source": 263,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2521,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 44344,
+          "ms": 1717028,
+          "kind": "spell",
+          "source": 263,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 44377,
+          "ms": 1718108,
+          "kind": "damage",
+          "source": 263,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 44340,
+            "ms": 1716490,
+            "kind": "spell",
+            "source": 1141,
+            "target": 263,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "next_taunt",
+          "following_guard_melee": [],
+          "charges": [
+            {
+              "index": 44344,
+              "ms": 1717028,
+              "kind": "spell",
+              "source": 263,
+              "target": 1141,
+              "spell": 22120,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+            },
+            {
+              "index": 44377,
+              "ms": 1718108,
+              "kind": "damage",
+              "source": 263,
+              "target": 1141,
+              "spell": 22120,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "tank_melee_to_guard": [
+            {
+              "index": 44405,
+              "ms": 1719162,
+              "kind": "damage",
+              "source": 1141,
+              "target": 263,
+              "spell": 0,
+              "entry": 0,
+              "value": 692,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 44379,
+              "ms": 1718205,
+              "kind": "state",
+              "source": 1141,
+              "target": 263,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=263 melee=true select=263 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 44411,
+              "ms": 1719206,
+              "kind": "state",
+              "source": 1141,
+              "target": 263,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=263 melee=true select=263 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 44451,
+              "ms": 1720207,
+              "kind": "state",
+              "source": 1141,
+              "target": 263,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=27716 victim=263 melee=true select=263 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        },
+        {
+          "taunt": {
+            "index": 44457,
+            "ms": 1720308,
+            "kind": "spell",
+            "source": 1141,
+            "target": 263,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 44476,
+              "ms": 1720831,
+              "kind": "damage",
+              "source": 263,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1249,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 44571,
+              "ms": 1722839,
+              "kind": "damage",
+              "source": 263,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2521,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 44478,
+              "ms": 1720863,
+              "kind": "damage",
+              "source": 1141,
+              "target": 263,
+              "spell": 0,
+              "entry": 0,
+              "value": 382,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 264,
+      "spawn": {
+        "index": 44959,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 264,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44960,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 264,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=63.88 pos=943.09,401.38,206.16 nearest_member=63.88 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 45483,
+        "ms": 1752377,
+        "kind": "state",
+        "source": 264,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45351,
+          "ms": 1749201,
+          "kind": "damage",
+          "source": 264,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 45441,
+          "ms": 1751209,
+          "kind": "damage",
+          "source": 264,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1437,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 45150,
+            "ms": 1744102,
+            "kind": "spell",
+            "source": 1141,
+            "target": 264,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 45351,
+              "ms": 1749201,
+              "kind": "damage",
+              "source": 264,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 45441,
+              "ms": 1751209,
+              "kind": "damage",
+              "source": 264,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1437,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 45470,
+              "ms": 1751797,
+              "kind": "damage",
+              "source": 1141,
+              "target": 264,
+              "spell": 0,
+              "entry": 0,
+              "value": 298,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 45153,
+              "ms": 1744218,
+              "kind": "state",
+              "source": 1141,
+              "target": 264,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=264 melee=true select=264 moving=true tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 265,
+      "spawn": {
+        "index": 44961,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 265,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44962,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 265,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=63.88 pos=943.09,401.38,206.16 nearest_member=63.88 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 45356,
+        "ms": 1749233,
+        "kind": "state",
+        "source": 265,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45230,
+          "ms": 1746327,
+          "kind": "damage",
+          "source": 265,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1702,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 45078,
+            "ms": 1740922,
+            "kind": "spell",
+            "source": 1141,
+            "target": 265,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "shaman_elemental",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 45230,
+              "ms": 1746327,
+              "kind": "damage",
+              "source": 265,
+              "target": 1145,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1702,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 45211,
+              "ms": 1746032,
+              "kind": "damage",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 354,
+              "detail": ""
+            },
+            {
+              "index": 45300,
+              "ms": 1747632,
+              "kind": "damage",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 393,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 45082,
+              "ms": 1741217,
+              "kind": "state",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=265 melee=true select=265 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 45225,
+              "ms": 1746218,
+              "kind": "state",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=265 melee=true select=265 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 45256,
+              "ms": 1747221,
+              "kind": "state",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=265 melee=true select=265 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 45308,
+              "ms": 1748220,
+              "kind": "state",
+              "source": 1141,
+              "target": 265,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=28894 victim=265 melee=true select=265 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": {
+            "index": 45230,
+            "ms": 1746327,
+            "kind": "damage",
+            "source": 265,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27983,
+            "value": 1702,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        }
+      ]
+    },
+    {
+      "guard": 266,
+      "spawn": {
+        "index": 44963,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 266,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 44964,
+        "ms": 1736004,
+        "kind": "state",
+        "source": 266,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=63.88 pos=943.09,401.38,206.16 nearest_member=63.88 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 45516,
+        "ms": 1753397,
+        "kind": "state",
+        "source": 266,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45205,
+          "ms": 1745602,
+          "kind": "damage",
+          "source": 266,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 45119,
+          "ms": 1742580,
+          "kind": "spell",
+          "source": 266,
+          "target": 1145,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 45139,
+          "ms": 1743711,
+          "kind": "damage",
+          "source": 266,
+          "target": 1145,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 272,
+      "spawn": {
+        "index": 45650,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 272,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 45651,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 272,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=80.19 pos=943.09,401.38,206.16 nearest_member=75.19 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 46102,
+        "ms": 1772758,
+        "kind": "state",
+        "source": 272,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45835,
+          "ms": 1767635,
+          "kind": "damage",
+          "source": 272,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3932,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46047,
+          "ms": 1771653,
+          "kind": "damage",
+          "source": 272,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 45846,
+            "ms": 1767815,
+            "kind": "spell",
+            "source": 1141,
+            "target": 272,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": {
+            "index": 45835,
+            "ms": 1767635,
+            "kind": "damage",
+            "source": 272,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27983,
+            "value": 3932,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          },
+          "first_role": "paladin_prot",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 46047,
+              "ms": 1771653,
+              "kind": "damage",
+              "source": 272,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 45867,
+              "ms": 1768425,
+              "kind": "damage",
+              "source": 1141,
+              "target": 272,
+              "spell": 0,
+              "entry": 0,
+              "value": 438,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 45862,
+              "ms": 1768227,
+              "kind": "state",
+              "source": 1141,
+              "target": 272,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=23445 victim=272 melee=true select=272 moving=true tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 273,
+      "spawn": {
+        "index": 45652,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 273,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 45653,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 273,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=80.19 pos=943.09,401.38,206.16 nearest_member=75.19 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 46259,
+        "ms": 1776358,
+        "kind": "state",
+        "source": 273,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45865,
+          "ms": 1768400,
+          "kind": "damage",
+          "source": 273,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 922,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46208,
+          "ms": 1775355,
+          "kind": "damage",
+          "source": 273,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2110,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 274,
+      "spawn": {
+        "index": 45654,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 274,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 45655,
+        "ms": 1759511,
+        "kind": "state",
+        "source": 274,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=80.19 pos=943.09,401.38,206.16 nearest_member=75.19 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 46321,
+        "ms": 1777874,
+        "kind": "state",
+        "source": 274,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 45993,
+          "ms": 1770646,
+          "kind": "damage",
+          "source": 274,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2182,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46099,
+          "ms": 1772647,
+          "kind": "damage",
+          "source": 274,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 816,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46226,
+          "ms": 1775643,
+          "kind": "damage",
+          "source": 274,
+          "target": 1144,
+          "spell": 0,
+          "entry": 27983,
+          "value": 5267,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46317,
+          "ms": 1777651,
+          "kind": "damage",
+          "source": 274,
+          "target": 1144,
+          "spell": 0,
+          "entry": 27983,
+          "value": 5167,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 280,
+      "spawn": {
+        "index": 46492,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 280,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 46493,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 280,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=73.42 pos=943.09,401.38,206.16 nearest_member=45.11 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 47044,
+        "ms": 1795941,
+        "kind": "state",
+        "source": 280,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 46881,
+          "ms": 1792650,
+          "kind": "damage",
+          "source": 280,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2146,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 46761,
+            "ms": 1790178,
+            "kind": "spell",
+            "source": 1141,
+            "target": 280,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 46881,
+              "ms": 1792650,
+              "kind": "damage",
+              "source": 280,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2146,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 46786,
+              "ms": 1790757,
+              "kind": "damage",
+              "source": 1141,
+              "target": 280,
+              "spell": 0,
+              "entry": 0,
+              "value": 333,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 46762,
+              "ms": 1790236,
+              "kind": "state",
+              "source": 1141,
+              "target": 280,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=22574 victim=280 melee=true select=280 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 281,
+      "spawn": {
+        "index": 46494,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 281,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 46495,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 281,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=73.42 pos=943.09,401.38,206.16 nearest_member=45.11 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 46946,
+        "ms": 1793797,
+        "kind": "state",
+        "source": 281,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 46684,
+          "ms": 1788544,
+          "kind": "damage",
+          "source": 281,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2220,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 46593,
+          "ms": 1785560,
+          "kind": "spell",
+          "source": 281,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 46614,
+          "ms": 1786676,
+          "kind": "damage",
+          "source": 281,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 2048,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 282,
+      "spawn": {
+        "index": 46496,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 282,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 46497,
+        "ms": 1783006,
+        "kind": "state",
+        "source": 282,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=73.42 pos=943.09,401.38,206.16 nearest_member=45.11 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 46966,
+        "ms": 1794474,
+        "kind": "state",
+        "source": 282,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 46690,
+          "ms": 1788708,
+          "kind": "damage",
+          "source": 282,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1934,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46784,
+          "ms": 1790710,
+          "kind": "damage",
+          "source": 282,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1734,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 46887,
+          "ms": 1792966,
+          "kind": "damage",
+          "source": 282,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4508,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 46594,
+          "ms": 1785783,
+          "kind": "spell",
+          "source": 282,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 46620,
+          "ms": 1786840,
+          "kind": "damage",
+          "source": 282,
+          "target": 1141,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 2386,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 46650,
+            "ms": 1787634,
+            "kind": "spell",
+            "source": 1141,
+            "target": 282,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 46690,
+              "ms": 1788708,
+              "kind": "damage",
+              "source": 282,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1934,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 46784,
+              "ms": 1790710,
+              "kind": "damage",
+              "source": 282,
+              "target": 1143,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1734,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 46887,
+              "ms": 1792966,
+              "kind": "damage",
+              "source": 282,
+              "target": 1143,
+              "spell": 0,
+              "entry": 27983,
+              "value": 4508,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 46850,
+              "ms": 1791987,
+              "kind": "damage",
+              "source": 1141,
+              "target": 282,
+              "spell": 0,
+              "entry": 0,
+              "value": 345,
+              "detail": ""
+            },
+            {
+              "index": 46898,
+              "ms": 1793218,
+              "kind": "damage",
+              "source": 1141,
+              "target": 282,
+              "spell": 0,
+              "entry": 0,
+              "value": 353,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 46803,
+              "ms": 1791236,
+              "kind": "state",
+              "source": 1141,
+              "target": 282,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=25005 victim=282 melee=true select=282 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 46855,
+              "ms": 1792236,
+              "kind": "state",
+              "source": 1141,
+              "target": 282,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=25005 victim=282 melee=true select=282 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 46907,
+              "ms": 1793237,
+              "kind": "state",
+              "source": 1141,
+              "target": 282,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=24100 victim=282 melee=true select=282 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": {
+            "index": 46784,
+            "ms": 1790710,
+            "kind": "damage",
+            "source": 282,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27983,
+            "value": 1734,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        }
+      ]
+    },
+    {
+      "guard": 289,
+      "spawn": {
+        "index": 47370,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 289,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 47371,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 289,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=46.73 pos=943.09,401.38,206.16 nearest_member=24.59 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 47800,
+        "ms": 1816823,
+        "kind": "state",
+        "source": 289,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 47501,
+          "ms": 1810292,
+          "kind": "damage",
+          "source": 289,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 47771,
+          "ms": 1816306,
+          "kind": "damage",
+          "source": 289,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1836,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 290,
+      "spawn": {
+        "index": 47372,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 290,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 47373,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 290,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=46.73 pos=943.09,401.38,206.16 nearest_member=24.59 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 47919,
+        "ms": 1820364,
+        "kind": "state",
+        "source": 290,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 47557,
+          "ms": 1811929,
+          "kind": "damage",
+          "source": 290,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2164,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 47748,
+          "ms": 1815938,
+          "kind": "damage",
+          "source": 290,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2051,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 47840,
+          "ms": 1817947,
+          "kind": "damage",
+          "source": 290,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 47908,
+          "ms": 1819953,
+          "kind": "damage",
+          "source": 290,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 47405,
+            "ms": 1808007,
+            "kind": "spell",
+            "source": 1141,
+            "target": 290,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 47557,
+              "ms": 1811929,
+              "kind": "damage",
+              "source": 290,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2164,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 47748,
+              "ms": 1815938,
+              "kind": "damage",
+              "source": 290,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2051,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 47414,
+              "ms": 1808248,
+              "kind": "state",
+              "source": 1141,
+              "target": 290,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=25891 victim=290 melee=true select=290 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 291,
+      "spawn": {
+        "index": 47374,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 291,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 47375,
+        "ms": 1806507,
+        "kind": "state",
+        "source": 291,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=46.73 pos=943.09,401.38,206.16 nearest_member=24.59 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 47812,
+        "ms": 1817016,
+        "kind": "state",
+        "source": 291,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 47627,
+          "ms": 1813805,
+          "kind": "damage",
+          "source": 291,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1993,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 47767,
+          "ms": 1816204,
+          "kind": "damage",
+          "source": 291,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1985,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 47464,
+          "ms": 1809519,
+          "kind": "spell",
+          "source": 291,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 47474,
+          "ms": 1809934,
+          "kind": "damage",
+          "source": 291,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 3399,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 297,
+      "spawn": {
+        "index": 48191,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 297,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48192,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 297,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=45.95 pos=943.09,401.38,206.16 nearest_member=19.17 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 48738,
+        "ms": 1843765,
+        "kind": "state",
+        "source": 297,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 48436,
+          "ms": 1835803,
+          "kind": "damage",
+          "source": 297,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1075,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48556,
+          "ms": 1839125,
+          "kind": "damage",
+          "source": 297,
+          "target": 1144,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4435,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48638,
+          "ms": 1841134,
+          "kind": "damage",
+          "source": 297,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 815,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 48590,
+            "ms": 1839804,
+            "kind": "spell",
+            "source": 1141,
+            "target": 297,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": {
+            "index": 48556,
+            "ms": 1839125,
+            "kind": "damage",
+            "source": 297,
+            "target": 1144,
+            "spell": 0,
+            "entry": 27983,
+            "value": 4435,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          },
+          "first_role": "paladin_prot",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [
+            {
+              "index": 48638,
+              "ms": 1841134,
+              "kind": "damage",
+              "source": 297,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 815,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 48596,
+              "ms": 1840256,
+              "kind": "state",
+              "source": 1141,
+              "target": 297,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=20552 victim=297 melee=true select=297 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 298,
+      "spawn": {
+        "index": 48193,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 298,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48194,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 298,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=45.95 pos=943.09,401.38,206.16 nearest_member=19.17 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 48781,
+        "ms": 1844769,
+        "kind": "state",
+        "source": 298,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 48461,
+          "ms": 1836527,
+          "kind": "damage",
+          "source": 298,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2341,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48552,
+          "ms": 1839005,
+          "kind": "damage",
+          "source": 298,
+          "target": 1144,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 48271,
+          "ms": 1832192,
+          "kind": "spell",
+          "source": 298,
+          "target": 1144,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 48296,
+          "ms": 1832633,
+          "kind": "damage",
+          "source": 298,
+          "target": 1144,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 5056,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 48299,
+            "ms": 1832805,
+            "kind": "spell",
+            "source": 1141,
+            "target": 298,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 48461,
+              "ms": 1836527,
+              "kind": "damage",
+              "source": 298,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2341,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 48552,
+              "ms": 1839005,
+              "kind": "damage",
+              "source": 298,
+              "target": 1144,
+              "spell": 0,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": {
+            "index": 48552,
+            "ms": 1839005,
+            "kind": "damage",
+            "source": 298,
+            "target": 1144,
+            "spell": 0,
+            "entry": 27983,
+            "value": 0,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "taunt": {
+            "index": 48667,
+            "ms": 1841713,
+            "kind": "spell",
+            "source": 1141,
+            "target": 298,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": {
+            "index": 48552,
+            "ms": 1839005,
+            "kind": "damage",
+            "source": 298,
+            "target": 1144,
+            "spell": 0,
+            "entry": 27983,
+            "value": 0,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          },
+          "first_role": "none",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 48750,
+              "ms": 1844034,
+              "kind": "damage",
+              "source": 1141,
+              "target": 298,
+              "spell": 0,
+              "entry": 0,
+              "value": 332,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 48681,
+              "ms": 1842256,
+              "kind": "state",
+              "source": 1141,
+              "target": 298,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=22624 victim=298 melee=true select=298 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 48708,
+              "ms": 1843258,
+              "kind": "state",
+              "source": 1141,
+              "target": 298,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=18372 victim=298 melee=true select=298 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 48763,
+              "ms": 1844259,
+              "kind": "state",
+              "source": 1141,
+              "target": 298,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=16099 victim=298 melee=true select=298 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 299,
+      "spawn": {
+        "index": 48195,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 299,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48196,
+        "ms": 1830012,
+        "kind": "state",
+        "source": 299,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=45.95 pos=943.09,401.38,206.16 nearest_member=19.17 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 48759,
+        "ms": 1844212,
+        "kind": "state",
+        "source": 299,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 48265,
+          "ms": 1831533,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 315,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48340,
+          "ms": 1833537,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2383,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48422,
+          "ms": 1835544,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2369,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48499,
+          "ms": 1837552,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2076,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48584,
+          "ms": 1839562,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2376,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 48729,
+          "ms": 1843568,
+          "kind": "damage",
+          "source": 299,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2273,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 48262,
+            "ms": 1831532,
+            "kind": "spell",
+            "source": 1141,
+            "target": 299,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 48265,
+              "ms": 1831533,
+              "kind": "damage",
+              "source": 299,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 315,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 48340,
+              "ms": 1833537,
+              "kind": "damage",
+              "source": 299,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2383,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 48422,
+              "ms": 1835544,
+              "kind": "damage",
+              "source": 299,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2369,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 48499,
+              "ms": 1837552,
+              "kind": "damage",
+              "source": 299,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2076,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 308,
+      "spawn": {
+        "index": 48959,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 308,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48960,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 308,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=21.83 pos=943.09,401.38,206.16 nearest_member=21.83 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 50129,
+        "ms": 1879309,
+        "kind": "state",
+        "source": 308,
+        "target": 1141,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 49009,
+          "ms": 1855037,
+          "kind": "damage",
+          "source": 308,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2992,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49072,
+          "ms": 1857039,
+          "kind": "damage",
+          "source": 308,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3252,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49186,
+          "ms": 1860047,
+          "kind": "damage",
+          "source": 308,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3936,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49657,
+          "ms": 1870066,
+          "kind": "damage",
+          "source": 308,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2101,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49837,
+          "ms": 1874075,
+          "kind": "damage",
+          "source": 308,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1775,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49937,
+          "ms": 1876084,
+          "kind": "damage",
+          "source": 308,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 813,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 49130,
+          "ms": 1858648,
+          "kind": "spell",
+          "source": 308,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 49138,
+          "ms": 1859113,
+          "kind": "damage",
+          "source": 308,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [
+        {
+          "index": 49073,
+          "ms": 1857039,
+          "kind": "death",
+          "source": 1145,
+          "target": 308,
+          "spell": 0,
+          "entry": 0,
+          "value": 0,
+          "detail": "death_snapshot:unit_pos=951.77,386.28,205.99 unit_target=none unit_move=0 killer_pos=951.96,389.13,205.99 killer_target=none"
+        }
+      ],
+      "taunt_windows": []
+    },
+    {
+      "guard": 309,
+      "spawn": {
+        "index": 48961,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 309,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48962,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 309,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=21.83 pos=943.09,401.38,206.16 nearest_member=21.83 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 50219,
+        "ms": 1881521,
+        "kind": "state",
+        "source": 309,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 49008,
+          "ms": 1855037,
+          "kind": "damage",
+          "source": 309,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3739,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49071,
+          "ms": 1857039,
+          "kind": "damage",
+          "source": 309,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3328,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49230,
+          "ms": 1861055,
+          "kind": "damage",
+          "source": 309,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1774,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49514,
+          "ms": 1867059,
+          "kind": "damage",
+          "source": 309,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2591,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49690,
+          "ms": 1871069,
+          "kind": "damage",
+          "source": 309,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2048,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50192,
+          "ms": 1881087,
+          "kind": "damage",
+          "source": 309,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 310,
+      "spawn": {
+        "index": 48963,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 310,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 48964,
+        "ms": 1853507,
+        "kind": "state",
+        "source": 310,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdenfive victim_entry=0 victim_member=true victim_dist=21.83 pos=943.09,401.38,206.16 nearest_member=21.83 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 50237,
+        "ms": 1881646,
+        "kind": "state",
+        "source": 310,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 49006,
+          "ms": 1855037,
+          "kind": "damage",
+          "source": 310,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3284,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49066,
+          "ms": 1857039,
+          "kind": "damage",
+          "source": 310,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 6074,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49221,
+          "ms": 1860973,
+          "kind": "damage",
+          "source": 310,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4621,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49512,
+          "ms": 1866979,
+          "kind": "damage",
+          "source": 310,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2132,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49602,
+          "ms": 1868982,
+          "kind": "damage",
+          "source": 310,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 49688,
+          "ms": 1870989,
+          "kind": "damage",
+          "source": 310,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2362,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50189,
+          "ms": 1881015,
+          "kind": "damage",
+          "source": 310,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": []
+    },
+    {
+      "guard": 323,
+      "spawn": {
+        "index": 49976,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 323,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 49977,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 323,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=22.80 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 51312,
+        "ms": 1905840,
+        "kind": "state",
+        "source": 323,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 50244,
+          "ms": 1881757,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1040,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50320,
+          "ms": 1883766,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2145,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50654,
+          "ms": 1891779,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1864,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50714,
+          "ms": 1893786,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1800,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50918,
+          "ms": 1897795,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 944,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51006,
+          "ms": 1899800,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1844,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51112,
+          "ms": 1901808,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51202,
+          "ms": 1903809,
+          "kind": "damage",
+          "source": 323,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1927,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 50242,
+            "ms": 1881753,
+            "kind": "spell",
+            "source": 1141,
+            "target": 323,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 50244,
+              "ms": 1881757,
+              "kind": "damage",
+              "source": 323,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1040,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 50320,
+              "ms": 1883766,
+              "kind": "damage",
+              "source": 323,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 2145,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 50252,
+              "ms": 1882268,
+              "kind": "state",
+              "source": 1141,
+              "target": 323,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=27664 victim=323 melee=true select=323 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 324,
+      "spawn": {
+        "index": 49978,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 324,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 49979,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 324,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=22.80 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 51541,
+        "ms": 1911278,
+        "kind": "state",
+        "source": 324,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 50299,
+          "ms": 1883354,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1824,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50549,
+          "ms": 1889372,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1872,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50771,
+          "ms": 1895381,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1957,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50983,
+          "ms": 1899390,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1943,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51080,
+          "ms": 1901393,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51167,
+          "ms": 1903399,
+          "kind": "damage",
+          "source": 324,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 610,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 50194,
+          "ms": 1881129,
+          "kind": "spell",
+          "source": 324,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 50213,
+          "ms": 1881493,
+          "kind": "damage",
+          "source": 324,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 4857,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [
+        {
+          "index": 51493,
+          "ms": 1909848,
+          "kind": "death",
+          "source": 1144,
+          "target": 324,
+          "spell": 0,
+          "entry": 0,
+          "value": 0,
+          "detail": "death_snapshot:unit_pos=970.11,383.52,205.99 unit_target=none unit_move=0 killer_pos=967.64,380.47,205.99 killer_target=GUID Full: 0x0000000000000477 Type: Player Low: 1143"
+        }
+      ],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 50241,
+            "ms": 1881753,
+            "kind": "spell",
+            "source": 1141,
+            "target": 324,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 50299,
+              "ms": 1883354,
+              "kind": "damage",
+              "source": 324,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1824,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 50549,
+              "ms": 1889372,
+              "kind": "damage",
+              "source": 324,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1872,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        },
+        {
+          "taunt": {
+            "index": 51538,
+            "ms": 1911045,
+            "kind": "spell",
+            "source": 1141,
+            "target": 324,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": {
+            "index": 51167,
+            "ms": 1903399,
+            "kind": "damage",
+            "source": 324,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27983,
+            "value": 610,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          },
+          "first_role": "none",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 325,
+      "spawn": {
+        "index": 49980,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 325,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 49981,
+        "ms": 1877003,
+        "kind": "state",
+        "source": 325,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=22.80 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 51726,
+        "ms": 1916413,
+        "kind": "state",
+        "source": 325,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 50190,
+          "ms": 1881057,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50285,
+          "ms": 1883061,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1784,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50450,
+          "ms": 1887067,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50684,
+          "ms": 1893075,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1888,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50766,
+          "ms": 1895078,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2232,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 50968,
+          "ms": 1899091,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1858,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51069,
+          "ms": 1901099,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2411,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51275,
+          "ms": 1905108,
+          "kind": "damage",
+          "source": 325,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2127,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51422,
+          "ms": 1909123,
+          "kind": "damage",
+          "source": 325,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 436,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 50166,
+            "ms": 1880480,
+            "kind": "spell",
+            "source": 1141,
+            "target": 325,
+            "spell": 62124,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 50190,
+              "ms": 1881057,
+              "kind": "damage",
+              "source": 325,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 50285,
+              "ms": 1883061,
+              "kind": "damage",
+              "source": 325,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1784,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 50450,
+              "ms": 1887067,
+              "kind": "damage",
+              "source": 325,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 0,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        },
+        {
+          "taunt": {
+            "index": 51594,
+            "ms": 1912951,
+            "kind": "spell",
+            "source": 1141,
+            "target": 325,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": {
+            "index": 51422,
+            "ms": 1909123,
+            "kind": "damage",
+            "source": 325,
+            "target": 1143,
+            "spell": 0,
+            "entry": 27983,
+            "value": 436,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          },
+          "first_role": "none",
+          "stop_reason": "guard_death",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 51632,
+              "ms": 1913828,
+              "kind": "damage",
+              "source": 1141,
+              "target": 325,
+              "spell": 0,
+              "entry": 0,
+              "value": 180,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 51602,
+              "ms": 1913287,
+              "kind": "state",
+              "source": 1141,
+              "target": 325,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=11351 victim=325 melee=true select=325 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 342,
+      "spawn": {
+        "index": 51044,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 342,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 51045,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 342,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=25.19 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": null,
+      "melee": [
+        {
+          "index": 51248,
+          "ms": 1904651,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 520,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 51914,
+          "ms": 1920689,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1722,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52017,
+          "ms": 1922697,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52232,
+          "ms": 1926707,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 719,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52304,
+          "ms": 1928713,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1741,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52362,
+          "ms": 1930721,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1501,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52432,
+          "ms": 1932725,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 170,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52522,
+          "ms": 1934726,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1740,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52596,
+          "ms": 1936734,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1579,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52769,
+          "ms": 1940746,
+          "kind": "damage",
+          "source": 342,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 616,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52912,
+          "ms": 1943661,
+          "kind": "damage",
+          "source": 342,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4274,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52962,
+          "ms": 1945667,
+          "kind": "damage",
+          "source": 342,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4438,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [
+        {
+          "index": 52963,
+          "ms": 1945667,
+          "kind": "death",
+          "source": 1142,
+          "target": 342,
+          "spell": 0,
+          "entry": 0,
+          "value": 0,
+          "detail": "death_snapshot:unit_pos=976.57,370.68,205.99 unit_target=none unit_move=0 killer_pos=977.73,373.45,205.99 killer_target=none"
+        }
+      ],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 51171,
+            "ms": 1903404,
+            "kind": "spell",
+            "source": 1141,
+            "target": 342,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 51248,
+              "ms": 1904651,
+              "kind": "damage",
+              "source": 342,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 520,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 51289,
+              "ms": 1905285,
+              "kind": "state",
+              "source": 1141,
+              "target": 342,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=5476 victim=342 melee=true select=342 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 343,
+      "spawn": {
+        "index": 51046,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 343,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 51047,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 343,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=25.19 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": {
+        "index": 52113,
+        "ms": 1924267,
+        "kind": "state",
+        "source": 343,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_death"
+      },
+      "melee": [
+        {
+          "index": 51856,
+          "ms": 1919903,
+          "kind": "damage",
+          "source": 343,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2132,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 51156,
+          "ms": 1902838,
+          "kind": "spell",
+          "source": 343,
+          "target": 1144,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 51177,
+          "ms": 1903463,
+          "kind": "damage",
+          "source": 343,
+          "target": 1144,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 837,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 51169,
+            "ms": 1903404,
+            "kind": "spell",
+            "source": 1141,
+            "target": 343,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [],
+          "charges": [
+            {
+              "index": 51177,
+              "ms": 1903463,
+              "kind": "damage",
+              "source": 343,
+              "target": 1144,
+              "spell": 22120,
+              "entry": 27983,
+              "value": 837,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 51221,
+              "ms": 1904284,
+              "kind": "state",
+              "source": 1141,
+              "target": 343,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=9980 victim=343 melee=true select=343 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 344,
+      "spawn": {
+        "index": 51048,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 344,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 51049,
+        "ms": 1900507,
+        "kind": "state",
+        "source": 344,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgddnfive victim_entry=0 victim_member=true victim_dist=25.19 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": null,
+      "melee": [
+        {
+          "index": 52018,
+          "ms": 1922697,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52143,
+          "ms": 1924705,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2158,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52233,
+          "ms": 1926707,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2303,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52597,
+          "ms": 1936734,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1580,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52684,
+          "ms": 1938741,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52771,
+          "ms": 1940746,
+          "kind": "damage",
+          "source": 344,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1562,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52941,
+          "ms": 1944757,
+          "kind": "damage",
+          "source": 344,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 3039,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 52832,
+          "ms": 1942378,
+          "kind": "spell",
+          "source": 344,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 52853,
+          "ms": 1942847,
+          "kind": "damage",
+          "source": 344,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 51170,
+            "ms": 1903404,
+            "kind": "spell",
+            "source": 1141,
+            "target": 344,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "none",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 350,
+      "spawn": {
+        "index": 52098,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 350,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 52099,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 350,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdcnfive victim_entry=0 victim_member=true victim_dist=35.70 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": null,
+      "melee": [
+        {
+          "index": 52340,
+          "ms": 1930134,
+          "kind": "damage",
+          "source": 350,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1622,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52409,
+          "ms": 1932137,
+          "kind": "damage",
+          "source": 350,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1657,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52578,
+          "ms": 1936145,
+          "kind": "damage",
+          "source": 350,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1773,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52656,
+          "ms": 1938149,
+          "kind": "damage",
+          "source": 350,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52823,
+          "ms": 1942155,
+          "kind": "damage",
+          "source": 350,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 881,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52923,
+          "ms": 1944157,
+          "kind": "damage",
+          "source": 350,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4637,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [
+        {
+          "index": 52824,
+          "ms": 1942155,
+          "kind": "death",
+          "source": 1141,
+          "target": 350,
+          "spell": 0,
+          "entry": 0,
+          "value": 0,
+          "detail": "death_snapshot:unit_pos=983.24,386.52,205.99 unit_target=none unit_move=0 killer_pos=980.85,385.43,205.99 killer_target=none"
+        }
+      ],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 52311,
+            "ms": 1929496,
+            "kind": "spell",
+            "source": 1141,
+            "target": 350,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 52340,
+              "ms": 1930134,
+              "kind": "damage",
+              "source": 350,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1622,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 52409,
+              "ms": 1932137,
+              "kind": "damage",
+              "source": 350,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1657,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 52578,
+              "ms": 1936145,
+              "kind": "damage",
+              "source": 350,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1773,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [
+            {
+              "index": 52498,
+              "ms": 1934047,
+              "kind": "damage",
+              "source": 1141,
+              "target": 350,
+              "spell": 0,
+              "entry": 0,
+              "value": 420,
+              "detail": ""
+            }
+          ],
+          "tank_selecting_guard": [
+            {
+              "index": 52341,
+              "ms": 1930294,
+              "kind": "state",
+              "source": 1141,
+              "target": 350,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=11732 victim=350 melee=true select=350 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 52371,
+              "ms": 1931293,
+              "kind": "state",
+              "source": 1141,
+              "target": 350,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=3915 victim=350 melee=true select=350 moving=true tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 52505,
+              "ms": 1934305,
+              "kind": "state",
+              "source": 1141,
+              "target": 350,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=5628 victim=350 melee=true select=350 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 351,
+      "spawn": {
+        "index": 52100,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 351,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 52101,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 351,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdcnfive victim_entry=0 victim_member=true victim_dist=35.70 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": null,
+      "melee": [
+        {
+          "index": 52367,
+          "ms": 1930983,
+          "kind": "damage",
+          "source": 351,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1740,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52448,
+          "ms": 1932985,
+          "kind": "damage",
+          "source": 351,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 256,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52608,
+          "ms": 1936990,
+          "kind": "damage",
+          "source": 351,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 450,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52786,
+          "ms": 1940999,
+          "kind": "damage",
+          "source": 351,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1951,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [
+        {
+          "index": 52301,
+          "ms": 1928660,
+          "kind": "spell",
+          "source": 351,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+        },
+        {
+          "index": 52306,
+          "ms": 1929108,
+          "kind": "damage",
+          "source": 351,
+          "target": 1142,
+          "spell": 22120,
+          "entry": 27983,
+          "value": 4020,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "roster_deaths": [],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 52313,
+            "ms": 1929496,
+            "kind": "spell",
+            "source": 1141,
+            "target": 351,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 52367,
+              "ms": 1930983,
+              "kind": "damage",
+              "source": 351,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1740,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 52448,
+              "ms": 1932985,
+              "kind": "damage",
+              "source": 351,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 256,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 52608,
+              "ms": 1936990,
+              "kind": "damage",
+              "source": 351,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 450,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [],
+          "first_nontank_melee": null
+        }
+      ]
+    },
+    {
+      "guard": 352,
+      "spawn": {
+        "index": 52102,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 352,
+        "target": 0,
+        "spell": 0,
+        "entry": 27983,
+        "value": 599,
+        "detail": "tribunal_add_spawn:pos=943.09,401.38,206.16 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_engage": {
+        "index": 52103,
+        "ms": 1924013,
+        "kind": "state",
+        "source": 352,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdcnfive victim_entry=0 victim_member=true victim_dist=35.70 pos=943.09,401.38,206.16 nearest_member=14.42 origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "death": null,
+      "melee": [
+        {
+          "index": 52339,
+          "ms": 1930134,
+          "kind": "damage",
+          "source": 352,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1691,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52577,
+          "ms": 1936142,
+          "kind": "damage",
+          "source": 352,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1528,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52880,
+          "ms": 1943542,
+          "kind": "damage",
+          "source": 352,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 1405,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        {
+          "index": 52977,
+          "ms": 1946384,
+          "kind": "damage",
+          "source": 352,
+          "target": 1143,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4552,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        }
+      ],
+      "charges": [],
+      "roster_deaths": [
+        {
+          "index": 52978,
+          "ms": 1946384,
+          "kind": "death",
+          "source": 1143,
+          "target": 352,
+          "spell": 0,
+          "entry": 0,
+          "value": 0,
+          "detail": "death_snapshot:unit_pos=967.91,373.99,205.99 unit_target=none unit_move=0 killer_pos=972.87,373.72,205.99 killer_target=none"
+        }
+      ],
+      "taunt_windows": [
+        {
+          "taunt": {
+            "index": 52312,
+            "ms": 1929496,
+            "kind": "spell",
+            "source": 1141,
+            "target": 352,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          },
+          "miss": 0,
+          "previous_guard_melee": null,
+          "first_role": "paladin_prot",
+          "stop_reason": "time_limit",
+          "following_guard_melee": [
+            {
+              "index": 52339,
+              "ms": 1930134,
+              "kind": "damage",
+              "source": 352,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1691,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            },
+            {
+              "index": 52577,
+              "ms": 1936142,
+              "kind": "damage",
+              "source": 352,
+              "target": 1141,
+              "spell": 0,
+              "entry": 27983,
+              "value": 1528,
+              "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+            }
+          ],
+          "charges": [],
+          "tank_melee_to_guard": [],
+          "tank_selecting_guard": [
+            {
+              "index": 52544,
+              "ms": 1935300,
+              "kind": "state",
+              "source": 1141,
+              "target": 352,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=12441 victim=352 melee=true select=352 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 52580,
+              "ms": 1936300,
+              "kind": "state",
+              "source": 1141,
+              "target": 352,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=7583 victim=352 melee=true select=352 moving=false tank=true mt=true explicit=false entry=27983"
+            },
+            {
+              "index": 52624,
+              "ms": 1937300,
+              "kind": "state",
+              "source": 1141,
+              "target": 352,
+              "spell": 0,
+              "entry": 0,
+              "value": 599,
+              "detail": "tank_state:engine=0 combat=true alive=true hp=2971 victim=352 melee=true select=352 moving=false tank=true mt=true explicit=false entry=27983"
+            }
+          ],
+          "first_nontank_melee": null
+        }
+      ]
+    }
+  ]
+}
