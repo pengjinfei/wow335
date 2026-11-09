@@ -8,6 +8,10 @@
 
 - E1 牧师在战斗标记仍在时进入非战斗策略，靠近治疗在回到战斗策略后才执行。坦克在最后一次有效治疗后 14.408 秒阵亡。H1 补 HoS 非战斗策略中的低血主坦靠近治疗触发，静态检查通过，待授权增量编译。末段移动失败原因仍待观察。[复盘](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#tribunal-治疗断档复盘2026-11-09)。
 
+### HoS 图腾召回动作目标已回放
+
+- run2495 四次召回均发生在成功清除当前目标之后，按源码还原为 `current target` 为空、`isUseful()` 提前返回。已补判定点 TRACE，待授权编译并实测。火元素保护的 2894 和 30 码边界已静态核对，活跃火图腾分支仍待采。[召回复盘](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。
+
 ### 2026-11-09 HoS Krystallus 原检查点探针已收尾
 
 - realm7/run2495 四线程构建，197.270 秒零死亡击杀。前置碎片怪首次接战牧师时正义防御冷却为零、视线均通，2.472 秒后实测命中。四次普通火图腾召回触发通过，动作均报 `USELESS`，无实际施法。下一项核对召回动作的实际目标和失败条件。Boss 阶段未复现小怪重叠，火元素图腾保护分支未采到。[探针实测](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-原检查点探针实测2026-11-09)。

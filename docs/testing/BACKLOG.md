@@ -356,3 +356,5 @@ H2 原入口五场已闭合，3/5，三场 Tribunal 都过。九条 E1 提前入
 Krystallus 两场已复盘。realm2 优先核对击退前仍存活的控制者和碎片怪、以及首个怪接战牧师时坦克能否接手。realm5 优先核对末段脱战时仍活跃的火图腾槽和召回保护门禁，已有元素受正常 50810/61547 机制影响。[首轮复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-两场团灭首轮复盘2026-11-09)。
 
 Krystallus 原 realm7 检查点已闭合。前置一例牧师首接战已采到，原首轮重叠未复现。四次普通火图腾召回判定通过但动作 `USELESS`，下一步核对 36936 的实际动作目标和失败条件，再验证活跃火元素图腾保护。[探针实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-原检查点探针实测2026-11-09)。
+
+run2495 的四次召回已还原为空当前目标，直接动作 TRACE 已准备。下一场核对 `no_target`，活跃 2894 火图腾样本须与全组脱战、30 码内及 `fire_elemental_protected` 同时对齐。[召回复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。

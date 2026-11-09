@@ -271,3 +271,18 @@ mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结�
 **召回确认还有一道动作判定。** 前置清完后的恢复期 104.900、108.051 秒，火槽为活着的天怒图腾 146，创建法术 57722，距萨满 24.17 码。两次触发器均返回 `totem_present`，连同前置内另外两次通过，四次都入队，之后动作均记为 `USELESS`。本场没有 36936 或 2894 的施法事件。Boss 接战前 312ms，萨满本人未在战斗，触发器仍因 `member_in_combat` 拒绝，火槽仍为同一图腾。该样本没有活跃火元素图腾，未实测 `fire_elemental_protected`。源码上 `CastTotemicRecallAction` 继承通用动作的 `current target`，后者在目标为空时判无用，符合脱战期的一种失败路径。现场未采召回动作的实际目标或精确的 `isUseful()` 失败分支。[召回日志](evidence/krystallus-probe/KrystallusProbe.log#L7) · [入队与动作](evidence/krystallus-probe/playerbots-window.tsv) · [逐次复算](evidence/krystallus-probe/analysis.json)
 
 下一步先核对 36936 在脱战时的动作目标和 `isUseful()` 实际分支，再考虑用正常召回处理已有火元素。小怪首次接战探针已可用，原检查点清完前置后无重叠样本，保留到原入口复现时采。单场检查点独立记账，整本仍为 3/5。
+
+### 图腾召回动作目标回放
+
+复核 realm7/run2495 的完整 Playerbots DEBUG，SHA256 与本场已归档的 `analysis.json` 匹配。四次召回前都已成功执行 `drop target`。该动作把 Bot 的手动 `current target` 清空，`CurrentTargetValue::Get()` 在选择为空时返回 `nullptr`。从清目标到召回失败，萨满执行的武器附魔、拾取和投票都不写 `current target`。因此按动作序列和源码，四次都可还原为无当前目标。[原始 DEBUG 行号及完整萨满片段](evidence/krystallus-probe/recall-target-replay.tsv)
+
+| 触发相对时间（秒） | 最近一次清目标成功（DEBUG 原行） | 召回 `USELESS`（DEBUG 原行） |
+|---|---:|---:|
+| 87.162 | 21801 | 21854 |
+| 88.812 | 21801 | 21907 |
+| 104.900 | 23631 | 23704 |
+| 108.051 | 23631 | 23792 |
+
+`CastTotemicRecallAction` 沿用 `CastSpellAction::GetTargetName()` 的 `current target`。`isUseful()` 取到空指针就返回 false，之后不会执行协助门禁、`spell cast useful` 或严格施法检查。引擎在这个阶段记录 `USELESS`。这是历史动作回放与静态代码得出的分支，旧日志没有在判定点直接打印目标。已在同一判定点补 `krystallus-recall-action` TRACE，区分 `no_target`、目标已离开世界、异地图、协助门禁及通用技能有用性，并记录实际目标 GUID、entry 和目标值名。仅 HoS 图腾召回且启用原 TRACE logger 时记录，施法动作与返回值保持原语义。改动段 clang-format、CPP codestyle、whitespace 检查通过，待授权编译。[召回动作](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Shaman/ShamanActions.h) · [判定点](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp)
+
+火元素保护发生在触发器层，先于召回动作。源码条件为火槽可解析到生物、创建法术为 **2894**、到萨满单位距离 **≤30 码**。触发器还会先拒绝 Boss 进行中、队员或宠物仍在战斗、近距离法力之潮等情况。现有火槽分支不额外检查 `IsAlive()`，探针会单独记录这个字段。用源码阈值复算了 29.99、30.00、30.01 码、24.17 码天怒图腾及火槽生物缺失五个边界，只有前两个命中火元素保护。realm5 的原火元素样本没有该触发器日志，run2495 又没有活跃 2894，实战 `fire_elemental_protected` 仍待采。下场先核对 `target_guid=0 reason=no_target`，保护分支须同时有活火槽 2894、距离、全组脱战及 `fire_elemental_protected`，并核对无召回施法。此次保留既有策略，整本仍为 3/5。[触发器](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Shaman/ShamanTriggers.cpp)
