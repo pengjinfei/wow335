@@ -1,0 +1,1700 @@
+{
+  "tank": 831,
+  "priest": 832,
+  "clock_offset_ms": 12970,
+  "triggered": [
+    {
+      "line": 53487,
+      "clock_bracket_ms": [
+        324847,
+        325907
+      ],
+      "actions": [
+        [
+          53487,
+          "Jxbrvmbnfive T:tribunal healer reach tank"
+        ],
+        [
+          53499,
+          "Jxbrvmbnfive PUSH:reach party member to heal - 64.000000 (trigger)"
+        ],
+        [
+          53501,
+          "Jxbrvmbnfive A:reach party member to heal - PREREQ"
+        ],
+        [
+          53502,
+          "Jxbrvmbnfive A:reach party member to heal - OK"
+        ]
+      ],
+      "nearby_priest_tank_heals": [
+        {
+          "index": 8892,
+          "ms": 330575,
+          "kind": "state",
+          "source": 832,
+          "target": 831,
+          "spell": 0,
+          "entry": 0,
+          "value": 1290,
+          "detail": "heal:receiver_hp=13081 receiver_max_hp=28894 healer_power=12083/19588 healer_power_type=0"
+        }
+      ]
+    },
+    {
+      "line": 53616,
+      "clock_bracket_ms": [
+        325950,
+        326968
+      ],
+      "actions": [
+        [
+          53616,
+          "Jxbrvmbnfive T:tribunal healer reach tank"
+        ],
+        [
+          53618,
+          "Jxbrvmbnfive PUSH:reach party member to heal - 64.000000 (trigger)"
+        ],
+        [
+          53620,
+          "Jxbrvmbnfive A:reach party member to heal - PREREQ"
+        ],
+        [
+          53621,
+          "Jxbrvmbnfive A:reach party member to heal - FAILED"
+        ],
+        [
+          53628,
+          "Jxbrvmbnfive A:add all loot - OK"
+        ]
+      ],
+      "nearby_priest_tank_heals": [
+        {
+          "index": 8892,
+          "ms": 330575,
+          "kind": "state",
+          "source": 832,
+          "target": 831,
+          "spell": 0,
+          "entry": 0,
+          "value": 1290,
+          "detail": "heal:receiver_hp=13081 receiver_max_hp=28894 healer_power=12083/19588 healer_power_type=0"
+        },
+        {
+          "index": 8903,
+          "ms": 330952,
+          "kind": "state",
+          "source": 832,
+          "target": 831,
+          "spell": 0,
+          "entry": 0,
+          "value": 1381,
+          "detail": "heal:receiver_hp=14462 receiver_max_hp=28894 healer_power=12109/19588 healer_power_type=0"
+        }
+      ]
+    },
+    {
+      "line": 53717,
+      "clock_bracket_ms": [
+        325950,
+        326968
+      ],
+      "actions": [
+        [
+          53717,
+          "Jxbrvmbnfive T:tribunal healer reach tank"
+        ],
+        [
+          53724,
+          "Jxbrvmbnfive PUSH:reach party member to heal - 64.000000 (trigger)"
+        ],
+        [
+          53726,
+          "Jxbrvmbnfive A:reach party member to heal - PREREQ"
+        ],
+        [
+          53727,
+          "Jxbrvmbnfive A:reach party member to heal - FAILED"
+        ],
+        [
+          53729,
+          "Jxbrvmbnfive A:dps assist - OK"
+        ]
+      ],
+      "nearby_priest_tank_heals": [
+        {
+          "index": 8892,
+          "ms": 330575,
+          "kind": "state",
+          "source": 832,
+          "target": 831,
+          "spell": 0,
+          "entry": 0,
+          "value": 1290,
+          "detail": "heal:receiver_hp=13081 receiver_max_hp=28894 healer_power=12083/19588 healer_power_type=0"
+        },
+        {
+          "index": 8903,
+          "ms": 330952,
+          "kind": "state",
+          "source": 832,
+          "target": 831,
+          "spell": 0,
+          "entry": 0,
+          "value": 1381,
+          "detail": "heal:receiver_hp=14462 receiver_max_hp=28894 healer_power=12109/19588 healer_power_type=0"
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "ms": 324018,
+      "distance": 31.751,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=14979/28894 power_type=0 power=3361/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        },
+        "832": {
+          "pos": "924.88,360.72,203.71",
+          "resource": "hp=12951/16110 power_type=0 power=12748/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 325018,
+      "distance": 31.751,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=14979/28894 power_type=0 power=3490/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        },
+        "832": {
+          "pos": "924.88,360.72,203.71",
+          "resource": "hp=12951/16110 power_type=0 power=12835/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 326018,
+      "distance": 30.396,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=11791/28894 power_type=0 power=2963/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        },
+        "832": {
+          "pos": "925.92,361.58,203.83",
+          "resource": "hp=14332/16110 power_type=0 power=12923/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 327018,
+      "distance": 23.03,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=11791/28894 power_type=0 power=3023/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        },
+        "832": {
+          "pos": "931.52,366.25,205.65",
+          "resource": "hp=14332/16110 power_type=0 power=13010/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 328021,
+      "distance": 15.765,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=11791/28894 power_type=0 power=3023/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        },
+        "832": {
+          "pos": "937.15,370.94,207.42",
+          "resource": "hp=13805/16110 power_type=0 power=12545/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 329020,
+      "distance": 8.255,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=11791/28894 power_type=0 power=3023/6469 in_combat=true alive=true casting=48782 left_ms=2267 mt=1"
+        },
+        "832": {
+          "pos": "942.97,375.78,207.42",
+          "resource": "hp=15186/16110 power_type=0 power=12633/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 330023,
+      "distance": 0.84,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=11791/28894 power_type=0 power=3346/6469 in_combat=true alive=true casting=48782 left_ms=1267 mt=1"
+        },
+        "832": {
+          "pos": "948.62,380.48,206.30",
+          "resource": "hp=14639/16110 power_type=0 power=12710/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    },
+    {
+      "ms": 331021,
+      "distance": 0.0,
+      "roles": {
+        "831": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=14462/28894 power_type=0 power=3479/6469 in_combat=true alive=true casting=48782 left_ms=267 mt=1"
+        },
+        "832": {
+          "pos": "949.22,380.98,205.99",
+          "resource": "hp=14639/16110 power_type=0 power=12114/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+        }
+      }
+    }
+  ],
+  "strategy_transitions": [
+    {
+      "index": 2172,
+      "ms": 120938,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 3770,
+      "ms": 199974,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 4390,
+      "ms": 214980,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 4602,
+      "ms": 222987,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 5268,
+      "ms": 239993,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 5451,
+      "ms": 246993,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 6012,
+      "ms": 260000,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 6235,
+      "ms": 268000,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 7152,
+      "ms": 288009,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 7327,
+      "ms": 294011,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 7917,
+      "ms": 306013,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 8791,
+      "ms": 327018,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 8822,
+      "ms": 328021,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 8874,
+      "ms": 330023,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 9865,
+      "ms": 354032,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 10093,
+      "ms": 362034,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    }
+  ],
+  "roster_deaths": [],
+  "priest_to_tank_heals": [
+    {
+      "index": 284,
+      "ms": 16669,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2986,
+      "detail": "heal:receiver_hp=20452 receiver_max_hp=24524 healer_power=17637/18553 healer_power_type=0"
+    },
+    {
+      "index": 324,
+      "ms": 18859,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1293,
+      "detail": "heal:receiver_hp=21745 receiver_max_hp=24524 healer_power=17816/18553 healer_power_type=0"
+    },
+    {
+      "index": 343,
+      "ms": 21861,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1293,
+      "detail": "heal:receiver_hp=22277 receiver_max_hp=24524 healer_power=18101/18553 healer_power_type=0"
+    },
+    {
+      "index": 370,
+      "ms": 24859,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1293,
+      "detail": "heal:receiver_hp=22039 receiver_max_hp=24524 healer_power=17926/18553 healer_power_type=0"
+    },
+    {
+      "index": 387,
+      "ms": 25658,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2986,
+      "detail": "heal:receiver_hp=23814 receiver_max_hp=24524 healer_power=17991/18553 healer_power_type=0"
+    },
+    {
+      "index": 447,
+      "ms": 27859,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1293,
+      "detail": "heal:receiver_hp=20844 receiver_max_hp=24524 healer_power=17505/18553 healer_power_type=0"
+    },
+    {
+      "index": 485,
+      "ms": 29694,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1846,
+      "detail": "heal:receiver_hp=14041 receiver_max_hp=24524 healer_power=16989/18553 healer_power_type=0"
+    },
+    {
+      "index": 503,
+      "ms": 30859,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1293,
+      "detail": "heal:receiver_hp=15334 receiver_max_hp=24524 healer_power=16466/18553 healer_power_type=0"
+    },
+    {
+      "index": 511,
+      "ms": 31412,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4516,
+      "detail": "heal:receiver_hp=19850 receiver_max_hp=24524 healer_power=16511/18553 healer_power_type=0"
+    },
+    {
+      "index": 525,
+      "ms": 32091,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4518,
+      "detail": "heal:receiver_hp=24368 receiver_max_hp=24524 healer_power=16566/18553 healer_power_type=0"
+    },
+    {
+      "index": 545,
+      "ms": 32768,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 156,
+      "detail": "heal:receiver_hp=24524 receiver_max_hp=24524 healer_power=16622/18553 healer_power_type=0"
+    },
+    {
+      "index": 1008,
+      "ms": 52523,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4509,
+      "detail": "heal:receiver_hp=19305 receiver_max_hp=24524 healer_power=16258/18553 healer_power_type=0"
+    },
+    {
+      "index": 1014,
+      "ms": 54223,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4845,
+      "detail": "heal:receiver_hp=24150 receiver_max_hp=24524 healer_power=16397/18553 healer_power_type=0"
+    },
+    {
+      "index": 1166,
+      "ms": 76483,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1196,
+      "detail": "heal:receiver_hp=17029 receiver_max_hp=26294 healer_power=13530/19588 healer_power_type=0"
+    },
+    {
+      "index": 1234,
+      "ms": 79348,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3013,
+      "detail": "heal:receiver_hp=20042 receiver_max_hp=26294 healer_power=12624/19588 healer_power_type=0"
+    },
+    {
+      "index": 1259,
+      "ms": 80039,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3229,
+      "detail": "heal:receiver_hp=23271 receiver_max_hp=26294 healer_power=12685/19588 healer_power_type=0"
+    },
+    {
+      "index": 1282,
+      "ms": 80715,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3023,
+      "detail": "heal:receiver_hp=26294 receiver_max_hp=26294 healer_power=12744/19588 healer_power_type=0"
+    },
+    {
+      "index": 1850,
+      "ms": 103796,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=20818 receiver_max_hp=26294 healer_power=13805/19588 healer_power_type=0"
+    },
+    {
+      "index": 1879,
+      "ms": 104701,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=22037 receiver_max_hp=26294 healer_power=13885/19588 healer_power_type=0"
+    },
+    {
+      "index": 1931,
+      "ms": 106795,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=21467 receiver_max_hp=26294 healer_power=14145/19588 healer_power_type=0"
+    },
+    {
+      "index": 1988,
+      "ms": 109796,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=20557 receiver_max_hp=26294 healer_power=14495/19588 healer_power_type=0"
+    },
+    {
+      "index": 2063,
+      "ms": 112796,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=20944 receiver_max_hp=26294 healer_power=15050/19588 healer_power_type=0"
+    },
+    {
+      "index": 2130,
+      "ms": 114965,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=21815 receiver_max_hp=26294 healer_power=14726/19588 healer_power_type=0"
+    },
+    {
+      "index": 2151,
+      "ms": 115796,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23255 receiver_max_hp=26294 healer_power=14799/19588 healer_power_type=0"
+    },
+    {
+      "index": 4026,
+      "ms": 207115,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=21932 receiver_max_hp=28894 healer_power=19172/19588 healer_power_type=0"
+    },
+    {
+      "index": 4196,
+      "ms": 210038,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=21175 receiver_max_hp=28894 healer_power=18966/19588 healer_power_type=0"
+    },
+    {
+      "index": 4201,
+      "ms": 210495,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=22556 receiver_max_hp=28894 healer_power=19027/19588 healer_power_type=0"
+    },
+    {
+      "index": 4341,
+      "ms": 213309,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=17788 receiver_max_hp=28894 healer_power=18768/19588 healer_power_type=0"
+    },
+    {
+      "index": 4354,
+      "ms": 213498,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=19169 receiver_max_hp=28894 healer_power=18793/19588 healer_power_type=0"
+    },
+    {
+      "index": 4433,
+      "ms": 216496,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=21443 receiver_max_hp=28894 healer_power=19188/19588 healer_power_type=0"
+    },
+    {
+      "index": 4509,
+      "ms": 219495,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23727 receiver_max_hp=28894 healer_power=19588/19588 healer_power_type=0"
+    },
+    {
+      "index": 4593,
+      "ms": 222495,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=26042 receiver_max_hp=28894 healer_power=19588/19588 healer_power_type=0"
+    },
+    {
+      "index": 4713,
+      "ms": 226795,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2852,
+      "detail": "heal:receiver_hp=28894 receiver_max_hp=28894 healer_power=19543/19588 healer_power_type=0"
+    },
+    {
+      "index": 5256,
+      "ms": 239179,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=25956 receiver_max_hp=28894 healer_power=17912/19588 healer_power_type=0"
+    },
+    {
+      "index": 5260,
+      "ms": 239563,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=27337 receiver_max_hp=28894 healer_power=17946/19588 healer_power_type=0"
+    },
+    {
+      "index": 5330,
+      "ms": 242563,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=28226 receiver_max_hp=28894 healer_power=18255/19588 healer_power_type=0"
+    },
+    {
+      "index": 5419,
+      "ms": 245562,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 668,
+      "detail": "heal:receiver_hp=28894 receiver_max_hp=28894 healer_power=18656/19588 healer_power_type=0"
+    },
+    {
+      "index": 5638,
+      "ms": 251562,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23804 receiver_max_hp=28894 healer_power=18587/19588 healer_power_type=0"
+    },
+    {
+      "index": 5804,
+      "ms": 254890,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=24224 receiver_max_hp=28894 healer_power=17178/19588 healer_power_type=0"
+    },
+    {
+      "index": 5835,
+      "ms": 255587,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1935,
+      "detail": "heal:receiver_hp=20246 receiver_max_hp=28894 healer_power=16573/19588 healer_power_type=0"
+    },
+    {
+      "index": 5938,
+      "ms": 257888,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=21627 receiver_max_hp=28894 healer_power=16775/19588 healer_power_type=0"
+    },
+    {
+      "index": 6032,
+      "ms": 260888,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23008 receiver_max_hp=28894 healer_power=17051/19588 healer_power_type=0"
+    },
+    {
+      "index": 6107,
+      "ms": 263888,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=26215 receiver_max_hp=28894 healer_power=17452/19588 healer_power_type=0"
+    },
+    {
+      "index": 6190,
+      "ms": 266890,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=27596 receiver_max_hp=28894 healer_power=18237/19588 healer_power_type=0"
+    },
+    {
+      "index": 6647,
+      "ms": 276492,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2887,
+      "detail": "heal:receiver_hp=22278 receiver_max_hp=28894 healer_power=16021/19588 healer_power_type=0"
+    },
+    {
+      "index": 6765,
+      "ms": 278641,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1263,
+      "detail": "heal:receiver_hp=20162 receiver_max_hp=28894 healer_power=16304/19588 healer_power_type=0"
+    },
+    {
+      "index": 6799,
+      "ms": 279086,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2936,
+      "detail": "heal:receiver_hp=19746 receiver_max_hp=28894 healer_power=15830/19588 healer_power_type=0"
+    },
+    {
+      "index": 6850,
+      "ms": 280481,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2986,
+      "detail": "heal:receiver_hp=19158 receiver_max_hp=28894 healer_power=16014/19588 healer_power_type=0"
+    },
+    {
+      "index": 6888,
+      "ms": 281457,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1345,
+      "detail": "heal:receiver_hp=16768 receiver_max_hp=28894 healer_power=15610/19588 healer_power_type=0"
+    },
+    {
+      "index": 6894,
+      "ms": 281640,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1333,
+      "detail": "heal:receiver_hp=18101 receiver_max_hp=28894 healer_power=15635/19588 healer_power_type=0"
+    },
+    {
+      "index": 7017,
+      "ms": 284167,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2954,
+      "detail": "heal:receiver_hp=21055 receiver_max_hp=28894 healer_power=15473/19588 healer_power_type=0"
+    },
+    {
+      "index": 7026,
+      "ms": 284641,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1397,
+      "detail": "heal:receiver_hp=22452 receiver_max_hp=28894 healer_power=15120/19588 healer_power_type=0"
+    },
+    {
+      "index": 7028,
+      "ms": 284695,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2956,
+      "detail": "heal:receiver_hp=25408 receiver_max_hp=28894 healer_power=15126/19588 healer_power_type=0"
+    },
+    {
+      "index": 7065,
+      "ms": 285297,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3153,
+      "detail": "heal:receiver_hp=28561 receiver_max_hp=28894 healer_power=15206/19588 healer_power_type=0"
+    },
+    {
+      "index": 7142,
+      "ms": 287475,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 333,
+      "detail": "heal:receiver_hp=28894 receiver_max_hp=28894 healer_power=15446/19588 healer_power_type=0"
+    },
+    {
+      "index": 7751,
+      "ms": 302062,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=17052 receiver_max_hp=28894 healer_power=14649/19588 healer_power_type=0"
+    },
+    {
+      "index": 7999,
+      "ms": 307867,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4647,
+      "detail": "heal:receiver_hp=14134 receiver_max_hp=28894 healer_power=12798/19588 healer_power_type=0"
+    },
+    {
+      "index": 8028,
+      "ms": 308389,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3156,
+      "detail": "heal:receiver_hp=17290 receiver_max_hp=28894 healer_power=12843/19588 healer_power_type=0"
+    },
+    {
+      "index": 8036,
+      "ms": 308935,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4954,
+      "detail": "heal:receiver_hp=22244 receiver_max_hp=28894 healer_power=12891/19588 healer_power_type=0"
+    },
+    {
+      "index": 8074,
+      "ms": 309285,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1505,
+      "detail": "heal:receiver_hp=23749 receiver_max_hp=28894 healer_power=12922/19588 healer_power_type=0"
+    },
+    {
+      "index": 8184,
+      "ms": 312284,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1505,
+      "detail": "heal:receiver_hp=24048 receiver_max_hp=28894 healer_power=12005/19588 healer_power_type=0"
+    },
+    {
+      "index": 8310,
+      "ms": 315285,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1505,
+      "detail": "heal:receiver_hp=25062 receiver_max_hp=28894 healer_power=12268/19588 healer_power_type=0"
+    },
+    {
+      "index": 8436,
+      "ms": 318285,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1505,
+      "detail": "heal:receiver_hp=22192 receiver_max_hp=28894 healer_power=12658/19588 healer_power_type=0"
+    },
+    {
+      "index": 8551,
+      "ms": 321285,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1505,
+      "detail": "heal:receiver_hp=16974 receiver_max_hp=28894 healer_power=13059/19588 healer_power_type=0"
+    },
+    {
+      "index": 8892,
+      "ms": 330575,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=13081 receiver_max_hp=28894 healer_power=12083/19588 healer_power_type=0"
+    },
+    {
+      "index": 8903,
+      "ms": 330952,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=14462 receiver_max_hp=28894 healer_power=12109/19588 healer_power_type=0"
+    },
+    {
+      "index": 9014,
+      "ms": 333952,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=25850 receiver_max_hp=28894 healer_power=11449/19588 healer_power_type=0"
+    },
+    {
+      "index": 9137,
+      "ms": 336952,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=27231 receiver_max_hp=28894 healer_power=11171/19588 healer_power_type=0"
+    },
+    {
+      "index": 9197,
+      "ms": 338037,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1663,
+      "detail": "heal:receiver_hp=28894 receiver_max_hp=28894 healer_power=11246/19588 healer_power_type=0"
+    },
+    {
+      "index": 9399,
+      "ms": 342952,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=26136 receiver_max_hp=28894 healer_power=11001/19588 healer_power_type=0"
+    },
+    {
+      "index": 9648,
+      "ms": 347594,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=23708 receiver_max_hp=28894 healer_power=9546/19588 healer_power_type=0"
+    },
+    {
+      "index": 9755,
+      "ms": 350129,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=22434 receiver_max_hp=28894 healer_power=8389/19588 healer_power_type=0"
+    },
+    {
+      "index": 10085,
+      "ms": 361649,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2408,
+      "detail": "heal:receiver_hp=28894 receiver_max_hp=28894 healer_power=8965/19588 healer_power_type=0"
+    },
+    {
+      "index": 10433,
+      "ms": 370040,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=23484 receiver_max_hp=28894 healer_power=9074/19588 healer_power_type=0"
+    },
+    {
+      "index": 10511,
+      "ms": 371789,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=19244 receiver_max_hp=28894 healer_power=8201/19588 healer_power_type=0"
+    },
+    {
+      "index": 10712,
+      "ms": 375846,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=9923 receiver_max_hp=28894 healer_power=12772/19588 healer_power_type=0"
+    },
+    {
+      "index": 10881,
+      "ms": 378844,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=26280 receiver_max_hp=28894 healer_power=12502/19588 healer_power_type=0"
+    },
+    {
+      "index": 10970,
+      "ms": 380724,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4722,
+      "detail": "heal:receiver_hp=22984 receiver_max_hp=28894 healer_power=12195/19588 healer_power_type=0"
+    },
+    {
+      "index": 11025,
+      "ms": 381844,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=24365 receiver_max_hp=28894 healer_power=11774/19588 healer_power_type=0"
+    },
+    {
+      "index": 11137,
+      "ms": 384845,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23452 receiver_max_hp=28894 healer_power=11447/19588 healer_power_type=0"
+    },
+    {
+      "index": 11251,
+      "ms": 387111,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=24742 receiver_max_hp=28894 healer_power=12937/19588 healer_power_type=0"
+    },
+    {
+      "index": 11272,
+      "ms": 387844,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=26123 receiver_max_hp=28894 healer_power=14058/19588 healer_power_type=0"
+    },
+    {
+      "index": 11862,
+      "ms": 399609,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 2998,
+      "detail": "heal:receiver_hp=15124 receiver_max_hp=28894 healer_power=11871/19588 healer_power_type=0"
+    },
+    {
+      "index": 11898,
+      "ms": 400288,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3319,
+      "detail": "heal:receiver_hp=16653 receiver_max_hp=28894 healer_power=11918/19588 healer_power_type=0"
+    },
+    {
+      "index": 11928,
+      "ms": 401019,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3259,
+      "detail": "heal:receiver_hp=19912 receiver_max_hp=28894 healer_power=11459/19588 healer_power_type=0"
+    },
+    {
+      "index": 11955,
+      "ms": 401205,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1580,
+      "detail": "heal:receiver_hp=21492 receiver_max_hp=28894 healer_power=11476/19588 healer_power_type=0"
+    },
+    {
+      "index": 12026,
+      "ms": 402303,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 5389,
+      "detail": "heal:receiver_hp=25174 receiver_max_hp=28894 healer_power=10906/19588 healer_power_type=0"
+    },
+    {
+      "index": 12122,
+      "ms": 404205,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1606,
+      "detail": "heal:receiver_hp=24450 receiver_max_hp=28894 healer_power=10587/19588 healer_power_type=0"
+    },
+    {
+      "index": 12245,
+      "ms": 407205,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1606,
+      "detail": "heal:receiver_hp=22553 receiver_max_hp=28894 healer_power=10183/19588 healer_power_type=0"
+    },
+    {
+      "index": 12291,
+      "ms": 408079,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3646,
+      "detail": "heal:receiver_hp=22512 receiver_max_hp=28894 healer_power=10260/19588 healer_power_type=0"
+    },
+    {
+      "index": 12383,
+      "ms": 410204,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1631,
+      "detail": "heal:receiver_hp=19974 receiver_max_hp=28894 healer_power=10452/19588 healer_power_type=0"
+    },
+    {
+      "index": 12494,
+      "ms": 413204,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1631,
+      "detail": "heal:receiver_hp=17713 receiver_max_hp=28894 healer_power=11154/19588 healer_power_type=0"
+    },
+    {
+      "index": 12498,
+      "ms": 413530,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1536,
+      "detail": "heal:receiver_hp=19249 receiver_max_hp=28894 healer_power=10516/19588 healer_power_type=0"
+    },
+    {
+      "index": 12666,
+      "ms": 416286,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3461,
+      "detail": "heal:receiver_hp=17872 receiver_max_hp=28894 healer_power=9474/19588 healer_power_type=0"
+    },
+    {
+      "index": 12677,
+      "ms": 416960,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3446,
+      "detail": "heal:receiver_hp=20811 receiver_max_hp=28894 healer_power=9533/19588 healer_power_type=0"
+    },
+    {
+      "index": 12721,
+      "ms": 417639,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3525,
+      "detail": "heal:receiver_hp=21685 receiver_max_hp=28894 healer_power=9032/19588 healer_power_type=0"
+    },
+    {
+      "index": 12849,
+      "ms": 420223,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1631,
+      "detail": "heal:receiver_hp=11909 receiver_max_hp=28894 healer_power=8782/19588 healer_power_type=0"
+    },
+    {
+      "index": 12856,
+      "ms": 420886,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4844,
+      "detail": "heal:receiver_hp=16753 receiver_max_hp=28894 healer_power=8348/19588 healer_power_type=0"
+    },
+    {
+      "index": 13016,
+      "ms": 423224,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1631,
+      "detail": "heal:receiver_hp=11231 receiver_max_hp=28894 healer_power=7469/19588 healer_power_type=0"
+    },
+    {
+      "index": 13064,
+      "ms": 424196,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3431,
+      "detail": "heal:receiver_hp=12683 receiver_max_hp=28894 healer_power=6979/19588 healer_power_type=0"
+    },
+    {
+      "index": 13157,
+      "ms": 426223,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=13194 receiver_max_hp=28894 healer_power=7246/19588 healer_power_type=0"
+    },
+    {
+      "index": 13167,
+      "ms": 426698,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4047,
+      "detail": "heal:receiver_hp=17241 receiver_max_hp=28894 healer_power=6787/19588 healer_power_type=0"
+    },
+    {
+      "index": 13287,
+      "ms": 429225,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1422,
+      "detail": "heal:receiver_hp=16396 receiver_max_hp=28894 healer_power=7120/19588 healer_power_type=0"
+    },
+    {
+      "index": 13293,
+      "ms": 429813,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 8704,
+      "detail": "heal:receiver_hp=25100 receiver_max_hp=28894 healer_power=5961/19588 healer_power_type=0"
+    },
+    {
+      "index": 13321,
+      "ms": 430169,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3337,
+      "detail": "heal:receiver_hp=27957 receiver_max_hp=28894 healer_power=6008/19588 healer_power_type=0"
+    },
+    {
+      "index": 13394,
+      "ms": 432226,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1464,
+      "detail": "heal:receiver_hp=26680 receiver_max_hp=28894 healer_power=5781/19588 healer_power_type=0"
+    },
+    {
+      "index": 13687,
+      "ms": 438888,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1290,
+      "detail": "heal:receiver_hp=7609 receiver_max_hp=28894 healer_power=4036/19588 healer_power_type=0"
+    },
+    {
+      "index": 13832,
+      "ms": 441987,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=5987 receiver_max_hp=28894 healer_power=3641/19588 healer_power_type=0"
+    },
+    {
+      "index": 13919,
+      "ms": 443515,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=5532 receiver_max_hp=28894 healer_power=3775/19588 healer_power_type=0"
+    },
+    {
+      "index": 14059,
+      "ms": 446253,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4722,
+      "detail": "heal:receiver_hp=12913 receiver_max_hp=28894 healer_power=3531/19588 healer_power_type=0"
+    },
+    {
+      "index": 14249,
+      "ms": 450970,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3528,
+      "detail": "heal:receiver_hp=11473 receiver_max_hp=28894 healer_power=758/19588 healer_power_type=0"
+    },
+    {
+      "index": 14452,
+      "ms": 455243,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=7859 receiver_max_hp=28894 healer_power=1172/23505 healer_power_type=0"
+    },
+    {
+      "index": 14482,
+      "ms": 456328,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 1935,
+      "detail": "heal:receiver_hp=9794 receiver_max_hp=28894 healer_power=601/23505 healer_power_type=0"
+    },
+    {
+      "index": 14752,
+      "ms": 462104,
+      "kind": "state",
+      "source": 832,
+      "target": 831,
+      "spell": 0,
+      "entry": 0,
+      "value": 4079,
+      "detail": "heal:receiver_hp=13873 receiver_max_hp=28894 healer_power=142/19588 healer_power_type=0"
+    }
+  ]
+}
