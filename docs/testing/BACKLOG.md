@@ -358,3 +358,5 @@ Krystallus 两场已复盘。realm2 优先核对击退前仍存活的控制者�
 Krystallus 原 realm7 检查点已闭合。前置一例牧师首接战已采到，原首轮重叠未复现。四次普通火图腾召回判定通过但动作 `USELESS`，下一步核对 36936 的实际动作目标和失败条件，再验证活跃火元素图腾保护。[探针实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-原检查点探针实测2026-11-09)。
 
 run2495 的四次召回已还原为空当前目标，直接动作 TRACE 已准备。下一场核对 `no_target`，活跃 2894 火图腾样本须与全组脱战、30 码内及 `fire_elemental_protected` 同时对齐。[召回复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。
+
+活跃火元素保护已在 realm7/run2496 的恢复期两次直接复现，原场景闭合。下一项采普通火图腾脱战时实际动作目标和 `isUseful()` 分支，再考虑将 36936 动作绑定自身目标。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回保护实测2026-11-09)。

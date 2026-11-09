@@ -1,0 +1,220 @@
+{
+  "run": {
+    "phase": "p1",
+    "realm": 7,
+    "run": 2496,
+    "attempt": 1788429719,
+    "started_at": "2026-11-09 19:09:57",
+    "scenario": "heroic-hos-krystallus-evidenced-room-h5g",
+    "full_hos_denominator": false,
+    "telemetry_only": true,
+    "closed": true
+  },
+  "terminal": [
+    "2496",
+    "2026-11-09 19:13:10",
+    "1788429719",
+    "kill",
+    "189665",
+    "0",
+    ""
+  ],
+  "clock_offset_ms": 10881,
+  "boss_engages": [
+    {
+      "index": 1936,
+      "ms": 70948,
+      "kind": "state",
+      "source": 92,
+      "target": 1151,
+      "spell": 0,
+      "entry": 27977,
+      "value": 0,
+      "detail": "creature_engage:victim=Khwgjyanfive victim_entry=0 victim_member=true victim_dist=12.56 pos=1008.56,759.91,208.71 nearest_member=12.56 origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    }
+  ],
+  "phase_events": [
+    {
+      "index": 26,
+      "ms": 0,
+      "kind": "state",
+      "source": 0,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "phase=prerequisites_start"
+    },
+    {
+      "index": 1907,
+      "ms": 63410,
+      "kind": "state",
+      "source": 0,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 63408,
+      "detail": "phase=prerequisites_complete"
+    },
+    {
+      "index": 1924,
+      "ms": 70345,
+      "kind": "state",
+      "source": 0,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 6938,
+      "detail": "phase=recovery_complete"
+    },
+    {
+      "index": 1930,
+      "ms": 70350,
+      "kind": "state",
+      "source": 0,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 70346,
+      "detail": "phase=boss_start"
+    },
+    {
+      "index": 1952,
+      "ms": 72948,
+      "kind": "state",
+      "source": 0,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "phase=pull_assist"
+    }
+  ],
+  "action_reasons": {},
+  "matched_actions": [],
+  "trigger_reasons": {
+    "fire_elemental_protected": 2,
+    "member_in_combat": 1
+  },
+  "recall_triggers": [
+    {
+      "trace_line": 2,
+      "app_ms": "76635",
+      "instance": "5",
+      "shaman": "1155",
+      "combat": "false",
+      "active": "false",
+      "reason": "fire_elemental_protected",
+      "fire_guid": "144",
+      "fire_found": "true",
+      "fire_alive": "true",
+      "fire_entry": "15439",
+      "fire_spell": "2894",
+      "fire_distance": "15.41",
+      "relative_ms": 65754
+    },
+    {
+      "trace_line": 3,
+      "app_ms": "78886",
+      "instance": "5",
+      "shaman": "1155",
+      "combat": "false",
+      "active": "false",
+      "reason": "fire_elemental_protected",
+      "fire_guid": "144",
+      "fire_found": "true",
+      "fire_alive": "true",
+      "fire_entry": "15439",
+      "fire_spell": "2894",
+      "fire_distance": "15.41",
+      "relative_ms": 68005
+    },
+    {
+      "trace_line": 5,
+      "app_ms": "82428",
+      "instance": "5",
+      "shaman": "1155",
+      "combat": "false",
+      "active": "false",
+      "reason": "member_in_combat",
+      "fire_guid": "144",
+      "fire_found": "true",
+      "fire_alive": "true",
+      "fire_entry": "15439",
+      "fire_spell": "2894",
+      "fire_distance": "77.15",
+      "relative_ms": 71547
+    }
+  ],
+  "protected_live_fire_slots": [
+    {
+      "trace_line": 2,
+      "app_ms": "76635",
+      "instance": "5",
+      "shaman": "1155",
+      "combat": "false",
+      "active": "false",
+      "reason": "fire_elemental_protected",
+      "fire_guid": "144",
+      "fire_found": "true",
+      "fire_alive": "true",
+      "fire_entry": "15439",
+      "fire_spell": "2894",
+      "fire_distance": "15.41",
+      "relative_ms": 65754
+    },
+    {
+      "trace_line": 3,
+      "app_ms": "78886",
+      "instance": "5",
+      "shaman": "1155",
+      "combat": "false",
+      "active": "false",
+      "reason": "fire_elemental_protected",
+      "fire_guid": "144",
+      "fire_found": "true",
+      "fire_alive": "true",
+      "fire_entry": "15439",
+      "fire_spell": "2894",
+      "fire_distance": "15.41",
+      "relative_ms": 68005
+    }
+  ],
+  "fire_and_recall_casts": [
+    {
+      "index": 46,
+      "ms": 1378,
+      "kind": "spell",
+      "source": 1155,
+      "target": 0,
+      "spell": 57722,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 dst=936.90,799.47,193.07"
+    },
+    {
+      "index": 204,
+      "ms": 6913,
+      "kind": "spell",
+      "source": 1155,
+      "target": 0,
+      "spell": 2894,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 dst=935.18,810.00,191.36"
+    },
+    {
+      "index": 1944,
+      "ms": 72198,
+      "kind": "spell",
+      "source": 1155,
+      "target": 0,
+      "spell": 57722,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 dst=986.13,752.78,206.75"
+    }
+  ],
+  "fire_shatter": [],
+  "debug_log_sha256": "fcce0912ce62e06dcdc6f873a347138147e13b951f16e676930b471496133c59"
+}

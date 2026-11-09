@@ -1,0 +1,70 @@
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.cpp b/src/Ai/Base/Actions/GenericSpellActions.cpp
+index 398ea283..c73cc35e 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.cpp
++++ b/src/Ai/Base/Actions/GenericSpellActions.cpp
+@@ -5,12 +5,14 @@
+  */
+ 
+ #include "GenericSpellActions.h"
++#include "AreaDefines.h"
+ #include "Chat.h"
+ #include "DungeonRunStrategy.h"
+ #include "Event.h"
+ #include "GenericBuffUtils.h"
+ #include "Group.h"
+ #include "ItemTemplate.h"
++#include "Log.h"
+ #include "ObjectDefines.h"
+ #include "Opcodes.h"
+ #include "Player.h"
+@@ -203,8 +205,20 @@ bool CastSpellAction::CanStartAttack(Unit* target)
+ 
+ bool CastSpellAction::isUseful()
+ {
++    auto const traceDecision = [this](bool useful, Unit const* target, char const* reason)
++    {
++        if (spell == "totemic recall" && bot->GetMapId() == MAP_HALLS_OF_STONE &&
++            sLog->ShouldLog("playerbots.krystallus", LOG_LEVEL_TRACE))
++            LOG_TRACE("playerbots.krystallus",
++                      "krystallus-recall-action app_ms={} instance={} shaman={} combat={} useful={} reason={} "
++                      "target_value=\"{}\" target_guid={} target_entry={}",
++                      getMSTime(), bot->GetInstanceId(), bot->GetGUID().GetCounter(), bot->IsInCombat(), useful, reason,
++                      GetTargetName(), target ? target->GetGUID().GetCounter() : 0, target ? target->GetEntry() : 0);
++        return useful;
++    };
++
+     if (botAI->IsInVehicle() && !botAI->IsInVehicle(false, false, true))
+-        return false;
++        return traceDecision(false, nullptr, "vehicle");
+ 
+     if (spell == "mount" && !bot->IsMounted() && !bot->IsInCombat())
+         return true;
+@@ -216,18 +230,23 @@ bool CastSpellAction::isUseful()
+     }
+ 
+     Unit* spellTarget = GetTarget();
+-    if (!spellTarget || !spellTarget->IsInWorld() || spellTarget->GetMapId() != bot->GetMapId())
+-        return false;
++    if (!spellTarget)
++        return traceDecision(false, nullptr, "no_target");
++    if (!spellTarget->IsInWorld())
++        return traceDecision(false, spellTarget, "target_not_in_world");
++    if (spellTarget->GetMapId() != bot->GetMapId())
++        return traceDecision(false, spellTarget, "target_other_map");
+ 
+     if (!CanStartAttack(spellTarget))
+-        return false;
++        return traceDecision(false, spellTarget, "assist_gate");
+ 
+     // float combatReach = bot->GetCombatReach() + target->GetCombatReach();
+     // if (!PlayerbotAI::IsRanged(bot))
+     //     combatReach += 4.0f / 3.0f;
+ 
+-    return AI_VALUE2(bool, "spell cast useful", spell);
+-           // && ServerFacade::instance().GetDistance2d(bot, target) <= (range + combatReach);
++    bool const useful = AI_VALUE2(bool, "spell cast useful", spell);
++    return traceDecision(useful, spellTarget, useful ? "passed" : "spell_cast_useful");
++    // && ServerFacade::instance().GetDistance2d(bot, target) <= (range + combatReach);
+ }
+ 
+ // A body out of sight is still to be raised: the cast check fails on sight, and an impossible action never pushes its

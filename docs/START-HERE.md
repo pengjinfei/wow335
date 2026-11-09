@@ -8,6 +8,10 @@
 
 - E1 牧师在战斗标记仍在时进入非战斗策略，靠近治疗在回到战斗策略后才执行。坦克在最后一次有效治疗后 14.408 秒阵亡。H1 补 HoS 非战斗策略中的低血主坦靠近治疗触发，静态检查通过，待授权增量编译。末段移动失败原因仍待观察。[复盘](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#tribunal-治疗断档复盘2026-11-09)。
 
+### 2026-11-09 HoS 活跃火元素保护已实测
+
+- realm7/run2496 原检查点 189.665 秒零死亡击杀。恢复期活跃 2894 火图腾距萨满 15.41 码，两次均由 `fire_elemental_protected` 拒绝召回。三次触发评估都失败，动作探针无执行样本，`no_target` 仍需直接确认。八库已收尾。[实测记录](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回保护实测2026-11-09)。
+
 ### HoS 图腾召回动作目标已回放
 
 - run2495 四次召回均发生在成功清除当前目标之后，按源码还原为 `current target` 为空、`isUseful()` 提前返回。已补判定点 TRACE，待授权编译并实测。火元素保护的 2894 和 30 码边界已静态核对，活跃火图腾分支仍待采。[召回复盘](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。

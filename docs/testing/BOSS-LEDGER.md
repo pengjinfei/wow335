@@ -2,6 +2,8 @@
 
 **2026-11-09 HoS Tribunal 治疗断档 H1 待实测**。E1 牧师战斗中落在非战斗策略，靠近治疗直到战斗策略恢复后才执行。坦克最后一次有效治疗后 14.408 秒阵亡。H1 复用原靠近治疗动作补非战斗策略触发，静态检查通过，待授权编译。[复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#tribunal-治疗断档复盘2026-11-09)。
 
+**2026-11-09 HoS 活跃火元素保护已实测**。realm7/run2496 189.665 秒零死亡击杀。恢复期活跃 2894 火图腾 15.41 码，两次明确因保护拒绝召回。召回动作零入队，空目标分支未直接采到。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回保护实测2026-11-09)。
+
 **HoS 图腾召回动作目标已回放**。四次召回均在清除当前目标后报 `USELESS`，静态对应无目标分支。直接动作日志和活跃火元素保护待编译补采。[召回复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。
 
 **2026-11-09 HoS Krystallus 原检查点探针已收尾**。realm7/run2495 零死亡击杀，197.270 秒。前置有一例牧师首接战，四次召回触发通过但动作均 `USELESS`。Boss 阶段无同型小怪重叠，无火元素图腾保护样本。八库已收尾。[探针实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-原检查点探针实测2026-11-09)。
