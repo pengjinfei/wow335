@@ -95,9 +95,21 @@ matched = Counter()
 joined = []
 ready_before_melee = []
 prehit_before_melee = []
+early_pickups = []
 for guard in result['guards']:
     samples = candidates[guard['guard']]
     timestamps = [int(row['app_ms']) for row in samples]
+    for sample in samples:
+        if sample.get('early') != 'true' or sample['chosen'] != sample['victim']:
+            continue
+        sample_ms = int(sample['app_ms'])-offset
+        same_tick = [r for r in taunts if abs(r['ms']-sample_ms) <= 3]
+        parent = [r for r in same_tick if r['spell'] == 31789 and r['target'] == int(sample['victim'])]
+        effects = [r for r in same_tick if r['spell'] == 31790 and r['target'] == guard['guard']]
+        first = next((r for r in guard['melee'] if r['ms'] >= sample_ms-3), None)
+        early_pickups.append(dict(sample=sample, parent=parent, effects=effects, next_melee=first,
+                                  next_melee_role=result['roles'].get(first['target'], 'non_roster') if first else None,
+                                  first_melee_of_guard=bool(first and first == guard['melee'][0])))
     for hit in guard['melee']:
         if hit['target'] == tank or hit['target'] not in result['roles']:
             continue
@@ -130,7 +142,7 @@ for guard in result['guards']:
             key = earlier['instance'], earlier['app_ms']
             probe = prehit.get((*key, earlier['guard'], earlier['victim']))
             if probe:
-                assert earlier['gate'] == 'outside_melee'
+                assert earlier['gate'] == 'outside_melee' or earlier.get('early') == 'true'
                 prehit_before_melee.append(dict(
                     hit=hit, role=result['roles'][hit['target']], sample=earlier, probe=probe, sample_age_ms=age,
                     intervening_taunts=[r for r in taunts if r['index'] < hit['index']
@@ -162,5 +174,6 @@ print(json.dumps(dict(clock_offset_ms=offset, clock_anchor_count=len(offsets),
                       non_tank_melee=matched, tank_death_ms=dead, matched_melee=joined,
                       ready_before_melee=ready_before_melee,
                       hand_of_reckoning=hor,
+                      **(dict(early_pickups=early_pickups) if early_pickups else {}),
                       **(dict(prehit_count=len(prehit), prehit_before_melee=prehit_before_melee) if prehit else {})),
                  indent=2))
