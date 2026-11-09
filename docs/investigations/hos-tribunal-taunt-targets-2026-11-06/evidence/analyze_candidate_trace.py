@@ -16,7 +16,7 @@ MAX_AGE_MS = 1500
 
 def traces(path):
     for line in path.read_text().splitlines():
-        m = re.search(r'tribunal-taunt-(candidate|cast) (app_ms=.*)$', line)
+        m = re.search(r'tribunal-(taunt-candidate|taunt-cast|rd-prehit) (app_ms=.*)$', line)
         if m:
             yield m[1], dict(item.split('=', 1) for item in m[2].split())
 
@@ -60,14 +60,17 @@ dead = next((r['ms'] for r in events if r['kind'] == 'death' and r['source'] == 
 taunts = [r for r in events if r['kind'] == 'spell' and r['source'] == tank
           and r['spell'] in (31789, 31790, 62124)]
 candidates = defaultdict(list)
+prehit = {}
 casts = {}
 hor = []
 hor_by_target = {}
 for kind, data in traces(ROOT/'TribunalTaunt.log'):
     if int(data['tank']) != tank:
         continue
-    if kind == 'candidate':
+    if kind == 'taunt-candidate':
         candidates[int(data['guard'])].append(data)
+    elif kind == 'rd-prehit':
+        prehit[data['instance'], data['app_ms'], data['guard'], data['victim']] = data
     elif data['spell'] == '31789':
         casts[data['instance'], data['app_ms']] = data
     elif data['spell'] == '62124':
@@ -91,6 +94,7 @@ for records in candidates.values():
 matched = Counter()
 joined = []
 ready_before_melee = []
+prehit_before_melee = []
 for guard in result['guards']:
     samples = candidates[guard['guard']]
     timestamps = [int(row['app_ms']) for row in samples]
@@ -123,9 +127,16 @@ for guard in result['guards']:
             age = hit_app-int(earlier['app_ms'])
             if age > MAX_AGE_MS or int(earlier['victim']) != hit['target']:
                 break
+            key = earlier['instance'], earlier['app_ms']
+            probe = prehit.get((*key, earlier['guard'], earlier['victim']))
+            if probe:
+                assert earlier['gate'] == 'outside_melee'
+                prehit_before_melee.append(dict(
+                    hit=hit, role=result['roles'][hit['target']], sample=earlier, probe=probe, sample_age_ms=age,
+                    intervening_taunts=[r for r in taunts if r['index'] < hit['index']
+                                       and r['ms'] >= hit['ms']-age-3]))
             if earlier['rd_aura'] == 'true' or earlier['hor_aura'] == 'true':
                 continue
-            key = earlier['instance'], earlier['app_ms']
             # The Hand action samples after the party trigger, within the same update.
             hand = next((hor_by_target[k] for delta in range(4)
                          if (k := (key[0], str(int(key[1])+delta), earlier['guard'])) in hor_by_target), None)
@@ -150,4 +161,6 @@ print(json.dumps(dict(clock_offset_ms=offset, clock_anchor_count=len(offsets),
                       righteous_defense_trace_count=len(casts), hand_of_reckoning_trace_count=len(hor),
                       non_tank_melee=matched, tank_death_ms=dead, matched_melee=joined,
                       ready_before_melee=ready_before_melee,
-                      hand_of_reckoning=hor), indent=2))
+                      hand_of_reckoning=hor,
+                      **(dict(prehit_count=len(prehit), prehit_before_melee=prehit_before_melee) if prehit else {})),
+                 indent=2))
