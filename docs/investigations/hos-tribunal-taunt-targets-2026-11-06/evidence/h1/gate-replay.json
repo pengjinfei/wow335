@@ -1,0 +1,244 @@
+{
+  "early_taunt_windows": [
+    {
+      "relative_ms": 230831,
+      "guard": "165",
+      "victim": "834",
+      "reason": "skill_cooldown",
+      "probe": {
+        "app_ms": "243801",
+        "instance": "1",
+        "tank": "831",
+        "guard": "165",
+        "victim": "834",
+        "center_dist": "7.516",
+        "melee_limit": "5.000",
+        "swing_ms": "0",
+        "strict_result": "67",
+        "known": "true",
+        "lost_control": "false",
+        "channeling": "false",
+        "cd_ms": "618",
+        "gcd_ms": "0",
+        "effect_candidate": "true",
+        "effect_pool": "1"
+      },
+      "probe_trace_line": 392,
+      "cast_trace_line": 393,
+      "ground_smash": null,
+      "first_melee_of_guard": true,
+      "next_melee": {
+        "index": 4920,
+        "ms": 231199,
+        "kind": "damage",
+        "source": 165,
+        "target": 834,
+        "spell": 0,
+        "entry": 27983,
+        "value": 5265,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    },
+    {
+      "relative_ms": 370821,
+      "guard": "215",
+      "victim": "834",
+      "reason": "skill_cooldown",
+      "probe": {
+        "app_ms": "383791",
+        "instance": "1",
+        "tank": "831",
+        "guard": "215",
+        "victim": "834",
+        "center_dist": "7.124",
+        "melee_limit": "5.000",
+        "swing_ms": "0",
+        "strict_result": "67",
+        "known": "true",
+        "lost_control": "false",
+        "channeling": "false",
+        "cd_ms": "2198",
+        "gcd_ms": "0",
+        "effect_candidate": "true",
+        "effect_pool": "1"
+      },
+      "probe_trace_line": 1021,
+      "cast_trace_line": 1022,
+      "ground_smash": null,
+      "first_melee_of_guard": false,
+      "next_melee": {
+        "index": 10689,
+        "ms": 375346,
+        "kind": "damage",
+        "source": 215,
+        "target": 831,
+        "spell": 0,
+        "entry": 27983,
+        "value": 2534,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    },
+    {
+      "relative_ms": 388220,
+      "guard": "225",
+      "victim": "832",
+      "reason": "stunned",
+      "probe": {
+        "app_ms": "401190",
+        "instance": "1",
+        "tank": "831",
+        "guard": "225",
+        "victim": "832",
+        "center_dist": "7.696",
+        "melee_limit": "5.000",
+        "swing_ms": "0",
+        "strict_result": "108",
+        "known": "true",
+        "lost_control": "true",
+        "channeling": "false",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "effect_candidate": "true",
+        "effect_pool": "2"
+      },
+      "probe_trace_line": 1110,
+      "cast_trace_line": 1112,
+      "ground_smash": {
+        "index": 11264,
+        "ms": 387464,
+        "kind": "damage",
+        "source": 216,
+        "target": 831,
+        "spell": 59865,
+        "entry": 27985,
+        "value": 0,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_melee_of_guard": true,
+      "next_melee": {
+        "index": 11313,
+        "ms": 388603,
+        "kind": "damage",
+        "source": 225,
+        "target": 832,
+        "spell": 0,
+        "entry": 27983,
+        "value": 0,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    },
+    {
+      "relative_ms": 411426,
+      "guard": "247",
+      "victim": "832",
+      "reason": "stunned",
+      "probe": {
+        "app_ms": "424396",
+        "instance": "1",
+        "tank": "831",
+        "guard": "247",
+        "victim": "832",
+        "center_dist": "6.662",
+        "melee_limit": "5.000",
+        "swing_ms": "0",
+        "strict_result": "108",
+        "known": "true",
+        "lost_control": "true",
+        "channeling": "false",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "effect_candidate": "true",
+        "effect_pool": "3"
+      },
+      "probe_trace_line": 1255,
+      "cast_trace_line": 1256,
+      "ground_smash": {
+        "index": 12374,
+        "ms": 410161,
+        "kind": "damage",
+        "source": 238,
+        "target": 831,
+        "spell": 59865,
+        "entry": 27985,
+        "value": 1695,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      "first_melee_of_guard": true,
+      "next_melee": {
+        "index": 12419,
+        "ms": 411669,
+        "kind": "damage",
+        "source": 247,
+        "target": 832,
+        "spell": 0,
+        "entry": 27983,
+        "value": 5260,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    },
+    {
+      "relative_ms": 435158,
+      "guard": "255",
+      "victim": "835",
+      "reason": "skill_cooldown",
+      "probe": {
+        "app_ms": "448128",
+        "instance": "1",
+        "tank": "831",
+        "guard": "255",
+        "victim": "835",
+        "center_dist": "5.206",
+        "melee_limit": "5.000",
+        "swing_ms": "0",
+        "strict_result": "67",
+        "known": "true",
+        "lost_control": "false",
+        "channeling": "false",
+        "cd_ms": "5364",
+        "gcd_ms": "0",
+        "effect_candidate": "true",
+        "effect_pool": "2"
+      },
+      "probe_trace_line": 1399,
+      "cast_trace_line": 1400,
+      "ground_smash": null,
+      "first_melee_of_guard": true,
+      "next_melee": {
+        "index": 13516,
+        "ms": 435188,
+        "kind": "damage",
+        "source": 255,
+        "target": 835,
+        "spell": 0,
+        "entry": 27983,
+        "value": 3595,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    }
+  ],
+  "healer_move_trigger_debug_lines": [
+    53487,
+    53616,
+    53717
+  ],
+  "healer_followup_refusal_brackets_ms": [
+    [
+      325950,
+      326968
+    ],
+    [
+      325950,
+      326968
+    ]
+  ],
+  "observed_distance_yards": {
+    "324018": 31.751,
+    "325018": 31.751,
+    "326018": 30.396,
+    "327018": 23.03,
+    "328021": 15.765,
+    "329020": 8.255,
+    "330023": 0.84,
+    "331021": 0.0
+  }
+}
