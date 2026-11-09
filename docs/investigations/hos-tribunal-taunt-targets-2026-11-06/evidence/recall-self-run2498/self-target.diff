@@ -1,0 +1,9 @@
+diff --git a/src/Ai/Class/Shaman/ShamanActions.h b/src/Ai/Class/Shaman/ShamanActions.h
+index 314fd9e6..e18382ec 100644
+--- a/src/Ai/Class/Shaman/ShamanActions.h
++++ b/src/Ai/Class/Shaman/ShamanActions.h
+@@ -415,2 +415,4 @@ public:
+         CastSpellAction(botAI, "totemic recall") {}
++
++    std::string const GetTargetName() override { return "self target"; }
+ };

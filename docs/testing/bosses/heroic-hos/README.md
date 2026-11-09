@@ -11,6 +11,10 @@
 
 > 用户指示：Tribunal 基线未通过时先转入下一 boss。Sjonnir 已因可复核的 normal-rule 续链框架缺口跳过，且没有下一 boss 可选；因此回归仍未完成的 Tribunal。两项路由决定均不改变 Tribunal 的 1/5 样本口径。
 
+## 2026-11-09 普通图腾召回自身目标已验证
+
+run2499 两次脱战召回均读取 `self target`（萨满 1155），实际施放 36936，随后火槽 GUID 均归零。同版 run2498 的三次活跃 2894 仍被触发器保护。两场检查点已收尾。在原入口追 Krystallus 首轮小怪接战、嘲讽门禁与碎裂，单独验证接战前已有火元素的处理。[实测记录](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回自身目标实测2026-11-09)
+
 ## 2026-11-09 普通图腾召回空目标已实测
 
 realm7/run2497 沿用英雄 20-spawn 原检查点，159.291 秒零死亡击杀。10 次普通天怒图腾在脱战时通过召回触发，`isUseful()` 实测均因空 `current target` 返回 false。下一项验证自身目标能否实际施放 36936 并清空火槽。[实测记录](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)

@@ -306,3 +306,18 @@ mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结�
 萨满快照确认已学会 36936。全场事件无 36936 或 2894，普通图腾召回的失败发生在目标判定。19:51:08 **159.291 秒零死亡击杀**，19:51:10 八库未闭合均为 0，专用服务与 helper 已退出，原配置及冻结输入指纹通过。检查点独立计数，H2 整本仍为 3/5。[完整事件](evidence/recall-action-run2497/events.tsv.gz) · [终态](evidence/recall-action-run2497/analysis.json) · [收尾](evidence/recall-action-run2497/closure.json)
 
 下一项按交接试验 `CastTotemicRecallAction` 使用自身目标，验证普通图腾脱战时实际施放 36936 并清空火槽。活跃 2894 仍由现有触发器保护，相关处理独立验证。本场复用冻结诊断版，策略待后续试验。
+
+### 图腾召回自身目标实测（2026-11-09）
+
+仅将 `CastTotemicRecallAction` 的目标设为 `self target`，保留正常的施法门禁和执行路径。四线程增量编译通过，冻结候选 `ws-hos-recall-self-target-1109`，SHA-256 `300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594`。两场均使用 realm7 原英雄检查点、20 个前置刷怪点和 480 秒超时。十份快照有效、匹配 run2497，实际 cheat 均为 0。[改动](evidence/recall-self-run2498/self-target.diff) · [构建](evidence/recall-self-run2498/build.txt) · [首场基线](evidence/recall-self-run2498/inputs.json) · [第二场基线](evidence/recall-self-run2499/inputs.json)
+
+**run2498 验证保护和实际施放。** 152.379 秒击杀，零死亡。恢复期活跃 2894 图腾 GUID 144 距萨满 22.79 码，三次由 `fire_elemental_protected` 拦在入队前。Boss 死后，火槽为存活的天怒图腾 GUID 155，召回动作取到自身并通过 `isUseful()`。战斗事件在 154.974 秒记录萨满实际施放 36936 和法力返还 39104，实例随后收尾，本场没有施放后火槽快照。[保护与动作原始日志](evidence/recall-self-run2498/KrystallusProbe.txt) · [施法与终态](evidence/recall-self-run2498/analysis.json) · [收尾](evidence/recall-self-run2498/closure.json)
+
+**run2499 两次直接验证清槽。** 162.309 秒击杀，零死亡。前置内脱战窗口和清完前置后的恢复期分别采到一次。实例 1 中萨满 1155 两次都先看到存活的天怒图腾（57722），触发器返回 `totem_present`，同 tick 的动作读取 `target_value="self target" target_guid=1155 useful=true reason=passed`。引擎记为 `OK`。同一萨满两次实际施放 36936，随后首次触发采样均为 `fire_guid=0`。36936 的战斗事件未记录显式目标，动作目标由判定点 TRACE 直接确认。按 Boss 接战锚对齐两个时钟后，每次动作判定与施法记录相差 1ms。[原始 TRACE](evidence/recall-self-run2499/KrystallusProbe.txt#L2) · [引擎日志](evidence/recall-self-run2499/playerbots-recall.tsv) · [逐次对齐](evidence/recall-self-run2499/analysis.json) · [完整事件](evidence/recall-self-run2499/events.tsv.gz)
+
+| 施放前采样（秒） | 天怒图腾 GUID / 距离 | 36936 施放（秒） | 施放后采样（秒） | 触发结果 |
+|---:|---|---:|---:|---|
+| 56.416 | 150 / 13.60 码 | 56.415 | 58.289 | member_in_combat，`fire_guid=0` |
+| 81.448 | 154 / 7.79 码 | 81.447 | 83.997 | no_totems，`fire_guid=0` |
+
+两场都自然收尾，八库未结束任务为 0，专用服务与 helper 已退出，配置指纹恢复。检查点独立计数，H2 整本仍为 3/5。自身目标改动单独提交到 playerbots `33d334a0`。下一项在原入口追 Krystallus 首轮小怪接战、嘲讽门禁与碎裂，单独验证接战前已有火元素的处理。[第二场收尾](evidence/recall-self-run2499/closure.json)

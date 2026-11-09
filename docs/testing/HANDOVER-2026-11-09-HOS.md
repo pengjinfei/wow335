@@ -8,18 +8,19 @@
 |---|---|---|
 | 英雄 HoS 整本 | 最新 H2 固定五场 **3/5 通关**，和上一批持平。五场都接战 Krystallus，两场在那里团灭，三场进入 Tribunal 均通过并完成 Sjonnir。 | 胜率提升与稳定性均待验收。后续 realm7 检查点单列。 |
 | Krystallus 散开 | 已按实际路径末点和石化前可达位置评分，保留能拉开间距的部分路径。旧无地板快捷路径已排除。 | 安全散开仍待验收。H2 realm2/run2486 小怪先压治疗 **11,609**，碎裂后剩 **493**，控制者普攻致死。H2 realm5/run2464 牧师满血进入首轮，含旧火元素的同次碎裂 **16,658**。 |
-| 火元素与图腾召回 | 战中漏召唤门禁已修。接战前已有火元素仍能参与正常碎裂。realm7/run2496 在恢复期两次直接采到活跃 2894 火图腾距萨满 **15.41 码**，触发器因 `fire_elemental_protected` 拒绝。realm7/run2497 直接采到 10 次普通图腾召回入队后 `isUseful()` 因空 `current target` 返回 false。 | 待验证自身目标能否实际施放 36936 并清空火槽。 |
+| 火元素与图腾召回 | 战中漏召唤门禁已修。接战前已有火元素仍能参与正常碎裂。realm7/run2496 在恢复期两次直接采到活跃 2894 火图腾距萨满 **15.41 码**，触发器因 `fire_elemental_protected` 拒绝。realm7/run2497 确认普通图腾召回因空目标被拒。run2499 已实测两次自身目标施放并清空火槽，run2498 同版仍保护活跃 2894。 | 接战前已有火元素的处理待单独验证。 |
 | Tribunal H1 治疗补位 | realm7/run2493 触发后靠近并实际恢复治疗。run2494 七次重复目的地重试被拒，原移动继续，随后牧师给坦克有效治疗 **2,853**。 | 保留当前策略。旧场两次拒绝的具体分支无法从当时日志还原。 |
 | Tribunal E1 提前嘲讽 | realm7/run2494 护卫 253 在贴身前被 31790 命中，改追坦克，首次记录普攻打坦克。首击距命中 **4.539 秒**，光环已结束，坦克已有后续伤害。 | 整本 9 条提前入选均遇冷却，未复现提前命中。realm4 护卫 267 在名义冷却结束后 **20ms** 首击萨满，早于下一条坦克决策。 |
 
-整本证据以 [H2 五场入口回归](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-五场入口整本回归2026-11-09) 为准。散开机制证据在 [石化前可达点评分](../investigations/hos-shatter-reachable-2026-11-06/README.md)。后续三场原 Krystallus 检查点 run2495–2497 均零死亡击杀，耗时分别为 197.270、189.665、159.291 秒。[普通图腾召回实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)。
+整本证据以 [H2 五场入口回归](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-五场入口整本回归2026-11-09) 为准。散开机制证据在 [石化前可达点评分](../investigations/hos-shatter-reachable-2026-11-06/README.md)。诊断版的三场原 Krystallus 检查点 run2495–2497 均零死亡击杀，耗时分别为 197.270、189.665、159.291 秒。[普通图腾召回实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)。
+
+自身目标候选版 run2498 152.379 秒击杀，零死亡，run2499 162.309 秒击杀，零死亡。两场检查点独立计数。[自身目标实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回自身目标实测2026-11-09)。
 
 ## 待办顺序与验收
 
-1. **验证 36936 自身目标。** 优先将改动限于 `CastTotemicRecallAction`。先验普通图腾脱战时实际施放 36936、火槽随之清空。活跃 2894 的保护仍在触发器层，单独决定 HoS 接战前如何用正常技能处理已有火元素。
-2. **在原入口追 Krystallus 首轮小怪与散开。** 记录击退前存活的邻近怪、击退后首次接战治疗、两个嘲讽的实时门禁，以及碎裂前血量和逐来源伤害。原 realm7 检查点会先清 20 个指定刷怪点，包括历史控制者和碎片怪，适合探针验证。run2496 同刷怪点 126732 的样本发生在前置，当时两嘲讽均冷却，Boss 阶段的重叠仍待采。见 [两场首轮复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-两场团灭首轮复盘2026-11-09)。
-3. **Tribunal 单列复验。** H1 保持原移动门禁。E1 优先采技能可用、贴身前实际命中、强制攻击期间首击转向的完整窗口。冷却结束到下一次决策之间的漏接另列，避免扩大到整轮 AI 频率。
-4. **候选策略稳定后跑固定五场原入口回归。** 同一冻结二进制、Heroic、`heroic5gear-n5talents-v2`、cheat0、原路线与超时。分别记整本、各 Boss 到达与终态、首次减员和机制覆盖。保留自然失败，检查点和整本分开统计。
+1. **在原入口追 Krystallus 首轮小怪与散开。** 记录击退前存活的邻近怪、击退后首次接战治疗、两个嘲讽的实时门禁，以及碎裂前血量和逐来源伤害。原 realm7 检查点会先清 20 个指定刷怪点，包括历史控制者和碎片怪，适合探针验证。run2496 同刷怪点 126732 的样本发生在前置，当时两嘲讽均冷却，Boss 阶段的重叠仍待采。见 [两场首轮复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-两场团灭首轮复盘2026-11-09)。
+2. **Tribunal 单列复验。** H1 保持原移动门禁。E1 优先采技能可用、贴身前实际命中、强制攻击期间首击转向的完整窗口。冷却结束到下一次决策之间的漏接另列，避免扩大到整轮 AI 频率。
+3. **候选策略稳定后跑固定五场原入口回归。** 同一冻结二进制、Heroic、`heroic5gear-n5talents-v2`、cheat0、原路线与超时。分别记整本、各 Boss 到达与终态、首次减员和机制覆盖。保留自然失败，检查点和整本分开统计。
 
 其他未排期项继续走 [BACKLOG](BACKLOG.md)。UP 入口恢复机制已验证，整本仍待查斯卡迪和伊米隆。聊天回复工作量已限流，历史 175.6 秒尚未复现。HoS 假吃喝门禁已修，异常视线外持有者的原几何仍待复现。
 
@@ -29,10 +30,10 @@
 |---|---|---|
 | 管理库 | `codex/post-merge-stalls-1105`，本交接前 HEAD `69c4afd` | 另有既存的入口、台账、AK、脚本和缓存改动。提交交接时只选本轮文档。 |
 | `azerothcore-wotlk` | `main` / `162f697b6` | 已跟踪源码干净，另有未跟踪 `sync.sh` 和 `sync.since`。 |
-| `mod-playerbots` | `codex/post-merge-stalls-1105` / `1051c16d` | **10 个已跟踪文件未提交**。H1/E1 策略、移动与嘲讽诊断共 8 个文件，另有萨满召回触发诊断和通用召回动作诊断各 1 个。 |
+| `mod-playerbots` | `codex/post-merge-stalls-1105` / `33d334a0` | **10 个已跟踪文件未提交**。已测 H1/E1 策略与各项诊断共 10 个文件，召回自身目标已单独提交。 |
 | `mod-raidtest` | `codex/hos-knockback-floor-1105` / `cfc87ac` | `src/Observer/CombatEventBus.cpp` 有未提交的接战观测，另有未跟踪的 AK `-cc.conf.dist` 场景。 |
 
-HEAD 只表示源码基点。当前两个模块的已跟踪差异与归档补丁逐字节一致。新 worktree 若要重建，先在对应仓库确认基点和干净状态，再按顺序核对以下补丁。现有工作树已包含这些改动。
+HEAD 只表示源码基点。两个模块的已测诊断差异与归档补丁逐字节一致。重建 run2497 的诊断版时，playerbots 基点为 `1051c16d`。重建 run2498–2499 的自身目标版时，使用上表提交。两个版本都按顺序核对以下诊断补丁。
 
 1. playerbots [H2 的八文件差异](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/h2/playerbots.diff)。
 2. playerbots [召回触发探针](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/krystallus-probe/playerbots-probe.diff) 和 raidtest [接战探针](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/krystallus-probe/raidtest-probe.diff)。
@@ -42,10 +43,11 @@ HEAD 只表示源码基点。当前两个模块的已跟踪差异与归档补丁
 |---|---|---|
 | `ws-hos-tribunal-healer-h2-1109` | `4355b42204aa44a53c914b87d2c55db9f5d8268915faf9002f87440738d8f3d1` | 最新整本 3/5 的复现基线。 |
 | `ws-hos-recall-action-probe-1109` | `cf7e2d2b3899047912445d250b5ec497224b5c36733725413386d79cf9c5c6e2` | 召回诊断，已用于 run2496 的火元素保护和 run2497 的普通图腾空目标实测。 |
+| `ws-hos-recall-self-target-1109` | `300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594` | 原检查点已验证自身施放和清槽。 |
 
 ## 本机恢复方式
 
-- run2497 已收尾，realm1–8 没有未结束任务或 worldserver 监听，本场专用 helper 已退出，原配置和冻结二进制指纹匹配。MySQL 保留。
+- run2499 已收尾，realm1–8 没有未结束任务或 worldserver 监听，本场专用 helper 已退出，原配置和冻结二进制指纹匹配。MySQL 保留。
 - 复现诊断时用原检查点 `heroic-hos-krystallus-evidenced-room-h5g`，realm7 端口 45006，FIFO `/tmp/ac_world_fifo7`。在管理库根目录以 `BIN="$PWD/azerothcore-wotlk/var/bin/ws-hos-recall-action-probe-1109" bash scripts/restart_realm.sh 7` 启动。确认监听后发 `raidtest run heroic-hos-krystallus-evidenced-room-h5g --attempts 1`。
 - 临时追加 [原 TRACE 配置](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/recall-action-probe/logger.txt) 到 `azerothcore-wotlk/env/dist/etc/realm7/worldserver.conf`。终态后归档 `KrystallusProbe.log`、动作片段、事件、阵容与终态，停专用服务并恢复原配置，再核验八库和进程。见 [运行与收尾流程](WORKFLOW.md)。
 - 需要编译时遵循当轮授权，默认四线程。当前构建树为 `azerothcore-wotlk/var/build/obj`，最近成功命令为 `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk CCACHE_DISABLE=1 MTHREADS=4 cmake --build azerothcore-wotlk/var/build/obj --target worldserver --parallel 4`。先确认没有在飞基线，单独冻结新二进制。
