@@ -11,6 +11,10 @@
 
 > 用户指示：Tribunal 基线未通过时先转入下一 boss。Sjonnir 已因可复核的 normal-rule 续链框架缺口跳过，且没有下一 boss 可选；因此回归仍未完成的 Tribunal。两项路由决定均不改变 Tribunal 的 1/5 样本口径。
 
+## 2026-11-09 普通图腾召回空目标已实测
+
+realm7/run2497 沿用英雄 20-spawn 原检查点，159.291 秒零死亡击杀。10 次普通天怒图腾在脱战时通过召回触发，`isUseful()` 实测均因空 `current target` 返回 false。下一项验证自身目标能否实际施放 36936 并清空火槽。[实测记录](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)
+
 ## Krystallus 历史接手摘要
 
 - 更新：2026-09-21；Krystallus 的现有结论不变：首个隔离冒烟因房内外单位参战而口径无效；其后 20-spawn 证据边界另有有效样本，见下文。Tribunal of Ages 在 r32 同配置为 1/5 Brann lifecycle DONE（run745 491.468 秒零死完成；run746/run748/run750/run751 522.820/463.049/499.753/473.432 秒全灭），详见[独立 Tribunal 记录](../heroic-hos-tribunal/README.md)。

@@ -1,0 +1,41 @@
+raidtest status
+AC> raidtest scenario show heroic-hos-krystallus-evidenced-room-h5g
+AC> run='' state=IDLE runId=0 attempts=0/0 kills=0 wipes=0 timeouts=0 | attempt seq=0 id=0 stage=idle elapsed=0ms hp_min=100% result=ongoing notes=''
+hint: run queues/starts on the world tick; `stop` cancels a pending request or finishes the active run; `status --json` prints machine-readable state
+AC> scenario 'heroic-hos-krystallus-evidenced-room-h5g':
+map_id       = 599
+boss_entry   = 27977
+roster_file  = mod-raidtest-roster-heroic5gear-n5talents-v2.conf
+gear_profile = none
+engage       = (985.00, 750.00, 207.56, O=2.57)
+timeout_s    = 480
+trigger      = pull
+AC> raidtest run heroic-hos-krystallus-evidenced-room-h5g --attempts 1
+AC> Orchestrator: run request queued - scenario 'heroic-hos-krystallus-evidenced-room-h5g' attempts=1 force=false (will start on next world tick)
+queued run 'heroic-hos-krystallus-evidenced-room-h5g' (attempts=1) - starts on the next world tick; watch `.raidtest status`
+AC> RosterBlueprint: loaded 5 roster slot(s) from '/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf'
+RosterManager: roster up to date for scenario 'heroic-hos-krystallus-evidenced-room-h5g' (5 slot(s))
+Orchestrator: run 2497 'heroic-hos-krystallus-evidenced-room-h5g' started - run_id=2497 map=599 boss=27977 attempts=1 bots=5 force=false
+1/0 Bot Khwgjyanfive logged in
+2/0 Bot Khwgjyenfive logged in
+3/0 Bot Khwgjydnfive logged in
+4/0 Bot Khwgjycnfive logged in
+5/0 Bot Khwgjybnfive logged in
+RosterLogin::FormGroup: 5 member(s) in group GUID Full: 0x1f50000000000007 Type: Group Low: 7, leader=Khwgjyanfive, raid=false
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-hos-krystallus-evidenced-room-h5g'
+RosterLogin: enabled 'attack tagged' on 5 bot(s) (masterless combat target fix)
+RosterLogin: cleared scenario instance 5 for Khwgjyanfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared scenario instance 5 for Khwgjybnfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared scenario instance 5 for Khwgjycnfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared scenario instance 5 for Khwgjydnfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared scenario instance 5 for Khwgjyenfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared durable scenario instance 5 for Khwgjyanfive on map 599 difficulty 1 permanent=true
+RosterLogin: cleared durable scenario instance 5 for Khwgjybnfive on map 599 difficulty 1 permanent=true
+AttemptRunner: phase=prerequisites_start elapsed=0ms
+AttemptRunner: phase=prerequisites_complete elapsed=62474ms
+AttemptRunner: phase=recovery_complete elapsed=23296ms
+AttemptRunner: phase=boss_start elapsed=85770ms
+AttemptRunner: phase=pull_assist elapsed=0ms
+AttemptRunner: attempt 1 done - result=1 elapsed=159291ms boss_hp_min=0%
+Orchestrator: attempt 1788429720 complete - result=kill seq=1 elapsed=159291ms boss_hp_min=0% deaths=0 notes=''
+Orchestrator: run 2497 'heroic-hos-krystallus-evidenced-room-h5g' finished - attempts=1/1 kills=1 wipes=0 timeouts=0

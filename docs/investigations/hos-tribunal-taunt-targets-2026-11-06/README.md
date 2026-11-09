@@ -296,3 +296,13 @@ mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结�
 **召回动作仍缺判定点实测。** 三次召回触发评估全部返回 false，动作零入队，`krystallus-recall-action` 为零。run2495 的 `current target` 为空仍是 DEBUG 和源码回放结论。下一次用原场景或正常规则的独立检查点采到普通图腾召回通过，直接核对目标 GUID 和 `no_target`，再决定是否把 36936 动作改为自身目标。保护分支本轮已有实测证据，整本仍为 3/5。
 
 补采到 realm2 历史团灭同刷怪点 126732 的前置接战。14.184 秒控制者以牧师为目标，坦克和牧师相距 0.20 码，坦克到怪 16.71 码，视线均通。两种嘲讽都在冷却，正义防御剩 **4,807ms**、清算之手剩 **7,391ms**，GCD 均为 0。控制者在 16.956 秒首次记录普攻牧师，伤害 0，19.394 秒正义防御实际命中。原场景仍先清这只怪，样本只说明本场前置的门禁。[接战探针](evidence/recall-action-probe/KrystallusProbe.log#L1) · [首击](evidence/recall-action-probe/p1-realm7-events.tsv#L709) · [嘲讽](evidence/recall-action-probe/p1-realm7-events.tsv#L778)
+
+### 普通图腾脱战召回空目标实测（2026-11-09）
+
+复用 `ws-hos-recall-action-probe-1109`（SHA-256 `cf7e2d2b3899047912445d250b5ec497224b5c36733725413386d79cf9c5c6e2`），在 realm7 仅跑一场原 `heroic-hos-krystallus-evidenced-room-h5g`。沿用英雄难度、20 个前置刷怪点、原路线、480 秒场景超时和 `heroic5gear-n5talents-v2`。五份阵容快照有效，指纹均匹配 run2496，实际 cheat 均为 0。沿用原配置和 FIFO，单独管理本轮 worldserver 及 helper 进程。仅临时开启同一组 TRACE logger。[冻结输入](evidence/recall-action-run2497/inputs.json) · [阵容核验](evidence/recall-action-run2497/roster-audit.json) · [控制台](evidence/recall-action-run2497/console-window.txt)
+
+**10 次直接采到空目标拒绝。** realm7/run2497/attempt1788429720 在 62.476 秒清完前置，85.769 秒完成恢复，87.669 秒接战 Boss。65.008–85.563 秒的 10 次动作采样都来自实例 1、脱战的萨满 1155。触发器每次都看到同一存活的天怒图腾（创建法术 57722、GUID 139、距萨满 10.56 码），返回 `active=true reason=totem_present`。动作记录紧随对应触发，应用时钟 9 对同毫秒、1 对相差 1ms。每次 `isUseful()` 都记录 `target_value="current target" target_guid=0 target_entry=0 useful=false reason=no_target`。引擎 DEBUG 也有 10 次入队和 10 次 `USELESS`。Boss 接战锚将应用时钟与事件时钟对齐，偏移 13,829ms。[判定点原始日志](evidence/recall-action-run2497/KrystallusProbe.txt#L2) · [动作队列片段](evidence/recall-action-run2497/playerbots-recall.tsv) · [逐次对齐](evidence/recall-action-run2497/analysis.json)
+
+萨满快照确认已学会 36936。全场事件无 36936 或 2894，普通图腾召回的失败发生在目标判定。19:51:08 **159.291 秒零死亡击杀**，19:51:10 八库未闭合均为 0，专用服务与 helper 已退出，原配置及冻结输入指纹通过。检查点独立计数，H2 整本仍为 3/5。[完整事件](evidence/recall-action-run2497/events.tsv.gz) · [终态](evidence/recall-action-run2497/analysis.json) · [收尾](evidence/recall-action-run2497/closure.json)
+
+下一项按交接试验 `CastTotemicRecallAction` 使用自身目标，验证普通图腾脱战时实际施放 36936 并清空火槽。活跃 2894 仍由现有触发器保护，相关处理独立验证。本场复用冻结诊断版，策略待后续试验。

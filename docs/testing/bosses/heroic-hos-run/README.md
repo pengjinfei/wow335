@@ -2,6 +2,10 @@
 
 当前版本、整本分母与后续验收顺序见 [11-09 HoS 交接](../../HANDOVER-2026-11-09-HOS.md)。
 
+## 2026-11-09 普通图腾召回空目标已实测
+
+realm7/run2497 原 Krystallus 检查点 159.291 秒零死亡击杀。恢复期 10 次活跃天怒图腾触发召回并入队，动作实际读取空的 `current target`，`isUseful()` 全部因 `no_target` 返回 false，36936 无施法事件。八库已收尾，下一项验证自身目标和实际清槽。[实测记录](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)
+
 ## 2026-11-09 活跃火元素保护已实测
 
 realm7/run2496 原 Krystallus 检查点零死亡击杀。恢复期火槽中同一活跃 2894 图腾距萨满 15.41 码，两次返回保护拒绝。无实际召回或召回动作判定，保留普通图腾脱战窗口作为下一项。[实测记录](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回保护实测2026-11-09)

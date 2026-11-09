@@ -6,10 +6,14 @@
 
 - [11-09 交接文档](testing/HANDOVER-2026-11-09-HOS.md) 汇总进度、待办顺序、四库工作树、冻结二进制与恢复流程。
 - **当前整本 3/5**，最新 H2 五场中两场在 Krystallus 团灭，三场 Tribunal 均通过。后续 realm7 检查点独立计数。
-- **下一项**：复用 `ws-hos-recall-action-probe-1109`，直接采普通图腾脱战时 36936 的目标和 `isUseful()` 拒绝分支。活跃 2894 火图腾保护已实测。
+- **下一项**是验证 `CastTotemicRecallAction` 以自身为目标时，普通图腾脱战后实际施放 36936 并清空火槽。run2497 已直接确认当前目标为空，活跃 2894 火图腾保护已有独立证据。
 - **本机无在飞测试**。八库未闭合均为 0，原配置已恢复。playerbots 和 raidtest 有已归档的本地未提交改动，已测版本由冻结二进制和差异共同标识。
 
 ## HoS 历史推进记录
+
+### 2026-11-09 HoS 普通图腾召回空目标已实测
+
+- realm7/run2497 原检查点 159.291 秒零死亡击杀。恢复期 10 次天怒图腾召回触发通过并入队，`isUseful()` 全部返回 `no_target`，实际 `current target` GUID 为 0。全场无 36936 施法事件。八库已收尾，配置已恢复。[实测记录](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)。
 
 ### 2026-11-09 HoS Tribunal 治疗断档 H1 待实测
 
