@@ -1,0 +1,177 @@
+{
+  "terminal": {
+    "index": 11391,
+    "ms": 410513,
+    "kind": "death",
+    "source": 831,
+    "target": 219,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "death_snapshot:unit_pos=962.37,376.43,205.99 unit_target=none unit_move=0 killer_pos=961.57,378.79,205.99 killer_target=none"
+  },
+  "last_effective_heal": {
+    "index": 10869,
+    "ms": 396105,
+    "kind": "state",
+    "source": 831,
+    "target": 831,
+    "spell": 0,
+    "entry": 0,
+    "value": 9188,
+    "detail": "heal:receiver_hp=9713 receiver_max_hp=28894 healer_power=2313/6469 healer_power_type=0"
+  },
+  "heal_gap_ms": 14408,
+  "last_external_heal": {
+    "index": 10296,
+    "ms": 384571,
+    "kind": "state",
+    "source": 832,
+    "target": 831,
+    "spell": 0,
+    "entry": 0,
+    "value": 1241,
+    "detail": "heal:receiver_hp=27511 receiver_max_hp=28894 healer_power=15528/19588 healer_power_type=0"
+  },
+  "external_heal_gap_ms": 25942,
+  "healer_strategies": [
+    {
+      "index": 10267,
+      "ms": 383626,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    },
+    {
+      "index": 10407,
+      "ms": 387627,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: buff, chat, cure, default, dps assist, duel, emote, follow, food, force rebuff, gather, loot, mount, nc, pvp, quest, rshadow, save mana, wotlk-hos"
+    },
+    {
+      "index": 11313,
+      "ms": 408631,
+      "kind": "state",
+      "source": 832,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_strategies:0:Strategies: avoid aoe, boost, cast time, chat, cure, default, disc, dps assist, duel, formation, potions, racials, save mana, wotlk-hos"
+    }
+  ],
+  "positions": [
+    {
+      "ms": 394628,
+      "tank": [
+        954.69,
+        376.59,
+        205.99
+      ],
+      "healer": [
+        924.2,
+        357.42,
+        203.71
+      ],
+      "dist3d": 36.088,
+      "healer_state": "resource:hp=13378/16110 power_type=0 power=14276/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "ms": 395628,
+      "tank": [
+        959.31,
+        376.59,
+        205.99
+      ],
+      "healer": [
+        924.2,
+        357.42,
+        203.71
+      ],
+      "dist3d": 40.067,
+      "healer_state": "resource:hp=13378/16110 power_type=0 power=14364/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "ms": 396629,
+      "tank": [
+        963.15,
+        376.59,
+        205.99
+      ],
+      "healer": [
+        924.2,
+        357.42,
+        203.71
+      ],
+      "dist3d": 43.472,
+      "healer_state": "resource:hp=14619/16110 power_type=0 power=13861/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "ms": 400628,
+      "tank": [
+        962.37,
+        376.43,
+        205.99
+      ],
+      "healer": [
+        924.2,
+        357.42,
+        203.71
+      ],
+      "dist3d": 42.703,
+      "healer_state": "resource:hp=15790/16110 power_type=0 power=14212/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "ms": 408631,
+      "tank": [
+        962.37,
+        376.43,
+        205.99
+      ],
+      "healer": [
+        924.2,
+        357.42,
+        203.71
+      ],
+      "dist3d": 42.703,
+      "healer_state": "resource:hp=16110/16110 power_type=0 power=15250/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "ms": 409632,
+      "tank": [
+        962.37,
+        376.43,
+        205.99
+      ],
+      "healer": [
+        928.34,
+        360.03,
+        203.86
+      ],
+      "dist3d": 37.836,
+      "healer_state": "resource:hp=16110/16110 power_type=0 power=14857/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    }
+  ],
+  "debug_source_sha256": "2caaa551894baba329f08cbc0678928c3c513cb621d5c8e433bb4205970b0ab9",
+  "debug_anchors": {
+    "63605": "A:drop target - OK",
+    "69026": "A:dps assist - OK",
+    "69178": "A:reach party member to heal - OK",
+    "69299": "A:reach party member to heal - FAILED",
+    "69425": "A:reach party member to heal - FAILED",
+    "69585": "A:reach party member to heal - FAILED"
+  },
+  "reach_ok_bracket_relative_ms": [
+    408917,
+    410141
+  ]
+}
