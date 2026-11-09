@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 import re
 from statistics import median
+import sys
 
 from analyze_targets import analyze, read_rows
 
-ROOT = Path(__file__).resolve().parent / 'd1'
+ROOT = Path(__file__).resolve().parent / (sys.argv[1] if len(sys.argv) > 1 else 'd1')
 EVENTS = ROOT / 'p1-realm7-events.tsv'
 MAX_AGE_MS = 1500
 
@@ -37,6 +38,12 @@ def reason(candidate, cast):
     return 'cannot_cast_other'
 
 
+def ready(cast, target, distance, los):
+    # CanCastSpell accepts some recoverable failures, including out of range.
+    return (cast and cast['possible'] == 'true' and int(cast['target']) == target
+            and cast['cd_ms'] == cast['gcd_ms'] == '0' and float(distance) < 30 and los == 'true')
+
+
 events = read_rows(EVENTS)
 offsets = []
 for row in events:
@@ -50,6 +57,8 @@ assert sum(abs(o-offset) <= 3 for o in offsets) >= .9*len(offsets), offsets
 result = analyze(EVENTS, ROOT/'rosters/p1/realm7')
 tank, = (guid for guid, role in result['roles'].items() if role == 'paladin_prot')
 dead = next((r['ms'] for r in events if r['kind'] == 'death' and r['source'] == tank), None)
+taunts = [r for r in events if r['kind'] == 'spell' and r['source'] == tank
+          and r['spell'] in (31789, 31790, 62124)]
 candidates = defaultdict(list)
 casts = {}
 hor = []
@@ -81,6 +90,7 @@ for records in candidates.values():
 
 matched = Counter()
 joined = []
+ready_before_melee = []
 for guard in result['guards']:
     samples = candidates[guard['guard']]
     timestamps = [int(row['app_ms']) for row in samples]
@@ -108,10 +118,36 @@ for guard in result['guards']:
                                                                        str(guard['guard']))),
                            category=classification))
 
+        # Stop at the first observed victim change when looking back through this window.
+        for earlier in reversed(samples[:index+1]):
+            age = hit_app-int(earlier['app_ms'])
+            if age > MAX_AGE_MS or int(earlier['victim']) != hit['target']:
+                break
+            if earlier['rd_aura'] == 'true' or earlier['hor_aura'] == 'true':
+                continue
+            key = earlier['instance'], earlier['app_ms']
+            # The Hand action samples after the party trigger, within the same update.
+            hand = next((hor_by_target[k] for delta in range(4)
+                         if (k := (key[0], str(int(key[1])+delta), earlier['guard'])) in hor_by_target), None)
+            checks = (
+                (casts.get(key), hit['target'], earlier['victim_dist'], earlier['victim_los']),
+                (hand, guard['guard'], earlier['guard_dist'], earlier['guard_los']),
+            )
+            for check, target, distance, los in checks:
+                if ready(check, target, distance, los):
+                    check_age = hit_app-int(check['app_ms'])
+                    if check_age < 0:
+                        continue
+                    ready_before_melee.append(dict(
+                        guard=guard['guard'], hit=hit, sample=earlier, cast=check, check_age_ms=check_age,
+                        intervening_taunts=[r for r in taunts if r['index'] < hit['index']
+                                           and r['ms'] >= hit['ms']-check_age-3]))
+
 print(json.dumps(dict(clock_offset_ms=offset, clock_anchor_count=len(offsets),
                       clock_max_error_ms=max(abs(o-offset) for o in offsets), max_age_ms=MAX_AGE_MS,
                       guard_summary=result['summary'], candidate_guard_count=sum(bool(rows) for rows in candidates.values()),
                       candidate_gates=overall, eligible_outcomes=eligible, unlisted_los=unlisted_los,
                       righteous_defense_trace_count=len(casts), hand_of_reckoning_trace_count=len(hor),
                       non_tank_melee=matched, tank_death_ms=dead, matched_melee=joined,
+                      ready_before_melee=ready_before_melee,
                       hand_of_reckoning=hor), indent=2))
