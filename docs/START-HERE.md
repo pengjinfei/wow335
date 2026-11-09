@@ -1,8 +1,15 @@
 # 新会话接手
 
-更新：2026-11-06。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
+更新：2026-11-09。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
 
-## 当前 campaign：HoS 碎裂实际散开与移动落点
+## 当前工作面：英雄岩石大厅（HoS）
+
+- [11-09 交接文档](testing/HANDOVER-2026-11-09-HOS.md) 汇总进度、待办顺序、四库工作树、冻结二进制与恢复流程。
+- **当前整本 3/5**，最新 H2 五场中两场在 Krystallus 团灭，三场 Tribunal 均通过。后续 realm7 检查点独立计数。
+- **下一项**：复用 `ws-hos-recall-action-probe-1109`，直接采普通图腾脱战时 36936 的目标和 `isUseful()` 拒绝分支。活跃 2894 火图腾保护已实测。
+- **本机无在飞测试**。八库未闭合均为 0，原配置已恢复。playerbots 和 raidtest 有已归档的本地未提交改动，已测版本由冻结二进制和差异共同标识。
+
+## HoS 历史推进记录
 
 ### 2026-11-09 HoS Tribunal 治疗断档 H1 待实测
 
