@@ -2,6 +2,8 @@
 
 **2026-11-09 HoS Tribunal 治疗断档 H1 待实测**。E1 牧师战斗中落在非战斗策略，靠近治疗直到战斗策略恢复后才执行。坦克最后一次有效治疗后 14.408 秒阵亡。H1 复用原靠近治疗动作补非战斗策略触发，静态检查通过，待授权编译。[复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#tribunal-治疗断档复盘2026-11-09)。
 
+**2026-11-09 HoS Krystallus 两场首轮复盘**。realm2 小怪先压 11,609，碎裂再打 4,008，控制者普攻致死。realm5 首轮前牧师满血，接战前召出的火元素参与正常碎裂，牧师同次承伤 16,658。下次检查点分采小怪接手与脱战召回门禁。[首轮复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-两场团灭首轮复盘2026-11-09)。
+
 **2026-11-09 HoS H2 五场整本已收尾**。原入口 3/5，两场 Krystallus 团灭，Tribunal 3/3。E1 九条提前入选全在技能冷却中，实际提前命中未复现。接战前已有火元素单次对萨满打出 12,660，对治疗额外打出 6,286。八库已收尾。[五场回归](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-五场入口整本回归2026-11-09)。
 
 **2026-11-09 HoS Tribunal H2 检查点与 E1 首击**。realm7/run2494 在 485.353 秒零死亡通关。H1 同类移动重试七次均因目的地重复被拒，原路径继续。E1 提前嘲讽实际命中护卫 253，目标改为坦克，首次普攻在光环结束后命中坦克。八库已收尾，整本仍为 3/5。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-移动拒绝与提前嘲讽实测2026-11-09)。

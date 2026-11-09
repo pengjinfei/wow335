@@ -1,0 +1,675 @@
+{
+  "realm2": {
+    "healer_hp": [
+      {
+        "ms": 764253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=16110/16110 power_type=0 power=16331/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 765253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=16110/16110 power_type=0 power=15942/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 766253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=15718/16110 power_type=0 power=16074/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 767253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=15718/16110 power_type=0 power=16205/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 768252,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=15435/16110 power_type=0 power=16337/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 769253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=10452/16110 power_type=0 power=16468/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 770253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=10062/16110 power_type=0 power=16258/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 771253,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=4501/16110 power_type=0 power=16389/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      },
+      {
+        "ms": 772254,
+        "kind": "state",
+        "src": 1142,
+        "dst": 0,
+        "spell": 0,
+        "entry": 0,
+        "value": 599,
+        "detail": "resource:hp=493/16110 power_type=0 power=17010/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+      }
+    ],
+    "pre_shatter_add_damage": {
+      "27973": 2394,
+      "27966": 9215
+    },
+    "post_shatter_add_damage": {
+      "27973": 209,
+      "27966": 2288
+    },
+    "tank_healer_2d_distance": {
+      "764253": 46.47561188408392,
+      "770253": 49.89885469627533,
+      "772254": 49.89885469627533
+    },
+    "taunts": [
+      {
+        "ms": 772873,
+        "kind": "spell",
+        "src": 1141,
+        "dst": 46,
+        "spell": 31790,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      {
+        "ms": 772873,
+        "kind": "spell",
+        "src": 1141,
+        "dst": 78,
+        "spell": 31790,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      {
+        "ms": 772873,
+        "kind": "spell",
+        "src": 1141,
+        "dst": 79,
+        "spell": 31790,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      }
+    ],
+    "incoming": [
+      {
+        "ms": 765532,
+        "kind": "damage",
+        "src": 79,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 392,
+        "detail": "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 767534,
+        "kind": "damage",
+        "src": 79,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 283,
+        "detail": "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 768512,
+        "kind": "damage",
+        "src": 78,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 333,
+        "detail": "origin:spawn_id=126776 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 768644,
+        "kind": "damage",
+        "src": 46,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27966,
+        "value": 4267,
+        "detail": "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 769173,
+        "kind": "damage",
+        "src": 80,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 383,
+        "detail": "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 769537,
+        "kind": "damage",
+        "src": 79,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 390,
+        "detail": "origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 770511,
+        "kind": "damage",
+        "src": 78,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 297,
+        "detail": "origin:spawn_id=126776 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 770645,
+        "kind": "damage",
+        "src": 46,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27966,
+        "value": 4948,
+        "detail": "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 771174,
+        "kind": "damage",
+        "src": 80,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 316,
+        "detail": "origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 772075,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 61547,
+        "entry": 0,
+        "value": 4008,
+        "detail": ""
+      },
+      {
+        "ms": 772519,
+        "kind": "damage",
+        "src": 78,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 209,
+        "detail": "origin:spawn_id=126776 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 772652,
+        "kind": "damage",
+        "src": 46,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27966,
+        "value": 2288,
+        "detail": "origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      }
+    ],
+    "adds": [
+      {
+        "ms": 764342,
+        "kind": "state",
+        "src": 79,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdbnfive victim_entry=0 victim_member=true victim_dist=14.25 pos=960.28,789.11,195.94 nearest_member=14.25 origin:spawn_id=126777 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 766341,
+        "kind": "state",
+        "src": 78,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdbnfive victim_entry=0 victim_member=true victim_dist=19.80 pos=951.38,789.05,195.40 nearest_member=19.80 origin:spawn_id=126776 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 766492,
+        "kind": "state",
+        "src": 46,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27966,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdbnfive victim_entry=0 victim_member=true victim_dist=16.00 pos=952.89,773.08,198.33 nearest_member=16.00 origin:spawn_id=126732 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "ms": 767829,
+        "kind": "state",
+        "src": 80,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 27973,
+        "value": 0,
+        "detail": "creature_engage:victim=Wxiwgdbnfive victim_entry=0 victim_member=true victim_dist=15.68 pos=952.61,777.94,197.54 nearest_member=15.68 origin:spawn_id=126778 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      }
+    ]
+  },
+  "realm5": {
+    "domination": {
+      "ms": 762490,
+      "kind": "spell",
+      "src": 43,
+      "dst": 1142,
+      "spell": 51503,
+      "entry": 27966,
+      "value": 0,
+      "detail": "origin:spawn_id=126728 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=2500 miss=0 reflect=0"
+    },
+    "summon": {
+      "ms": 766794,
+      "kind": "spell",
+      "src": 1145,
+      "dst": 0,
+      "spell": 2894,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 dst=995.88,838.28,187.31"
+    },
+    "boss_engage": {
+      "ms": 789861,
+      "kind": "state",
+      "src": 92,
+      "dst": 1141,
+      "spell": 0,
+      "entry": 27977,
+      "value": 0,
+      "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=13.56 pos=1008.56,759.91,208.71 nearest_member=13.56 origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    "pack_damage": [
+      {
+        "ms": 766797,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 15438,
+        "value": 1209,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 767212,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 57970,
+        "entry": 0,
+        "value": 202,
+        "detail": ""
+      },
+      {
+        "ms": 767405,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 51723,
+        "entry": 0,
+        "value": 521,
+        "detail": ""
+      },
+      {
+        "ms": 767405,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 57965,
+        "entry": 0,
+        "value": 834,
+        "detail": ""
+      },
+      {
+        "ms": 767405,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 52874,
+        "entry": 0,
+        "value": 290,
+        "detail": ""
+      },
+      {
+        "ms": 768797,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1142,
+        "spell": 0,
+        "entry": 15438,
+        "value": 1388,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 769353,
+        "kind": "damage",
+        "src": 1145,
+        "dst": 1142,
+        "spell": 59159,
+        "entry": 0,
+        "value": 3536,
+        "detail": ""
+      },
+      {
+        "ms": 769353,
+        "kind": "damage",
+        "src": 1145,
+        "dst": 1142,
+        "spell": 60483,
+        "entry": 0,
+        "value": 906,
+        "detail": ""
+      },
+      {
+        "ms": 769794,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1142,
+        "spell": 13376,
+        "entry": 15438,
+        "value": 104,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 770213,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 57970,
+        "entry": 0,
+        "value": 388,
+        "detail": ""
+      }
+    ],
+    "recalls": [],
+    "out_of_combat": {
+      "ms": 781378,
+      "kind": "state",
+      "src": 1141,
+      "dst": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "team_stage:out_of_combat alive=5/5 in_combat=0"
+    },
+    "distance_to_original_totem_spawn": 0.9293546147731476,
+    "last_healer_hp": {
+      "ms": 814386,
+      "kind": "state",
+      "src": 1142,
+      "dst": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=18255/19588 in_combat=true alive=true casting=0 left_ms=0 mt=0"
+    },
+    "pulse": [
+      {
+        "ms": 814541,
+        "kind": "damage",
+        "src": 1143,
+        "dst": 1142,
+        "spell": 61547,
+        "entry": 0,
+        "value": 5734,
+        "detail": ""
+      },
+      {
+        "ms": 814541,
+        "kind": "damage",
+        "src": 1145,
+        "dst": 1142,
+        "spell": 61547,
+        "entry": 0,
+        "value": 4638,
+        "detail": ""
+      },
+      {
+        "ms": 814541,
+        "kind": "damage",
+        "src": 1145,
+        "dst": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 5225,
+        "detail": ""
+      },
+      {
+        "ms": 814541,
+        "kind": "damage",
+        "src": 1142,
+        "dst": 1143,
+        "spell": 61547,
+        "entry": 0,
+        "value": 5841,
+        "detail": ""
+      },
+      {
+        "ms": 814541,
+        "kind": "damage",
+        "src": 1142,
+        "dst": 1145,
+        "spell": 61547,
+        "entry": 0,
+        "value": 3510,
+        "detail": ""
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1143,
+        "spell": 61547,
+        "entry": 15438,
+        "value": 3950,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1145,
+        "spell": 61547,
+        "entry": 15438,
+        "value": 12660,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1142,
+        "spell": 61547,
+        "entry": 15438,
+        "value": 6286,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 195,
+        "dst": 1144,
+        "spell": 61547,
+        "entry": 15438,
+        "value": 5128,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 1141,
+        "dst": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 5199,
+        "detail": ""
+      },
+      {
+        "ms": 814542,
+        "kind": "damage",
+        "src": 1144,
+        "dst": 1141,
+        "spell": 61547,
+        "entry": 0,
+        "value": 2199,
+        "detail": ""
+      }
+    ],
+    "elemental_evades": [
+      {
+        "ms": 781054,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=985.76,832.48,187.18 home_dist=11.65 nearest_member=0.00 members_in_combat=0/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 799899,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=983.94,823.40,188.18 home_dist=19.09 nearest_member=1.72 members_in_combat=3/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 805501,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=988.93,798.43,198.55 home_dist=41.97 nearest_member=0.00 members_in_combat=3/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 805531,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=988.85,798.60,198.59 home_dist=41.84 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 807522,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=988.06,803.42,197.34 home_dist=37.10 nearest_member=0.96 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 808528,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=987.90,806.67,195.23 home_dist=33.54 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 809524,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=987.90,806.67,195.23 home_dist=33.54 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 810522,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=987.90,806.67,195.23 home_dist=33.54 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 811523,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=987.80,806.86,195.14 home_dist=33.37 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      },
+      {
+        "ms": 812528,
+        "kind": "state",
+        "src": 195,
+        "dst": 0,
+        "spell": 0,
+        "entry": 15438,
+        "value": 4,
+        "detail": "creature_evade:reason=4 pos=987.18,808.18,194.52 home_dist=32.14 nearest_member=0.00 members_in_combat=5/5 origin:spawn_id=0 summoner=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+      }
+    ]
+  }
+}
