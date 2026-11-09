@@ -1,0 +1,159 @@
+{
+  "run": 2488,
+  "realm": 7,
+  "clock_offset_ms": 10935,
+  "ground_smash": {
+    "index": 11801,
+    "ms": 428536,
+    "kind": "damage",
+    "source": 219,
+    "target": 831,
+    "spell": 59865,
+    "entry": 27985,
+    "value": 1903,
+    "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+  },
+  "spell_dbc_sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+  "spell_duration_dbc_sha256": "caa2cbec7fa711bba180af10c253ab0d111609ec2bda1c354fef09e54bc279e4",
+  "ground_smash_stun_ms": 2000,
+  "ticks": [
+    {
+      "trace": {
+        "app_ms": "440330",
+        "instance": "1",
+        "tank": "831",
+        "spell": "31789",
+        "target": "835",
+        "possible": "false",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "hor_cd_ms": "4306",
+        "hor_gcd_ms": "0"
+      },
+      "tick_line": 70711,
+      "relative_ms": 429395,
+      "elapsed_after_ground_smash_ms": 859,
+      "debug_entries": [
+        [
+          70717,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ],
+        [
+          70747,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ]
+      ]
+    },
+    {
+      "trace": {
+        "app_ms": "440853",
+        "instance": "1",
+        "tank": "831",
+        "spell": "31789",
+        "target": "835",
+        "possible": "false",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "hor_cd_ms": "3783",
+        "hor_gcd_ms": "0"
+      },
+      "tick_line": 70919,
+      "relative_ms": 429918,
+      "elapsed_after_ground_smash_ms": 1382,
+      "debug_entries": [
+        [
+          70925,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ],
+        [
+          70953,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ]
+      ]
+    },
+    {
+      "trace": {
+        "app_ms": "441380",
+        "instance": "1",
+        "tank": "831",
+        "spell": "31789",
+        "target": "835",
+        "possible": "false",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "hor_cd_ms": "3256",
+        "hor_gcd_ms": "0"
+      },
+      "tick_line": 71150,
+      "relative_ms": 430445,
+      "elapsed_after_ground_smash_ms": 1909,
+      "debug_entries": [
+        [
+          71156,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ],
+        [
+          71186,
+          "Can cast spell failed. Unit state lost control. - spellid: 31789, bot name: Jxbrvmanfive"
+        ]
+      ]
+    },
+    {
+      "trace": {
+        "app_ms": "441912",
+        "instance": "1",
+        "tank": "831",
+        "spell": "31789",
+        "target": "835",
+        "possible": "true",
+        "cd_ms": "0",
+        "gcd_ms": "0",
+        "hor_cd_ms": "2724",
+        "hor_gcd_ms": "0"
+      },
+      "tick_line": 71338,
+      "relative_ms": 430977,
+      "elapsed_after_ground_smash_ms": 2441,
+      "debug_entries": []
+    }
+  ],
+  "separate_earlier_line_of_sight": [
+    70103,
+    "CanCastSpell Check Failed. - target name: Jxbrvmenfive, spellid: 31789, bot name: Jxbrvmanfive, result: 47"
+  ],
+  "taunt_cast_and_hits": [
+    {
+      "index": 11921,
+      "ms": 430977,
+      "kind": "spell",
+      "source": 831,
+      "target": 226,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "index": 11922,
+      "ms": 430977,
+      "kind": "spell",
+      "source": 831,
+      "target": 227,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "index": 11923,
+      "ms": 430977,
+      "kind": "spell",
+      "source": 831,
+      "target": 835,
+      "spell": 31789,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    }
+  ]
+}
