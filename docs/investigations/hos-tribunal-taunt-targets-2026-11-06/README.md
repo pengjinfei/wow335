@@ -253,3 +253,21 @@ E1 的五次提前候选均已匹配到同 tick 同队友的严格施法检查�
 核心的 50810 是 100 码源点敌方单位范围选取。`spell_krystallus_shatter` 对命中的 Unit 移除石化并令它自行触发 50811，处理器没有玩家类型或必须已石化的额外条件。英雄难度将 50811 映射为 61547，选取施法者 30 码内的友方单位，因此火元素自己也会成为碎裂伤害源。现场已通过同一元素 GUID 和召唤者复核，火元素是否实际叠满石化层数没有独立采样。[核心脚本](../../../azerothcore-wotlk/src/server/scripts/Northrend/Ulduar/HallsOfStone/boss_krystallus.cpp) · [难度映射](../../../azerothcore-wotlk/data/sql/base/db_world/spelldifficulty_dbc.sql)
 
 下一个检查点先核对两个可测窗口。第一，在原路线下记录首轮击退前仍存活的控制者和碎片怪，以及坦克在怪首次接战牧师时的接手条件。第二，记录 Boss 前脱战时活跃火图腾槽及召回触发判定，评估用正常技能在接战前处理已有元素的窗口。此次仅复盘已有样本，整本仍为 3/5。
+
+### Krystallus 检查点探针范围
+
+已准备两处只读诊断。mod-raidtest 在岩石大厅的黑暗符文控制者、水晶碎片怪和侵蚀碎片怪以测试队治疗为初始接战对象时记录坦克和治疗 GUID、坦克到两者的距离和视线、怪对两人的仇恨快照、主坦选中目标和失控状态，以及正义防御、清算之手的已学状态、冷却和 GCD。既有事件格式保留，另用 `raidtest.krystallus` TRACE 记录字段，同时用同一时钟记 Krystallus 接战锚点。此钩子只覆盖怪物进入战斗时的对象，战斗中换目标仍以原有攻击事件追踪。
+
+mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结果、具体分支、火槽 GUID、存活、创建法术和到萨满的距离。仅启用 `playerbots.krystallus` TRACE 时记录，原触发返回值和条件顺序经静态对照一致。playerbots CPP codestyle、改动段格式及两库 whitespace 检查通过。
+
+按授权四线程增量构建后，使用 realm7 原 `heroic-hos-krystallus-evidenced-room-h5g`。按原场景保留 20 个必清刷怪点，包含 realm2 的 126732、126776–126778 和 realm5 的 126728。若原场景在接战前清掉这些单位，Boss 首轮可能没有对应的重叠样本。仍可用前置中实际接战、召回评估和 Boss 接战时钟验证探针。临时为两个 TRACE logger 共用独立 appender，收尾恢复配置，终态独立于整本统计。
+
+### Krystallus 原检查点探针实测（2026-11-09）
+
+四线程增量构建仅重新编译 `ShamanTriggers.cpp` 和 `CombatEventBus.cpp` 并链接 worldserver。冻结二进制 SHA256 `486fa30b3bc29fe5e9ca70e0188dcc9354be1a405380e49e8b5185a5205e16ac`。realm7/run2495/attempt1788429718 于 18:57:54 启动，保留原英雄检查点的 20 个必清刷怪点和阵容。前置 102.240 秒清完，Boss 118.911 秒接战，19:01:16 **197.270 秒零死亡击杀**。19:01:26 八库均无未结束任务，测试服务及专用 helper 已退出，配置已恢复，五份阵容快照匹配基线。两条接战锚给出相同的应用时钟偏移 12,854ms。[构建](evidence/krystallus-probe/build.log) · [终态](evidence/krystallus-probe/p1-realm7-terminal.tsv) · [收尾](evidence/krystallus-probe/p1-closure.json) · [配置与冻结输入](evidence/krystallus-probe/restored.json)
+
+**小怪接战只采到前置一例。** 22.255 秒控制者 46 召出的侵蚀碎片怪 144 以牧师为初始接战对象。坦克仍选中控制者，存活且未失控，怪与坦克的单位距离读数为 0.00 码，坦克距牧师 6.70 码，怪距牧师 5.16 码。坦克到怪及牧师的视线均通，正义防御技能冷却与 GCD 均为 0，清算之手还剩 4,005ms，GCD 为 0。怪对坦克和牧师的仇恨快照均为 0。22.754 秒首次记录普攻牧师，伤害为 0。24.727 秒坦克对萨满施放 31789，同一 tick 的 31790 实际命中 144，28ms 后该怪普攻坦克 59。日志能定位初始受击者与实际接手，未记录接战时对牧师做过严格施法检查或该怪之后具体何时换目标。Boss 接战后未记录这三种小怪的伤害，未复现 realm2 首轮重叠。[接战快照](evidence/krystallus-probe/KrystallusProbe.log#L2) · [首击](evidence/krystallus-probe/p1-realm7-events.tsv#L570) · [实际命中及下一击](evidence/krystallus-probe/p1-realm7-events.tsv#L620)
+
+**召回确认还有一道动作判定。** 前置清完后的恢复期 104.900、108.051 秒，火槽为活着的天怒图腾 146，创建法术 57722，距萨满 24.17 码。两次触发器均返回 `totem_present`，连同前置内另外两次通过，四次都入队，之后动作均记为 `USELESS`。本场没有 36936 或 2894 的施法事件。Boss 接战前 312ms，萨满本人未在战斗，触发器仍因 `member_in_combat` 拒绝，火槽仍为同一图腾。该样本没有活跃火元素图腾，未实测 `fire_elemental_protected`。源码上 `CastTotemicRecallAction` 继承通用动作的 `current target`，后者在目标为空时判无用，符合脱战期的一种失败路径。现场未采召回动作的实际目标或精确的 `isUseful()` 失败分支。[召回日志](evidence/krystallus-probe/KrystallusProbe.log#L7) · [入队与动作](evidence/krystallus-probe/playerbots-window.tsv) · [逐次复算](evidence/krystallus-probe/analysis.json)
+
+下一步先核对 36936 在脱战时的动作目标和 `isUseful()` 实际分支，再考虑用正常召回处理已有火元素。小怪首次接战探针已可用，原检查点清完前置后无重叠样本，保留到原入口复现时采。单场检查点独立记账，整本仍为 3/5。

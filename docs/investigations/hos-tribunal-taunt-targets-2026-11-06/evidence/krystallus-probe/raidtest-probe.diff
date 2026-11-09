@@ -1,0 +1,95 @@
+diff --git a/src/Observer/CombatEventBus.cpp b/src/Observer/CombatEventBus.cpp
+index 250128d..1a55bd7 100644
+--- a/src/Observer/CombatEventBus.cpp
++++ b/src/Observer/CombatEventBus.cpp
+@@ -1,4 +1,5 @@
+ #include "CombatEventBus.h"
++#include "AreaDefines.h"
+ #include "Creature.h"
+ #include "CreatureAI.h"
+ #include "EventStore.h"
+@@ -11,10 +12,13 @@
+ #include "GridNotifiers.h"
+ #include "GridNotifiersImpl.h"
+ #include "Player.h"
++#include "PlayerbotAI.h"
+ #include "MotionMaster.h"
+ #include "ObjectAccessor.h"
+ #include "Spell.h"
++#include "SpellMgr.h"
+ #include "StringFormat.h"
++#include "ThreatManager.h"
+ #include "Unit.h"
+ #include "UnitScript.h"
+ #include "PlayerScript.h"
+@@ -32,6 +36,12 @@ constexpr uint32 kSearingGazeTriggerEntry = 28265;
+ constexpr uint32 kTribunalProtectorEntry = 27983;
+ constexpr uint32 kTribunalStormcallerEntry = 27984;
+ constexpr uint32 kTribunalCustodianEntry = 27985;
++constexpr uint32 kKrystallusEntry = 27977;
++constexpr uint32 kDarkRuneControllerEntry = 27966;
++constexpr uint32 kCrystallineShardlingEntry = 27973;
++constexpr uint32 kErodedShardlingEntry = 27974;
++constexpr uint32 kRighteousDefenseSpell = 31789;
++constexpr uint32 kHandOfReckoningSpell = 62124;
+ constexpr uint32 kIngvarSmashHeroicSpell = 59706;
+ constexpr uint32 kIngvarDarkSmashHeroicSpell = 59709;
+ constexpr float kIngvarSmashConeRadians = 1.04719755f;
+@@ -49,6 +59,37 @@ std::string CreatureOriginDetail(Unit const* unit)
+     return Acore::StringFormat("origin:spawn_id={} summoner={}", creature->GetSpawnId(),
+         creature->GetSummonerGUID().ToString());
+ }
++
++void TraceKrystallusAddEngage(CombatEventBus const& bus, Unit* add, Player* healer)
++{
++    SpellInfo const* defense = sSpellMgr->GetSpellInfo(kRighteousDefenseSpell);
++    SpellInfo const* hand = sSpellMgr->GetSpellInfo(kHandOfReckoningSpell);
++    if (!defense || !hand)
++        return;
++
++    for (auto const& ref : add->GetMap()->GetPlayers())
++    {
++        Player* tank = ref.GetSource();
++        if (!tank || tank == healer || !bus.IsMember(tank->GetGUID()) || !PlayerbotAI::IsMainTank(tank))
++            continue;
++
++        ThreatManager const& threat = add->GetThreatMgr();
++        LOG_TRACE("raidtest.krystallus",
++            "krystallus-add-engage app_ms={} attempt={} instance={} add={} entry={} spawn={} victim={} tank={} "
++            "tank_alive={} tank_select={} tank_control_lost={} add_to_tank={:.2f} add_to_healer={:.2f} "
++            "tank_to_healer={:.2f} add_los={} healer_los={} add_threat_tank={:.1f} add_threat_healer={:.1f} "
++            "rd_known={} rd_cd_ms={} rd_gcd_ms={} hor_known={} hor_cd_ms={} hor_gcd_ms={}",
++            getMSTime(), bus.AttemptId(), add->GetInstanceId(), add->GetGUID().GetCounter(), add->GetEntry(),
++            add->ToCreature()->GetSpawnId(), healer->GetGUID().GetCounter(), tank->GetGUID().GetCounter(),
++            tank->IsAlive(), tank->GetTarget().GetCounter(), tank->HasUnitState(UNIT_STATE_LOST_CONTROL),
++            tank->GetDistance(add), add->GetDistance(healer), tank->GetDistance(healer),
++            tank->IsWithinLOSInMap(add, VMAP::ModelIgnoreFlags::M2),
++            tank->IsWithinLOSInMap(healer, VMAP::ModelIgnoreFlags::M2), threat.GetThreat(tank), threat.GetThreat(healer),
++            tank->HasSpell(kRighteousDefenseSpell), tank->GetSpellCooldownDelay(kRighteousDefenseSpell),
++            tank->GetGlobalCooldownMgr().GetGlobalCooldown(defense), tank->HasSpell(kHandOfReckoningSpell),
++            tank->GetSpellCooldownDelay(kHandOfReckoningSpell), tank->GetGlobalCooldownMgr().GetGlobalCooldown(hand));
++    }
++}
+ }
+ 
+ // core 战斗 hooks（文件局部声明，仅在 RegisterRaidTestCombatHooks 注册，不对外暴露）。
+@@ -770,6 +811,19 @@ void RaidTestUnitScript::OnUnitEnterCombat(Unit* unit, Unit* victim)
+         victim && bus.IsMember(victim->GetCharmerOrOwnerOrOwnGUID()), victim ? unit->GetDistance(victim) : -1.0f,
+         unit->GetPositionX(), unit->GetPositionY(), unit->GetPositionZ(), nearest, CreatureOriginDetail(unit));
+     bus.Push(e);
++
++    if (unit->GetMapId() != MAP_HALLS_OF_STONE || !sLog->ShouldLog("raidtest.krystallus", LOG_LEVEL_TRACE))
++        return;
++
++    if (unit->GetEntry() == kKrystallusEntry)
++        LOG_TRACE("raidtest.krystallus", "krystallus-boss-engage app_ms={} attempt={} instance={} boss={}", getMSTime(),
++            bus.AttemptId(), unit->GetInstanceId(), unit->GetGUID().GetCounter());
++
++    if (unit->GetEntry() == kDarkRuneControllerEntry || unit->GetEntry() == kCrystallineShardlingEntry ||
++        unit->GetEntry() == kErodedShardlingEntry)
++        if (Player* healer = victim ? victim->ToPlayer() : nullptr;
++            healer && bus.IsMember(healer->GetGUID()) && PlayerbotAI::IsHeal(healer))
++            TraceKrystallusAddEngage(bus, unit, healer);
+ }
+ 
+ // 玩家的每次死亡最终都经过 Player::KillPlayer → OnPlayerJustDied（正常击杀在下一次 Player::Update，
