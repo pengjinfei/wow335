@@ -431,3 +431,19 @@ Krystallus 在 **831.326 秒**接战，应用时钟偏移 12,084ms。首轮碎�
 1,962.332 秒坦克实际对萨满施放正义防御，效果落在 359、360，三只攻击牧师的护卫均未被接走，正义防御随后进入冷却。坦克对护卫 364 的清算之手在施法准备时反复报超距，首次实际施放在 **1,965.517 秒**，晚于牧师死亡 **385ms**。牧师在 1,961.881 秒仍满血 16,110，三只护卫在首笔伤害到死前约 **2.9 秒**内记录 **17,923** 伤害。末次采样剩 4,185，365 普攻 4,869 击杀。同期坦克仍满血。牧师倒下后约 34.4 秒全队覆灭。直接断点是路线推进与躲凝视期间队形分开，导致转向牧师的护卫超出坦克有效接手范围。[嘲讽与距离](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-TribunalTaunt.txt#L2289) · [战斗事件](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-events.tsv.gz)
 
 下一项对照 realm4 在同一路线 2121 码的自然恢复，检查能否让坦克与治疗在下一波刷出时保持可接手距离，同时保留躲凝视。此轮为离线归因，移动决策仍待对照。
+
+#### Tribunal 离场对话门禁实现（2026-11-10）
+
+评审通过后实现 `wait_boss_active=<id>`，仅在 HoS 的 `gossip 1670` 启用索引 2。当前路线选中该项且原生 Tribunal 状态为 `IN_PROGRESS` 时，动作在查找 NPC 和派发移动前让出 tick，并按现有节流写 DEBUG。事件完成或重置后走原有对话，缺实例或索引越界时记录诊断并沿用原行为。源码核对、8 组字段与 8 组状态的静态模型、模块 C++ 规范与改动行格式检查通过。[实施差异](evidence/tribunal-exit-gossip-gate-2026-11-10/playerbots.diff) · [静态核验](evidence/tribunal-exit-gossip-gate-2026-11-10/static-check.txt)
+
+实战验收选用现有 `heroic-hos-run-from-brann-h5g`。它启用 `DungeonRun = 1`，能直接验证路线离场；旧 `heroic-hos-tribunal-event-h5g` 由编排器驱动对话。待当前授权四线程构建并冻结二进制和路线，先跑一场布莱恩检查点，采进行中受阻及完成后实际离场。编译和实战仍待执行，固定五场基准仍为 4/5。
+
+#### 布莱恩检查点 realm1/run2498（2026-11-10）
+
+按授权四线程增量构建并链接 worldserver。冻结 `ws-hos-exit-gossip-1110`，SHA-256 `8ad2dd1d8cfe80e3a8ee9ecac7f57071726c7b2a58991f86a9bb5ef874a33a82`。随场归档实际加载的路线和原检查点配置。五份阵容快照与 realm1/run2497 匹配，实际 cheat 均为 0。[构建](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/build.txt) · [输入](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-inputs.json) · [阵容](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/roster-audit.json)
+
+路线实际执行了护送和开启事件的两次对话（item 36、37）。离场项（item 39、along 1670）在 `IN_PROGRESS` 时记到 **12 条受节流的暂停日志**，首次和末次分别约在 265.414、471.532 秒。后续刷怪和接战继续。与 run2497 对应的一波三只护卫在首波护卫后 164.498 秒刷出，随后约 6 秒内六个同帧采样中坦克距牧师 **1.43–5.43 码**，队伍五人仍在。本场证实门禁挡住提前离场，站位改善只按该自然样本记录。[路线 DEBUG](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-realm1-route-debug.tsv) · [复算](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/analysis.json)
+
+后续在 521.122 秒，法师首先被护卫 232 的顺劈 5,760 击杀。此前护卫 230、232 已转打法师，坦克距法师的 TRACE 距离 **16.86 码**，视线通过，正义防御已选中法师但仍在冷却。最后一次死前检查，正义防御和清算之手分别还剩 **1.586、0.945 秒**冷却，较早的两次严格检查还记录到坦克失控。此轮首次减员的证据指向接手技能未就绪。五人于 **539.623 秒**在 Tribunal 自然团灭，未记录完成标记或离场对话，也未接战 Sjonnir。完成后离场分支仍待实测。[嘲讽 TRACE](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-realm1-TribunalTaunt.txt#L915) · [战斗事件](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-realm1-events.tsv.gz) · [终态](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-realm1-terminal.tsv)
+
+17:17:34 八库未闭合均为 0，测试进程与 helper 已退出，32 份原配置及冻结指纹核验通过。此场单列检查点，召回修复版固定五场仍为 **4/5**。下一步复盘后期护卫转火前两次嘲讽的消耗与坦克失控窗口，随后验证事件完成后的离场，再进入固定五场。[收尾](evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/n1-closure.json)

@@ -20,7 +20,7 @@
 
 ## 待办顺序与验收
 
-1. **对照 Tribunal 首次减员与自然恢复。** realm1/run2497 坦克与牧师在路线推进、躲凝视期间分开。三只护卫转打牧师，正义防御在 41.73 码报超距。牧师满血进入受击窗口，首笔伤害后约 2.9 秒阵亡，坦克当时仍满血。下一项对照 realm4 在路线 2121 码的自然恢复，核对躲凝视和下一波刷怪时的坦克与治疗间距。[Tribunal 复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1run2497-tribunal-首次减员复盘2026-11-10)。
+1. **复盘 Tribunal 后期减员并补离场验证。** realm1/run2498 实测离场门禁 12 条受节流的暂停日志。原团灭对应波次五人存活，后续法师在距坦克 16.86 码时被护卫击杀，两项嘲讽仍冷却。539.623 秒自然团灭，完成后离场未覆盖，八库已收尾。下一步复盘 Tribunal 后期护卫转打法师前的嘲讽消耗与坦克失控。[检查点证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#布莱恩检查点-realm1run24982026-11-10)。
 2. **继续采 Krystallus 近距窗口。** realm1/run2497 五次近距 Boss 查找失败，距队友 1.93–3.98 码，散开均未入队。查找恢复后赶上首轮，权重 56 击退前六次入队、两次派发 5 码，1.25 码为零。牧师首轮有效碎裂伤害为 0。本场在 Tribunal 自然团灭，1,999.538 秒，八库已收尾，固定整本仍为 4/5。保留当前触发条件，等独立场次出现近距 Boss 查找缺失持续到击退，再评估独立识别。短步实战到位及活跃火元素参与碎裂单列。[原入口证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#同-tick-原入口实测-realm1run24972026-11-10)。
 3. **候选策略稳定后跑固定五场原入口回归。** 同一冻结二进制、Heroic、`heroic5gear-n5talents-v2`、cheat0、原路线与超时。分别记整本、各 Boss 到达与终态、首次减员和机制覆盖。保留自然失败，检查点和整本分开统计。
 
@@ -50,10 +50,11 @@ HEAD 只表示源码基点。两个模块的已测诊断差异均有归档补丁
 | `ws-hos-recall-self-target-1109` | `300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594` | 原检查点验证自身施放和清槽，11-10 原入口整本 4/5。 |
 | `ws-hos-preparation-step-1110` | `c304efbbd5fbce83ffc5e3161f5d2c5139853f92f6f3d9a73da5781cbd8a5609` | 原检查点零死亡击杀，原入口单场通关。短步仍未覆盖。 |
 | `ws-hos-spread-trigger-1110` | `92c9a124b1b7a5defdc371fc798672e157535b2e1d990a3b6582b00b2b6b2866` | realm1/run2497 原入口同 tick 探针，已收尾。 |
+| `ws-hos-exit-gossip-1110` | `8ad2dd1d8cfe80e3a8ee9ecac7f57071726c7b2a58991f86a9bb5ef874a33a82` | 搭配归档路线，布莱恩检查点已收尾。 |
 
 ## 本机恢复方式
 
-- run2502 检查点与 realm1/run2496、run2497 原入口诊断均已收尾，realm1–8 没有未结束任务或 worldserver 监听，本场专用 helper 已退出，原配置和冻结二进制指纹匹配。MySQL 保留。
+- realm7/run2502、realm1/run2498 检查点与 realm1/run2496、run2497 原入口诊断均已收尾，realm1–8 没有未结束任务或 worldserver 监听，本场专用 helper 已退出，原配置和冻结二进制指纹匹配。MySQL 保留。
 - 复现诊断时用原检查点 `heroic-hos-krystallus-evidenced-room-h5g`，realm7 端口 45006，FIFO `/tmp/ac_world_fifo7`。在管理库根目录以 `BIN="$PWD/azerothcore-wotlk/var/bin/ws-hos-recall-action-probe-1109" bash scripts/restart_realm.sh 7` 启动。确认监听后发 `raidtest run heroic-hos-krystallus-evidenced-room-h5g --attempts 1`。
 - 临时追加 [原 TRACE 配置](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/recall-action-probe/logger.txt) 到 `azerothcore-wotlk/env/dist/etc/realm7/worldserver.conf`。终态后归档 `KrystallusProbe.log`、动作片段、事件、阵容与终态，停专用服务并恢复原配置，再核验八库和进程。见 [运行与收尾流程](WORKFLOW.md)。
 - 需要编译时遵循当轮授权，默认四线程。当前构建树为 `azerothcore-wotlk/var/build/obj`，最近成功命令为 `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk CCACHE_DISABLE=1 MTHREADS=4 cmake --build azerothcore-wotlk/var/build/obj --target worldserver --parallel 4`。先确认没有在飞基线，单独冻结新二进制。

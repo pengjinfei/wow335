@@ -1,0 +1,173 @@
+{
+  "app_offset_ms": 12059,
+  "clock_anchors": {
+    "12058": 7,
+    "12059": 15
+  },
+  "gate_samples": [
+    {
+      "route_line": 24,
+      "run_ms": 265414,
+      "app_ms": 277473
+    },
+    {
+      "route_line": 25,
+      "run_ms": 275580,
+      "app_ms": 287639
+    },
+    {
+      "route_line": 26,
+      "run_ms": 286389,
+      "app_ms": 298448
+    },
+    {
+      "route_line": 27,
+      "run_ms": 296997,
+      "app_ms": 309056
+    },
+    {
+      "route_line": 28,
+      "run_ms": 309087,
+      "app_ms": 321146
+    },
+    {
+      "route_line": 30,
+      "run_ms": 329493,
+      "app_ms": 341552
+    },
+    {
+      "route_line": 32,
+      "run_ms": 351716,
+      "app_ms": 363775
+    },
+    {
+      "route_line": 33,
+      "run_ms": 361983,
+      "app_ms": 374042
+    },
+    {
+      "route_line": 35,
+      "run_ms": 373586,
+      "app_ms": 385645
+    },
+    {
+      "route_line": 36,
+      "run_ms": 401766,
+      "app_ms": 413825
+    },
+    {
+      "route_line": 38,
+      "run_ms": 428015,
+      "app_ms": 440074
+    },
+    {
+      "route_line": 43,
+      "run_ms": 471532,
+      "app_ms": 483591
+    }
+  ],
+  "gossip": [
+    {
+      "route_line": 18,
+      "item": 36
+    },
+    {
+      "route_line": 23,
+      "item": 37
+    }
+  ],
+  "first_protector_wave_ms": 315381,
+  "comparable_wave_ms": 479879,
+  "comparable_wave_positions": [
+    {
+      "ms": 480217,
+      "tank_priest_2d": 1.46
+    },
+    {
+      "ms": 481217,
+      "tank_priest_2d": 4.9
+    },
+    {
+      "ms": 482217,
+      "tank_priest_2d": 5.43
+    },
+    {
+      "ms": 483218,
+      "tank_priest_2d": 1.59
+    },
+    {
+      "ms": 484217,
+      "tank_priest_2d": 1.43
+    },
+    {
+      "ms": 485218,
+      "tank_priest_2d": 1.45
+    }
+  ],
+  "deaths": [
+    {
+      "event_line": 13430,
+      "ms": 521122,
+      "role": "mage_fire",
+      "killer": 232
+    },
+    {
+      "event_line": 13537,
+      "ms": 523587,
+      "role": "shaman_elemental",
+      "killer": 238
+    },
+    {
+      "event_line": 13758,
+      "ms": 528826,
+      "role": "priest_disc",
+      "killer": 246
+    },
+    {
+      "event_line": 14141,
+      "ms": 536952,
+      "role": "paladin_prot",
+      "killer": 247
+    },
+    {
+      "event_line": 14222,
+      "ms": 539619,
+      "role": "rogue_assassination",
+      "killer": 238
+    }
+  ],
+  "mage_taunt_cooldown": [
+    {
+      "trace_line": 925,
+      "ms": 518325,
+      "rd_cd_ms": 4151,
+      "hor_cd_ms": 3510
+    },
+    {
+      "trace_line": 929,
+      "ms": 518966,
+      "rd_cd_ms": 3510,
+      "hor_cd_ms": 2869
+    },
+    {
+      "trace_line": 933,
+      "ms": 519608,
+      "rd_cd_ms": 2868,
+      "hor_cd_ms": 2227
+    },
+    {
+      "trace_line": 937,
+      "ms": 520249,
+      "rd_cd_ms": 2227,
+      "hor_cd_ms": 1586
+    },
+    {
+      "trace_line": 941,
+      "ms": 520890,
+      "rd_cd_ms": 1586,
+      "hor_cd_ms": 945
+    }
+  ],
+  "tribunal_credit_marker": false,
+  "sjonnir_engaged": false
+}

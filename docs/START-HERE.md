@@ -6,10 +6,14 @@
 
 - [11-09 交接文档](testing/HANDOVER-2026-11-09-HOS.md) 汇总进度、待办顺序、四库工作树、冻结二进制与恢复流程。
 - **当前整本 4/5**。召回修复版固定五场中一场在 Krystallus 团灭，四场 Tribunal 均通过。上一批 H2 为 3/5，检查点独立计数。
-- **下一项**是对照 realm4 在路线 2121 码的自然恢复，核对躲凝视和下一波刷怪时的坦克与治疗间距。realm1/run2497 坦克与牧师在路线推进、躲凝视期间分开。三只护卫转打牧师，正义防御在 41.73 码报超距。牧师满血进入受击窗口，首笔伤害后约 2.9 秒阵亡，坦克当时仍满血。[Tribunal 复盘](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1run2497-tribunal-首次减员复盘2026-11-10)。Krystallus 近距查找缺失与 1.25 码实际到位继续单列。
+- **下一项**是复盘 Tribunal 后期护卫转打法师前的嘲讽消耗与坦克失控，随后补事件完成后离场。Krystallus 近距查找缺失与 1.25 码实际到位继续单列。[检查点证据](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#布莱恩检查点-realm1run24982026-11-10)。
 - **本机无在飞测试**。八库未闭合均为 0，原配置已恢复。playerbots 和 raidtest 有已归档的本地未提交改动，已测版本由冻结二进制和差异共同标识。
 
 ## HoS 历史推进记录
+
+### 2026-11-10 HoS Tribunal 离场门禁检查点
+
+- realm1/run2498 实测离场门禁 12 条受节流的暂停日志。原团灭对应波次五人存活，后续法师在距坦克 16.86 码时被护卫击杀，两项嘲讽仍冷却。539.623 秒自然团灭，完成后离场未覆盖，八库已收尾。[检查点证据](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#布莱恩检查点-realm1run24982026-11-10)。
 
 ### 2026-11-10 HoS 首轮近距探针原入口实测
 

@@ -1,0 +1,68 @@
+diff --git a/data/dungeon-routes/599-halls-of-stone.route b/data/dungeon-routes/599-halls-of-stone.route
+index c67c50709f8e8d917569ff3c6a4ab8a17eea3a75..47bc76e4c0cd35cb2d092bc5c100dc0e95382aa9 100644
+--- a/data/dungeon-routes/599-halls-of-stone.route
++++ b/data/dungeon-routes/599-halls-of-stone.route
+@@ -164 +164 @@ summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 entry=27983,27984,27985  # Tr
+-gossip 1670 897.2 331.8 203.7 entry=28070 menu=0 option=0  # Brann: leave the Tribunal
++gossip 1670 897.2 331.8 203.7 entry=28070 menu=0 option=0 wait_boss_active=2  # Brann: leave the Tribunal
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 1214bd2239820e15cf8f95a82e1e031980fc6f78..fb4fed62343a79a0a32db33b85804c77638b12ac 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -13,0 +14 @@
++#include "InstanceScript.h"
+@@ -468,0 +470,21 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
++        if (item->gossipWaitBossActive)
++        {
++            uint32 const bossId = *item->gossipWaitBossActive;
++            InstanceScript const* instance = bot->GetInstanceScript();
++            if (!instance || bossId >= instance->GetEncounterCount())
++            {
++                if (TraceDue())
++                    LOG_DEBUG("playerbots", "dungeon-run bot={} gossip item={} invalid wait_boss_active={}",
++                              bot->GetName(), index, bossId);
++            }
++            else if (instance->GetBossState(bossId) == IN_PROGRESS)
++            {
++                if (TraceDue())
++                    LOG_DEBUG("playerbots",
++                              "dungeon-run bot={} gossip item={} along={:.0f} waiting for boss={} state=IN_PROGRESS "
++                              "app_ms={}",
++                              bot->GetName(), index, item->along, bossId, getMSTime());
++                return false;
++            }
++        }
++
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.cpp b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+index 5e67dded173fd00bd843d13b9c74e5108e2ca4fa..97370905a018445abf00fbb9a92a9e83fa716a1b 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.cpp
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+@@ -198,0 +199,15 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
++            constexpr std::string_view waitBossActiveKey = "wait_boss_active=";
++            for (std::string_view token : tokens)
++            {
++                if (!token.starts_with(waitBossActiveKey))
++                    continue;
++
++                item.gossipWaitBossActive = Acore::StringTo<uint32>(token.substr(waitBossActiveKey.size()));
++                if (!item.gossipWaitBossActive)
++                {
++                    LOG_ERROR("server.loading", "Dungeon routes: '{}' line {}: invalid wait_boss_active", path,
++                              lineNumber);
++                    return false;
++                }
++                break;
++            }
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.h b/src/Mgr/Dungeon/DungeonRouteMgr.h
+index 29e6beaf172285db331774714d9144f84f248dd1..2e2e0b1e1bd57a72d4df2db6ffc2efda218d2dda 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.h
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.h
+@@ -9,0 +10 @@
++#include <algorithm>
+@@ -15,0 +17 @@
++#include "Optional.h"
+@@ -18,2 +19,0 @@
+-#include <algorithm>
+-
+@@ -45,0 +46 @@ struct DungeonRouteItem
++    Optional<uint32> gossipWaitBossActive;  // wait_boss_active=<id>: defer while this encounter is in progress
