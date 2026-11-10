@@ -379,3 +379,20 @@ realm1/run2495 的接战锚将应用时钟与事件时钟对齐，偏移 12,847m
 应用时钟比事件时钟快 12,800ms。首轮 50833、石化和碎裂分别在 **814.470、819.471、821.477 秒**。碎裂前 2ms，牧师为 **16,110/16,110**，距萨满、盗贼和坦克的水平中心距分别为 **29.69、28.38、24.09 码**。随后同次碎裂受到萨满 1,705、盗贼 2,380、坦克 4,588，合计 **8,673**，存活。[战斗事件](evidence/krystallus-preparation-entry-2026-11-10/n1-realm1-events.tsv.gz) · [复算](evidence/krystallus-preparation-entry-2026-11-10/analysis.json)
 
 萨满权重 56 共入队 **67 次**。首次入队前最近的带时钟探针已到 **843.574 秒**，晚于首轮碎裂至少 **22.097 秒**。九次成功派发均为原有 **5.00 码**，首次在 872.597 秒。**1.25 码派发与到位均为 0**。首轮承伤低于历史团灭场的 17,066，但提权发生在首轮之后，候选的首轮收益仍待实测。下一项对齐 realm1/run2495 与 realm1/run2496 首轮击退前的当前目标、队友间距和散开入队，定位原团灭场的无目标窗口为何未在本场触发，再决定是否调整门禁。[首次入队时钟](evidence/krystallus-preparation-entry-2026-11-10/first-56-clock.tsv) · [完整权重 56 队列](evidence/krystallus-preparation-entry-2026-11-10/priority-56-ticks.tsv) · [派发表](evidence/krystallus-preparation-entry-2026-11-10/priority-summary.json)
+
+#### realm1 两场首轮对齐（2026-11-10）
+
+以同一 Boss GUID 92 的接战事件对齐应用时钟，run2495 偏移 12,847ms，run2496 偏移 12,800ms。下面是副本内秒数，括号内为相对接战秒数。间距为同一战斗事件采样内的水平中心距。物理击退早于 50833，后者是减速锚点。[旧场事件](evidence/recall-self-full-2026-11-10/n1-realm1-events.tsv.gz) · [候选场事件](evidence/krystallus-preparation-entry-2026-11-10/n1-realm1-events.tsv.gz) · [逐次距离](evidence/krystallus-first-round-alignment-2026-11-10/positions.tsv)
+
+| 观察点 | run2495 团灭场，召回修复版 | run2496 通关场，准备短步候选 |
+|---|---|---|
+| 击退前的空目标和站位 | 752.303（+14.688）空目标，前 46ms 已在战斗。最近法师 5.02 码，牧师 6.26 码。 | 812.469（+15.000）仍为空目标，已进入击退运动。前 4ms 尚未进战，最近盗贼 30.51 码，牧师 42.61 码。更早 809.463、810.464 秒曾距盗贼 10.82、17.59 码，两次都未进战。 |
+| 同窗口散开队列 | 752.303 散开以 11 入队，法力之泉以 55 先执行。首轮两次实际派发为 753.583 和 754.223 秒，均已是 `slammed=true`。 | 812.469 只有拾取和跟随等动作。813.749 仍空目标且继续拾取；815.437–815.767 切入战斗引擎。816.224 仍空目标，法力之泉执行，散开没有入队。 |
+| 首轮减速 / 石化 / 碎裂 | 754.609 / 759.608 / 761.620 | 814.470 / 819.471 / 821.477 |
+| 碎裂前最后位置采样 | 萨满距牧师 10.54 码。 | 萨满距牧师 29.69 码，距最近队友盗贼 23.55 码。 |
+
+run2495 的旧版只排 11 或 65。752.303 秒的原始队列证明空目标、Boss 查找通过和击退前准备在同一 tick 重合。候选在这个输入下会排 56，高于当时成功执行的法力之泉 55。旧位置回放仍只证明 1.25 码请求有一个路径候选，未实测派发和到位。[旧队列](evidence/krystallus-preparation-2026-11-10/preparation-queue.tsv) · [旧场实际移动](evidence/recall-self-full-2026-11-10/n1-realm1-spread.txt) · [旧位置复算](evidence/krystallus-preparation-2026-11-10/replay_preparation.py)
+
+**run2496 首轮缺的是散开触发机会。** 817.505 秒已选中 Krystallus（27977）。同一 Boss 查找器随后在 818.786–821.347 秒的五次召唤门禁采样中始终为 `boss_found=false own_threatened=0`。这个查找器读取萨满自身的威胁引用列表，与手动选中目标和队伍接战是不同信号。散开触发和移动动作都先要求查到 Boss，只有触发成功后才计算 11、56 或 65。首轮碎裂后 513ms（821.990 秒），萨满才第一次排到散开，当时查到 Boss、仍有当前目标，权重为 11 且动作失败。832.880 秒附近的第一条 65 已是下一轮击退。843.130 秒的 tick 仍以 11 入队，随后 `drop target` 成功；843.574–846.130 秒之间才出现第一条 56。[候选场队列和时钟](evidence/krystallus-first-round-alignment-2026-11-10/run2496-ticks.tsv) · [散开触发和权重](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp) · [Boss 查找](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/TargetValue.cpp) · [散开动作](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp)
+
+**决定保留当前门禁。** 放宽空目标条件无法补上 Boss 查找缺口。候选场最接近击退的采样中，最近队友距萨满 30.51 码，已超过准备动作的 20 码近邻门槛，也没有复现旧场的贴近队友窗口。下一项在自然出现的贴近窗口同 tick 记录引擎、Boss 查找、当前目标、击退光环与最近队友距离。只有反复出现「队友过近且 Boss 查找为空」时，再评估是否给散开单独补识别路径。1.25 码实战验证继续单列，本轮为离线复盘。
