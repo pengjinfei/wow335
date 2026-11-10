@@ -345,3 +345,29 @@ mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结�
 **Tribunal 提前接手采到两例实际命中。** 七条提前入选中，realm2 护卫 349 和 realm4 护卫 310 的 31790 都实际命中，分别在 756ms 和 776ms 后首击坦克。两次首击均有前后强制攻击光环采样。realm4 另在路线 2121 码附近停滞，日志反复见视线外、不可选中的 Kaddrak（30898）。2355.173 秒的路线采样显示队伍已脱战，随后复活、推进并击杀 Sjonnir。解除战斗的具体原因仍待复盘。[E1 复算](evidence/recall-self-full-2026-11-10/analysis.json) · [realm4 运行日志](evidence/recall-self-full-2026-11-10/n1-realm4-runtime.txt.gz)
 
 11:33:21 八库未闭合均为 0，测试服务与专用 helper 已退出，32 份原配置与冻结输入指纹均已复核。运行期间未见睡眠或唤醒记录。[收尾核验](evidence/recall-self-full-2026-11-10/final-verification.json) · [首轮复算脚本](evidence/recall-self-full-2026-11-10/replay_first_shatter.py)
+
+### Krystallus 击退前准备短步候选（2026-11-10）
+
+realm1/run2495 的接战锚将应用时钟与事件时钟对齐，偏移 12,847ms。首次 50833 在 754.609 秒，三人于 759.608 秒石化，761.620 秒碎裂。下面的停点取石化后、碎裂前的 760.262 和 761.262 秒采样，两次位置相同。[战斗事件](evidence/recall-self-full-2026-11-10/n1-realm1-events.tsv.gz) · [散开日志](evidence/recall-self-full-2026-11-10/n1-realm1-spread.txt)
+
+| 角色 | 最后一次派发（秒） | 导航终点 | 石化前预测可达点 | 实际停点 |
+|---|---:|---|---|---|
+| 牧师 | 758.814 | (990.15, 795.61, 200.30) | (989.58, 796.95, 199.43) | (989.57, 796.95, 199.43) |
+| 萨满 | 754.223 | (988.79, 807.46, 195.83) | 50833 尚未开始，按导航终点评分 | (988.79, 807.46, 195.83) |
+| 盗贼 | 758.142 | (1008.00, 778.42, 206.99) | (1006.32, 779.39, 206.63) | (1006.32, 779.39, 206.63) |
+
+牧师和盗贼的预测与实测一致到约 0.01 码。萨满到达坡面终点后，石化前连续八次找不到可派发的点。按历史坐标对原生路径取样，静态地板合格的 33 条路径全部绕经 z=194.39，低于现有 z=194.83 门槛。额外加入 15° 间隔和 1.25 码请求也未找到符合门槛的萨满路径。保留防跌和实际导航检查。[坡面原生路径](evidence/krystallus-preparation-2026-11-10/post-knockback-geometry.json)
+
+**更早的一次准备机会可以验证。** 752.303 秒，萨满还在 (988.68, 797.81, 198.71)，无当前目标。该 tick 的散开入队权重为 11，权重 55 的法力之泉图腾先执行。用相邻 752.257 秒的队友位置与牧师当时已派发的终点复算，原 5/2.5 码没有净改善。1.25 码向东请求经原生 NORMAL 路径到达 (989.32, 797.55, 198.98)，实际水平步长约 0.69 码，最近队友间距约 **5.02 → 5.67 码**，终点比原位更靠近 Boss。这里复用了历史相邻采样和只读静态地形，实际击退落点仍待验收。[动作队列](evidence/krystallus-preparation-2026-11-10/preparation-queue.tsv) · [原方向探针](evidence/krystallus-preparation-2026-11-10/pre-knockback-standard-paths.json) · [短步探针](evidence/krystallus-preparation-2026-11-10/pre-knockback-short-paths.json) · [复算](evidence/krystallus-preparation-2026-11-10/replay-check.txt)
+
+候选仅在远程输出萨满无当前目标、处于击退前准备时，将散开权重从 11 提到 56。原候选均无改善才尝试一组 1.25 码方向，候选请求与实际导航终点都须保持在当前 Boss 距离内，继续通过原路径高度和间距判定。治疗角色、持有目标的萨满和击退后优先级沿用原值。C++ 规范、改动行格式和几何复算通过。下一项取得编译授权，四线程构建候选后验证实际短步、首轮击退落点和牧师承伤。[候选差异](evidence/krystallus-preparation-2026-11-10/preparation-candidate.diff)
+
+取证复用已有冻结版。realm7/run2500 的控制台解析超时，已补采并核对 144 条地板及 69 条路径输出，取证场主动停止。run2501 补齐击退前地形与路径探针后自然零死亡击杀，177.306 秒。两场均独立于整本，八库已收尾，原配置与冻结输入已核验。[run2500 收尾](evidence/krystallus-preparation-2026-11-10/run2500-closure.json) · [run2501 终态](evidence/krystallus-preparation-2026-11-10/run2501.json) · [run2501 收尾](evidence/krystallus-preparation-2026-11-10/run2501-closure.json)
+
+#### 候选检查点 run2502（2026-11-10）
+
+按授权四线程增量构建，只重编 `HoSActions.cpp`、`HoSTriggers.cpp` 并链接 worldserver。冻结 `ws-hos-preparation-step-1110`，SHA-256 `c304efbbd5fbce83ffc5e3161f5d2c5139853f92f6f3d9a73da5781cbd8a5609`。定向 C++ 检查覆盖旧的路径和石化预算守卫，以及候选的 56 权重、1.25 码成功路径、低点拒绝和其他角色的原分支。[构建](evidence/krystallus-preparation-2026-11-10/run2502/build.txt) · [定向检查](evidence/krystallus-preparation-2026-11-10/run2502/check-results.txt)
+
+原英雄检查点 realm7/run2502/attempt1788429725 于 12:29:20 启动，**182.506 秒零死亡击杀**。沿用 20 个前置刷怪点、原路线和 480 秒超时。五份阵容指纹匹配，实际 cheat 均为 0。12:32:30 八库未闭合均为 0，服务与 helper 已退出，配置及冻结输入指纹复核通过。[终态](evidence/krystallus-preparation-2026-11-10/run2502/run.json) · [阵容](evidence/krystallus-preparation-2026-11-10/run2502/roster-audit.json) · [收尾](evidence/krystallus-preparation-2026-11-10/run2502/closure.json)
+
+**本场未覆盖候选动作。** 萨满的散开入队为 65 次权重 11、43 次权重 65，权重 56 为 0。首轮 50833 前按原步长完成五次派发，1.25 码派发与到位样本均为 0。首轮碎裂在 103.627 秒，牧师前一采样 13,960/16,110，距萨满水平中心距 36.46 码，随后承受坦克 4,175 和法师 4,181 的碎裂，合计 **8,356**，存活。应用与事件时钟偏移 13,078ms。检查点从 Boss 平台接战，历史失败来自原入口，因此首轮承伤单列，候选实战收益仍待覆盖。下一项用原入口采击退前萨满无当前目标、权重 56 入队和短步实际到位，继续观察首轮承伤。[萨满队列](evidence/krystallus-preparation-2026-11-10/run2502/shaman-queue.tsv) · [实测复算](evidence/krystallus-preparation-2026-11-10/run2502/analysis.json) · [事件](evidence/krystallus-preparation-2026-11-10/run2502/events.tsv.gz)

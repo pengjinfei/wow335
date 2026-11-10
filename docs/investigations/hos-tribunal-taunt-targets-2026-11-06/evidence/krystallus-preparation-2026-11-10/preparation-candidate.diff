@@ -1,0 +1,61 @@
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -157,3 +157,5 @@
+     constexpr float SPREAD_SHORT_STEP = 2.5f;
++    constexpr float SPREAD_PREPARATION_STEP = 1.25f;
+     constexpr int SPREAD_DIRECTIONS = 12;
++    constexpr int SPREAD_STANDARD_CANDIDATES = 4 * SPREAD_DIRECTIONS;
+     constexpr float SPREAD_BOUNDARY_INSET = 0.01f;
+@@ -178,3 +180,3 @@
+     bool bestArc = false;
+-    for (int i = 0; i < 4 * SPREAD_DIRECTIONS; ++i)
++    for (int i = 0; i < SPREAD_STANDARD_CANDIDATES + SPREAD_DIRECTIONS; ++i)
+     {
+@@ -182,5 +184,15 @@
+             break;
++        bool const preparationStep = i >= SPREAD_STANDARD_CANDIDATES;
++        if (i == SPREAD_STANDARD_CANDIDATES &&
++            (slammed || !bestPath.empty() || bot->getClass() != CLASS_SHAMAN || !PlayerbotAI::IsRangedDps(bot) ||
++             PlayerbotAI::IsHeal(bot) || AI_VALUE(Unit*, "current target")))
++            break;
++
+         // A shorter step can stay on the platform when both full-length passes fail on the slope.
+-        float const step = i < 2 * SPREAD_DIRECTIONS ? SPREAD_STEP : SPREAD_SHORT_STEP;
++        float const step = preparationStep             ? SPREAD_PREPARATION_STEP
++                           : i < 2 * SPREAD_DIRECTIONS ? SPREAD_STEP
++                                                       : SPREAD_SHORT_STEP;
+         bool const arc = (i / SPREAD_DIRECTIONS) % 2 != 0;
++        // Keep a last-resort preparation step from moving farther out before the knockback.
++        float const candidateRange = preparationStep ? bossDistance : bossRange;
+         float const angle = (i % SPREAD_DIRECTIONS) * float(M_PI) / 6.0f;
+@@ -189,3 +201,3 @@
+         float const candidateDistance = boss->GetExactDist2d(x, y);
+-        if (candidateDistance > bossRange)
++        if (candidateDistance > candidateRange)
+         {
+@@ -224,3 +236,3 @@
+         // Even a NORMAL path can end on a different polygon from the requested point.
+-        if (boss->GetExactDist2d(end.x, end.y) > bossRange ||
++        if (boss->GetExactDist2d(end.x, end.y) > candidateRange ||
+             bot->GetExactDist2d(end.x, end.y) > step + SPREAD_BOUNDARY_INSET ||
+@@ -284,3 +296,3 @@
+              "request=({:.2f},{:.2f},{:.2f}) nav_z={:.2f} spline_end=({:.2f},{:.2f},{:.2f}) "
+-             "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.1f}",
++             "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f}",
+              getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bossDistance,
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -26,4 +26,11 @@
+     bool const slammed = bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM);
+-    // Establish spacing before the slowing stacks, below medium and critical healing.
+-    return {NextAction("shatter spread", slammed ? ACTION_RAID + 5 : ACTION_NORMAL + 1)};
++    if (slammed)
++        return {NextAction("shatter spread", ACTION_RAID + 5)};
++
++    // A ranged DPS shaman between targets can use the preparation tick before routine totems.
++    if (bot->getClass() == CLASS_SHAMAN && PlayerbotAI::IsRangedDps(bot) && !PlayerbotAI::IsHeal(bot) &&
++        !AI_VALUE(Unit*, "current target"))
++        return {NextAction("shatter spread", ACTION_RAID - 4)};
++
++    return {NextAction("shatter spread", ACTION_NORMAL + 1)};
+ }

@@ -1,0 +1,17 @@
+AC> raidtest run heroic-hos-krystallus-evidenced-room-h5g --attempts 1
+Orchestrator: run 2502 'heroic-hos-krystallus-evidenced-room-h5g' started - run_id=2502 map=599 boss=27977 attempts=1 bots=5 force=false
+1/0 Bot Khwgjyanfive logged in
+2/0 Bot Khwgjyenfive logged in
+3/0 Bot Khwgjydnfive logged in
+4/0 Bot Khwgjycnfive logged in
+5/0 Bot Khwgjybnfive logged in
+Orchestrator: group type=party difficulty=1 members=5 scenario='heroic-hos-krystallus-evidenced-room-h5g'
+Orchestrator: login/group done - 5 bot(s) logged in; starting attempt 1 (timeout=480000ms)
+AttemptRunner: phase=prerequisites_start elapsed=0ms
+AttemptRunner: phase=prerequisites_complete elapsed=68421ms
+AttemptRunner: phase=recovery_complete elapsed=10605ms
+AttemptRunner: phase=boss_start elapsed=79026ms
+AttemptRunner: phase=pull_assist elapsed=0ms
+Orchestrator: attempt 1788429725 complete - result=kill seq=1 elapsed=182506ms boss_hp_min=0% deaths=0 notes=''
+Orchestrator: run 2502 'heroic-hos-krystallus-evidenced-room-h5g' finished - attempts=1/1 kills=1 wipes=0 timeouts=0
+server exit
