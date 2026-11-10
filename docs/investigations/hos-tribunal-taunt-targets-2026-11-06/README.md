@@ -396,3 +396,30 @@ run2495 的旧版只排 11 或 65。752.303 秒的原始队列证明空目标、
 **run2496 首轮缺的是散开触发机会。** 817.505 秒已选中 Krystallus（27977）。同一 Boss 查找器随后在 818.786–821.347 秒的五次召唤门禁采样中始终为 `boss_found=false own_threatened=0`。这个查找器读取萨满自身的威胁引用列表，与手动选中目标和队伍接战是不同信号。散开触发和移动动作都先要求查到 Boss，只有触发成功后才计算 11、56 或 65。首轮碎裂后 513ms（821.990 秒），萨满才第一次排到散开，当时查到 Boss、仍有当前目标，权重为 11 且动作失败。832.880 秒附近的第一条 65 已是下一轮击退。843.130 秒的 tick 仍以 11 入队，随后 `drop target` 成功；843.574–846.130 秒之间才出现第一条 56。[候选场队列和时钟](evidence/krystallus-first-round-alignment-2026-11-10/run2496-ticks.tsv) · [散开触发和权重](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp) · [Boss 查找](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/TargetValue.cpp) · [散开动作](../../../azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp)
 
 **决定保留当前门禁。** 放宽空目标条件无法补上 Boss 查找缺口。候选场最接近击退的采样中，最近队友距萨满 30.51 码，已超过准备动作的 20 码近邻门槛，也没有复现旧场的贴近队友窗口。下一项在自然出现的贴近窗口同 tick 记录引擎、Boss 查找、当前目标、击退光环与最近队友距离。只有反复出现「队友过近且 Boss 查找为空」时，再评估是否给散开单独补识别路径。1.25 码实战验证继续单列，本轮为离线复盘。
+
+#### 首轮近距同 tick 探针（2026-11-10）
+
+在 `KrystallusGroundSlamTrigger::IsActive()` 记录实际检查结果，包含 Boss 查找为空时的拒绝。沿用 `playerbots.krystallus` TRACE，范围为 Krystallus 进行中的五人队远程输出萨满。每条 `krystallus-spread-trigger` 有应用时钟、实例、引擎、自身战斗状态、Boss 查找和仇恨引用数、当前目标 GUID 与模板、两种击退光环、移动生成器、最近同图队友的水平中心距和触发结果。使用既有队员 GUID 缓存。继续用原 DEBUG 的 `PUSH:shatter spread` 和散开派发日志核对实际动作。探针覆盖引擎实际检查触发器的 tick，缺行需与引擎日志区分。
+
+128 组布尔输入静态复算中，触发结果与候选原版一致，权重处理函数字节一致。模块 C++ 规范、改动行 clang-format 和补丁反向核验通过。补丁相对于已带准备短步的工作树，改动前后 `HoSTriggers.cpp` SHA-256 分别为 `a9b5ffe759aaf51fae251ba0b4175f9d8c018eb51eb6d4001d186d516ea249f5` 和 `cd1668dd6cf610ec8538e136867b43846e8c3e158b5e31723ed08972bbaf4f48`。[同 tick 探针补丁](evidence/krystallus-first-round-alignment-2026-11-10/spread-trigger-probe.diff)
+
+实测使用 realm1 原入口 `heroic-hos-run-h5g`，以接战事件、击退移动和碎裂事件对齐，并在同一个 DEBUG tick 核对探针和实际动作队列。
+
+#### 同 tick 原入口实测 realm1/run2497（2026-11-10）
+
+四线程增量构建重编 `HoSTriggers.cpp` 并链接 worldserver。冻结 `ws-hos-spread-trigger-1110`，SHA-256 `92c9a124b1b7a5defdc371fc798672e157535b2e1d990a3b6582b00b2b6b2866`。五份阵容快照匹配 realm1/run2496，有效 cheat 均为 0。临时将同一 TRACE 分发到 `KrystallusProbe.log` 与 DEBUG 队列，两份探针逐行一致。[构建](evidence/krystallus-spread-trigger-entry-2026-11-10/build.txt) · [冻结输入](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-inputs.json) · [阵容](evidence/krystallus-spread-trigger-entry-2026-11-10/roster-audit.json)
+
+Krystallus 在 **831.326 秒**接战，应用时钟偏移 12,084ms。首轮碎裂前共采到 40 次萨满触发检查，其中 28 次最近队友小于 20 码。
+
+| 相对接战 | 最近队友 | Boss 查找与动作 |
+|---|---:|---|
+| +0.176 至 +2.739 秒 | 1.93–3.98 码 | 五个 tick 均为 `boss_found=false own_threatened=0 active=false`，散开零入队。首个 tick 无当前目标，随后四个已选中 Boss。 |
+| +2.745 秒 | 3.37 码 | 上一 tick 成功施放烈焰震击后，自身仇恨引用变为 1。Boss 查找通过，权重 11 入队并成功派发 5 码。 |
+| +7.863 至 +11.120 秒 | 4.66–12.89 码 | 空目标时权重 56 入队六次，其中两次成功派发，均为 5 码。 |
+| +16.246 秒 | 18.81 码 | 首次同时观测到击退光环与移动生成器 16，权重 65 入队。 |
+
+这次 Boss 查找缺失确实挡住了开场五次近距检查。查找在观测到首轮击退前 **13.501 秒**恢复并实际派发，因此本场仍赶上了首轮散开。1.25 码整场派发与到位均为 0。首轮减速、石化、碎裂分别在 849.061、854.062、856.066 秒，牧师前一采样满血 16,110，距萨满 28.93 码，首轮有效碎裂伤害为 0。[逐次探针](evidence/krystallus-spread-trigger-entry-2026-11-10/first-round-probe.tsv) · [同 tick DEBUG](evidence/krystallus-spread-trigger-entry-2026-11-10/first-round-ai-ticks.tsv) · [战斗事件](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-events.tsv.gz)
+
+`realm1/run2497/attempt1788429720` 在 **1,999.538 秒**于 Tribunal 自然团灭，终态计 5 人死亡。首次死亡是 Maiden 的盗贼（1,201.554 秒）。Tribunal 首次死亡是牧师（1,965.132 秒），死亡前一毫秒被 27983 护卫 365 普攻 4,869。未到 Sjonnir。15:21:36 八库未闭合均为 0，测试进程已退出，32 份原配置恢复，冻结指纹匹配。本场单列诊断，召回修复版固定五场仍为 **4/5**。[终态](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-runs.json) · [首轮复算](evidence/krystallus-spread-trigger-entry-2026-11-10/first-round-summary.json) · [收尾](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-closure.json)
+
+当前优先复盘本场 Tribunal 首次减员前的护卫接手、坦克状态与牧师受击。Krystallus 保留权重与移动条件，等独立场次复现近距查找缺失持续到击退，再评估独立 Boss 识别。1.25 码实际到位继续单列。

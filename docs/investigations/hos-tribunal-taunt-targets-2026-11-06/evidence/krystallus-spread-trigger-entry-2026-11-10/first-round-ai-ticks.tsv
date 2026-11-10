@@ -1,0 +1,1279 @@
+debug_line	prior_clock_run_ms	next_clock_run_ms	log
+99504	830810	831502	Wxiwgdenfive --- AI Tick ---
+99505	830810	831502	Wxiwgdenfive T:not dps target active
+99506	831502	831502	krystallus-recall app_ms=843586 instance=3 shaman=1145 combat=false active=false reason=member_in_combat fire_guid=0 fire_found=false fire_alive=false fire_entry=0 fire_spell=0 fire_distance=-1.00
+99507	831502	831502	krystallus-spread-trigger app_ms=843586 instance=3 bot=Wxiwgdenfive engine=1 combat=false boss_found=false boss_combat=false boss_victim_self=false own_threatened=0 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=8 nearest=1.93 active=false
+99508	831502	832142	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+99509	831502	832142	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+99510	831502	832142	Wxiwgdenfive A:dps assist - PREREQ
+99511	831502	832142	Wxiwgdenfive A:dps assist - OK
+99512	831502	832142	Wxiwgdbnfive T:combat start
+99513	831502	832142	Wxiwgdbnfive PUSH:wake on combat start - 100.000000 (trigger)
+99554	831502	832142	Wxiwgdenfive --- AI Tick ---
+99555	831502	832142	Wxiwgdenfive T:heroism
+99556	831502	832142	Wxiwgdenfive T:bloodlust
+99557	831502	832142	Wxiwgdenfive T:fire elemental totem
+99558	831502	832142	Wxiwgdenfive T:enemy out of spell range
+99559	831502	832142	Wxiwgdenfive T:call of the elements
+99560	831502	832142	Wxiwgdenfive T:flame shock
+99561	831502	832142	Wxiwgdenfive T:no water totem
+99562	831502	832142	Wxiwgdenfive T:no earth totem
+99563	832142	832142	krystallus-spread-trigger app_ms=844226 instance=3 bot=Wxiwgdenfive engine=0 combat=false boss_found=false boss_combat=false boss_victim_self=false own_threatened=0 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=3.98 active=false
+99564	832142	832784	Wxiwgdenfive T:no fire totem
+99565	832142	832784	Wxiwgdenfive T:no air totem
+99566	832142	832784	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99567	832142	832784	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99568	832142	832784	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99569	832142	832784	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+99570	832142	832784	Wxiwgdenfive PUSH:call of the elements - 60.000000 (trigger)
+99571	832142	832784	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+99572	832142	832784	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+99573	832142	832784	Wxiwgdenfive PUSH:mana spring totem - 55.000000 (trigger)
+99574	832142	832784	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+99575	832142	832784	Wxiwgdenfive PUSH:stoneskin totem - 55.000000 (trigger)
+99576	832142	832784	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+99577	832142	832784	Wxiwgdenfive PUSH:totem of wrath - 55.000000 (trigger)
+99578	832142	832784	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+99579	832142	832784	Wxiwgdenfive PUSH:wrath of air totem - 55.000000 (trigger)
+99580	832142	832784	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99581	832142	832784	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99582	832142	832784	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99583	832142	832784	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99584	832142	832784	Wxiwgdenfive A:avoid aoe - USELESS
+99585	832142	832784	Wxiwgdenfive A:call of the elements - PREREQ
+99586	832142	832784	Wxiwgdenfive A:call of the elements - OK
+99628	832142	832784	Wxiwgdenfive --- AI Tick ---
+99629	832142	832784	Wxiwgdenfive T:heroism
+99630	832142	832784	Wxiwgdenfive T:bloodlust
+99631	832142	832784	Wxiwgdenfive T:fire elemental totem
+99632	832142	832784	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+99633	832142	832784	Wxiwgdenfive T:flame shock
+99634	832142	832784	Wxiwgdenfive T:high mana
+99635	832784	832784	krystallus-spread-trigger app_ms=844868 instance=3 bot=Wxiwgdenfive engine=0 combat=false boss_found=false boss_combat=false boss_victim_self=false own_threatened=0 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=3.98 active=false
+99636	832784	832785	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99637	832784	832785	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99638	832784	832785	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99639	832784	832785	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+99640	832784	832785	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+99641	832784	832785	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99642	832784	832785	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99643	832784	832785	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99644	832784	832785	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99645	832784	832785	Wxiwgdenfive A:avoid aoe - USELESS
+99646	832784	832785	Wxiwgdenfive A:mana spring totem - USELESS
+99647	832784	832785	Wxiwgdenfive A:stoneskin totem - USELESS
+99648	832784	832785	Wxiwgdenfive A:totem of wrath - USELESS
+99649	832784	832785	Wxiwgdenfive A:wrath of air totem - USELESS
+99650	832784	832785	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+99651	832784	832785	Wxiwgdenfive A:heroism - IMPOSSIBLE
+99652	832784	832785	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+99653	832784	832785	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+99654	832785	832785	krystallus-summon-gate app_ms=844869 bot=Wxiwgdenfive action=fire elemental totem boss_found=false target_entry=27977 own_threatened=0 combat=false engine=0 multiplier=0
+99655	832785	833424	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+99656	832785	833424	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+99657	832785	833424	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+99658	832785	833424	Wxiwgdenfive A:reach spell - USELESS
+99659	832785	833424	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+99660	832785	833424	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+99661	832785	833424	Wxiwgdenfive A:combat formation move - PREREQ
+99662	832785	833424	Wxiwgdenfive A:combat formation move - FAILED
+99663	832785	833424	CanCastSpell Check Failed. - target name: Krystallus, spellid: 49233, bot name: Wxiwgdenfive, result: 67
+99664	832785	833424	Wxiwgdenfive A:flame shock - IMPOSSIBLE
+99665	832785	833424	Wxiwgdenfive A:lava burst - USELESS
+99666	832785	833424	CanCastSpell Check Failed. - target name: Krystallus, spellid: 49238, bot name: Wxiwgdenfive, result: 67
+99667	832785	833424	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+99668	832785	833424	Wxiwgdenfive no actions executed
+99712	832785	833424	Wxiwgdenfive --- AI Tick ---
+99713	832785	833424	Wxiwgdenfive T:heroism
+99714	832785	833424	Wxiwgdenfive T:bloodlust
+99715	832785	833424	Wxiwgdenfive T:fire elemental totem
+99716	832785	833424	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+99717	832785	833424	Wxiwgdenfive T:flame shock
+99718	832785	833424	Wxiwgdenfive T:high mana
+99719	833424	833424	krystallus-spread-trigger app_ms=845508 instance=3 bot=Wxiwgdenfive engine=0 combat=false boss_found=false boss_combat=false boss_victim_self=false own_threatened=0 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=3.98 active=false
+99720	833424	833424	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99721	833424	833424	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99722	833424	833424	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99723	833424	833424	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+99724	833424	833424	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+99725	833424	833424	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99726	833424	833424	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99727	833424	833424	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99728	833424	833424	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99729	833424	833424	Wxiwgdenfive A:avoid aoe - USELESS
+99730	833424	833424	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+99731	833424	833424	Wxiwgdenfive A:heroism - IMPOSSIBLE
+99732	833424	833424	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+99733	833424	833424	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+99734	833424	833424	krystallus-summon-gate app_ms=845508 bot=Wxiwgdenfive action=fire elemental totem boss_found=false target_entry=27977 own_threatened=0 combat=false engine=0 multiplier=0
+99735	833424	834065	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+99736	833424	834065	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+99737	833424	834065	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+99738	833424	834065	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+99739	833424	834065	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+99740	833424	834065	Wxiwgdenfive A:combat formation move - PREREQ
+99741	833424	834065	Wxiwgdenfive A:combat formation move - FAILED
+99742	833424	834065	CanCastSpell Check Failed. - target name: Krystallus, spellid: 49233, bot name: Wxiwgdenfive, result: 67
+99743	833424	834065	Wxiwgdenfive A:flame shock - IMPOSSIBLE
+99744	833424	834065	Wxiwgdenfive A:lava burst - USELESS
+99745	833424	834065	CanCastSpell Check Failed. - target name: Krystallus, spellid: 49238, bot name: Wxiwgdenfive, result: 67
+99746	833424	834065	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+99747	833424	834065	Wxiwgdenfive no actions executed
+99798	833424	834065	Wxiwgdenfive --- AI Tick ---
+99799	833424	834065	Wxiwgdenfive T:heroism
+99800	833424	834065	Wxiwgdenfive T:bloodlust
+99801	833424	834065	Wxiwgdenfive T:fire elemental totem
+99802	833424	834065	Wxiwgdenfive T:flame shock
+99803	833424	834065	Wxiwgdenfive T:high mana
+99804	834065	834065	krystallus-spread-trigger app_ms=846149 instance=3 bot=Wxiwgdenfive engine=0 combat=false boss_found=false boss_combat=false boss_victim_self=false own_threatened=0 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=3.39 active=false
+99805	834065	834065	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99806	834065	834065	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99807	834065	834065	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99808	834065	834065	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+99809	834065	834065	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+99810	834065	834065	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99811	834065	834065	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99812	834065	834065	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99813	834065	834065	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99814	834065	834065	Wxiwgdenfive A:avoid aoe - USELESS
+99815	834065	834065	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+99816	834065	834065	Wxiwgdenfive A:heroism - IMPOSSIBLE
+99817	834065	834065	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+99818	834065	834065	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+99819	834065	834065	krystallus-summon-gate app_ms=846149 bot=Wxiwgdenfive action=fire elemental totem boss_found=false target_entry=27977 own_threatened=0 combat=false engine=0 multiplier=0
+99820	834065	834071	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+99821	834065	834071	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+99822	834065	834071	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+99823	834065	834071	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+99824	834065	834071	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+99825	834065	834071	Wxiwgdenfive A:combat formation move - PREREQ
+99826	834065	834071	Wxiwgdenfive A:combat formation move - FAILED
+99827	834065	834071	Wxiwgdenfive A:flame shock - PREREQ
+99828	834065	834071	Wxiwgdenfive A:flame shock - OK
+99829	834065	834071	Wxiwgdenfive --- AI Tick ---
+99830	834065	834071	Wxiwgdenfive T:heroism
+99831	834065	834071	Wxiwgdenfive T:bloodlust
+99832	834065	834071	Wxiwgdenfive T:fire elemental totem
+99833	834065	834071	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+99834	834065	834071	Wxiwgdenfive T:elemental mastery
+99835	834065	834071	Wxiwgdenfive T:lava burst
+99836	834065	834071	Wxiwgdenfive T:high mana
+99837	834071	834071	krystallus-spread-trigger app_ms=846155 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=3.37 active=true
+99838	834071	834071	Wxiwgdenfive T:krystallus ground slam
+99839	834071	834071	tribunal-ranged-probe app_ms=846155 bot=Wxiwgdenfive attackers=1 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27977 current_dist=35.3 current_los=true victim=27977 casting=0 moving=false mgen=0 pos=987.5,800.1,197.6
+99840	834071	834071	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99841	834071	834071	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99842	834071	834071	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99843	834071	834071	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+99844	834071	834071	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+99845	834071	834071	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+99846	834071	834071	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+99847	834071	834071	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99848	834071	834071	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99849	834071	834071	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99850	834071	834071	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99851	834071	834071	Wxiwgdenfive A:avoid aoe - USELESS
+99852	834071	834071	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+99853	834071	834071	Wxiwgdenfive A:heroism - IMPOSSIBLE
+99854	834071	834071	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+99855	834071	834071	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+99856	834071	834071	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+99857	834071	834071	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+99858	834071	834071	krystallus-summon-gate app_ms=846155 bot=Wxiwgdenfive action=fire elemental totem boss_found=true target_entry=27977 own_threatened=1 combat=true engine=0 multiplier=0
+99859	834071	834071	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+99860	834071	834071	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+99861	834071	834071	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+99862	834071	834071	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+99863	834071	834071	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+99864	834071	834071	Wxiwgdenfive A:shatter spread - PREREQ
+99865	834071	834071	krystallus-spread app_ms=846155 bot=Wxiwgdenfive pos=(987.48,800.12,197.64) boss_dist=34.08 nearest=3.37 range_rejected=5 ground_rejected=3 best=5.78 dest=(983.15,797.62) moved=true slammed=false speed=7.56 can_move=true score_before=3.37 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(983.15,797.62,197.37) nav_z=197.37 spline_end=(983.15,797.62,197.37) stone_ms=-1 budget=0.00 reachable=(983.15,797.62,197.37) step=5.00
+99866	834071	834355	Wxiwgdenfive A:shatter spread - OK
+99917	834355	834711	Wxiwgdenfive --- AI Tick ---
+99918	834355	834711	Wxiwgdenfive T:heroism
+99919	834355	834711	Wxiwgdenfive T:bloodlust
+99920	834355	834711	Wxiwgdenfive T:fire elemental totem
+99921	834355	834711	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+99922	834355	834711	Wxiwgdenfive T:elemental mastery
+99923	834355	834711	Wxiwgdenfive T:lava burst
+99924	834355	834711	Wxiwgdenfive T:high mana
+99925	834711	834711	krystallus-spread-trigger app_ms=846795 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=17 nearest=5.14 active=true
+99926	834711	834711	Wxiwgdenfive T:krystallus ground slam
+99927	834711	834711	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+99928	834711	834711	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+99929	834711	834711	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+99930	834711	834711	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+99931	834711	834711	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+99932	834711	834711	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+99933	834711	834711	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+99934	834711	834711	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+99935	834711	834711	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+99936	834711	834711	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+99937	834711	834711	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+99938	834711	834711	Wxiwgdenfive A:avoid aoe - USELESS
+99939	834711	834711	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+99940	834711	834711	Wxiwgdenfive A:heroism - IMPOSSIBLE
+99941	834711	834711	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+99942	834711	834711	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+99943	834711	834711	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+99944	834711	834711	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+99945	834711	834711	krystallus-summon-gate app_ms=846795 bot=Wxiwgdenfive action=fire elemental totem boss_found=true target_entry=27977 own_threatened=1 combat=true engine=0 multiplier=0
+99946	834711	835347	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+99947	834711	835347	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+99948	834711	835347	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+99949	834711	835347	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+99950	834711	835347	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+99951	834711	835347	Wxiwgdenfive A:shatter spread - PREREQ
+99952	834711	835347	Wxiwgdenfive A:shatter spread - FAILED
+99953	834711	835347	Wxiwgdenfive A:combat formation move - PREREQ
+99954	834711	835347	Wxiwgdenfive A:combat formation move - FAILED
+99955	834711	835347	Casting time and bot is moving - target name: Krystallus, spellid: 60043, bot name: Wxiwgdenfive
+99956	834711	835347	Wxiwgdenfive A:lava burst - IMPOSSIBLE
+99957	834711	835347	Casting time and bot is moving - target name: Krystallus, spellid: 49238, bot name: Wxiwgdenfive
+99958	834711	835347	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+99959	834711	835347	Wxiwgdenfive no actions executed
+99960	834711	835347	Wxiwgdcnfive T:combat start
+99961	834711	835347	Wxiwgdcnfive PUSH:wake on combat start - 100.000000 (trigger)
+100010	834711	835347	Wxiwgdenfive --- AI Tick ---
+100011	834711	835347	Wxiwgdenfive T:heroism
+100012	834711	835347	Wxiwgdenfive T:bloodlust
+100013	834711	835347	Wxiwgdenfive T:fire elemental totem
+100014	834711	835347	Wxiwgdenfive T:not facing target
+100015	834711	835347	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+100016	834711	835347	Wxiwgdenfive T:elemental mastery
+100017	834711	835347	Wxiwgdenfive T:lava burst
+100018	834711	835347	Wxiwgdenfive T:high mana
+100019	835347	835347	krystallus-spread-trigger app_ms=847431 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=5.34 active=true
+100020	835347	835347	Wxiwgdenfive T:krystallus ground slam
+100021	835347	835347	tribunal-ranged-probe app_ms=847431 bot=Wxiwgdenfive attackers=1 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27977 current_dist=35.5 current_los=true victim=27977 casting=0 moving=false mgen=0 pos=983.1,797.6,197.4
+100022	835347	835629	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100023	835347	835629	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100024	835347	835629	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100025	835347	835629	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100026	835347	835629	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100027	835347	835629	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100028	835347	835629	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100029	835347	835629	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100030	835347	835629	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100031	835347	835629	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100032	835347	835629	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100033	835347	835629	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100034	835347	835629	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100035	835347	835629	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100036	835347	835629	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100037	835347	835629	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100038	835347	835629	Wxiwgdenfive A:avoid aoe - USELESS
+100039	835347	835629	Wxiwgdenfive A:set facing - PREREQ
+100040	835347	835629	Wxiwgdenfive A:set facing - OK
+100112	835629	835989	Wxiwgdenfive --- AI Tick ---
+100113	835629	835989	Wxiwgdenfive T:heroism
+100114	835629	835989	Wxiwgdenfive T:bloodlust
+100115	835629	835989	Wxiwgdenfive T:fire elemental totem
+100116	835629	835989	Wxiwgdenfive T:elemental mastery
+100117	835629	835989	Wxiwgdenfive T:lava burst
+100118	835629	835989	Wxiwgdenfive T:high mana
+100119	835989	835989	krystallus-spread-trigger app_ms=848073 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=5.34 active=true
+100120	835989	835989	Wxiwgdenfive T:krystallus ground slam
+100121	835989	835989	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100122	835989	835989	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100123	835989	835989	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100124	835989	835989	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100125	835989	835989	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100126	835989	835989	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100127	835989	835989	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100128	835989	835989	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100129	835989	835989	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100130	835989	835989	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100131	835989	835989	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100132	835989	835989	Wxiwgdenfive A:avoid aoe - USELESS
+100133	835989	835989	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+100134	835989	835989	Wxiwgdenfive A:heroism - IMPOSSIBLE
+100135	835989	835989	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+100136	835989	835989	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+100137	835989	835989	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+100138	835989	835989	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+100139	835989	835989	krystallus-summon-gate app_ms=848073 bot=Wxiwgdenfive action=fire elemental totem boss_found=true target_entry=27977 own_threatened=1 combat=true engine=0 multiplier=0
+100140	835989	835990	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+100141	835989	835990	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+100142	835989	835990	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+100143	835989	835990	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+100144	835989	835990	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+100145	835989	835990	Wxiwgdenfive A:shatter spread - PREREQ
+100146	835990	835990	krystallus-spread app_ms=848074 bot=Wxiwgdenfive pos=(983.15,797.62,197.37) boss_dist=34.29 nearest=5.34 range_rejected=6 ground_rejected=0 best=7.48 dest=(981.36,793.37) moved=true slammed=false speed=7.56 can_move=true score_before=5.34 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=0 request=(980.65,793.29,197.82) nav_z=197.97 spline_end=(981.36,793.37,197.97) stone_ms=-1 budget=0.00 reachable=(981.36,793.37,197.97) step=5.00
+100147	835990	836630	Wxiwgdenfive A:shatter spread - OK
+100265	835990	836630	Wxiwgdenfive --- AI Tick ---
+100266	835990	836630	Wxiwgdenfive T:heroism
+100267	835990	836630	Wxiwgdenfive T:bloodlust
+100268	835990	836630	Wxiwgdenfive T:fire elemental totem
+100269	835990	836630	Wxiwgdenfive T:often
+100270	835990	836630	Wxiwgdenfive T:elemental mastery
+100271	835990	836630	Wxiwgdenfive T:lava burst
+100272	835990	836630	Wxiwgdenfive T:high mana
+100273	836630	836630	krystallus-spread-trigger app_ms=848714 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=17 nearest=7.93 active=true
+100274	836630	836630	Wxiwgdenfive T:krystallus ground slam
+100275	836630	836630	tribunal-ranged-probe app_ms=848714 bot=Wxiwgdenfive attackers=1 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27977 current_dist=33.2 current_los=true victim=27977 casting=0 moving=true mgen=17 pos=981.7,793.5,198.0
+100276	836630	836630	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100277	836630	836630	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100278	836630	836630	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100279	836630	836630	Wxiwgdenfive PUSH:loot roll - 100.000000 (trigger)
+100280	836630	836630	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100281	836630	836630	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100282	836630	836630	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100283	836630	836630	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100284	836630	836630	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100285	836630	836630	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100286	836630	836630	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100287	836630	836630	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100288	836630	836630	Wxiwgdenfive A:loot roll - PREREQ
+100289	836630	836630	Wxiwgdenfive A:loot roll - FAILED
+100290	836630	836630	Wxiwgdenfive A:avoid aoe - USELESS
+100291	836630	836630	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+100292	836630	836630	Wxiwgdenfive A:heroism - IMPOSSIBLE
+100293	836630	836630	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+100294	836630	836630	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+100295	836630	836630	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+100296	836630	836630	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+100297	836630	836630	krystallus-summon-gate app_ms=848714 bot=Wxiwgdenfive action=fire elemental totem boss_found=true target_entry=27977 own_threatened=1 combat=true engine=0 multiplier=0
+100298	836630	836966	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+100299	836630	836966	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+100300	836630	836966	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+100301	836630	836966	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+100302	836630	836966	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+100303	836630	836966	Wxiwgdenfive A:shatter spread - PREREQ
+100304	836630	836966	Wxiwgdenfive A:shatter spread - FAILED
+100305	836630	836966	Wxiwgdenfive A:combat formation move - PREREQ
+100306	836630	836966	Wxiwgdenfive A:combat formation move - FAILED
+100307	836630	836966	Casting time and bot is moving - target name: Krystallus, spellid: 60043, bot name: Wxiwgdenfive
+100308	836630	836966	Wxiwgdenfive A:lava burst - IMPOSSIBLE
+100309	836630	836966	Casting time and bot is moving - target name: Krystallus, spellid: 49238, bot name: Wxiwgdenfive
+100310	836630	836966	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+100311	836630	836966	Wxiwgdenfive no actions executed
+100470	836966	837269	Wxiwgdenfive --- AI Tick ---
+100471	836966	837269	Wxiwgdenfive T:heroism
+100472	836966	837269	Wxiwgdenfive T:bloodlust
+100473	836966	837269	Wxiwgdenfive T:fire elemental totem
+100474	836966	837269	Wxiwgdenfive T:combat stuck
+100475	836966	837269	Wxiwgdenfive T:not facing target
+100476	836966	837269	Wxiwgdenfive T:elemental mastery
+100477	836966	837269	Wxiwgdenfive T:lava burst
+100478	836966	837269	Wxiwgdenfive T:high mana
+100479	837269	837269	krystallus-spread-trigger app_ms=849353 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=8.03 active=true
+100480	837269	837540	Wxiwgdenfive T:krystallus ground slam
+100481	837269	837540	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100482	837269	837540	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100483	837269	837540	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100484	837269	837540	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+100485	837269	837540	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100486	837269	837540	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100487	837269	837540	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100488	837269	837540	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100489	837269	837540	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+100490	837269	837540	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100491	837269	837540	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+100492	837269	837540	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100493	837269	837540	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100494	837269	837540	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+100495	837269	837540	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100496	837269	837540	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+100497	837269	837540	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100498	837269	837540	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100499	837269	837540	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100500	837269	837540	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100501	837269	837540	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100502	837269	837540	Wxiwgdenfive A:avoid aoe - USELESS
+100503	837269	837540	Wxiwgdenfive A:set facing - PREREQ
+100504	837269	837540	Wxiwgdenfive A:set facing - OK
+100628	837540	837912	Wxiwgdenfive --- AI Tick ---
+100629	837540	837912	Wxiwgdenfive T:heroism
+100630	837540	837912	Wxiwgdenfive T:bloodlust
+100631	837540	837912	Wxiwgdenfive T:fire elemental totem
+100632	837540	837912	Wxiwgdenfive T:elemental mastery
+100633	837540	837912	Wxiwgdenfive T:lava burst
+100634	837540	837912	Wxiwgdenfive T:high mana
+100635	837912	837912	krystallus-spread-trigger app_ms=849996 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=9.44 active=true
+100636	837912	837912	Wxiwgdenfive T:krystallus ground slam
+100637	837912	837912	tribunal-ranged-probe app_ms=849996 bot=Wxiwgdenfive attackers=1 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27977 current_dist=33.4 current_los=true victim=27977 casting=0 moving=false mgen=0 pos=981.4,793.4,198.0
+100638	837912	837912	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100639	837912	837912	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100640	837912	837912	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100641	837912	837912	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100642	837912	837912	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100643	837912	837912	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100644	837912	837912	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100645	837912	837912	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100646	837912	837912	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100647	837912	837912	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100648	837912	837912	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100649	837912	837912	Wxiwgdenfive A:avoid aoe - USELESS
+100650	837912	837912	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 32182, bot name: Wxiwgdenfive
+100651	837912	837912	Wxiwgdenfive A:heroism - IMPOSSIBLE
+100652	837912	837912	Can cast spell failed. No spellid. - spellid: 0, bot name: Wxiwgdenfive
+100653	837912	837912	Wxiwgdenfive A:bloodlust - IMPOSSIBLE
+100654	837912	837912	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+100655	837912	837912	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+100656	837912	837912	krystallus-summon-gate app_ms=849996 bot=Wxiwgdenfive action=fire elemental totem boss_found=true target_entry=27977 own_threatened=1 combat=true engine=0 multiplier=0
+100657	837912	837913	Wxiwgdenfive Multiplier krystallus made action fire elemental totem useless
+100658	837912	837913	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 2894, bot name: Wxiwgdenfive
+100659	837912	837913	Wxiwgdenfive A:fire elemental totem - IMPOSSIBLE
+100660	837912	837913	Can cast spell failed. Spell not has cooldown. - target name: Krystallus, spellid: 59159, bot name: Wxiwgdenfive
+100661	837912	837913	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+100662	837912	837913	Wxiwgdenfive A:shatter spread - PREREQ
+100663	837913	837913	krystallus-spread app_ms=849997 bot=Wxiwgdenfive pos=(981.36,793.37,197.97) boss_dist=32.21 nearest=9.44 range_rejected=4 ground_rejected=3 best=10.87 dest=(978.50,794.45) moved=true slammed=false speed=7.56 can_move=true score_before=9.44 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=2 request=(978.50,794.45,199.31) nav_z=199.31 spline_end=(978.50,794.45,199.31) stone_ms=-1 budget=0.00 reachable=(978.50,794.45,199.31) step=5.00
+100664	837913	838244	Wxiwgdenfive A:shatter spread - OK
+100775	838244	838551	Wxiwgdenfive --- AI Tick ---
+100776	838244	838551	Wxiwgdenfive T:heroism
+100777	838244	838551	Wxiwgdenfive T:bloodlust
+100778	838244	838551	Wxiwgdenfive T:fire elemental totem
+100779	838244	838551	Wxiwgdenfive T:invalid target
+100780	838244	838551	Wxiwgdenfive T:not facing target
+100781	838244	838551	Wxiwgdenfive T:elemental mastery
+100782	838244	838551	Wxiwgdenfive T:lava burst
+100783	838244	838551	Wxiwgdenfive T:high mana
+100784	838551	838551	krystallus-spread-trigger app_ms=850635 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=92 current_entry=27977 slam_aura=false slow_aura=false mgen=0 nearest=12.89 active=true
+100785	838551	839189	Wxiwgdenfive T:krystallus ground slam
+100786	838551	839189	Wxiwgdenfive PUSH:heroism - 30.000000 (trigger)
+100787	838551	839189	Wxiwgdenfive PUSH:bloodlust - 30.000000 (trigger)
+100788	838551	839189	Wxiwgdenfive PUSH:fire elemental totem - 23.000000 (trigger)
+100789	838551	839189	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+100790	838551	839189	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100791	838551	839189	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+100792	838551	839189	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+100793	838551	839189	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+100794	838551	839189	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+100795	838551	839189	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100796	838551	839189	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+100797	838551	839189	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100798	838551	839189	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+100799	838551	839189	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+100800	838551	839189	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100801	838551	839189	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+100802	838551	839189	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+100803	838551	839189	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+100804	838551	839189	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+100805	838551	839189	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+100806	838551	839189	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+100807	838551	839189	Wxiwgdenfive A:drop target - PREREQ
+100808	838551	839189	Wxiwgdenfive A:drop target - OK
+100911	838551	839189	Wxiwgdenfive --- AI Tick ---
+100912	838551	839189	Wxiwgdenfive T:often
+100913	838551	839189	Wxiwgdenfive T:high mana
+100914	838551	839189	Wxiwgdenfive T:timer
+100915	839189	839189	krystallus-recall app_ms=851273 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=8.79
+100916	839189	839189	krystallus-spread-trigger app_ms=851273 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=0 nearest=12.89 active=true
+100917	839189	839189	Wxiwgdenfive T:krystallus ground slam
+100918	839189	839189	tribunal-ranged-probe app_ms=851273 bot=Wxiwgdenfive attackers=0 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=false mgen=0 pos=978.5,794.5,199.3
+100919	839189	839189	Wxiwgdenfive PUSH:suggest what to do - 10.000000 (trigger)
+100920	839189	839189	Wxiwgdenfive PUSH:suggest dungeon - 3.000000 (trigger)
+100921	839189	839189	Wxiwgdenfive PUSH:suggest trade - 3.000000 (trigger)
+100922	839189	839189	Wxiwgdenfive PUSH:rpg mount anim - 1.000000 (trigger)
+100923	839189	839189	Wxiwgdenfive PUSH:drink - 3.000000 (trigger)
+100924	839189	839189	Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+100925	839189	839189	Wxiwgdenfive PUSH:add all loot - 5.000000 (trigger)
+100926	839189	839189	Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+100927	839189	839189	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+100928	839189	839189	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+100929	839189	839189	Wxiwgdenfive A:shatter spread - PREREQ
+100930	839189	839189	krystallus-spread app_ms=851273 bot=Wxiwgdenfive pos=(978.50,794.45,199.31) boss_dist=34.99 nearest=12.89 range_rejected=18 ground_rejected=26 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=12.89 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=4 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00) stone_ms=-1 budget=0.00 reachable=(0.00,0.00,0.00) step=0.00
+100931	839189	839524	Wxiwgdenfive A:shatter spread - FAILED
+100932	839189	839524	Wxiwgdenfive A:suggest what to do - USELESS
+100933	839189	839524	Wxiwgdenfive A:add gathering loot - PREREQ
+100934	839189	839524	Wxiwgdenfive A:add gathering loot - FAILED
+100935	839189	839524	Wxiwgdenfive A:add all loot - PREREQ
+100936	839189	839524	Wxiwgdenfive A:add all loot - OK
+101029	839524	839831	Wxiwgdenfive --- AI Tick ---
+101030	839524	839831	Wxiwgdenfive T:high mana
+101031	839524	839831	Wxiwgdenfive T:timer
+101032	839831	839831	krystallus-recall app_ms=851915 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=8.79
+101033	839831	839831	krystallus-spread-trigger app_ms=851915 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=0 nearest=12.89 active=true
+101034	839831	839831	Wxiwgdenfive T:krystallus ground slam
+101035	839831	839831	Wxiwgdenfive PUSH:drink - 3.000000 (trigger)
+101036	839831	839831	Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+101037	839831	839831	Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+101038	839831	839831	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+101039	839831	839831	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+101040	839831	839831	Wxiwgdenfive A:shatter spread - PREREQ
+101041	839831	839831	krystallus-spread app_ms=851915 bot=Wxiwgdenfive pos=(978.50,794.45,199.31) boss_dist=34.99 nearest=12.89 range_rejected=18 ground_rejected=26 best=-1.00 dest=(0.00,0.00) moved=false slammed=false speed=7.56 can_move=true score_before=12.89 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=4 request=(0.00,0.00,0.00) nav_z=0.00 spline_end=(0.00,0.00,0.00) stone_ms=-1 budget=0.00 reachable=(0.00,0.00,0.00) step=0.00
+101042	839831	840093	Wxiwgdenfive A:shatter spread - FAILED
+101043	839831	840093	Wxiwgdenfive A:add gathering loot - PREREQ
+101044	839831	840093	Wxiwgdenfive A:add gathering loot - FAILED
+101045	839831	840093	Wxiwgdenfive A:suggest dungeon - USELESS
+101046	839831	840093	Wxiwgdenfive A:suggest trade - USELESS
+101047	839831	840093	Wxiwgdenfive A:drink - IMPOSSIBLE
+101048	839831	840093	Wxiwgdenfive A:rpg mount anim - USELESS
+101049	839831	840093	Wxiwgdenfive A:check mount state - USELESS
+101050	839831	840093	Wxiwgdenfive A:follow - PREREQ
+101051	839831	840093	Wxiwgdenfive A:follow - OK
+101161	840163	840470	Wxiwgdenfive --- AI Tick ---
+101162	840163	840470	Wxiwgdenfive T:high mana
+101163	840470	840470	krystallus-recall app_ms=852554 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=7.34
+101164	840470	840470	krystallus-spread-trigger app_ms=852554 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=8 nearest=9.81 active=true
+101165	840470	840470	Wxiwgdenfive T:krystallus ground slam
+101166	840470	840470	tribunal-ranged-probe app_ms=852554 bot=Wxiwgdenfive attackers=0 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=true mgen=8 pos=982.6,791.9,199.2
+101167	840470	840470	Wxiwgdenfive PUSH:drink - 3.000000 (trigger)
+101168	840470	840470	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+101169	840470	840470	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+101170	840470	840470	Wxiwgdenfive A:shatter spread - PREREQ
+101171	840470	840470	krystallus-spread app_ms=852554 bot=Wxiwgdenfive pos=(982.62,791.93,199.24) boss_dist=30.29 nearest=9.81 range_rejected=2 ground_rejected=4 best=10.28 dest=(986.95,789.43) moved=true slammed=false speed=7.56 can_move=true score_before=9.81 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(986.95,789.43,200.60) nav_z=200.60 spline_end=(986.95,789.43,200.60) stone_ms=-1 budget=0.00 reachable=(986.95,789.43,200.60) step=5.00
+101172	840470	840805	Wxiwgdenfive A:shatter spread - OK
+101276	840805	841110	Wxiwgdenfive --- AI Tick ---
+101277	840805	841110	Wxiwgdenfive T:high mana
+101278	840805	841110	Wxiwgdenfive T:timer
+101279	841110	841110	krystallus-recall app_ms=853194 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=8.19
+101280	841110	841110	krystallus-spread-trigger app_ms=853194 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=17 nearest=6.39 active=true
+101281	841110	841806	Wxiwgdenfive T:krystallus ground slam
+101282	841110	841806	Wxiwgdenfive PUSH:drink - 3.000000 (trigger)
+101283	841110	841806	Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+101284	841110	841806	Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+101285	841110	841806	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+101286	841110	841806	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+101287	841110	841806	Wxiwgdenfive A:shatter spread - PREREQ
+101288	841110	841806	Wxiwgdenfive A:shatter spread - FAILED
+101289	841110	841806	Wxiwgdenfive A:add gathering loot - PREREQ
+101290	841110	841806	Wxiwgdenfive A:add gathering loot - FAILED
+101291	841110	841806	Wxiwgdenfive A:drink - IMPOSSIBLE
+101292	841110	841806	Wxiwgdenfive A:follow - PREREQ
+101293	841110	841806	Wxiwgdenfive A:follow - FAILED
+101294	841110	841806	Wxiwgdenfive A:check mount state - USELESS
+101295	841110	841806	Wxiwgdenfive no actions executed
+101296	841110	841806	Wxiwgdenfive T:combat start
+101297	841110	841806	Wxiwgdenfive PUSH:wake on combat start - 100.000000 (trigger)
+101298	841110	841806	engine-sync bot=Wxiwgdenfive in combat but in non-combat engine -> combat engine
+101399	841110	841806	Wxiwgdenfive --- AI Tick ---
+101400	841110	841806	Wxiwgdenfive T:often
+101401	841110	841806	Wxiwgdenfive T:not dps target active
+101402	841110	841806	Wxiwgdenfive T:invalid target
+101403	841110	841806	Wxiwgdenfive T:not facing target
+101404	841110	841806	Wxiwgdenfive T:high mana
+101405	841806	841806	krystallus-spread-trigger app_ms=853890 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=0 nearest=4.66 active=true
+101406	841806	841806	Wxiwgdenfive T:krystallus ground slam
+101407	841806	841806	tribunal-ranged-probe app_ms=853890 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=false mgen=0 pos=986.9,789.4,200.6
+101408	841806	841806	Wxiwgdenfive PUSH:loot roll - 100.000000 (trigger)
+101409	841806	841806	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+101410	841806	841806	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101411	841806	841806	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+101412	841806	841806	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+101413	841806	841806	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101414	841806	841806	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+101415	841806	841806	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101416	841806	841806	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+101417	841806	841806	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+101418	841806	841806	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101419	841806	841806	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+101420	841806	841806	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101421	841806	841806	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+101422	841806	841806	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101423	841806	841806	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101424	841806	841806	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101425	841806	841806	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101426	841806	841806	Wxiwgdenfive A:loot roll - PREREQ
+101427	841806	841806	Wxiwgdenfive A:loot roll - FAILED
+101428	841806	841806	Wxiwgdenfive A:drop target - USELESS
+101429	841806	841806	Wxiwgdenfive A:avoid aoe - USELESS
+101430	841806	841806	Wxiwgdenfive A:shatter spread - PREREQ
+101431	841806	841806	krystallus-spread app_ms=853890 bot=Wxiwgdenfive pos=(986.95,789.43,200.60) boss_dist=25.52 nearest=4.66 range_rejected=0 ground_rejected=5 best=8.20 dest=(986.95,784.43) moved=true slammed=false speed=7.56 can_move=true score_before=4.66 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=0 request=(986.95,784.43,201.32) nav_z=201.32 spline_end=(986.95,784.43,201.32) stone_ms=-1 budget=0.00 reachable=(986.95,784.43,201.32) step=5.00
+101432	841806	842003	Wxiwgdenfive A:shatter spread - OK
+101535	842342	842446	Wxiwgdenfive --- AI Tick ---
+101536	842342	842446	Wxiwgdenfive T:not dps target active
+101537	842342	842446	Wxiwgdenfive T:invalid target
+101538	842342	842446	Wxiwgdenfive T:combat stuck
+101539	842342	842446	Wxiwgdenfive T:high mana
+101540	842446	842446	krystallus-spread-trigger app_ms=854530 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=17 nearest=8.02 active=true
+101541	842446	842986	Wxiwgdenfive T:krystallus ground slam
+101542	842446	842986	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+101543	842446	842986	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101544	842446	842986	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+101545	842446	842986	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+101546	842446	842986	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101547	842446	842986	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+101548	842446	842986	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101549	842446	842986	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+101550	842446	842986	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+101551	842446	842986	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101552	842446	842986	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+101553	842446	842986	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+101554	842446	842986	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+101555	842446	842986	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101556	842446	842986	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101557	842446	842986	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101558	842446	842986	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101559	842446	842986	Wxiwgdenfive A:drop target - USELESS
+101560	842446	842986	Wxiwgdenfive A:avoid aoe - USELESS
+101561	842446	842986	Wxiwgdenfive A:shatter spread - PREREQ
+101562	842446	842986	Wxiwgdenfive A:shatter spread - FAILED
+101563	842446	842986	Wxiwgdenfive A:dps assist - PREREQ
+101564	842446	842986	Wxiwgdenfive A:dps assist - OK
+101641	842986	843088	Wxiwgdenfive --- AI Tick ---
+101642	842986	843088	Wxiwgdenfive T:chain lightning no cd and light aoe
+101643	842986	843088	Wxiwgdenfive T:elemental mastery
+101644	842986	843088	Wxiwgdenfive T:flame shock
+101645	843088	843088	krystallus-spread-trigger app_ms=855172 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=0 nearest=8.83 active=true
+101646	843088	843088	Wxiwgdenfive T:krystallus ground slam
+101647	843088	843088	tribunal-ranged-probe app_ms=855172 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=20.3 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=986.9,784.4,201.3
+101648	843088	843089	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+101649	843088	843089	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+101650	843088	843089	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+101651	843088	843089	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+101652	843088	843089	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101653	843088	843089	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101654	843088	843089	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101655	843088	843089	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101656	843088	843089	Wxiwgdenfive A:avoid aoe - USELESS
+101657	843088	843089	Wxiwgdenfive A:set facing - USELESS
+101658	843088	843089	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+101659	843088	843089	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+101660	843088	843089	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+101661	843088	843089	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+101662	843088	843089	Wxiwgdenfive A:shatter spread - PREREQ
+101663	843089	843089	krystallus-spread app_ms=855173 bot=Wxiwgdenfive pos=(986.95,784.43,201.32) boss_dist=21.98 nearest=8.83 range_rejected=0 ground_rejected=3 best=10.07 dest=(989.45,780.10) moved=true slammed=false speed=7.56 can_move=true score_before=8.83 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=0 request=(989.45,780.10,202.26) nav_z=202.26 spline_end=(989.45,780.10,202.26) stone_ms=-1 budget=0.00 reachable=(989.45,780.10,202.26) step=5.00
+101664	843089	843622	Wxiwgdenfive A:shatter spread - OK
+101742	843622	843728	Wxiwgdenfive --- AI Tick ---
+101743	843622	843728	Wxiwgdenfive T:chain lightning no cd and light aoe
+101744	843622	843728	Wxiwgdenfive T:elemental mastery
+101745	843622	843728	Wxiwgdenfive T:flame shock
+101746	843728	843728	krystallus-spread-trigger app_ms=855812 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=1 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=17 nearest=10.23 active=true
+101747	843728	844369	Wxiwgdenfive T:krystallus ground slam
+101748	843728	844369	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+101749	843728	844369	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+101750	843728	844369	Wxiwgdenfive PUSH:flame shock - 5.300000 (trigger)
+101751	843728	844369	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+101752	843728	844369	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101753	843728	844369	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101754	843728	844369	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101755	843728	844369	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101756	843728	844369	Wxiwgdenfive A:avoid aoe - USELESS
+101757	843728	844369	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+101758	843728	844369	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+101759	843728	844369	Wxiwgdenfive A:shatter spread - PREREQ
+101760	843728	844369	Wxiwgdenfive A:shatter spread - FAILED
+101761	843728	844369	Wxiwgdenfive A:combat formation move - PREREQ
+101762	843728	844369	Wxiwgdenfive A:combat formation move - FAILED
+101763	843728	844369	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49271, bot name: Wxiwgdenfive
+101764	843728	844369	Wxiwgdenfive A:chain lightning - IMPOSSIBLE
+101765	843728	844369	Wxiwgdenfive A:flame shock - PREREQ
+101766	843728	844369	Wxiwgdenfive A:flame shock - OK
+101865	843728	844369	Wxiwgdenfive --- AI Tick ---
+101866	843728	844369	Wxiwgdenfive T:chain lightning no cd and light aoe
+101867	843728	844369	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+101868	843728	844369	Wxiwgdenfive T:elemental mastery
+101869	843728	844369	Wxiwgdenfive T:lava burst
+101870	843728	844369	Wxiwgdenfive T:high mana
+101871	844369	844369	krystallus-spread-trigger app_ms=856453 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=0 nearest=10.07 active=true
+101872	844369	844369	Wxiwgdenfive T:krystallus ground slam
+101873	844369	844369	tribunal-ranged-probe app_ms=856453 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=17.2 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=989.4,780.1,202.3
+101874	844369	844369	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+101875	844369	844369	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+101876	844369	844369	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+101877	844369	844369	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+101878	844369	844369	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+101879	844369	844369	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101880	844369	844369	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101881	844369	844369	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101882	844369	844369	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101883	844369	844369	Wxiwgdenfive A:avoid aoe - USELESS
+101884	844369	844369	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+101885	844369	844369	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+101886	844369	844369	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+101887	844369	844369	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+101888	844369	844369	Wxiwgdenfive A:shatter spread - PREREQ
+101889	844369	844369	krystallus-spread app_ms=856453 bot=Wxiwgdenfive pos=(989.45,780.10,202.26) boss_dist=17.35 nearest=10.07 range_rejected=0 ground_rejected=2 best=10.24 dest=(986.95,784.43) moved=true slammed=false speed=7.56 can_move=true score_before=10.07 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=0 request=(986.95,784.43,201.32) nav_z=201.32 spline_end=(986.95,784.43,201.32) stone_ms=-1 budget=0.00 reachable=(986.95,784.43,201.32) step=5.00
+101890	844369	844552	Wxiwgdenfive A:shatter spread - OK
+101956	844552	845009	Wxiwgdenfive --- AI Tick ---
+101957	844552	845009	Wxiwgdenfive T:chain lightning no cd and light aoe
+101958	844552	845009	CanCastSpell Check Failed. - target name: Wxiwgdenfive, spellid: 66842, bot name: Wxiwgdenfive, result: 67
+101959	844552	845009	Wxiwgdenfive T:elemental mastery
+101960	844552	845009	Wxiwgdenfive T:lava burst
+101961	844552	845009	Wxiwgdenfive T:high mana
+101962	845009	845009	krystallus-spread-trigger app_ms=857093 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=17 nearest=10.39 active=true
+101963	845009	845651	Wxiwgdenfive T:krystallus ground slam
+101964	845009	845651	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+101965	845009	845651	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+101966	845009	845651	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+101967	845009	845651	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+101968	845009	845651	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+101969	845009	845651	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+101970	845009	845651	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+101971	845009	845651	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+101972	845009	845651	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+101973	845009	845651	Wxiwgdenfive A:avoid aoe - USELESS
+101974	845009	845651	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+101975	845009	845651	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+101976	845009	845651	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+101977	845009	845651	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+101978	845009	845651	Wxiwgdenfive A:shatter spread - PREREQ
+101979	845009	845651	Wxiwgdenfive A:shatter spread - FAILED
+101980	845009	845651	Wxiwgdenfive A:combat formation move - PREREQ
+101981	845009	845651	Wxiwgdenfive A:combat formation move - FAILED
+101982	845009	845651	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 60043, bot name: Wxiwgdenfive
+101983	845009	845651	Wxiwgdenfive A:lava burst - IMPOSSIBLE
+101984	845009	845651	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49271, bot name: Wxiwgdenfive
+101985	845009	845651	Wxiwgdenfive A:chain lightning - IMPOSSIBLE
+101986	845009	845651	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49238, bot name: Wxiwgdenfive
+101987	845009	845651	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+101988	845009	845651	Wxiwgdenfive A:reset - UNKNOWN
+101989	845009	845651	Wxiwgdenfive no actions executed
+102064	845009	845651	Wxiwgdenfive --- AI Tick ---
+102065	845009	845651	Wxiwgdenfive T:chain lightning no cd and light aoe
+102066	845009	845651	Wxiwgdenfive T:not facing target
+102067	845009	845651	Wxiwgdenfive T:elemental mastery
+102068	845009	845651	Wxiwgdenfive T:lava burst
+102069	845009	845651	Wxiwgdenfive T:high mana
+102070	845651	845651	krystallus-spread-trigger app_ms=857735 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=0 nearest=10.24 active=true
+102071	845651	845651	Wxiwgdenfive T:krystallus ground slam
+102072	845651	845651	tribunal-ranged-probe app_ms=857735 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=22.3 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=986.9,784.4,201.3
+102073	845651	846181	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102074	845651	846181	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102075	845651	846181	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102076	845651	846181	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102077	845651	846181	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102078	845651	846181	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102079	845651	846181	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102080	845651	846181	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+102081	845651	846181	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102082	845651	846181	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102083	845651	846181	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102084	845651	846181	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102085	845651	846181	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102086	845651	846181	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102087	845651	846181	Wxiwgdenfive A:avoid aoe - USELESS
+102088	845651	846181	Wxiwgdenfive A:set facing - PREREQ
+102089	845651	846181	Wxiwgdenfive A:set facing - OK
+102175	846181	846292	Wxiwgdenfive --- AI Tick ---
+102176	846181	846292	Wxiwgdenfive T:chain lightning no cd and light aoe
+102177	846181	846292	Wxiwgdenfive T:elemental mastery
+102178	846181	846292	Wxiwgdenfive T:lava burst
+102179	846181	846292	Wxiwgdenfive T:high mana
+102180	846292	846292	krystallus-spread-trigger app_ms=858376 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=0 nearest=10.74 active=true
+102181	846292	846292	Wxiwgdenfive T:krystallus ground slam
+102182	846292	846292	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102183	846292	846292	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102184	846292	846292	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102185	846292	846292	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102186	846292	846292	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+102187	846292	846292	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102188	846292	846292	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102189	846292	846292	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102190	846292	846292	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102191	846292	846292	Wxiwgdenfive A:avoid aoe - USELESS
+102192	846292	846292	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+102193	846292	846292	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+102194	846292	846292	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+102195	846292	846292	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+102196	846292	846292	Wxiwgdenfive A:shatter spread - PREREQ
+102197	846292	846292	krystallus-spread app_ms=858376 bot=Wxiwgdenfive pos=(986.95,784.43,201.32) boss_dist=21.98 nearest=10.74 range_rejected=0 ground_rejected=3 best=13.20 dest=(982.62,781.93) moved=true slammed=false speed=7.56 can_move=true score_before=10.74 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=0 request=(982.62,781.93,200.44) nav_z=200.44 spline_end=(982.62,781.93,200.44) stone_ms=-1 budget=0.00 reachable=(982.62,781.93,200.44) step=5.00
+102198	846292	846463	Wxiwgdenfive A:shatter spread - OK
+102284	846463	846932	Wxiwgdenfive --- AI Tick ---
+102285	846463	846932	Wxiwgdenfive T:chain lightning no cd and light aoe
+102286	846463	846932	Wxiwgdenfive T:often
+102287	846463	846932	Wxiwgdenfive T:elemental mastery
+102288	846463	846932	Wxiwgdenfive T:lava burst
+102289	846463	846932	Wxiwgdenfive T:high mana
+102290	846932	846932	krystallus-spread-trigger app_ms=859016 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=17 nearest=15.56 active=true
+102291	846932	846932	Wxiwgdenfive T:krystallus ground slam
+102292	846932	846932	tribunal-ranged-probe app_ms=859016 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=23.2 current_los=true victim=27966 casting=0 moving=true mgen=17 pos=982.8,782.0,200.5
+102293	846932	847239	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102294	846932	847239	Wxiwgdenfive PUSH:loot roll - 100.000000 (trigger)
+102295	846932	847239	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102296	846932	847239	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102297	846932	847239	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102298	846932	847239	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+102299	846932	847239	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102300	846932	847239	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102301	846932	847239	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102302	846932	847239	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102303	846932	847239	Wxiwgdenfive A:loot roll - PREREQ
+102304	846932	847239	Wxiwgdenfive A:loot roll - FAILED
+102305	846932	847239	Wxiwgdenfive A:avoid aoe - USELESS
+102306	846932	847239	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+102307	846932	847239	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+102308	846932	847239	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+102309	846932	847239	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+102310	846932	847239	Wxiwgdenfive A:shatter spread - PREREQ
+102311	846932	847239	Wxiwgdenfive A:shatter spread - FAILED
+102312	846932	847239	Wxiwgdenfive A:combat formation move - PREREQ
+102313	846932	847239	Wxiwgdenfive A:combat formation move - FAILED
+102314	846932	847239	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 60043, bot name: Wxiwgdenfive
+102315	846932	847239	Wxiwgdenfive A:lava burst - IMPOSSIBLE
+102316	846932	847239	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49271, bot name: Wxiwgdenfive
+102317	846932	847239	Wxiwgdenfive A:chain lightning - IMPOSSIBLE
+102318	846932	847239	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49238, bot name: Wxiwgdenfive
+102319	846932	847239	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+102320	846932	847239	Wxiwgdenfive no actions executed
+102430	847459	847572	Wxiwgdenfive --- AI Tick ---
+102431	847459	847572	Wxiwgdenfive T:chain lightning no cd and light aoe
+102432	847459	847572	Wxiwgdenfive T:combat stuck
+102433	847459	847572	Wxiwgdenfive T:elemental mastery
+102434	847459	847572	Wxiwgdenfive T:lava burst
+102435	847459	847572	Wxiwgdenfive T:high mana
+102436	847572	847572	krystallus-spread-trigger app_ms=859656 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=true slow_aura=false mgen=16 nearest=18.81 active=true
+102437	847572	847878	Wxiwgdenfive T:krystallus ground slam
+102438	847572	847878	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102439	847572	847878	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+102440	847572	847878	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102441	847572	847878	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102442	847572	847878	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102443	847572	847878	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+102444	847572	847878	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+102445	847572	847878	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+102446	847572	847878	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+102447	847572	847878	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+102448	847572	847878	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102449	847572	847878	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102450	847572	847878	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102451	847572	847878	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102452	847572	847878	Wxiwgdenfive A:avoid aoe - USELESS
+102453	847572	847878	Wxiwgdenfive A:shatter spread - PREREQ
+102454	847572	847878	Wxiwgdenfive A:shatter spread - FAILED
+102455	847572	847878	Can cast spell failed. Spell not has cooldown. - target name: Wxiwgdenfive, spellid: 16166, bot name: Wxiwgdenfive
+102456	847572	847878	Wxiwgdenfive A:elemental mastery - IMPOSSIBLE
+102457	847572	847878	Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Controller, spellid: 59159, bot name: Wxiwgdenfive
+102458	847572	847878	Wxiwgdenfive A:thunderstorm - IMPOSSIBLE
+102459	847572	847878	Wxiwgdenfive Multiplier krystallus made action combat formation move useless
+102460	847572	847878	Wxiwgdenfive A:combat formation move - IMPOSSIBLE
+102461	847572	847878	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 60043, bot name: Wxiwgdenfive
+102462	847572	847878	Wxiwgdenfive A:lava burst - IMPOSSIBLE
+102463	847572	847878	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49271, bot name: Wxiwgdenfive
+102464	847572	847878	Wxiwgdenfive A:chain lightning - IMPOSSIBLE
+102465	847572	847878	Casting time and bot is moving - target name: Dark Rune Controller, spellid: 49238, bot name: Wxiwgdenfive
+102466	847572	847878	Wxiwgdenfive A:lightning bolt - IMPOSSIBLE
+102467	847572	847878	Wxiwgdenfive A:reset - UNKNOWN
+102468	847572	847878	Wxiwgdenfive no actions executed
+102606	847878	848212	Wxiwgdenfive --- AI Tick ---
+102607	847878	848212	Wxiwgdenfive T:chain lightning no cd and light aoe
+102608	847878	848212	Wxiwgdenfive T:not facing target
+102609	847878	848212	Wxiwgdenfive T:elemental mastery
+102610	847878	848212	Wxiwgdenfive T:lava burst
+102611	847878	848212	Wxiwgdenfive T:high mana
+102612	848212	848212	krystallus-spread-trigger app_ms=860296 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=true slow_aura=false mgen=0 nearest=15.95 active=true
+102613	848212	848212	Wxiwgdenfive T:krystallus ground slam
+102614	848212	848212	tribunal-ranged-probe app_ms=860296 bot=Wxiwgdenfive attackers=2 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=31.6 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=977.3,784.9,198.6
+102615	848212	848213	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102616	848212	848213	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102617	848212	848213	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102618	848212	848213	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102619	848212	848213	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102620	848212	848213	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102621	848212	848213	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102622	848212	848213	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+102623	848212	848213	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102624	848212	848213	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102625	848212	848213	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102626	848212	848213	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102627	848212	848213	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102628	848212	848213	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102629	848212	848213	Wxiwgdenfive A:avoid aoe - USELESS
+102630	848212	848213	Wxiwgdenfive A:shatter spread - PREREQ
+102631	848213	848213	krystallus-spread app_ms=860297 bot=Wxiwgdenfive pos=(977.28,784.93,198.58) boss_dist=30.23 nearest=15.95 range_rejected=1 ground_rejected=3 best=20.29 dest=(972.95,782.43) moved=true slammed=true speed=7.56 can_move=true score_before=15.91 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(972.95,782.43,198.02) nav_z=198.02 spline_end=(972.95,782.43,198.02) stone_ms=-1 budget=0.00 reachable=(972.95,782.43,198.02) step=5.00
+102632	848213	848331	Wxiwgdenfive A:shatter spread - OK
+102743	848738	848852	Wxiwgdenfive --- AI Tick ---
+102744	848738	848852	Wxiwgdenfive T:chain lightning no cd and light aoe
+102745	848738	848852	Wxiwgdenfive T:elemental mastery
+102746	848738	848852	Wxiwgdenfive T:lava burst
+102747	848738	848852	Wxiwgdenfive T:high mana
+102748	848852	848852	krystallus-spread-trigger app_ms=860936 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=2 current_guid=46 current_entry=27966 slam_aura=true slow_aura=false mgen=17 nearest=21.51 active=true
+102749	848852	849151	Wxiwgdenfive T:krystallus ground slam
+102750	848852	849151	Wxiwgdenfive PUSH:chain lightning - 5.600000 (trigger)
+102751	848852	849151	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102752	848852	849151	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102753	848852	849151	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102754	848852	849151	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+102755	848852	849151	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102756	848852	849151	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102757	848852	849151	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102758	848852	849151	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102759	848852	849151	Wxiwgdenfive A:avoid aoe - USELESS
+102760	848852	849151	Wxiwgdenfive A:shatter spread - PREREQ
+102761	848852	849151	Wxiwgdenfive A:shatter spread - FAILED
+102762	848852	849151	Wxiwgdenfive A:set facing - PREREQ
+102763	848852	849151	Wxiwgdenfive A:set facing - OK
+102895	849378	849493	Wxiwgdenfive --- AI Tick ---
+102896	849378	849493	Wxiwgdenfive T:enemy out of spell range
+102897	849378	849493	Wxiwgdenfive T:not facing target
+102898	849378	849493	Wxiwgdenfive T:elemental mastery
+102899	849378	849493	Wxiwgdenfive T:lava burst
+102900	849378	849493	Wxiwgdenfive T:high mana
+102901	849493	849493	krystallus-spread-trigger app_ms=861577 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=3 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=22.56 active=true
+102902	849493	849493	Wxiwgdenfive T:krystallus ground slam
+102903	849493	849493	tribunal-ranged-probe app_ms=861577 bot=Wxiwgdenfive attackers=4 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=34.8 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=972.9,782.4,198.0
+102904	849493	849493	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+102905	849493	849493	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102906	849493	849493	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+102907	849493	849493	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+102908	849493	849493	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+102909	849493	849493	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+102910	849493	849493	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102911	849493	849493	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+102912	849493	849493	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102913	849493	849493	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+102914	849493	849493	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+102915	849493	849493	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102916	849493	849493	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+102917	849493	849493	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+102918	849493	849493	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+102919	849493	849493	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+102920	849493	849493	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+102921	849493	849493	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+102922	849493	849493	Wxiwgdenfive A:avoid aoe - USELESS
+102923	849493	849493	Wxiwgdenfive A:shatter spread - PREREQ
+102924	849493	849493	krystallus-spread app_ms=861577 bot=Wxiwgdenfive pos=(972.95,782.43,198.02) boss_dist=33.06 nearest=22.56 range_rejected=5 ground_rejected=0 best=24.31 dest=(972.00,784.80) moved=true slammed=true speed=7.56 can_move=true score_before=22.56 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(973.16,787.31,199.24) nav_z=197.47 spline_end=(972.00,784.80,197.47) stone_ms=4569 budget=19.42 reachable=(972.00,784.80,197.47) step=5.00
+102925	849493	849607	Wxiwgdenfive A:shatter spread - OK
+103008	850017	850136	Wxiwgdenfive --- AI Tick ---
+103009	850017	850136	Wxiwgdenfive T:check mount state
+103010	850017	850136	Wxiwgdenfive T:not dps target active
+103011	850017	850136	Wxiwgdenfive T:enemy out of spell range
+103012	850017	850136	Wxiwgdenfive T:not facing target
+103013	850017	850136	Wxiwgdenfive T:elemental mastery
+103014	850017	850136	Wxiwgdenfive T:lava burst
+103015	850017	850136	Wxiwgdenfive T:high mana
+103016	850136	850136	krystallus-spread-trigger app_ms=862220 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=3 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=25.84 active=true
+103017	850136	850136	Wxiwgdenfive T:krystallus ground slam
+103018	850136	850136	Wxiwgdenfive PUSH:check mount state - 100.000000 (trigger)
+103019	850136	850136	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+103020	850136	850136	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103021	850136	850136	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103022	850136	850136	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103023	850136	850136	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103024	850136	850136	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+103025	850136	850136	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103026	850136	850136	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103027	850136	850136	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103028	850136	850136	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103029	850136	850136	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103030	850136	850136	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103031	850136	850136	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103032	850136	850136	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103033	850136	850136	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103034	850136	850136	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103035	850136	850136	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103036	850136	850136	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103037	850136	850136	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103038	850136	850136	Wxiwgdenfive A:check mount state - USELESS
+103039	850136	850136	Wxiwgdenfive A:avoid aoe - USELESS
+103040	850136	850136	Wxiwgdenfive A:shatter spread - PREREQ
+103041	850136	850136	krystallus-spread app_ms=862220 bot=Wxiwgdenfive pos=(972.00,784.80,197.47) boss_dist=34.88 nearest=25.84 range_rejected=12 ground_rejected=5 best=25.89 dest=(973.10,784.20) moved=true slammed=true speed=6.05 can_move=true score_before=25.84 arc=false boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(974.50,784.80,197.46) nav_z=197.69 spline_end=(973.10,784.20,197.69) stone_ms=3929 budget=14.69 reachable=(973.10,784.20,197.69) step=2.50
+103042	850136	850423	Wxiwgdenfive A:shatter spread - OK
+103190	850655	850773	Wxiwgdenfive --- AI Tick ---
+103191	850655	850773	Wxiwgdenfive T:enemy out of spell range
+103192	850655	850773	Wxiwgdenfive T:wind shear
+103193	850655	850773	Wxiwgdenfive T:elemental mastery
+103194	850655	850773	Wxiwgdenfive T:lava burst
+103195	850655	850773	Wxiwgdenfive T:high mana
+103196	850773	850773	krystallus-spread-trigger app_ms=862857 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=3 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=27.34 active=true
+103197	850773	850773	Wxiwgdenfive T:krystallus ground slam
+103198	850773	850773	tribunal-ranged-probe app_ms=862857 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=36.9 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=973.1,784.2,197.7
+103199	850773	850774	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103200	850773	850774	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103201	850773	850774	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103202	850773	850774	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103203	850773	850774	Wxiwgdenfive PUSH:thunderstorm - 19.000000 (trigger)
+103204	850773	850774	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103205	850773	850774	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103206	850773	850774	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103207	850773	850774	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103208	850773	850774	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103209	850773	850774	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103210	850773	850774	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103211	850773	850774	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103212	850773	850774	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103213	850773	850774	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103214	850773	850774	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103215	850773	850774	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103216	850773	850774	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103217	850773	850774	Wxiwgdenfive A:avoid aoe - USELESS
+103218	850773	850774	Wxiwgdenfive A:shatter spread - PREREQ
+103219	850774	850774	krystallus-spread app_ms=862858 bot=Wxiwgdenfive pos=(973.10,784.20,197.69) boss_dist=33.63 nearest=27.34 range_rejected=9 ground_rejected=2 best=27.44 dest=(971.95,784.97) moved=true slammed=true speed=6.05 can_move=true score_before=27.34 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=3 request=(971.95,784.97,197.44) nav_z=197.44 spline_end=(971.95,784.97,197.44) stone_ms=3288 budget=10.81 reachable=(971.95,784.97,197.44) step=2.50
+103220	850774	850885	Wxiwgdenfive A:shatter spread - OK
+103310	851294	851413	Wxiwgdenfive --- AI Tick ---
+103311	851294	851413	Wxiwgdenfive T:check mount state
+103312	851294	851413	Wxiwgdenfive T:not dps target active
+103313	851294	851413	Wxiwgdenfive T:enemy out of spell range
+103314	851294	851413	Wxiwgdenfive T:not facing target
+103315	851294	851413	Wxiwgdenfive T:wind shear
+103316	851294	851413	Wxiwgdenfive T:elemental mastery
+103317	851294	851413	Wxiwgdenfive T:lava burst
+103318	851413	851413	krystallus-spread-trigger app_ms=863497 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=28.60 active=true
+103319	851413	851414	Wxiwgdenfive T:krystallus ground slam
+103320	851413	851414	Wxiwgdenfive PUSH:check mount state - 100.000000 (trigger)
+103321	851413	851414	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+103322	851413	851414	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103323	851413	851414	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103324	851413	851414	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103325	851413	851414	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103326	851413	851414	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103327	851413	851414	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103328	851413	851414	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103329	851413	851414	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103330	851413	851414	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103331	851413	851414	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103332	851413	851414	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103333	851413	851414	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103334	851413	851414	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103335	851413	851414	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103336	851413	851414	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103337	851413	851414	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103338	851413	851414	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103339	851413	851414	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103340	851413	851414	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103341	851413	851414	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103342	851413	851414	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103343	851413	851414	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103344	851413	851414	Wxiwgdenfive A:check mount state - USELESS
+103345	851413	851414	Wxiwgdenfive A:avoid aoe - USELESS
+103346	851413	851414	Wxiwgdenfive A:shatter spread - PREREQ
+103347	851414	851414	krystallus-spread app_ms=863498 bot=Wxiwgdenfive pos=(971.95,784.97,197.44) boss_dist=34.99 nearest=28.60 range_rejected=12 ground_rejected=3 best=28.71 dest=(972.04,785.15) moved=true slammed=true speed=4.54 can_move=true score_before=28.60 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(972.04,785.15,197.42) nav_z=197.42 spline_end=(972.04,785.15,197.42) stone_ms=2648 budget=7.48 reachable=(972.04,785.15,197.42) step=2.50
+103348	851414	851563	Wxiwgdenfive A:shatter spread - OK
+103502	851933	852053	Wxiwgdenfive --- AI Tick ---
+103503	851933	852053	Wxiwgdenfive T:not dps target active
+103504	851933	852053	Wxiwgdenfive T:enemy out of spell range
+103505	851933	852053	Wxiwgdenfive T:not facing target
+103506	851933	852053	Wxiwgdenfive T:wind shear
+103507	851933	852053	Wxiwgdenfive T:elemental mastery
+103508	851933	852053	Wxiwgdenfive T:lava burst
+103509	852053	852053	krystallus-spread-trigger app_ms=864137 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=28.79 active=true
+103510	852053	852053	Wxiwgdenfive T:krystallus ground slam
+103511	852053	852053	tribunal-ranged-probe app_ms=864137 bot=Wxiwgdenfive attackers=3 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=38.3 current_los=true victim=27966 casting=0 moving=false mgen=0 pos=972.0,785.1,197.4
+103512	852053	852053	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+103513	852053	852053	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103514	852053	852053	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103515	852053	852053	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103516	852053	852053	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103517	852053	852053	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103518	852053	852053	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103519	852053	852053	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103520	852053	852053	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103521	852053	852053	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103522	852053	852053	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103523	852053	852053	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103524	852053	852053	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103525	852053	852053	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103526	852053	852053	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103527	852053	852053	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103528	852053	852053	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103529	852053	852053	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103530	852053	852053	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+103531	852053	852053	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103532	852053	852053	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103533	852053	852053	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103534	852053	852053	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103535	852053	852053	Wxiwgdenfive A:avoid aoe - USELESS
+103536	852053	852053	Wxiwgdenfive A:shatter spread - PREREQ
+103537	852053	852053	krystallus-spread app_ms=864137 bot=Wxiwgdenfive pos=(972.04,785.15,197.42) boss_dist=34.99 nearest=28.79 range_rejected=6 ground_rejected=4 best=29.13 dest=(972.19,785.46) moved=true slammed=true speed=4.54 can_move=true score_before=28.79 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(972.19,785.46,197.38) nav_z=197.38 spline_end=(972.19,785.46,197.38) stone_ms=2008 budget=4.57 reachable=(972.19,785.46,197.38) step=5.00
+103538	852053	852163	Wxiwgdenfive A:shatter spread - OK
+103671	852574	852694	Wxiwgdenfive --- AI Tick ---
+103672	852574	852694	Wxiwgdenfive T:check mount state
+103673	852574	852694	Wxiwgdenfive T:not dps target active
+103674	852574	852694	Wxiwgdenfive T:enemy out of spell range
+103675	852574	852694	Wxiwgdenfive T:combat stuck
+103676	852574	852694	Wxiwgdenfive T:not facing target
+103677	852574	852694	Wxiwgdenfive T:elemental mastery
+103678	852574	852694	Wxiwgdenfive T:lava burst
+103679	852694	852694	krystallus-spread-trigger app_ms=864778 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=28.48 active=true
+103680	852694	852695	Wxiwgdenfive T:krystallus ground slam
+103681	852694	852695	Wxiwgdenfive PUSH:check mount state - 100.000000 (trigger)
+103682	852694	852695	Wxiwgdenfive PUSH:dps assist - 50.000000 (trigger)
+103683	852694	852695	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103684	852694	852695	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+103685	852694	852695	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103686	852694	852695	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103687	852694	852695	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103688	852694	852695	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103689	852694	852695	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+103690	852694	852695	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103691	852694	852695	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103692	852694	852695	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+103693	852694	852695	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103694	852694	852695	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103695	852694	852695	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103696	852694	852695	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+103697	852694	852695	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103698	852694	852695	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103699	852694	852695	Wxiwgdenfive PUSH:reset - 1.000000 (trigger)
+103700	852694	852695	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103701	852694	852695	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103702	852694	852695	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103703	852694	852695	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103704	852694	852695	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103705	852694	852695	Wxiwgdenfive A:check mount state - USELESS
+103706	852694	852695	Wxiwgdenfive A:avoid aoe - USELESS
+103707	852694	852695	Wxiwgdenfive A:shatter spread - PREREQ
+103708	852695	852695	krystallus-spread app_ms=864779 bot=Wxiwgdenfive pos=(972.19,785.46,197.38) boss_dist=34.99 nearest=28.48 range_rejected=6 ground_rejected=4 best=28.78 dest=(972.33,785.73) moved=true slammed=true speed=3.02 can_move=true score_before=28.48 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(972.33,785.73,197.25) nav_z=197.25 spline_end=(972.33,785.73,197.25) stone_ms=1367 budget=2.62 reachable=(972.33,785.73,197.25) step=5.00
+103709	852695	852841	Wxiwgdenfive A:shatter spread - OK
+103866	853216	853340	Wxiwgdenfive --- AI Tick ---
+103867	853216	853340	Wxiwgdenfive T:check mount state
+103868	853216	853340	Wxiwgdenfive T:enemy out of spell range
+103869	853216	853340	Wxiwgdenfive T:invalid target
+103870	853216	853340	Wxiwgdenfive T:not facing target
+103871	853216	853340	Wxiwgdenfive T:elemental mastery
+103872	853216	853340	Wxiwgdenfive T:lava burst
+103873	853340	853340	krystallus-spread-trigger app_ms=865424 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=28.78 active=true
+103874	853340	853340	Wxiwgdenfive T:krystallus ground slam
+103875	853340	853340	tribunal-ranged-probe app_ms=865424 bot=Wxiwgdenfive attackers=0 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=38.6 current_los=false victim=27966 casting=0 moving=false mgen=0 pos=972.3,785.7,197.3
+103876	853340	853340	Wxiwgdenfive PUSH:check mount state - 100.000000 (trigger)
+103877	853340	853340	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103878	853340	853340	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+103879	853340	853340	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103880	853340	853340	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+103881	853340	853340	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+103882	853340	853340	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103883	853340	853340	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+103884	853340	853340	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103885	853340	853340	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103886	853340	853340	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+103887	853340	853340	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103888	853340	853340	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+103889	853340	853340	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103890	853340	853340	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+103891	853340	853340	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103892	853340	853340	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+103893	853340	853340	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+103894	853340	853340	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+103895	853340	853340	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+103896	853340	853340	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+103897	853340	853340	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+103898	853340	853340	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+103899	853340	853340	Wxiwgdenfive A:check mount state - USELESS
+103900	853340	853340	Wxiwgdenfive Multiplier krystallus made action drop target useless
+103901	853340	853340	Wxiwgdenfive A:drop target - IMPOSSIBLE
+103902	853340	853340	Wxiwgdenfive A:avoid aoe - USELESS
+103903	853340	853340	Wxiwgdenfive A:shatter spread - PREREQ
+103904	853340	853340	krystallus-spread app_ms=865424 bot=Wxiwgdenfive pos=(972.33,785.73,197.25) boss_dist=34.99 nearest=28.78 range_rejected=7 ground_rejected=4 best=28.81 dest=(972.44,785.97) moved=true slammed=true speed=1.51 can_move=true score_before=28.78 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(972.44,785.97,197.99) nav_z=197.99 spline_end=(972.44,785.97,197.99) stone_ms=726 budget=1.10 reachable=(972.44,785.97,197.99) step=5.00
+103905	853340	853478	Wxiwgdenfive A:shatter spread - OK
+104084	853859	853975	Wxiwgdenfive --- AI Tick ---
+104085	853859	853975	Wxiwgdenfive T:enemy out of spell range
+104086	853859	853975	Wxiwgdenfive T:invalid target
+104087	853859	853975	Wxiwgdenfive T:not facing target
+104088	853859	853975	Wxiwgdenfive T:elemental mastery
+104089	853859	853975	Wxiwgdenfive T:lava burst
+104090	853975	853975	krystallus-spread-trigger app_ms=866059 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=true mgen=0 nearest=28.81 active=true
+104091	853975	853975	Wxiwgdenfive T:krystallus ground slam
+104092	853975	853975	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104093	853975	853975	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104094	853975	853975	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+104095	853975	853975	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+104096	853975	853975	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+104097	853975	853975	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104098	853975	853975	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104099	853975	853975	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+104100	853975	853975	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104101	853975	853975	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104102	853975	853975	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+104103	853975	853975	Wxiwgdenfive PUSH:shatter spread - 65.000000 (trigger)
+104104	853975	853975	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104105	853975	853975	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104106	853975	853975	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+104107	853975	853975	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104108	853975	853975	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104109	853975	853975	Wxiwgdenfive PUSH:set facing - 37.000000 (trigger)
+104110	853975	853975	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+104111	853975	853975	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+104112	853975	853975	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+104113	853975	853975	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+104114	853975	853975	Wxiwgdenfive Multiplier krystallus made action drop target useless
+104115	853975	853975	Wxiwgdenfive A:drop target - IMPOSSIBLE
+104116	853975	853975	Wxiwgdenfive A:avoid aoe - USELESS
+104117	853975	853975	Wxiwgdenfive A:shatter spread - PREREQ
+104118	853975	853975	krystallus-spread app_ms=866059 bot=Wxiwgdenfive pos=(972.44,785.97,197.99) boss_dist=34.99 nearest=28.81 range_rejected=13 ground_rejected=7 best=28.92 dest=(971.98,785.02) moved=true slammed=true speed=1.51 can_move=true score_before=28.81 arc=true boss_pos=(1003.64,770.11,206.67) path_rejected=1 request=(971.98,785.02,197.43) nav_z=197.43 spline_end=(971.98,785.02,197.43) stone_ms=86 budget=0.13 reachable=(972.39,785.87,197.93) step=2.50
+104119	853975	854619	Wxiwgdenfive A:shatter spread - OK
+104236	853975	854619	Wxiwgdenfive --- AI Tick ---
+104237	853975	854619	Wxiwgdenfive T:check mount state
+104238	853975	854619	Wxiwgdenfive T:enemy out of spell range
+104239	853975	854619	Wxiwgdenfive T:invalid target
+104240	853975	854619	Wxiwgdenfive T:wind shear
+104241	853975	854619	Can cast spell failed. Unit state lost control. - spellid: 66842, bot name: Wxiwgdenfive
+104242	853975	854619	Wxiwgdenfive T:elemental mastery
+104243	853975	854619	Wxiwgdenfive T:lava burst
+104244	854619	854619	krystallus-spread-trigger app_ms=866703 instance=3 bot=Wxiwgdenfive engine=0 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=46 current_entry=27966 slam_aura=false slow_aura=false mgen=17 nearest=28.92 active=true
+104245	854619	854619	Wxiwgdenfive T:krystallus ground slam
+104246	854619	854619	tribunal-ranged-probe app_ms=866703 bot=Wxiwgdenfive attackers=0 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=27966 current_dist=38.5 current_los=false victim=27966 casting=0 moving=false mgen=17 pos=972.4,785.9,197.9
+104247	854619	855132	Wxiwgdenfive PUSH:check mount state - 100.000000 (trigger)
+104248	854619	855132	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104249	854619	855132	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104250	854619	855132	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+104251	854619	855132	Wxiwgdenfive PUSH:elemental mastery - 29.000000 (trigger)
+104252	854619	855132	Wxiwgdenfive PUSH:lava burst - 5.700000 (trigger)
+104253	854619	855132	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104254	854619	855132	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104255	854619	855132	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+104256	854619	855132	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104257	854619	855132	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104258	854619	855132	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+104259	854619	855132	Wxiwgdenfive PUSH:shatter spread - 11.000000 (trigger)
+104260	854619	855132	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104261	854619	855132	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104262	854619	855132	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+104263	854619	855132	Wxiwgdenfive PUSH:reach spell - 20.000000 (trigger)
+104264	854619	855132	Wxiwgdenfive PUSH:drop target - 99.000000 (trigger)
+104265	854619	855132	Wxiwgdenfive PUSH:wind shear - 23.000000 (trigger)
+104266	854619	855132	Wxiwgdenfive PUSH:avoid aoe - 90.000000 (default)
+104267	854619	855132	Wxiwgdenfive PUSH:lava burst - 5.200000 (default)
+104268	854619	855132	Wxiwgdenfive PUSH:lightning bolt - 5.000000 (default)
+104269	854619	855132	Wxiwgdenfive PUSH:combat formation move - 10.000000 (default)
+104270	854619	855132	Wxiwgdenfive A:check mount state - USELESS
+104271	854619	855132	Wxiwgdenfive A:drop target - PREREQ
+104272	854619	855132	Wxiwgdenfive A:drop target - OK
+104426	855132	855255	Wxiwgdenfive --- AI Tick ---
+104427	855132	855255	Wxiwgdenfive T:no attackers
+104428	855132	855255	Wxiwgdenfive T:often
+104429	855132	855255	Wxiwgdenfive T:timer
+104430	855255	855255	krystallus-recall app_ms=867339 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=18.69
+104431	855256	855256	krystallus-spread-trigger app_ms=867340 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=17 nearest=28.92 active=true
+104432	855256	855895	Wxiwgdenfive T:krystallus ground slam
+104433	855256	855895	Wxiwgdenfive PUSH:attack duel opponent - 70.000000 (trigger)
+104434	855256	855895	Wxiwgdenfive PUSH:suggest what to do - 10.000000 (trigger)
+104435	855256	855895	Wxiwgdenfive PUSH:suggest dungeon - 3.000000 (trigger)
+104436	855256	855895	Wxiwgdenfive PUSH:suggest trade - 3.000000 (trigger)
+104437	855256	855895	Wxiwgdenfive PUSH:rpg mount anim - 1.000000 (trigger)
+104438	855256	855895	Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+104439	855256	855895	Wxiwgdenfive PUSH:add all loot - 5.000000 (trigger)
+104440	855256	855895	Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+104441	855256	855895	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+104442	855256	855895	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+104443	855256	855895	Wxiwgdenfive A:attack duel opponent - USELESS
+104444	855256	855895	Wxiwgdenfive A:shatter spread - PREREQ
+104445	855256	855895	Wxiwgdenfive A:shatter spread - FAILED
+104446	855256	855895	Wxiwgdenfive A:suggest what to do - USELESS
+104447	855256	855895	Wxiwgdenfive A:add gathering loot - PREREQ
+104448	855256	855895	Wxiwgdenfive A:add gathering loot - FAILED
+104449	855256	855895	Wxiwgdenfive A:add all loot - PREREQ
+104450	855256	855895	Wxiwgdenfive A:add all loot - FAILED
+104451	855256	855895	Wxiwgdenfive A:suggest dungeon - USELESS
+104452	855256	855895	Wxiwgdenfive A:suggest trade - USELESS
+104453	855256	855895	Wxiwgdenfive A:rpg mount anim - USELESS
+104454	855256	855895	Wxiwgdenfive A:check mount state - USELESS
+104455	855256	855895	Wxiwgdenfive A:follow - PREREQ
+104456	855256	855895	Wxiwgdenfive A:follow - FAILED
+104457	855256	855895	Wxiwgdenfive no actions executed
+104614	855256	855895	Wxiwgdenfive --- AI Tick ---
+104615	855256	855895	Wxiwgdenfive T:no attackers
+104616	855256	855895	Wxiwgdenfive T:timer
+104617	855895	855895	krystallus-recall app_ms=867979 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=18.69
+104618	855895	855895	krystallus-spread-trigger app_ms=867979 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=4 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=17 nearest=28.92 active=true
+104619	855895	855895	Wxiwgdenfive T:krystallus ground slam
+104620	855895	855895	tribunal-ranged-probe app_ms=867979 bot=Wxiwgdenfive attackers=0 adds=0 adds_los=0 nearest=-1.0 nearest_los=false current=0 current_dist=-1.0 current_los=false victim=0 casting=0 moving=false mgen=17 pos=972.4,785.9,197.9
+104621	855895	856411	Wxiwgdenfive PUSH:attack duel opponent - 70.000000 (trigger)
+104622	855895	856411	Wxiwgdenfive PUSH:add gathering loot - 5.000000 (trigger)
+104623	855895	856411	Wxiwgdenfive PUSH:check mount state - 1.000000 (trigger)
+104624	855895	856411	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+104625	855895	856411	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+104626	855895	856411	Wxiwgdenfive A:attack duel opponent - USELESS
+104627	855895	856411	Wxiwgdenfive A:shatter spread - PREREQ
+104628	855895	856411	Wxiwgdenfive A:shatter spread - FAILED
+104629	855895	856411	Wxiwgdenfive A:add gathering loot - PREREQ
+104630	855895	856411	Wxiwgdenfive A:add gathering loot - FAILED
+104631	855895	856411	Wxiwgdenfive A:check mount state - USELESS
+104632	855895	856411	Wxiwgdenfive A:follow - PREREQ
+104633	855895	856411	Wxiwgdenfive A:follow - FAILED
+104634	855895	856411	Wxiwgdenfive no actions executed
+104775	856411	856535	Wxiwgdenfive --- AI Tick ---
+104776	856411	856535	Wxiwgdenfive T:no attackers
+104777	856535	856535	krystallus-recall app_ms=868619 instance=3 shaman=1145 combat=true active=false reason=member_in_combat fire_guid=221 fire_found=true fire_alive=true fire_entry=30654 fire_spell=57722 fire_distance=18.69
+104778	856535	856535	Wxiwgdenfive T:water shield
+104779	856535	856535	krystallus-spread-trigger app_ms=868619 instance=3 bot=Wxiwgdenfive engine=1 combat=true boss_found=true boss_combat=true boss_victim_self=false own_threatened=7 current_guid=0 current_entry=0 slam_aura=false slow_aura=false mgen=0 nearest=28.92 active=true
+104780	856535	857175	Wxiwgdenfive T:krystallus ground slam
+104781	856535	857175	Wxiwgdenfive PUSH:attack duel opponent - 70.000000 (trigger)
+104782	856535	857175	Wxiwgdenfive PUSH:water shield - 21.000000 (trigger)
+104783	856535	857175	Wxiwgdenfive PUSH:shatter spread - 56.000000 (trigger)
+104784	856535	857175	Wxiwgdenfive PUSH:follow - 1.000000 (default)
+104785	856535	857175	Wxiwgdenfive A:attack duel opponent - USELESS
+104786	856535	857175	Wxiwgdenfive A:shatter spread - PREREQ
+104787	856535	857175	Wxiwgdenfive A:shatter spread - FAILED
+104788	856535	857175	Wxiwgdenfive A:water shield - PREREQ
+104789	856535	857175	Wxiwgdenfive A:water shield - OK

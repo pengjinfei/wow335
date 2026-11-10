@@ -1,0 +1,69 @@
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -7,0 +8 @@
++
+@@ -8,0 +10 @@
++#include "AreaDefines.h"
+@@ -9,0 +12,3 @@
++#include "InstanceScript.h"
++#include "Log.h"
++#include "MotionMaster.h"
+@@ -11,0 +17,43 @@
++#include "ThreatManager.h"
++#include "Timer.h"
++
++namespace
++{
++void TraceKrystallusSpreadTrigger(PlayerbotAI* botAI, Unit const* boss, bool active)
++{
++    Player* bot = botAI->GetBot();
++    InstanceScript const* instance = bot->GetInstanceScript();
++    // HoS stores Krystallus's encounter state in GetData(BOSS_KRYSTALLUS).
++    constexpr uint32 DATA_KRYSTALLUS = 0;
++    if (!instance || instance->GetData(DATA_KRYSTALLUS) != IN_PROGRESS)
++        return;
++
++    Group const* group = bot->GetGroup();
++    if (!group || group->GetMembersCount() > MAXGROUPSIZE)
++        return;
++
++    AiObjectContext* context = botAI->GetAiObjectContext();
++    float nearest = -1.0f;
++    for (ObjectGuid const& guid : context->GetValue<GuidVector>("group members")->Get())
++    {
++        Unit* member = botAI->GetUnit(guid);
++        if (!member || member == bot || !bot->IsInMap(member))
++            continue;
++
++        float const distance = bot->GetExactDist2d(member);
++        if (nearest < 0.0f || distance < nearest)
++            nearest = distance;
++    }
++
++    Unit const* current = context->GetValue<Unit*>("current target")->Get();
++    LOG_TRACE("playerbots.krystallus",
++              "krystallus-spread-trigger app_ms={} instance={} bot={} engine={} combat={} boss_found={} "
++              "boss_combat={} boss_victim_self={} own_threatened={} current_guid={} current_entry={} "
++              "slam_aura={} slow_aura={} mgen={} nearest={:.2f} active={}",
++              getMSTime(), bot->GetInstanceId(), bot->GetName(), uint32(botAI->GetState()), bot->IsInCombat(),
++              boss != nullptr, boss && boss->IsInCombat(), boss && boss->GetVictim() == bot,
++              bot->GetThreatMgr().GetThreatenedByMeList().size(), current ? current->GetGUID().GetCounter() : 0,
++              current ? current->GetEntry() : 0, bot->HasAura(SPELL_GROUND_SLAM), bot->HasAura(DEBUFF_GROUND_SLAM),
++              uint32(bot->GetMotionMaster()->GetCurrentMovementGeneratorType()), nearest, active);
++}
++}  // namespace
+@@ -16 +63,0 @@
+-    if (!boss) { return false; }
+@@ -20,2 +67,10 @@
+-    return bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM) ||
+-           (boss->IsInCombat() && boss->GetVictim() != bot && (PlayerbotAI::IsRanged(bot) || PlayerbotAI::IsHeal(bot)));
++    bool const active =
++        boss &&
++        (bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM) ||
++         (boss->IsInCombat() && boss->GetVictim() != bot && (PlayerbotAI::IsRanged(bot) || PlayerbotAI::IsHeal(bot))));
++    if (bot->getClass() == CLASS_SHAMAN && bot->GetMapId() == MAP_HALLS_OF_STONE &&
++        sLog->ShouldLog("playerbots.krystallus", LOG_LEVEL_TRACE) && PlayerbotAI::IsRangedDps(bot) &&
++        !PlayerbotAI::IsHeal(bot))
++        TraceKrystallusSpreadTrigger(botAI, boss, active);
++
++    return active;

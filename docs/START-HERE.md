@@ -6,10 +6,14 @@
 
 - [11-09 交接文档](testing/HANDOVER-2026-11-09-HOS.md) 汇总进度、待办顺序、四库工作树、冻结二进制与恢复流程。
 - **当前整本 4/5**。召回修复版固定五场中一场在 Krystallus 团灭，四场 Tribunal 均通过。上一批 H2 为 3/5，检查点独立计数。
-- **下一项**是在自然出现的近距窗口同 tick 核对引擎、Boss 查找、当前目标、击退光环和最近队友距离，确认队友过近时是否也会因萨满未建立 Boss 威胁引用而漏掉散开。[首轮对齐](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1-两场首轮对齐2026-11-10)。另复盘 realm4 的 Tribunal 停滞与恢复，接战前已有火元素参与碎裂的窗口继续单列。
+- **下一项**是复盘 realm1/run2497 的 Tribunal 首次减员前护卫接手、坦克状态和牧师受击，并与 realm4 的自然恢复对照。Krystallus 保留当前条件，近距查找缺失持续到击退与 1.25 码实际到位继续单列。[原入口证据](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#同-tick-原入口实测-realm1run24972026-11-10)。
 - **本机无在飞测试**。八库未闭合均为 0，原配置已恢复。playerbots 和 raidtest 有已归档的本地未提交改动，已测版本由冻结二进制和差异共同标识。
 
 ## HoS 历史推进记录
+
+### 2026-11-10 HoS 首轮近距探针原入口实测
+
+- realm1/run2497 五次近距 Boss 查找失败，距队友 1.93–3.98 码，散开均未入队。查找恢复后赶上首轮，权重 56 击退前六次入队、两次派发 5 码，1.25 码为零。牧师首轮有效碎裂伤害为 0。本场在 Tribunal 自然团灭，1,999.538 秒，八库已收尾，固定整本仍为 4/5。[原入口证据](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#同-tick-原入口实测-realm1run24972026-11-10)。
 
 ### 2026-11-10 HoS 首轮散开对齐
 
