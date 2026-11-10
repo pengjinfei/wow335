@@ -1,15 +1,19 @@
 # 新会话接手
 
-更新：2026-11-09。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
+更新：2026-11-10。此文件只保留当前工作面和操作边界；跨副本结果在 [`testing/BOSS-LEDGER.md`](testing/BOSS-LEDGER.md)，文档组织规则在 [`testing/README.md`](testing/README.md)，冻结的旧入口在 [`testing/archive/START-HERE-2026-09-21.md`](testing/archive/START-HERE-2026-09-21.md)。
 
 ## 当前工作面：英雄岩石大厅（HoS）
 
 - [11-09 交接文档](testing/HANDOVER-2026-11-09-HOS.md) 汇总进度、待办顺序、四库工作树、冻结二进制与恢复流程。
-- **当前整本 3/5**，最新 H2 五场中两场在 Krystallus 团灭，三场 Tribunal 均通过。后续 realm7 检查点独立计数。
-- **下一项**是在原入口追 Krystallus 首轮小怪接战、嘲讽门禁与碎裂，单独验证接战前已有火元素的处理。普通图腾召回自身目标已通过检查点验收。
+- **当前整本 4/5**。召回修复版固定五场中一场在 Krystallus 团灭，四场 Tribunal 均通过。上一批 H2 为 3/5，检查点独立计数。
+- **下一项**是回放 realm1 首轮石化前牧师、萨满和盗贼的散开派发、实际落点与间距。另复盘 realm4 的 Tribunal 停滞与恢复，接战前已有火元素参与碎裂的窗口继续单列。
 - **本机无在飞测试**。八库未闭合均为 0，原配置已恢复。playerbots 和 raidtest 有已归档的本地未提交改动，已测版本由冻结二进制和差异共同标识。
 
 ## HoS 历史推进记录
+
+### 2026-11-10 HoS 召回修复版五场整本已收尾
+
+- 固定五场原入口 **4/5 通关**。唯一团灭在 Krystallus，四场到达 Tribunal 均通过。普通图腾实测 123 次施放并清空火槽。realm1 牧师首轮被两名队友的碎裂叠加打了 17,066，八库已收尾。[实测记录](investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回修复后五场原入口回归2026-11-10)。
 
 ### 2026-11-09 HoS 普通图腾召回自身目标已验证
 

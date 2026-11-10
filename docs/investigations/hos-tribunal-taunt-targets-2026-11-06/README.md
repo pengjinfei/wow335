@@ -321,3 +321,27 @@ mod-playerbots 在岩石大厅的原召回触发器评估时记录原判断结�
 | 81.448 | 154 / 7.79 码 | 81.447 | 83.997 | no_totems，`fire_guid=0` |
 
 两场都自然收尾，八库未结束任务为 0，专用服务与 helper 已退出，配置指纹恢复。检查点独立计数，H2 整本仍为 3/5。自身目标改动单独提交到 playerbots `33d334a0`。下一项在原入口追 Krystallus 首轮小怪接战、嘲讽门禁与碎裂，单独验证接战前已有火元素的处理。[第二场收尾](evidence/recall-self-run2499/closure.json)
+
+### 图腾召回修复后五场原入口回归（2026-11-10）
+
+10:48:39–10:49:33 在 realm1–5 各启动一场 `heroic-hos-run-h5g`。冻结 `ws-hos-recall-self-target-1109`（SHA-256 `300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594`），复用原 Heroic、4500 秒、阵容、路线及 pmon 流程。在上一批 Tribunal TRACE 之外开启现成的 Krystallus TRACE。25 份快照匹配，实际 cheat 均为 0。五场均自然终态，检查点单列。[固定输入](evidence/recall-self-full-2026-11-10/n1-inputs.json) · [启动与终态](evidence/recall-self-full-2026-11-10/n1-runs.json) · [阵容核验](evidence/recall-self-full-2026-11-10/roster-audit.json)
+
+| Realm / run | 自然终态 | 用时（秒） | 队员死亡事件 | 治疗最高同次碎裂 |
+|---|---|---:|---:|---:|
+| 1 / 2495 | Krystallus 团灭 | 859.082 | 7 | 17,066 |
+| 2 / 2487 | 通关 | 2103.280 | 1 | 0 |
+| 3 / 2501 | 通关 | 2303.243 | 0 | 1,475 |
+| 4 / 2503 | 通关 | 2634.789 | 4 | 107 |
+| 5 / 2465 | 通关 | 2212.014 | 0 | 2,986 |
+
+**整本 4/5 通关，Krystallus 4/5，Tribunal 4/4。** 上一批为 3/5，本批多一场通关。单批五场无法确定稳定提升，也无法把差值归因于召回修复。死亡按原始队员死亡事件计，包括复活后再次死亡。realm1 和 realm4 的终态字段分别报 5 和 3。[逐场复算](evidence/recall-self-full-2026-11-10/analysis.json)
+
+**召回通过整本机制验证。** 五场都有实际 36936，共 136 次。123 次能对齐施放前存活的天怒图腾、萨满自身目标及首次后续火槽为 0，中间无重新插下天怒图腾的事件。活跃 2894 的保护拒绝共 61 条。五场首轮没有记录到火元素造成的碎裂伤害。最接近的 realm4 在接战前 88.268 秒召出火元素，随后在 775.211 秒用天怒图腾替换火槽，803.395 秒召回普通图腾。原团灭所见的已有火元素参与首轮碎裂，本批未覆盖。[首轮及召回复算](evidence/recall-self-full-2026-11-10/first-shatter.json) · [realm4 火槽原始日志](evidence/recall-self-full-2026-11-10/n1-realm4-KrystallusProbe.txt#L199)
+
+**小怪与首轮碎裂重叠已复现。** realm2 的控制者 46（spawn 126732）在 690.573 秒以牧师为初始对象，坦克存活且未失控，两种嘲讽及 GCD 均为 0。此刻坦克距控制者 52.95 码、视线不通，距牧师 35.71 码、视线通。首轮窗口另有四只碎片怪以牧师为初始对象。692.704 秒正义防御实际命中控制者和两只碎片怪，距控制者接战 2.131 秒。该窗口小怪对牧师的攻击事件均为 0 伤害，首轮有碎裂施放且无队员碎裂伤害事件。realm5 另采到两只碎片怪初始接战牧师，同样没有小怪在首轮碎裂前对牧师造成正数伤害。现有探针覆盖接战和攻击事件，未接战的活怪仍缺实时快照。[realm2 接战判定](evidence/recall-self-full-2026-11-10/n1-realm2-KrystallusProbe.txt) · [时间线复算](evidence/recall-self-full-2026-11-10/first-shatter.json)
+
+**唯一团灭来自队友碎裂叠加。** realm1 牧师在 761.262 秒最后一次采样仍为 16,110/16,110。358ms 后首轮碎裂中，萨满打了 **12,287**，盗贼打了 **4,779**，合计 **17,066** 并击杀牧师。前一采样中牧师距两人的水平中心距约 10.54 和 24.27 码。该段没有记录到小怪预先压低牧师血量或火元素碎裂。下一项对齐这三人的散开派发、石化前可达位置与实际停点。[原始战斗事件](evidence/recall-self-full-2026-11-10/n1-realm1-events.tsv.gz) · [站位决策](evidence/recall-self-full-2026-11-10/n1-realm1-spread.txt)
+
+**Tribunal 提前接手采到两例实际命中。** 七条提前入选中，realm2 护卫 349 和 realm4 护卫 310 的 31790 都实际命中，分别在 756ms 和 776ms 后首击坦克。两次首击均有前后强制攻击光环采样。realm4 另在路线 2121 码附近停滞，日志反复见视线外、不可选中的 Kaddrak（30898）。2355.173 秒的路线采样显示队伍已脱战，随后复活、推进并击杀 Sjonnir。解除战斗的具体原因仍待复盘。[E1 复算](evidence/recall-self-full-2026-11-10/analysis.json) · [realm4 运行日志](evidence/recall-self-full-2026-11-10/n1-realm4-runtime.txt.gz)
+
+11:33:21 八库未闭合均为 0，测试服务与专用 helper 已退出，32 份原配置与冻结输入指纹均已复核。运行期间未见睡眠或唤醒记录。[收尾核验](evidence/recall-self-full-2026-11-10/final-verification.json) · [首轮复算脚本](evidence/recall-self-full-2026-11-10/replay_first_shatter.py)

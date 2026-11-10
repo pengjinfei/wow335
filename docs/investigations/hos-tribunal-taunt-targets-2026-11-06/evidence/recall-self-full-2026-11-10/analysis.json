@@ -1,0 +1,1078 @@
+[
+  {
+    "summary": {
+      "phase": "n1",
+      "realm": 1,
+      "run": 2495,
+      "attempt": 1788429718,
+      "started_at": "2026-11-10 10:48:39",
+      "scenario": "heroic-hos-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-10 11:02:58",
+      "terminal_row": "2495\t2026-11-10 11:02:58\t1788429718\twipe\t859082\t5\t",
+      "result": "wipe",
+      "duration_ms": 859082,
+      "reported_deaths": 5,
+      "notes": "",
+      "boss_engages_ms": {
+        "27977": 737615
+      },
+      "roster_deaths": [
+        {
+          "role": "paladin_prot",
+          "death": {
+            "index": 3704,
+            "ms": 125942,
+            "kind": "death",
+            "source": 1141,
+            "target": 116,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=1142.39,707.62,196.24 unit_target=none unit_move=0 killer_pos=1141.68,710.69,196.24 killer_target=none"
+          },
+          "last_hit": {
+            "index": 3703,
+            "ms": 125942,
+            "kind": "damage",
+            "source": 116,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27962,
+            "value": 1860,
+            "detail": "origin:spawn_id=126700 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "role": "priest_disc",
+          "death": {
+            "index": 21918,
+            "ms": 761620,
+            "kind": "death",
+            "source": 1142,
+            "target": 1145,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=989.57,796.95,199.43 unit_target=none unit_move=0 killer_pos=988.79,807.46,195.83 killer_target=none"
+          },
+          "last_hit": {
+            "index": 21917,
+            "ms": 761620,
+            "kind": "damage",
+            "source": 1145,
+            "target": 1142,
+            "spell": 61547,
+            "entry": 0,
+            "value": 12287,
+            "detail": ""
+          }
+        },
+        {
+          "role": "mage_fire",
+          "death": {
+            "index": 22604,
+            "ms": 783144,
+            "kind": "death",
+            "source": 1144,
+            "target": 1141,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=959.56,769.31,199.03 unit_target=none unit_move=0 killer_pos=975.17,749.02,206.57 killer_target=GUID Full: 0xf130006d460000df Type: Creature Entry: 27974  Low: 223"
+          },
+          "last_hit": {
+            "index": 22603,
+            "ms": 783144,
+            "kind": "damage",
+            "source": 1141,
+            "target": 1144,
+            "spell": 61547,
+            "entry": 0,
+            "value": 4952,
+            "detail": ""
+          }
+        },
+        {
+          "role": "rogue_assassination",
+          "death": {
+            "index": 23315,
+            "ms": 803907,
+            "kind": "death",
+            "source": 1143,
+            "target": 1145,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=990.89,756.60,206.11 unit_target=none unit_move=0 killer_pos=980.19,776.07,200.38 killer_target=GUID Full: 0xf130006d4900005c Type: Creature Entry: 27977  Low: 92"
+          },
+          "last_hit": {
+            "index": 23314,
+            "ms": 803907,
+            "kind": "damage",
+            "source": 1145,
+            "target": 1143,
+            "spell": 61547,
+            "entry": 0,
+            "value": 6383,
+            "detail": ""
+          }
+        },
+        {
+          "role": "shaman_elemental",
+          "death": {
+            "index": 23395,
+            "ms": 806669,
+            "kind": "death",
+            "source": 1145,
+            "target": 92,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=978.99,773.24,200.79 unit_target=none unit_move=0 killer_pos=977.97,761.38,203.26 killer_target=none"
+          },
+          "last_hit": {
+            "index": 23394,
+            "ms": 806669,
+            "kind": "damage",
+            "source": 92,
+            "target": 1145,
+            "spell": 0,
+            "entry": 27977,
+            "value": 3015,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "role": "shaman_elemental",
+          "death": {
+            "index": 24132,
+            "ms": 838176,
+            "kind": "death",
+            "source": 1145,
+            "target": 92,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=980.38,776.19,200.45 unit_target=none unit_move=0 killer_pos=968.49,747.79,206.09 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+          },
+          "last_hit": {
+            "index": 24130,
+            "ms": 838176,
+            "kind": "damage",
+            "source": 92,
+            "target": 1145,
+            "spell": 59750,
+            "entry": 27977,
+            "value": 6191,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "role": "paladin_prot",
+          "death": {
+            "index": 24594,
+            "ms": 859079,
+            "kind": "death",
+            "source": 1141,
+            "target": 92,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=963.32,740.34,207.85 unit_target=none unit_move=0 killer_pos=968.03,747.12,206.26 killer_target=none"
+          },
+          "last_hit": {
+            "index": 24593,
+            "ms": 859079,
+            "kind": "damage",
+            "source": 92,
+            "target": 1141,
+            "spell": 59750,
+            "entry": 27977,
+            "value": 3765,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "early_chosen": 0,
+      "candidate_count": 0,
+      "e1_outcomes": {},
+      "aura_brackets_first_melee": 0,
+      "healer_peak_shatter": 17066,
+      "clock_offset_ms": null,
+      "clock_anchors": 0,
+      "move_rejections": {}
+    },
+    "early_candidates": []
+  },
+  {
+    "summary": {
+      "phase": "n1",
+      "realm": 2,
+      "run": 2487,
+      "attempt": 1788429710,
+      "started_at": "2026-11-10 10:48:52",
+      "scenario": "heroic-hos-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-10 11:23:56",
+      "terminal_row": "2487\t2026-11-10 11:23:56\t1788429710\tkill\t2103280\t1\tboss state completion",
+      "result": "kill",
+      "duration_ms": 2103280,
+      "reported_deaths": 1,
+      "notes": "boss state completion",
+      "boss_engages_ms": {
+        "27977": 673613,
+        "27975": 1008862,
+        "tribunal": 1529648,
+        "27978": 2033511
+      },
+      "roster_deaths": [
+        {
+          "role": "mage_fire",
+          "death": {
+            "index": 23918,
+            "ms": 773433,
+            "kind": "death",
+            "source": 1144,
+            "target": 92,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=1011.76,765.38,208.40 unit_target=none unit_move=0 killer_pos=980.32,746.35,208.20 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+          },
+          "last_hit": {
+            "index": 23916,
+            "ms": 773433,
+            "kind": "damage",
+            "source": 92,
+            "target": 1144,
+            "spell": 59750,
+            "entry": 27977,
+            "value": 6200,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "early_chosen": 3,
+      "candidate_count": 848,
+      "e1_outcomes": {
+        "no_landed_effect": 2,
+        "first_melee_tank": 1
+      },
+      "aura_brackets_first_melee": 1,
+      "healer_peak_shatter": 0,
+      "clock_offset_ms": 12810,
+      "clock_anchors": 21,
+      "move_rejections": {
+        "previous_move_pending": 22,
+        "duplicate_destination": 6
+      }
+    },
+    "early_candidates": [
+      {
+        "sample": {
+          "app_ms": "1574663",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "298",
+          "victim": "1145",
+          "current": "297",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "69.7",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "69.7",
+          "guard_dist": "7.35",
+          "guard_los": "true",
+          "victim_dist": "13.07",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 1585
+        },
+        "probe": {
+          "app_ms": "1574663",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "298",
+          "victim": "1145",
+          "center_dist": "5.750",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "67",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "2910",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "2"
+        },
+        "outcome": "no_landed_effect",
+        "parent": [],
+        "effects": [],
+        "first_guard_melee": {
+          "index": 42378,
+          "ms": 1561963,
+          "kind": "damage",
+          "source": 298,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2856,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "shaman_elemental",
+        "candidate_rel_ms": 1561853,
+        "candidate_to_first_melee_ms": 110,
+        "delay_ms": null,
+        "aura_brackets_first_melee": false,
+        "victim_and_aura_samples": [],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      },
+      {
+        "sample": {
+          "app_ms": "1716058",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "349",
+          "victim": "1145",
+          "current": "342",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "100.0",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "100.0",
+          "guard_dist": "3.70",
+          "guard_los": "true",
+          "victim_dist": "6.68",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 2222
+        },
+        "probe": {
+          "app_ms": "1716058",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "349",
+          "victim": "1145",
+          "center_dist": "7.342",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "67",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "2272",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "2"
+        },
+        "outcome": "no_landed_effect",
+        "parent": [],
+        "effects": [],
+        "first_guard_melee": {
+          "index": 47156,
+          "ms": 1707187,
+          "kind": "damage",
+          "source": 349,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 576,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "paladin_prot",
+        "candidate_rel_ms": 1703248,
+        "candidate_to_first_melee_ms": 3939,
+        "delay_ms": null,
+        "aura_brackets_first_melee": false,
+        "victim_and_aura_samples": [],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      },
+      {
+        "sample": {
+          "app_ms": "1719240",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "349",
+          "victim": "1144",
+          "current": "348",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "100.0",
+          "chosen": "1144",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "100.0",
+          "guard_dist": "7.15",
+          "guard_los": "true",
+          "victim_dist": "8.92",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 2245
+        },
+        "probe": {
+          "app_ms": "1719240",
+          "instance": "1",
+          "tank": "1141",
+          "guard": "349",
+          "victim": "1144",
+          "center_dist": "5.477",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "255",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "2"
+        },
+        "outcome": "first_melee_tank",
+        "parent": [
+          {
+            "index": 47132,
+            "ms": 1706431,
+            "kind": "spell",
+            "source": 1141,
+            "target": 1144,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          }
+        ],
+        "effects": [
+          {
+            "index": 47131,
+            "ms": 1706431,
+            "kind": "spell",
+            "source": 1141,
+            "target": 349,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          }
+        ],
+        "first_guard_melee": {
+          "index": 47156,
+          "ms": 1707187,
+          "kind": "damage",
+          "source": 349,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 576,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "paladin_prot",
+        "candidate_rel_ms": 1706430,
+        "candidate_to_first_melee_ms": 757,
+        "delay_ms": 756,
+        "aura_brackets_first_melee": true,
+        "victim_and_aura_samples": [
+          {
+            "ms": 1707067,
+            "trace_line": 2250,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1707703,
+            "trace_line": 2255,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1708339,
+            "trace_line": 2259,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1708976,
+            "trace_line": 2263,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1709611,
+            "trace_line": 2267,
+            "victim": 1141,
+            "rd_aura": false
+          },
+          {
+            "ms": 1710250,
+            "trace_line": 2271,
+            "victim": 1141,
+            "rd_aura": false
+          },
+          {
+            "ms": 1710884,
+            "trace_line": 2275,
+            "victim": 1141,
+            "rd_aura": false
+          },
+          {
+            "ms": 1711519,
+            "trace_line": 2279,
+            "victim": 1141,
+            "rd_aura": false
+          }
+        ],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      }
+    ]
+  },
+  {
+    "summary": {
+      "phase": "n1",
+      "realm": 3,
+      "run": 2501,
+      "attempt": 1788429724,
+      "started_at": "2026-11-10 10:49:06",
+      "scenario": "heroic-hos-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-10 11:27:29",
+      "terminal_row": "2501\t2026-11-10 11:27:29\t1788429724\tkill\t2303243\t0\tboss state completion",
+      "result": "kill",
+      "duration_ms": 2303243,
+      "reported_deaths": 0,
+      "notes": "boss state completion",
+      "boss_engages_ms": {
+        "27977": 730527,
+        "27975": 1133029,
+        "tribunal": 1630814,
+        "27978": 2240693
+      },
+      "roster_deaths": [],
+      "early_chosen": 0,
+      "candidate_count": 651,
+      "e1_outcomes": {},
+      "aura_brackets_first_melee": 0,
+      "healer_peak_shatter": 1475,
+      "clock_offset_ms": 12959,
+      "clock_anchors": 24,
+      "move_rejections": {
+        "previous_move_pending": 3,
+        "duplicate_destination": 2
+      }
+    },
+    "early_candidates": []
+  },
+  {
+    "summary": {
+      "phase": "n1",
+      "realm": 4,
+      "run": 2503,
+      "attempt": 1788429727,
+      "started_at": "2026-11-10 10:49:19",
+      "scenario": "heroic-hos-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-10 11:33:15",
+      "terminal_row": "2503\t2026-11-10 11:33:15\t1788429727\tkill\t2634789\t3\tboss state completion",
+      "result": "kill",
+      "duration_ms": 2634789,
+      "reported_deaths": 3,
+      "notes": "boss state completion",
+      "boss_engages_ms": {
+        "27977": 832804,
+        "27975": 1308424,
+        "tribunal": 1825416,
+        "27978": 2564794
+      },
+      "roster_deaths": [
+        {
+          "role": "mage_fire",
+          "death": {
+            "index": 23049,
+            "ms": 856823,
+            "kind": "death",
+            "source": 1144,
+            "target": 1143,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=966.07,758.50,202.90 unit_target=none unit_move=0 killer_pos=993.69,759.56,205.92 killer_target=GUID Full: 0xf130006d460000de Type: Creature Entry: 27974  Low: 222"
+          },
+          "last_hit": {
+            "index": 23048,
+            "ms": 856823,
+            "kind": "damage",
+            "source": 1143,
+            "target": 1144,
+            "spell": 61547,
+            "entry": 0,
+            "value": 3842,
+            "detail": ""
+          }
+        },
+        {
+          "role": "shaman_elemental",
+          "death": {
+            "index": 29790,
+            "ms": 1080883,
+            "kind": "death",
+            "source": 1145,
+            "target": 92,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=957.98,835.95,186.60 unit_target=none unit_move=0 killer_pos=952.91,794.66,194.15 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+          },
+          "last_hit": {
+            "index": 29789,
+            "ms": 1080883,
+            "kind": "damage",
+            "source": 92,
+            "target": 1145,
+            "spell": 59742,
+            "entry": 27977,
+            "value": 2487,
+            "detail": "origin:spawn_id=126790 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        },
+        {
+          "role": "mage_fire",
+          "death": {
+            "index": 52998,
+            "ms": 2019486,
+            "kind": "death",
+            "source": 1144,
+            "target": 369,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=916.81,362.09,203.71 unit_target=none unit_move=0 killer_pos=918.20,362.81,203.71 killer_target=none"
+          },
+          "last_hit": {
+            "index": 52996,
+            "ms": 2019485,
+            "kind": "damage",
+            "source": 369,
+            "target": 1144,
+            "spell": 22120,
+            "entry": 27983,
+            "value": 4421,
+            "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+          }
+        },
+        {
+          "role": "rogue_assassination",
+          "death": {
+            "index": 65486,
+            "ms": 2585641,
+            "kind": "death",
+            "source": 1143,
+            "target": 135,
+            "spell": 0,
+            "entry": 0,
+            "value": 0,
+            "detail": "death_snapshot:unit_pos=1275.16,664.37,189.61 unit_target=none unit_move=0 killer_pos=1279.39,665.16,189.61 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+          },
+          "last_hit": {
+            "index": 65485,
+            "ms": 2585641,
+            "kind": "damage",
+            "source": 135,
+            "target": 1143,
+            "spell": 59845,
+            "entry": 27978,
+            "value": 2910,
+            "detail": "origin:spawn_id=126792 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        }
+      ],
+      "early_chosen": 3,
+      "candidate_count": 778,
+      "e1_outcomes": {
+        "first_melee_tank": 1,
+        "no_landed_effect": 2
+      },
+      "aura_brackets_first_melee": 1,
+      "healer_peak_shatter": 107,
+      "clock_offset_ms": 12855,
+      "clock_anchors": 26,
+      "move_rejections": {
+        "previous_move_pending": 19,
+        "duplicate_destination": 39
+      }
+    },
+    "early_candidates": [
+      {
+        "sample": {
+          "app_ms": "1895988",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "310",
+          "victim": "1145",
+          "current": "311",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "65.1",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "65.1",
+          "guard_dist": "6.39",
+          "guard_los": "true",
+          "victim_dist": "14.07",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 1907
+        },
+        "probe": {
+          "app_ms": "1895988",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "310",
+          "victim": "1145",
+          "center_dist": "7.684",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "255",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "1"
+        },
+        "outcome": "first_melee_tank",
+        "parent": [
+          {
+            "index": 48195,
+            "ms": 1883133,
+            "kind": "spell",
+            "source": 1141,
+            "target": 1145,
+            "spell": 31789,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          }
+        ],
+        "effects": [
+          {
+            "index": 48194,
+            "ms": 1883133,
+            "kind": "spell",
+            "source": 1141,
+            "target": 310,
+            "spell": 31790,
+            "entry": 0,
+            "value": 0,
+            "detail": "cast:cast_ms=0 miss=0 reflect=0"
+          }
+        ],
+        "first_guard_melee": {
+          "index": 48229,
+          "ms": 1883909,
+          "kind": "damage",
+          "source": 310,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 0,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "paladin_prot",
+        "candidate_rel_ms": 1883133,
+        "candidate_to_first_melee_ms": 776,
+        "delay_ms": 776,
+        "aura_brackets_first_melee": true,
+        "victim_and_aura_samples": [
+          {
+            "ms": 1883767,
+            "trace_line": 1912,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1884406,
+            "trace_line": 1916,
+            "victim": 1141,
+            "rd_aura": true
+          },
+          {
+            "ms": 1885039,
+            "trace_line": 1920,
+            "victim": 1141,
+            "rd_aura": true
+          }
+        ],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": [
+          {
+            "index": 48196,
+            "ms": 1883154,
+            "kind": "damage",
+            "source": 1141,
+            "target": 310,
+            "spell": 31803,
+            "entry": 0,
+            "value": 89,
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "sample": {
+          "app_ms": "1943274",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "328",
+          "victim": "1145",
+          "current": "326",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "94.4",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "94.4",
+          "guard_dist": "2.65",
+          "guard_los": "true",
+          "victim_dist": "9.83",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 2145
+        },
+        "probe": {
+          "app_ms": "1943274",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "328",
+          "victim": "1145",
+          "center_dist": "7.652",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "67",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "1638",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "2"
+        },
+        "outcome": "no_landed_effect",
+        "parent": [],
+        "effects": [],
+        "first_guard_melee": {
+          "index": 49708,
+          "ms": 1928386,
+          "kind": "damage",
+          "source": 328,
+          "target": 1141,
+          "spell": 0,
+          "entry": 27983,
+          "value": 698,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "paladin_prot",
+        "candidate_rel_ms": 1930419,
+        "candidate_to_first_melee_ms": -2033,
+        "delay_ms": null,
+        "aura_brackets_first_melee": false,
+        "victim_and_aura_samples": [],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      },
+      {
+        "sample": {
+          "app_ms": "2009442",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "354",
+          "victim": "1145",
+          "current": "353",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "92.5",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "92.5",
+          "guard_dist": "10.81",
+          "guard_los": "true",
+          "victim_dist": "6.50",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 2417
+        },
+        "probe": {
+          "app_ms": "2009442",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "354",
+          "victim": "1145",
+          "center_dist": "7.872",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "67",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "5456",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "2"
+        },
+        "outcome": "no_landed_effect",
+        "parent": [],
+        "effects": [],
+        "first_guard_melee": {
+          "index": 51981,
+          "ms": 1994355,
+          "kind": "damage",
+          "source": 354,
+          "target": 1142,
+          "spell": 0,
+          "entry": 27983,
+          "value": 4538,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "priest_disc",
+        "candidate_rel_ms": 1996587,
+        "candidate_to_first_melee_ms": -2232,
+        "delay_ms": null,
+        "aura_brackets_first_melee": false,
+        "victim_and_aura_samples": [],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      }
+    ]
+  },
+  {
+    "summary": {
+      "phase": "n1",
+      "realm": 5,
+      "run": 2465,
+      "attempt": 1788429688,
+      "started_at": "2026-11-10 10:49:33",
+      "scenario": "heroic-hos-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-10 11:26:25",
+      "terminal_row": "2465\t2026-11-10 11:26:25\t1788429688\tkill\t2212014\t0\tboss state completion",
+      "result": "kill",
+      "duration_ms": 2212014,
+      "reported_deaths": 0,
+      "notes": "boss state completion",
+      "boss_engages_ms": {
+        "27977": 729213,
+        "27975": 1059938,
+        "tribunal": 1610588,
+        "27978": 2151804
+      },
+      "roster_deaths": [],
+      "early_chosen": 1,
+      "candidate_count": 713,
+      "e1_outcomes": {
+        "no_landed_effect": 1
+      },
+      "aura_brackets_first_melee": 0,
+      "healer_peak_shatter": 2986,
+      "clock_offset_ms": 12853,
+      "clock_anchors": 38,
+      "move_rejections": {
+        "duplicate_destination": 11,
+        "previous_move_pending": 9
+      }
+    },
+    "early_candidates": [
+      {
+        "sample": {
+          "app_ms": "1655622",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "312",
+          "victim": "1145",
+          "current": "310",
+          "listed": "true",
+          "gate": "eligible",
+          "pressure": "1",
+          "hp_pct": "67.6",
+          "chosen": "1145",
+          "chosen_pressure": "1",
+          "chosen_hp_pct": "67.6",
+          "guard_dist": "1.15",
+          "guard_los": "true",
+          "victim_dist": "6.62",
+          "victim_los": "true",
+          "rd_aura": "false",
+          "hor_aura": "false",
+          "early": "true",
+          "trace_line": 1553
+        },
+        "probe": {
+          "app_ms": "1655622",
+          "instance": "2",
+          "tank": "1141",
+          "guard": "312",
+          "victim": "1145",
+          "center_dist": "5.516",
+          "melee_limit": "5.000",
+          "swing_ms": "0",
+          "strict_result": "67",
+          "known": "true",
+          "lost_control": "false",
+          "channeling": "false",
+          "cd_ms": "4816",
+          "gcd_ms": "0",
+          "effect_candidate": "true",
+          "effect_pool": "3"
+        },
+        "outcome": "no_landed_effect",
+        "parent": [],
+        "effects": [],
+        "first_guard_melee": {
+          "index": 43399,
+          "ms": 1642841,
+          "kind": "damage",
+          "source": 312,
+          "target": 1145,
+          "spell": 0,
+          "entry": 27983,
+          "value": 2747,
+          "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+        },
+        "first_guard_melee_role": "shaman_elemental",
+        "candidate_rel_ms": 1642769,
+        "candidate_to_first_melee_ms": 72,
+        "delay_ms": null,
+        "aura_brackets_first_melee": false,
+        "victim_and_aura_samples": [],
+        "other_taunts_before_melee": [],
+        "tank_damage_before_first_melee": []
+      }
+    ]
+  }
+]
