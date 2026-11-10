@@ -423,3 +423,11 @@ Krystallus 在 **831.326 秒**接战，应用时钟偏移 12,084ms。首轮碎�
 `realm1/run2497/attempt1788429720` 在 **1,999.538 秒**于 Tribunal 自然团灭，终态计 5 人死亡。首次死亡是 Maiden 的盗贼（1,201.554 秒）。Tribunal 首次死亡是牧师（1,965.132 秒），死亡前一毫秒被 27983 护卫 365 普攻 4,869。未到 Sjonnir。15:21:36 八库未闭合均为 0，测试进程已退出，32 份原配置恢复，冻结指纹匹配。本场单列诊断，召回修复版固定五场仍为 **4/5**。[终态](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-runs.json) · [首轮复算](evidence/krystallus-spread-trigger-entry-2026-11-10/first-round-summary.json) · [收尾](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-closure.json)
 
 当前优先复盘本场 Tribunal 首次减员前的护卫接手、坦克状态与牧师受击。Krystallus 保留权重与移动条件，等独立场次复现近距查找缺失持续到击退，再评估独立 Boss 识别。1.25 码实际到位继续单列。
+
+#### realm1/run2497 Tribunal 首次减员复盘（2026-11-10）
+
+坦克执行过路线推进，牧师随后执行躲避灼热凝视，两人的同采样水平中心距从 1,957.879 秒的 **2.66 码**拉到 1,961.881 秒的 **44.58 码**。三只 27983 护卫 364–366 于 1,958.989 秒附近刷出，初始目标为萨满，首击前已转向牧师。1,961.695 秒，坦克到牧师的 TRACE 距离为 **41.73 码**、视线通过，正义防御冷却和 GCD 均为 0，严格施法结果为 **97（超距）**。后续候选也记录 `teammate_range`。[动作片段](evidence/krystallus-spread-trigger-entry-2026-11-10/tribunal-first-death-debug.tsv) · [嘲讽 TRACE](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-TribunalTaunt.txt#L2282) · [事件](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-events.tsv.gz)
+
+1,962.332 秒坦克实际对萨满施放正义防御，效果落在 359、360，三只攻击牧师的护卫均未被接走，正义防御随后进入冷却。坦克对护卫 364 的清算之手在施法准备时反复报超距，首次实际施放在 **1,965.517 秒**，晚于牧师死亡 **385ms**。牧师在 1,961.881 秒仍满血 16,110，三只护卫在首笔伤害到死前约 **2.9 秒**内记录 **17,923** 伤害。末次采样剩 4,185，365 普攻 4,869 击杀。同期坦克仍满血。牧师倒下后约 34.4 秒全队覆灭。直接断点是路线推进与躲凝视期间队形分开，导致转向牧师的护卫超出坦克有效接手范围。[嘲讽与距离](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-TribunalTaunt.txt#L2289) · [战斗事件](evidence/krystallus-spread-trigger-entry-2026-11-10/n1-realm1-events.tsv.gz)
+
+下一项对照 realm4 在同一路线 2121 码的自然恢复，检查能否让坦克与治疗在下一波刷出时保持可接手距离，同时保留躲凝视。此轮为离线归因，移动决策仍待对照。

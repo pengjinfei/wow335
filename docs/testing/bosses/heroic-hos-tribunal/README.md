@@ -1,5 +1,9 @@
 # 英雄岩石大厅 / Tribunal of Ages（map 599）
 
+## 2026-11-10 原入口首次减员
+
+realm1/run2497 坦克与牧师在路线推进、躲凝视期间分开。三只护卫转打牧师，正义防御在 41.73 码报超距。牧师满血进入受击窗口，首笔伤害后约 2.9 秒阵亡，坦克当时仍满血。下一项对照 realm4 在路线 2121 码的自然恢复，核对躲凝视和下一波刷怪时的坦克与治疗间距。[Tribunal 复盘](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1run2497-tribunal-首次减员复盘2026-11-10)
+
 ## 2026-11-09 H2 入口整本回归
 
 三场进入 Tribunal，三场都通过。E1 九条提前入选均在正义防御冷却中，没有新增实际提前命中样本。realm4 一只护卫在冷却结束后 20ms 首击萨满，下一条坦克判定在首击后 255ms 才通过。整本 3/5，两次团灭发生在 Krystallus。[五场回归](../../../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-五场入口整本回归2026-11-09)
