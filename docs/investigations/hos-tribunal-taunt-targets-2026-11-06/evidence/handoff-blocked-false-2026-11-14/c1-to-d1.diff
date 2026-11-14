@@ -1,0 +1,96 @@
+--- /var/folders/c4/c_mn19l51xs1j7653gxyry580000gn/T//c1/a/src/Ai/Dungeon/HoS/HoSActions.cpp	2026-11-14 00:16:09
++++ azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp	2026-11-14 00:16:00
+@@ -1176,23 +1176,27 @@
+ 
+     ObjectGuid const protectorGuid = _pendingProtectors.front();
+     SetDuration(sPlayerbotAIConfig.ReactDelay);
+-    bot->AttackStop();
+-    bool cancelled = false;
+-    for (CurrentSpellTypes type : {CURRENT_GENERIC_SPELL, CURRENT_CHANNELED_SPELL, CURRENT_AUTOREPEAT_SPELL})
++    // Stop attacking/casting only once the handoff commits; blocked branches return false so the
++    // bot keeps fighting or fleeing instead of idling under an EMERGENCY-priority no-op.
++    auto const stopForHandoff = [this, protectorGuid]()
+     {
+-        Spell const* cast = bot->GetCurrentSpell(type);
+-        if (!cast)
+-            continue;
+-        if (cast->GetSpellInfo()->IsPositive())
+-            return true;
+-        uint32 const spell = cast->GetSpellInfo()->Id;
+-        bot->InterruptSpell(type);
+-        if (bot->GetCurrentSpell(type))
+-            return true;
+-        cancelled = true;
+-        LOG_DEBUG("playerbots", "tribunal-protector-handoff app_ms={} bot={} protector={} cancelled_spell={}",
+-                  getMSTime(), bot->GetName(), protectorGuid.GetCounter(), spell);
+-    }
++        bot->AttackStop();
++        for (CurrentSpellTypes type : {CURRENT_GENERIC_SPELL, CURRENT_CHANNELED_SPELL, CURRENT_AUTOREPEAT_SPELL})
++        {
++            Spell const* cast = bot->GetCurrentSpell(type);
++            if (!cast)
++                continue;
++            if (cast->GetSpellInfo()->IsPositive())
++                return false;
++            uint32 const spell = cast->GetSpellInfo()->Id;
++            bot->InterruptSpell(type);
++            if (bot->GetCurrentSpell(type))
++                return false;
++            LOG_DEBUG("playerbots", "tribunal-protector-handoff app_ms={} bot={} protector={} cancelled_spell={}",
++                      getMSTime(), bot->GetName(), protectorGuid.GetCounter(), spell);
++        }
++        return true;
++    };
+ 
+     constexpr float FLANK_OFFSET = 4.0f;
+     constexpr float MAX_HANDOFF_PATH_LENGTH = 30.0f;
+@@ -1201,9 +1205,13 @@
+     auto const priority = MovementPriority::MOVEMENT_COMBAT;
+     if (!bot->IsWithinLOSInMap(tank) || bot->GetExactDist2d(tank) > MAX_HANDOFF_PATH_LENGTH ||
+         std::fabs(bot->GetPositionZ() - tank->GetPositionZ()) > FLOOR_TOLERANCE || bot->GetVehicle() ||
+-        bot->GetDirectTransport() || bot->IsMovementPreventedByCasting() || !IsMovingAllowed() ||
+-        bot->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE) || IsWaitingForLastMove(priority) ||
+-        (cancelled && bot->GetHealthPct() < sPlayerbotAIConfig.CriticalHealth))
++        bot->GetDirectTransport() || !IsMovingAllowed() || bot->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE))
++    {
++        LOG_DEBUG("playerbots", "tribunal-protector-handoff app_ms={} bot={} protector={} state=blocked", getMSTime(),
++                  bot->GetName(), protectorGuid.GetCounter());
++        return false;
++    }
++    if (IsWaitingForLastMove(priority))
+         return true;
+ 
+     std::list<Creature*> nearby;
+@@ -1276,6 +1284,7 @@
+                   "tribunal-protector-handoff app_ms={} bot={} protector={} "
+                   "state=waiting pending={} all_on_tank={}",
+                   getMSTime(), bot->GetName(), protectorGuid.GetCounter(), _pendingProtectors.size(), allOnTank);
++        stopForHandoff();
+         return true;
+     }
+ 
+@@ -1317,12 +1326,14 @@
+         LOG_DEBUG("playerbots",
+                   "tribunal-protector-handoff app_ms={} bot={} protector={} state=no_safe_path pending={}", getMSTime(),
+                   bot->GetName(), protectorGuid.GetCounter(), _pendingProtectors.size());
+-        return true;
++        return false;
+     }
+ 
+     G3D::Vector3 const end = points.back();
+     tracePosition("selected", end);
+     if (IsDuplicateMove(end.x, end.y, end.z))
++        return bot->isMoving();
++    if (!stopForHandoff())
+         return true;
+ 
+     // MoveSplinePath recalculates two-point paths.
+@@ -1334,7 +1345,7 @@
+     bot->GetMotionMaster()->Clear();
+     bot->GetMotionMaster()->MoveSplinePath(&points);
+     if (bot->movespline->GetId() == previousSpline || bot->movespline->Finalized())
+-        return true;
++        return false;
+ 
+     float const delay =
+         std::clamp(IN_MILLISECONDS * MoveDelay(length), 0.0f, static_cast<float>(sPlayerbotAIConfig.MaxWaitForMove));
