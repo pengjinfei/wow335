@@ -1,0 +1,76 @@
+{
+  "modules/mod-playerbots/src/Ai/Base/Actions/DungeonRunActions.cpp": [
+    {
+      "line": 1439,
+      "raw": "float DungeonRunAdvanceAction::StartAlong(DungeonRoute const& route) const"
+    },
+    {
+      "line": 1579,
+      "raw": "        if (!ItemOpen(route, i) || item.along < _startAlong)"
+    }
+  ],
+  "modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": [
+    {
+      "line": 774,
+      "raw": "bool TribunalHealerFleeAction::Execute(Event event)"
+    },
+    {
+      "line": 818,
+      "raw": "bool TribunalHealerReachToHealAction::Execute(Event event)"
+    }
+  ],
+  "modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp": [
+    {
+      "line": 59,
+      "raw": "bool HoSTribunal::IsHealerActive(PlayerbotAI* botAI)"
+    }
+  ],
+  "modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp": [
+    {
+      "line": 1128,
+      "raw": "bool MovementAction::ReachCombatTo(Unit* target, float distance)"
+    },
+    {
+      "line": 2204,
+      "raw": "bool FleeAction::Execute(Event /*event*/)"
+    }
+  ],
+  "modules/mod-playerbots/src/Ai/Base/Actions/ReachTargetActions.cpp": [
+    {
+      "line": 158,
+      "raw": "bool ReachPartyMemberToHealAction::Execute(Event /*event*/)"
+    }
+  ],
+  "src/server/game/Spells/SpellInfo.cpp": [
+    {
+      "line": 237,
+      "raw": "    {TARGET_OBJECT_TYPE_UNIT, TARGET_REFERENCE_TYPE_CASTER, TARGET_SELECT_CATEGORY_CONE,    TARGET_CHECK_ENEMY,    TARGET_DIR_FRONT},       // 24 TARGET_UNIT_CONE_ENEMY_24"
+    }
+  ],
+  "src/server/game/Spells/Spell.cpp": [
+    {
+      "line": 1272,
+      "raw": "void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTargetInfo const& targetType, uint32 effMask)"
+    }
+  ],
+  "src/server/shared/DataStores/DBCStructure.h": [
+    {
+      "line": 1738,
+      "raw": "    std::array<uint32, MAX_SPELL_EFFECTS> EffectImplicitTargetA;    // 86-88    m_implicitTargetA"
+    },
+    {
+      "line": 1740,
+      "raw": "    std::array<uint32, MAX_SPELL_EFFECTS> EffectRadiusIndex;        // 92-94    m_effectRadiusIndex - spellradius.dbc"
+    },
+    {
+      "line": 1744,
+      "raw": "    std::array<uint32, MAX_SPELL_EFFECTS> EffectChainTarget;        // 104-106  m_effectChainTargets"
+    }
+  ],
+  "src/server/shared/SharedDefines.h": [
+    {
+      "line": 1432,
+      "raw": "    TARGET_UNIT_CONE_ENEMY_24          = 24,"
+    }
+  ]
+}

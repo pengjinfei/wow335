@@ -1,0 +1,50 @@
+101804	Jeisdecnfive PUSH:loot roll - 100.000000 (trigger)
+101805	Jeisdecnfive PUSH:suggest what to do - 10.000000 (trigger)
+101806	Jeisdecnfive PUSH:suggest dungeon - 3.000000 (trigger)
+101807	Jeisdecnfive PUSH:suggest trade - 3.000000 (trigger)
+101808	Jeisdecnfive PUSH:rpg mount anim - 1.000000 (trigger)
+101809	Jeisdecnfive PUSH:add gathering loot - 5.000000 (trigger)
+101810	Jeisdecnfive PUSH:add all loot - 5.000000 (trigger)
+101811	Jeisdecnfive PUSH:check mount state - 1.000000 (trigger)
+101812	Jeisdecnfive PUSH:unstealth - 30.000000 (trigger)
+101813	Jeisdecnfive PUSH:follow - 1.000000 (default)
+101814	Jeisdecnfive A:loot roll - PREREQ
+101815	Jeisdecnfive A:loot roll - FAILED
+101816	Jeisdecnfive A:unstealth - PREREQ
+101817	Jeisdecnfive A:unstealth - OK
+101818	Jeisdeanfive --- AI Tick ---
+101819	Jeisdeanfive T:dungeon run
+101820	Jeisdeanfive T:timer
+101821	Jeisdeanfive PUSH:dungeon run advance - 30.000000 (trigger)
+101822	Jeisdeanfive PUSH:add gathering loot - 5.000000 (trigger)
+101823	Jeisdeanfive PUSH:check mount state - 1.000000 (trigger)
+101824	Jeisdeanfive PUSH:follow - 1.000000 (default)
+101825	Jeisdeanfive PUSH:pull action - 105.000000 (default)
+101826	Jeisdeanfive A:pull action - USELESS
+101827	Jeisdeanfive A:dungeon run advance - PREREQ
+101828	dungeon-run bot=Jeisdeanfive gossip item=39 Brann Bronzebeard menu=0 option=0
+101829	Jeisdeanfive A:dungeon run advance - OK
+101830	Jeisdebnfive --- AI Tick ---
+101831	Jeisdebnfive T:timer
+101832	Jeisdebnfive T:vampiric embrace
+101833	Jeisdebnfive PUSH:check mount state - 1.000000 (trigger)
+101834	Jeisdebnfive PUSH:add gathering loot - 5.000000 (trigger)
+101835	Jeisdebnfive PUSH:check mount state - 1.000000 (trigger)
+101836	Jeisdebnfive PUSH:vampiric embrace - 16.000000 (trigger)
+101837	Jeisdebnfive PUSH:check mount state - 1.000000 (trigger)
+101838	Jeisdebnfive PUSH:follow - 1.000000 (default)
+101839	Can cast spell failed. No spellid. - spellid: 0, bot name: Jeisdebnfive
+101840	Jeisdebnfive A:vampiric embrace - IMPOSSIBLE
+101841	Jeisdebnfive A:add gathering loot - PREREQ
+101842	Jeisdebnfive A:add gathering loot - FAILED
+101843	Jeisdebnfive A:check mount state - USELESS
+101844	Jeisdebnfive A:follow - PREREQ
+101845	Jeisdebnfive A:follow - OK
+101846	Jeisdednfive --- AI Tick ---
+101847	Jeisdednfive T:timer
+101848	Jeisdednfive PUSH:add gathering loot - 5.000000 (trigger)
+101849	Jeisdednfive PUSH:check mount state - 1.000000 (trigger)
+101850	Jeisdednfive PUSH:follow - 1.000000 (default)
+101851	Jeisdednfive A:add gathering loot - PREREQ
+101852	Jeisdednfive A:add gathering loot - FAILED
+101853	Jeisdednfive A:check mount state - USELESS

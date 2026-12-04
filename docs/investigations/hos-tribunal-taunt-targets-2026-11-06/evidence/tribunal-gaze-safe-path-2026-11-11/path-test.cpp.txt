@@ -1,0 +1,94 @@
+
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <cstdio>
+#include <limits>
+#include <list>
+#include <vector>
+#include "G3D/Vector3.h"
+#include "G3D/LineSegment.h"
+namespace Movement { using PointsArray = std::vector<G3D::Vector3>; }
+struct Creature
+{
+    G3D::Vector3 pos;
+    float GetPositionX() const { return pos.x; }
+    float GetPositionY() const { return pos.y; }
+    float GetExactDist2d(float x, float y) const { return std::hypot(x-pos.x,y-pos.y); }
+};
+constexpr float TRIBUNAL_GAZE_CLEARANCE = 6.0f;
+constexpr float TRIBUNAL_GAZE_ESCAPE_DISTANCE = 12.0f;
+
+float TribunalGazeEscapePathLength(Movement::PointsArray const& points, std::list<Creature*> const& gazes, float startZ)
+{
+    constexpr float MAX_GAZE_PATH_LENGTH = 30.0f;
+    constexpr float FLOOR_TOLERANCE = 4.0f;
+    constexpr float DISTANCE_TOLERANCE = 0.1f;
+    if (points.size() < 2)
+        return std::numeric_limits<float>::infinity();
+
+    float length = 0.0f;
+    for (size_t i = 0; i < points.size(); ++i)
+    {
+        if (std::fabs(points[i].z - startZ) > FLOOR_TOLERANCE)
+            return std::numeric_limits<float>::infinity();
+        if (i > 0)
+            length += (points[i] - points[i - 1]).length();
+    }
+    if (length > MAX_GAZE_PATH_LENGTH)
+        return std::numeric_limits<float>::infinity();
+
+    for (Creature const* gaze : gazes)
+    {
+        G3D::Vector3 const center(gaze->GetPositionX(), gaze->GetPositionY(), 0.0f);
+        if (gaze->GetExactDist2d(points.back().x, points.back().y) < TRIBUNAL_GAZE_CLEARANCE)
+            return std::numeric_limits<float>::infinity();
+        float clearance = std::min(gaze->GetExactDist2d(points.front().x, points.front().y), TRIBUNAL_GAZE_CLEARANCE);
+        for (size_t i = 1; i < points.size(); ++i)
+        {
+            G3D::Vector3 const from(points[i - 1].x, points[i - 1].y, 0.0f);
+            G3D::Vector3 const to(points[i].x, points[i].y, 0.0f);
+            auto const segment = G3D::LineSegment::fromTwoPoints(from, to);
+            double const distanceSquared =
+                from == to ? (center - from).squaredMagnitude() : segment.distanceSquared(center);
+            float const minimum = std::max(0.0f, clearance - DISTANCE_TOLERANCE);
+            if (distanceSquared < minimum * minimum)
+                return std::numeric_limits<float>::infinity();
+            if ((to - center).length() >= TRIBUNAL_GAZE_CLEARANCE)
+                clearance = TRIBUNAL_GAZE_CLEARANCE;
+        }
+    }
+    return length;
+}
+
+
+int main()
+{
+    Creature gaze{{979.849f,372.315f,205.994f}};
+    std::list<Creature*> gazes{&gaze};
+    G3D::Vector3 const origin = gaze.pos;
+    // Actual run2502 accepted endpoints; none left the damage circle.
+    for (auto const end : {G3D::Vector3{982.236f,374.702f,205.994f},
+                           G3D::Vector3{982.258f,374.724f,205.994f},
+                           G3D::Vector3{982.254f,374.734f,205.994f}})
+        assert(!std::isfinite(TribunalGazeEscapePathLength({origin,end},gazes,origin.z)));
+
+    Creature simple{{0,0,0}};
+    gazes = {&simple};
+    assert(std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{12,0,0}},gazes,0)));
+    assert(std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{0,7,0},{-8,8,0}},gazes,0)));
+    assert(std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{0,0,0},{7.826f,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{5.99f,0,0}},gazes,0)));
+    assert(std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{6,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{0,0,-10},{12,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{0,31,0},{12,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{7,0,0},{3,0,0},{12,0,0}},gazes,0)));
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{4,0,0},{0,0,0},{-12,0,0}},gazes,0)));
+    Creature second{{6,0,0}};
+    gazes.push_back(&second);
+    assert(!std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{12,0,0}},gazes,0)));
+    assert(std::isfinite(TribunalGazeEscapePathLength({{0,0,0},{0,12,0}},gazes,0)));
+    std::puts("PASS: archived short endpoints, side exit, valid clipped end, clearance boundary, floor, detour, reentry and second gaze");
+}

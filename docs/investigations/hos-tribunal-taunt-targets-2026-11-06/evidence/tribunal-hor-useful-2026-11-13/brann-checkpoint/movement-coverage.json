@@ -1,0 +1,224 @@
+{
+  "run": 2508,
+  "attempt": 1788429731,
+  "result": "wipe",
+  "duration_ms": 900422,
+  "distinct_deaths": 1,
+  "notes": "all members dead or left the instance",
+  "death_events": 1,
+  "first_death": [
+    "696020",
+    "death",
+    "1150",
+    "47",
+    "0",
+    "0",
+    "0",
+    "death_snapshot:unit_pos=1048.20,554.88,207.41 unit_target=none unit_move=0 killer_pos=1044.81,558.95,207.40 killer_target=none"
+  ],
+  "app_ms_minus_rel_ms": {
+    "12057": 20,
+    "12058": 8,
+    "12055": 1
+  },
+  "selected_clock_offset": 12057,
+  "healer_outcomes": {
+    "flee:parent_no_hazard": 5,
+    "flee:previous_move_pending": 6,
+    "tribunal flee searing gaze:started": 2,
+    "tribunal flee searing gaze:previous_move_pending": 1,
+    "flee:started": 3,
+    "flee:movement_blocked": 3
+  },
+  "ordinary_started": 3,
+  "ordinary_arrivals_within_6s": 2,
+  "ordinary_arrival_followed_by_heal": 2,
+  "ordinary_arrival_followed_by_tank_heal": 2,
+  "ordinary_with_source_snapshots": 3,
+  "minimum_ordinary_endpoint_smash_distance": 14.388,
+  "gaze_choice_tiers": {
+    "0": 1,
+    "2": 1
+  },
+  "gaze_arrivals_within_6s": 24,
+  "candidate_reasons_sampled": {
+    "collision": 1,
+    "height": 33,
+    "retreat_progress": 3,
+    "smash": 39,
+    "valid": 3,
+    "gaze:height": 28,
+    "gaze:gaze_geometry_or_length": 2,
+    "heal_los": 1,
+    "gaze:collision": 4,
+    "gaze:duplicate": 1
+  },
+  "healer_blocked_with_smash_aura": [
+    {
+      "app_ms": 483447,
+      "action": "flee",
+      "map": "599",
+      "instance": "3",
+      "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+      "name": "Jeisdebnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "957.501,375.134,206.194",
+      "can_move": "false",
+      "unit_state": "24",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "1658",
+      "cast": "0",
+      "channel": "0",
+      "spline": "496855",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 3177,
+      "guid": 1147,
+      "sources": [
+        {
+          "app_ms": "483447",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "source": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+          "pos": "961.680,383.524,205.994",
+          "distance2d": "9.372",
+          "spline_end_distance2d": "1035.335",
+          "line": 3179
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "483447",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.905,381.070,205.994",
+          "distance3d": "9.492",
+          "spline_end_distance3d": "1057.682",
+          "current_los": "true",
+          "line": 3178
+        }
+      ]
+    },
+    {
+      "app_ms": 484088,
+      "action": "flee",
+      "map": "599",
+      "instance": "3",
+      "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+      "name": "Jeisdebnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "957.501,375.134,206.194",
+      "can_move": "false",
+      "unit_state": "24",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "1016",
+      "cast": "0",
+      "channel": "0",
+      "spline": "496855",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 3201,
+      "guid": 1147,
+      "sources": [
+        {
+          "app_ms": "484088",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "source": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+          "pos": "960.871,383.753,205.994",
+          "distance2d": "9.254",
+          "spline_end_distance2d": "1034.669",
+          "line": 3203
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "484088",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.905,381.070,205.994",
+          "distance3d": "9.492",
+          "spline_end_distance3d": "1057.682",
+          "current_los": "true",
+          "line": 3202
+        }
+      ]
+    },
+    {
+      "app_ms": 484730,
+      "action": "flee",
+      "map": "599",
+      "instance": "3",
+      "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+      "name": "Jeisdebnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "957.501,375.134,206.194",
+      "can_move": "false",
+      "unit_state": "24",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "374",
+      "cast": "0",
+      "channel": "0",
+      "spline": "496855",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 3223,
+      "guid": 1147,
+      "sources": [
+        {
+          "app_ms": "484730",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "source": "GUID Full: 0xf130006d510000db Type: Creature Entry: 27985  Low: 219",
+          "pos": "960.871,383.753,205.994",
+          "distance2d": "9.254",
+          "spline_end_distance2d": "1034.669",
+          "line": 3225
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "484730",
+          "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.905,381.070,205.994",
+          "distance3d": "9.492",
+          "spline_end_distance3d": "1057.682",
+          "current_los": "true",
+          "line": 3224
+        }
+      ]
+    }
+  ],
+  "max_native_event_gap_ms": 832,
+  "uncovered_or_limited": [
+    "Candidate TRACE is throttled; missing logs do not mean no candidate.",
+    "A missing living pose sample does not prove no arrival.",
+    "Post-arrival healing is temporal coverage, not proof of net survival benefit.",
+    "Initial safety does not cover a new gaze, chase or a later re-navigation."
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp": {
+    "sha256": "1d5ff22fd1d3663d9725cd3966885fafe22c87b90e2afb6c3f5829fc17b12632",
+    "anchors": [
+      {
+        "line": 651,
+        "text": "    constexpr uint32 TRIBUNAL_PICKUP_LOOKAHEAD_MS = 500;"
+      },
+      {
+        "line": 670,
+        "text": "    bool CanTauntApproachingProtector(Player* bot, Unit* guard, Unit* victim, int32 windowMs)"
+      },
+      {
+        "line": 690,
+        "text": "        return attackers.contains(guard) && bot->IsValidAttackTarget(guard) &&"
+      },
+      {
+        "line": 736,
+        "text": "                  attackers.contains(guard) && canTaunt(guard),"
+      },
+      {
+        "line": 759,
+        "text": "bool CastHandOfReckoningAction::isUseful()"
+      },
+      {
+        "line": 797,
+        "text": "        if (attacker == currentTarget)"
+      },
+      {
+        "line": 814,
+        "text": "            return \"outside_melee\";"
+      },
+      {
+        "line": 835,
+        "text": "    countPressure();"
+      },
+      {
+        "line": 840,
+        "text": "            countPressure();"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/PaladinTriggers.cpp": {
+    "sha256": "9cc51d00c727223240d1093228f7c8bffdc166d832800ea5dc925e2d66a0c58f",
+    "anchors": [
+      {
+        "line": 95,
+        "text": "bool PartyMemberMeleeAggroTrigger::IsActive()"
+      },
+      {
+        "line": 99,
+        "text": "    bool const possible = target && botAI->CanCastSpell(\"righteous defense\", target);"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp": {
+    "sha256": "516053ec12c04f47ff891c2c3e8ea3ee49e820b1df03510fe01354dc7e05c9e6",
+    "anchors": [
+      {
+        "line": 159,
+        "text": "                NextAction(\"hand of reckoning\", ACTION_HIGH + 7)"
+      },
+      {
+        "line": 185,
+        "text": "                NextAction(\"righteous defense on party\", ACTION_HIGH + 35.0f)"
+      },
+      {
+        "line": 131,
+        "text": "                NextAction(\"consecration\", 52.0f),"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Trigger/GenericTriggers.cpp": {
+    "sha256": "f0530b76bf789438241f48f0d65683f1cc746e7985a5dd634ee85e2ddb5dfa7d",
+    "anchors": [
+      {
+        "line": 110,
+        "text": "bool LoseAggroTrigger::IsActive()"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/AttackerCountValues.cpp": {
+    "sha256": "da6263fd353462bd106a0aeaa0e1b46ee49a49c1737745baab8332d03d3df94a",
+    "anchors": [
+      {
+        "line": 13,
+        "text": "bool HasAggroValue::Calculate()"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/AttackerCountValues.h": {
+    "sha256": "96fd50e4efadd00b5e87bdbbbaeee410cd7edb3cad9ed836266e1e05bff7bf90",
+    "anchors": [
+      {
+        "line": 43,
+        "text": "    HasAggroValue(PlayerbotAI* botAI, std::string const name = \"has aggro\") : BoolCalculatedValue(botAI, name) {}"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/Value/Value.h": {
+    "sha256": "7267d9f2f9fdc381cdfe3f4ac8ec2bf7d06e4a8e127ca49de219dce267887adc",
+    "anchors": [
+      {
+        "line": 74,
+        "text": "        if (checkInterval < 2)"
+      },
+      {
+        "line": 101,
+        "text": "        if (checkInterval < 2)"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/Trigger/Trigger.h": {
+    "sha256": "31519d18668aa7489c1a32769cae40ac0e3635fd551cb5049c4ab5e743a30049",
+    "anchors": [
+      {
+        "line": 21,
+        "text": "        int32_t checkInterval = 1"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/Trigger/Trigger.cpp": {
+    "sha256": "04da317baf0ceae1239f56343bcf9dbab21c4d94917ac1ac4efe176e12bdc7f3",
+    "anchors": [
+      {
+        "line": 41,
+        "text": "    if (checkInterval < 2)"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/Engine.cpp": {
+    "sha256": "b34ce80587e2908a82c548d2dd3cda16f3b020d7d10611c758d53cdda0d9d51a",
+    "anchors": [
+      {
+        "line": 166,
+        "text": "        basket = queue.Peek();"
+      },
+      {
+        "line": 222,
+        "text": "                actionExecuted = ListenAndExecute(action, event);"
+      },
+      {
+        "line": 226,
+        "text": "                if (actionExecuted)"
+      },
+      {
+        "line": 611,
+        "text": "        if (actionExecuted)"
+      },
+      {
+        "line": 451,
+        "text": "void Engine::ProcessTriggers(bool minimal)"
+      },
+      {
+        "line": 189,
+        "text": "                float value;"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Script/WorldThr/Queue.cpp": {
+    "sha256": "9bdd0d5a94c3ab6a6068de952d016aa2bacda3f5cc442735f022af173a4dfb6f",
+    "anchors": [
+      {
+        "line": 64,
+        "text": "void Queue::updateExistingBasket(ActionBasket* existing, ActionBasket* newBasket)"
+      },
+      {
+        "line": 68,
+        "text": "        existing->setRelevance(newBasket->getRelevance());"
+      },
+      {
+        "line": 79,
+        "text": "ActionBasket* Queue::findHighestRelevanceBasket() const"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp": {
+    "sha256": "0afe94daa867be2acfcf55f0522d29a2b65f5219c93183df4eeaf7da3e205c96",
+    "anchors": [
+      {
+        "line": 10,
+        "text": "void WotlkDungeonHoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h": {
+    "sha256": "e8ce926a67ad4955df4cb5520415f988b9150611a8122f767d72fce846153446",
+    "anchors": [
+      {
+        "line": 57,
+        "text": "class TribunalProtectorHandoffTrigger : public Trigger"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp": {
+    "sha256": "a6050f9d9cbb0198f095631d61b30407b21e53ce81b92a8dd3920765477c3014",
+    "anchors": [
+      {
+        "line": 117,
+        "text": "bool TribunalProtectorHandoffTrigger::IsActive()"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h": {
+    "sha256": "c4e4f07eead1d0c1f847efa9ef2925a919df0848575108dd59b7c222bc50a6bb",
+    "anchors": [
+      {
+        "line": 19,
+        "text": "            creators[\"tribunal protector handoff\"] = &WotlkDungeonHoSTriggerContext::tribunal_protector_handoff;"
+      }
+    ]
+  },
+  "azerothcore-wotlk/src/server/game/Spells/SpellEffects.cpp": {
+    "sha256": "84fe568f92df678f6e0c648af6f919f5884928c58ef225f7aba9e2e70dc4b020",
+    "anchors": [
+      {
+        "line": 741,
+        "text": "                    case 31789:                                 // Righteous Defense (step 1)"
+      },
+      {
+        "line": 760,
+        "text": "                                std::advance(aItr, urand(0, attackers.size() - 1));"
+      }
+    ]
+  },
+  "azerothcore-wotlk/src/server/shared/SharedDefines.h": {
+    "sha256": "7b17defee7cfb58fe42bcfbc2aab304b210eb922446cdf4193925d220b9bdf47",
+    "anchors": [
+      {
+        "line": 1126,
+        "text": "    SPELL_CAST_OK = 255 // custom value, must not be sent to client"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h": {
+    "sha256": "0c8a83bb9fb425303d53e649d1db8a97fb9eda3e5fd6f7836b0e938a418ab006",
+    "anchors": [
+      {
+        "line": 270,
+        "text": "class CastHandOfReckoningAction : public CastSpellAction"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.h": {
+    "sha256": "04cd937e27c4d8bfda5f4ef227d3b088c6a64d1c4178a33c081b64db1808c753",
+    "anchors": [
+      {
+        "line": 36,
+        "text": "    std::string const getSpell() { return spell; }"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp": {
+    "sha256": "5e0d177f6691a100c921ae55f54c0c5adceae5c04dc74335ad5a45be7e414202",
+    "anchors": [
+      {
+        "line": 252,
+        "text": "    return CanStartAttack(target) && botAI->CastSpell(spell, target);"
+      },
+      {
+        "line": 579,
+        "text": "    return botAI->CastSpell(spell, target);"
+      },
+      {
+        "line": 356,
+        "text": "    bool const possible = botAI->CanCastSpell(spell, GetTarget());"
+      }
+    ]
+  },
+  "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h": {
+    "sha256": "7b23186fd818fde0aa623ddd3f210cac3852217717bbf952a12faea1cda5d756",
+    "anchors": [
+      {
+        "line": 14,
+        "text": "class WotlkDungeonHoSActionContext : public NamedObjectContext<Action>"
+      }
+    ]
+  },
+  "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": {
+    "sha256": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+    "anchors": [
+      {
+        "line": 372,
+        "text": "Playerbots.ExpireActionTime = 5000"
+      }
+    ]
+  }
+}

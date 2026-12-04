@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-13T11:42:48.578134+08:00",
+  "command": [
+    "cmake",
+    "--build",
+    "/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/var/build/obj",
+    "--target",
+    "worldserver",
+    "--parallel",
+    "4"
+  ],
+  "threads": 4,
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+  "controller_sha256": "61b9547887f5a2f68bff52a8054b0d061b4d9b5d26db3845c4739764a3116466",
+  "plan_sha256": "5aa876f59c2a3219534ac9c3a58c75e04a226ba8916a55ffb7ab65437131dcc0",
+  "finished_at": "2026-11-13T11:43:07.792886+08:00",
+  "returncode": 0,
+  "built_target": true,
+  "error_lines": 0,
+  "binary": "azerothcore-wotlk/var/bin/ws-hos-hor-useful-1113",
+  "binary_sha256": "b2e9b256172a8674eeb94c881cd67a3f3a7608a0fcae7efc0b83af2ff0ce11a2",
+  "method_symbols": [
+    "0000000100354b0c T CastHandOfReckoningAction::isUseful()"
+  ],
+  "configs_unchanged": true,
+  "source_sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp": "1d5ff22fd1d3663d9725cd3966885fafe22c87b90e2afb6c3f5829fc17b12632",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h": "0c8a83bb9fb425303d53e649d1db8a97fb9eda3e5fd6f7836b0e938a418ab006"
+  },
+  "cpp_tests_passed": true,
+  "cpp_boundary_test_record_sha256": "759fe63549e0d5320662ef05b802e6fa5179f2560cbdec5d1a88454e41c7f3bd",
+  "reused_existing_binary": true,
+  "build_ran_this_round": false,
+  "reused_from": "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/brann-checkpoint/build-verification.json"
+}

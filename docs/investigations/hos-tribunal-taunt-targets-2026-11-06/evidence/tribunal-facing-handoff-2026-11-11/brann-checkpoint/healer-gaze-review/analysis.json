@@ -1,0 +1,140 @@
+{
+  "run": 2501,
+  "priest_guid": 1147,
+  "gaze_guid": 216,
+  "clock": {
+    "app_ms_minus_rel_ms_observed": [
+      12074
+    ],
+    "action_brackets": "Adjacent global TRACE bounds; not exact action timestamps; \u00b11ms clock rounding."
+  },
+  "gaze": {
+    "hits": 13,
+    "damage": 18148,
+    "after_return_hits": 10,
+    "after_return_damage": 13960,
+    "during_estimated_penance_channel_hits": 4,
+    "during_estimated_penance_channel_damage": 5584
+  },
+  "penance": {
+    "base_cast_rel_ms": 483041,
+    "channel_cast_rel_ms": 483042,
+    "remaining_samples_ms": [
+      [
+        483228,
+        1513
+      ],
+      [
+        484229,
+        512
+      ]
+    ],
+    "estimated_end_rel_ms": 484741,
+    "yielded_issuer": "reach party member to heal",
+    "intent": "POSITIONING"
+  },
+  "positions": {
+    "477222": {
+      "xyz": [
+        954.88,
+        373.05,
+        207.43
+      ],
+      "center_distance_2d": 4.511
+    },
+    "478225": {
+      "xyz": [
+        954.85,
+        373.04,
+        207.43
+      ],
+      "center_distance_2d": 4.527
+    },
+    "479225": {
+      "xyz": [
+        951.8,
+        375.35,
+        206.93
+      ],
+      "center_distance_2d": 4.549
+    },
+    "480225": {
+      "xyz": [
+        945.19,
+        371.9,
+        207.42
+      ],
+      "center_distance_2d": 12.005
+    },
+    "481227": {
+      "xyz": [
+        945.19,
+        371.9,
+        207.42
+      ],
+      "center_distance_2d": 12.005
+    },
+    "482227": {
+      "xyz": [
+        948.45,
+        373.35,
+        207.42
+      ],
+      "center_distance_2d": 8.447
+    },
+    "483228": {
+      "xyz": [
+        954.14,
+        375.24,
+        206.7
+      ],
+      "center_distance_2d": 2.79
+    },
+    "484229": {
+      "xyz": [
+        954.14,
+        375.24,
+        206.7
+      ],
+      "center_distance_2d": 2.79
+    },
+    "485232": {
+      "xyz": [
+        953.75,
+        373.77,
+        207.41
+      ],
+      "center_distance_2d": 4.236
+    },
+    "486229": {
+      "xyz": [
+        953.75,
+        373.77,
+        207.41
+      ],
+      "center_distance_2d": 4.236
+    },
+    "487229": {
+      "xyz": [
+        953.75,
+        373.77,
+        207.41
+      ],
+      "center_distance_2d": 4.236
+    },
+    "488231": {
+      "xyz": [
+        953.75,
+        373.77,
+        207.41
+      ],
+      "center_distance_2d": 4.236
+    }
+  },
+  "post_channel_displacement_2d": 1.521,
+  "unresolved": [
+    "Exact gaze MoveTo rejection reason; existing reject TRACE only covers healer reach.",
+    "Gaze request/collision result/accepted destination and spline launch/end were not sampled.",
+    "Cannot distinguish clipped endpoint, overwritten movement or wait lock after channel from this archive."
+  ]
+}

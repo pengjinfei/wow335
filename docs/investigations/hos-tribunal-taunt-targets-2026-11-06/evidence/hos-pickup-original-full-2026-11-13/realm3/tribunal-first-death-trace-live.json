@@ -1,0 +1,455 @@
+{
+  "offset_ms": 12897,
+  "rows": [
+    {
+      "line": 7283,
+      "rel_ms": 1717496,
+      "raw": "tribunal-taunt-cast app_ms=1730393 instance=5 tank=1141 spell=31789 target=1145 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7284,
+      "rel_ms": 1718125,
+      "raw": "tribunal-move app_ms=1731022 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.309,385.611,205.994 pos=956.373,385.545,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1253897 spline_initialized=true spline_finalized=true spline_end=956.373,385.545,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='reach melee' last_intent=1 last_ms=1728468 last_wait_ms=0 wait_remaining_ms=0 last_destination=956.373,385.545,205.994"
+    },
+    {
+      "line": 7285,
+      "rel_ms": 1718125,
+      "raw": "tribunal-move app_ms=1731022 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=accepted_direct map=599 destination=956.309,385.611,205.994 pos=956.373,385.545,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=false spline_end=956.309,385.611,205.994 spline_left_ms=12 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=11 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7286,
+      "rel_ms": 1718133,
+      "raw": "tribunal-taunt-cast app_ms=1731030 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=7363 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7287,
+      "rel_ms": 1718137,
+      "raw": "tribunal-move app_ms=1731034 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=begin map=599 destination=953.191,388.396,205.994 pos=952.885,390.388,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1251284 spline_initialized=true spline_finalized=true spline_end=952.885,390.388,205.994 spline_left_ms=0 priority=3 last_priority=2 last_issuer='follow' last_intent=1 last_ms=1724443 last_wait_ms=888 wait_remaining_ms=0 last_destination=952.885,390.388,205.994"
+    },
+    {
+      "line": 7288,
+      "rel_ms": 1718137,
+      "raw": "tribunal-move app_ms=1731034 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=accepted_path map=599 destination=953.191,388.396,205.994 pos=952.885,390.388,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255838 spline_initialized=true spline_finalized=false spline_end=953.191,388.396,205.994 spline_left_ms=267 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=1731034 last_wait_ms=0 wait_remaining_ms=0 last_destination=953.191,388.396,205.994"
+    },
+    {
+      "line": 7289,
+      "rel_ms": 1718137,
+      "raw": "tribunal-heal-reach app_ms=1731034 bot=Wxiwgdbnfive target=Wxiwgdanfive stage=move_to moved=true moving=true dist=5.97 range=5.00 los=false path_type=1"
+    },
+    {
+      "line": 7290,
+      "rel_ms": 1718137,
+      "raw": "tribunal-healer-move app_ms=1731034 action='reach party member to heal' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=parent_no_hazard moved=true current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=952.885,390.388,205.994 can_move=true unit_state=8388624 move_flags=134217729 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1255838 spline_finalized=false spline_end=953.191,388.396,205.994"
+    },
+    {
+      "line": 7291,
+      "rel_ms": 1718137,
+      "raw": "tribunal-healer-anchor app_ms=1731034 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=5.969 spline_end_distance3d=4.273 current_los=false"
+    },
+    {
+      "line": 7292,
+      "rel_ms": 1718137,
+      "raw": "tribunal-healer-anchor app_ms=1731034 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=5.969 spline_end_distance3d=4.273 current_los=false"
+    },
+    {
+      "line": 7293,
+      "rel_ms": 1718763,
+      "raw": "tribunal-move app_ms=1731660 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7294,
+      "rel_ms": 1718763,
+      "raw": "tribunal-move app_ms=1731660 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7295,
+      "rel_ms": 1718770,
+      "raw": "tribunal-taunt-cast app_ms=1731667 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=6726 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7296,
+      "rel_ms": 1718773,
+      "raw": "tribunal-move-away app_ms=1731670 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' candidate=0 target=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 target_pos=954.913,385.201,205.994 distance=5.000 raw=950.818,392.797,205.994 corrected=950.818,392.797,205.994 collision_valid=true exact=true"
+    },
+    {
+      "line": 7297,
+      "rel_ms": 1718773,
+      "raw": "tribunal-move app_ms=1731670 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' result=begin map=599 destination=950.818,392.797,205.994 pos=953.191,388.396,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255838 spline_initialized=true spline_finalized=true spline_end=953.191,388.396,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=1731034 last_wait_ms=0 wait_remaining_ms=0 last_destination=953.191,388.396,205.994"
+    },
+    {
+      "line": 7298,
+      "rel_ms": 1718773,
+      "raw": "tribunal-move app_ms=1731670 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' result=accepted_direct map=599 destination=950.818,392.797,205.994 pos=953.191,388.396,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1256151 spline_initialized=true spline_finalized=false spline_end=950.818,392.797,205.994 spline_left_ms=1111 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=1731670 last_wait_ms=1111 wait_remaining_ms=1111 last_destination=950.818,392.797,205.994"
+    },
+    {
+      "line": 7299,
+      "rel_ms": 1718773,
+      "raw": "tribunal-healer-move app_ms=1731670 action='flee' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=parent_no_hazard moved=true current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=none pos=953.191,388.396,205.994 can_move=true unit_state=8388624 move_flags=134217730 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1256151 spline_finalized=false spline_end=950.818,392.797,205.994"
+    },
+    {
+      "line": 7300,
+      "rel_ms": 1718773,
+      "raw": "tribunal-healer-anchor app_ms=1731670 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=4.273 spline_end_distance3d=9.135 current_los=true"
+    },
+    {
+      "line": 7301,
+      "rel_ms": 1719402,
+      "raw": "tribunal-move app_ms=1732299 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7302,
+      "rel_ms": 1719402,
+      "raw": "tribunal-move app_ms=1732299 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7303,
+      "rel_ms": 1719408,
+      "raw": "tribunal-taunt-cast app_ms=1732305 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=6088 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7304,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=862 mana=5339 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7305,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration-enemy app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7306,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration-enemy app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=1.500 tank_melee=true tank_in_front=true pos=954.913,385.201,205.994 facing=0.23178"
+    },
+    {
+      "line": 7307,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration-range app_ms=1732305 instance=5 paladin=GUID Full: 0x0000000000000475 Type: Player Low: 1141 useful=true radius=8.000 enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 target_value=\"self target\""
+    },
+    {
+      "line": 7308,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=862 mana=5339 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7309,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration-enemy app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7310,
+      "rel_ms": 1719408,
+      "raw": "tribunal-consecration-enemy app_ms=1732305 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=1.500 tank_melee=true tank_in_front=true pos=954.913,385.201,205.994 facing=0.23178"
+    },
+    {
+      "line": 7311,
+      "rel_ms": 1719410,
+      "raw": "tribunal-healer-move app_ms=1732307 action='reach party member to heal' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=previous_move_pending moved=false current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=951.830,390.919,205.994 can_move=true unit_state=8388624 move_flags=134217730 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1256151 spline_finalized=false spline_end=950.818,392.797,205.994"
+    },
+    {
+      "line": 7312,
+      "rel_ms": 1719410,
+      "raw": "tribunal-healer-anchor app_ms=1732307 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=7.037 spline_end_distance3d=9.135 current_los=false"
+    },
+    {
+      "line": 7313,
+      "rel_ms": 1719410,
+      "raw": "tribunal-healer-anchor app_ms=1732307 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=7.037 spline_end_distance3d=9.135 current_los=false"
+    },
+    {
+      "line": 7314,
+      "rel_ms": 1720040,
+      "raw": "tribunal-move app_ms=1732937 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7315,
+      "rel_ms": 1720040,
+      "raw": "tribunal-move app_ms=1732937 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7316,
+      "rel_ms": 1720043,
+      "raw": "tribunal-taunt-cast app_ms=1732940 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=5453 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7317,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=227 mana=5350 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7318,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration-enemy app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7319,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration-enemy app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=1.500 tank_melee=true tank_in_front=true pos=954.913,385.201,205.994 facing=0.23178"
+    },
+    {
+      "line": 7320,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration-range app_ms=1732940 instance=5 paladin=GUID Full: 0x0000000000000475 Type: Player Low: 1141 useful=true radius=8.000 enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 target_value=\"self target\""
+    },
+    {
+      "line": 7321,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=227 mana=5350 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7322,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration-enemy app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7323,
+      "rel_ms": 1720043,
+      "raw": "tribunal-consecration-enemy app_ms=1732940 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=1.500 tank_melee=true tank_in_front=true pos=954.913,385.201,205.994 facing=0.23178"
+    },
+    {
+      "line": 7324,
+      "rel_ms": 1720048,
+      "raw": "tribunal-move app_ms=1732945 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=begin map=599 destination=953.012,388.148,205.994 pos=950.818,392.797,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1256151 spline_initialized=true spline_finalized=true spline_end=950.818,392.797,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=1731670 last_wait_ms=1111 wait_remaining_ms=0 last_destination=950.818,392.797,205.994"
+    },
+    {
+      "line": 7325,
+      "rel_ms": 1720048,
+      "raw": "tribunal-move app_ms=1732945 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=accepted_path map=599 destination=953.012,388.148,205.994 pos=950.818,392.797,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1256785 spline_initialized=true spline_finalized=false spline_end=953.012,388.148,205.994 spline_left_ms=680 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=1732945 last_wait_ms=180 wait_remaining_ms=180 last_destination=953.012,388.148,205.994"
+    },
+    {
+      "line": 7326,
+      "rel_ms": 1720048,
+      "raw": "tribunal-heal-reach app_ms=1732945 bot=Wxiwgdbnfive target=Wxiwgdanfive stage=move_to moved=true moving=true dist=9.14 range=5.00 los=false path_type=1"
+    },
+    {
+      "line": 7327,
+      "rel_ms": 1720048,
+      "raw": "tribunal-healer-move app_ms=1732945 action='reach party member to heal' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=parent_no_hazard moved=true current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=950.818,392.797,205.994 can_move=true unit_state=8388624 move_flags=134217729 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1256785 spline_finalized=false spline_end=953.012,388.148,205.994"
+    },
+    {
+      "line": 7328,
+      "rel_ms": 1720048,
+      "raw": "tribunal-healer-anchor app_ms=1732945 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=9.135 spline_end_distance3d=4.251 current_los=false"
+    },
+    {
+      "line": 7329,
+      "rel_ms": 1720048,
+      "raw": "tribunal-healer-anchor app_ms=1732945 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=9.135 spline_end_distance3d=4.251 current_los=false"
+    },
+    {
+      "line": 7330,
+      "rel_ms": 1720678,
+      "raw": "tribunal-move app_ms=1733575 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7331,
+      "rel_ms": 1720678,
+      "raw": "tribunal-move app_ms=1733575 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7332,
+      "rel_ms": 1720682,
+      "raw": "tribunal-taunt-cast app_ms=1733579 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=4814 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7333,
+      "rel_ms": 1720686,
+      "raw": "tribunal-move-away app_ms=1733583 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' candidate=0 target=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 target_pos=954.913,385.201,205.994 distance=5.000 raw=950.211,392.668,205.994 corrected=950.211,392.668,205.994 collision_valid=true exact=true"
+    },
+    {
+      "line": 7334,
+      "rel_ms": 1720686,
+      "raw": "tribunal-move app_ms=1733583 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' result=begin map=599 destination=950.211,392.668,205.994 pos=952.876,388.437,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1256785 spline_initialized=true spline_finalized=false spline_end=953.012,388.148,205.994 spline_left_ms=42 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=1732945 last_wait_ms=180 wait_remaining_ms=0 last_destination=953.012,388.148,205.994"
+    },
+    {
+      "line": 7335,
+      "rel_ms": 1720686,
+      "raw": "tribunal-move app_ms=1733583 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='flee' result=accepted_direct map=599 destination=950.211,392.668,205.994 pos=952.876,388.437,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1257129 spline_initialized=true spline_finalized=false spline_end=950.211,392.668,205.994 spline_left_ms=1111 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=1733583 last_wait_ms=1111 wait_remaining_ms=1111 last_destination=950.211,392.668,205.994"
+    },
+    {
+      "line": 7336,
+      "rel_ms": 1720686,
+      "raw": "tribunal-healer-move app_ms=1733583 action='flee' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=parent_no_hazard moved=true current=GUID Full: 0xf130006d50000138 Type: Creature Entry: 27984  Low: 312 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=none pos=952.876,388.437,205.994 can_move=true unit_state=8388624 move_flags=134217730 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1257129 spline_finalized=false spline_end=950.211,392.668,205.994"
+    },
+    {
+      "line": 7337,
+      "rel_ms": 1720686,
+      "raw": "tribunal-healer-anchor app_ms=1733583 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=4.538 spline_end_distance3d=9.418 current_los=true"
+    },
+    {
+      "line": 7338,
+      "rel_ms": 1721316,
+      "raw": "tribunal-move app_ms=1734213 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7339,
+      "rel_ms": 1721316,
+      "raw": "tribunal-move app_ms=1734213 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7340,
+      "rel_ms": 1721317,
+      "raw": "tribunal-taunt-cast app_ms=1734214 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=4179 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7341,
+      "rel_ms": 1721952,
+      "raw": "tribunal-taunt-cast app_ms=1734849 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=3544 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7342,
+      "rel_ms": 1721952,
+      "raw": "tribunal-consecration app_ms=1734849 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=228 mana=5618 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7343,
+      "rel_ms": 1721952,
+      "raw": "tribunal-consecration-enemy app_ms=1734849 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7344,
+      "rel_ms": 1721952,
+      "raw": "tribunal-consecration-range app_ms=1734849 instance=5 paladin=GUID Full: 0x0000000000000475 Type: Player Low: 1141 useful=true radius=8.000 enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 current=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 target_value=\"self target\""
+    },
+    {
+      "line": 7345,
+      "rel_ms": 1721953,
+      "raw": "tribunal-consecration app_ms=1734850 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=227 mana=5618 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7346,
+      "rel_ms": 1721953,
+      "raw": "tribunal-consecration-enemy app_ms=1734850 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 entry=27984 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=true dist3d=2.893 tank_melee=true tank_in_front=true pos=953.870,386.997,205.994 facing=5.75768"
+    },
+    {
+      "line": 7347,
+      "rel_ms": 1721956,
+      "raw": "tribunal-move app_ms=1734853 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=begin map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7348,
+      "rel_ms": 1721956,
+      "raw": "tribunal-move app_ms=1734853 bot=Wxiwgdcnfive guid=GUID Full: 0x0000000000000477 Type: Player Low: 1143 action='set behind' result=duplicate_destination map=599 destination=956.308,385.612,205.994 pos=956.309,385.611,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1255826 spline_initialized=true spline_finalized=true spline_end=956.309,385.611,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='set behind' last_intent=1 last_ms=1731022 last_wait_ms=11 wait_remaining_ms=0 last_destination=956.309,385.611,205.994"
+    },
+    {
+      "line": 7349,
+      "rel_ms": 1722588,
+      "raw": "tribunal-taunt-candidate app_ms=1735485 instance=5 tank=1141 guard=314 victim=1145 current=313 listed=false gate=not_in_attackers pressure=0 hp_pct=100.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=14.31 guard_los=false victim_dist=5.44 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7350,
+      "rel_ms": 1722588,
+      "raw": "tribunal-taunt-candidate app_ms=1735485 instance=5 tank=1141 guard=315 victim=1145 current=313 listed=false gate=not_in_attackers pressure=0 hp_pct=100.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=14.31 guard_los=false victim_dist=5.44 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7351,
+      "rel_ms": 1722588,
+      "raw": "tribunal-taunt-candidate app_ms=1735485 instance=5 tank=1141 guard=316 victim=1145 current=313 listed=false gate=not_in_attackers pressure=0 hp_pct=100.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=14.31 guard_los=false victim_dist=5.44 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7352,
+      "rel_ms": 1722588,
+      "raw": "tribunal-taunt-cast app_ms=1735485 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=2908 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7353,
+      "rel_ms": 1722597,
+      "raw": "tribunal-move app_ms=1735494 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=begin map=599 destination=952.816,388.328,205.994 pos=950.211,392.668,205.994 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1257129 spline_initialized=true spline_finalized=true spline_end=950.211,392.668,205.994 spline_left_ms=0 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=1733583 last_wait_ms=1111 wait_remaining_ms=0 last_destination=950.211,392.668,205.994"
+    },
+    {
+      "line": 7354,
+      "rel_ms": 1722597,
+      "raw": "tribunal-move app_ms=1735494 bot=Wxiwgdbnfive guid=GUID Full: 0x0000000000000476 Type: Player Low: 1142 action='reach party member to heal' result=accepted_path map=599 destination=952.816,388.328,205.994 pos=950.211,392.668,205.994 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1258133 spline_initialized=true spline_finalized=false spline_end=952.816,388.328,205.994 spline_left_ms=670 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=1735494 last_wait_ms=169 wait_remaining_ms=169 last_destination=952.816,388.328,205.994"
+    },
+    {
+      "line": 7355,
+      "rel_ms": 1722597,
+      "raw": "tribunal-heal-reach app_ms=1735494 bot=Wxiwgdbnfive target=Wxiwgdanfive stage=move_to moved=true moving=true dist=9.42 range=5.00 los=false path_type=1"
+    },
+    {
+      "line": 7356,
+      "rel_ms": 1722597,
+      "raw": "tribunal-healer-move app_ms=1735494 action='reach party member to heal' map=599 instance=5 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 name=Wxiwgdbnfive healer=true reason=parent_no_hazard moved=true current=GUID Full: 0xf130006d50000139 Type: Creature Entry: 27984  Low: 313 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 heal_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=950.211,392.668,205.994 can_move=true unit_state=8388624 move_flags=134217729 disable_move=false vehicle=false transport=false smash_aura=false smash_ms=0 cast=0 channel=0 spline=1258133 spline_finalized=false spline_end=952.816,388.328,205.994"
+    },
+    {
+      "line": 7357,
+      "rel_ms": 1722597,
+      "raw": "tribunal-healer-anchor app_ms=1735494 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=9.418 spline_end_distance3d=4.516 current_los=false"
+    },
+    {
+      "line": 7358,
+      "rel_ms": 1722597,
+      "raw": "tribunal-healer-anchor app_ms=1735494 bot=GUID Full: 0x0000000000000476 Type: Player Low: 1142 anchor=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pos=956.373,385.545,205.994 distance3d=9.418 spline_end_distance3d=4.516 current_los=false"
+    },
+    {
+      "line": 7359,
+      "rel_ms": 1723225,
+      "raw": "tribunal-taunt-candidate app_ms=1736122 instance=5 tank=1141 guard=314 victim=1141 current=313 listed=true gate=no_living_teammate pressure=0 hp_pct=86.2 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=10.10 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7360,
+      "rel_ms": 1723225,
+      "raw": "tribunal-taunt-candidate app_ms=1736122 instance=5 tank=1141 guard=315 victim=1141 current=313 listed=true gate=no_living_teammate pressure=0 hp_pct=86.2 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=10.10 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7361,
+      "rel_ms": 1723225,
+      "raw": "tribunal-taunt-candidate app_ms=1736122 instance=5 tank=1141 guard=316 victim=1141 current=313 listed=true gate=no_living_teammate pressure=0 hp_pct=86.2 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=10.10 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7362,
+      "rel_ms": 1723225,
+      "raw": "tribunal-taunt-cast app_ms=1736122 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=2271 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7363,
+      "rel_ms": 1723861,
+      "raw": "tribunal-taunt-candidate app_ms=1736758 instance=5 tank=1141 guard=314 victim=1145 current=314 listed=true gate=current_target pressure=0 hp_pct=100.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=7.97 guard_los=true victim_dist=5.44 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7364,
+      "rel_ms": 1723861,
+      "raw": "tribunal-taunt-candidate app_ms=1736758 instance=5 tank=1141 guard=315 victim=1141 current=314 listed=true gate=no_living_teammate pressure=0 hp_pct=86.2 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=5.62 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7365,
+      "rel_ms": 1723861,
+      "raw": "tribunal-taunt-candidate app_ms=1736758 instance=5 tank=1141 guard=316 victim=1141 current=314 listed=true gate=no_living_teammate pressure=0 hp_pct=86.2 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=5.62 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+    },
+    {
+      "line": 7366,
+      "rel_ms": 1723861,
+      "raw": "tribunal-taunt-cast app_ms=1736758 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=1635 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "line": 7367,
+      "rel_ms": 1723861,
+      "raw": "tribunal-consecration app_ms=1736758 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=227 mana=5449 base_cost=0 cost_pct=22 pos=956.373,385.545,205.994 moving=false spline=1254786 spline_active=false end=956.373,385.545,205.994"
+    },
+    {
+      "line": 7368,
+      "rel_ms": 1723861,
+      "raw": "tribunal-consecration-enemy app_ms=1736758 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000479 Type: Player Low: 1145 valid_attack=true center_within8=false dist3d=10.969 tank_melee=false tank_in_front=true pos=948.031,392.668,205.994 facing=5.08453"
+    },
+    {
+      "line": 7369,
+      "rel_ms": 1723861,
+      "raw": "tribunal-consecration-enemy app_ms=1736758 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013b Type: Creature Entry: 27983  Low: 315 entry=27983 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=false dist3d=8.621 tank_melee=false tank_in_front=true pos=949.902,391.241,205.994 facing=5.56148"
+    },
+    {
+      "line": 7370,
+      "rel_ms": 1723861,
+      "raw": "tribunal-consecration-enemy app_ms=1736758 instance=5 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013c Type: Creature Entry: 27983  Low: 316 entry=27983 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 valid_attack=true center_within8=false dist3d=8.621 tank_melee=false tank_in_front=true pos=949.902,391.241,205.994 facing=5.56148"
+    },
+    {
+      "line": 7371,
+      "rel_ms": 1723861,
+      "raw": "tribunal-consecration-range app_ms=1736758 instance=5 paladin=GUID Full: 0x0000000000000475 Type: Player Low: 1141 useful=false radius=8.000 enemy=none current=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 target_value=\"self target\""
+    },
+    {
+      "line": 7372,
+      "rel_ms": 1723861,
+      "raw": "tribunal-taunt-cast app_ms=1736758 instance=5 tank=1141 spell=62124 target=314 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+2026-11-13 23:16:06 +0800 Sleep               	Entering DarkWake state due to 'Clamshell Sleep':TCPKeepAlive=active Using AC (Charge:100%)           
+2026-11-13 23:16:06 +0800 Assertions          	PID 107(powerd) Created InternalPreventSleep "com.apple.powermanagement.darkwakelinger" 00:00:00  id:0x0xd00009ad5 [System: PrevIdle PrevSleep DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:06 +0800 Assertions          	PID 54215(caffeinate) Summary PreventUserIdleSystemSleep "caffeinate command-line tool" 00:22:51  id:0x0x1000099b4 [System: PrevIdle PrevSleep DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:06 +0800 Assertions          	PID 54215(caffeinate) Summary PreventSystemSleep "caffeinate command-line tool" 00:22:51  id:0x0x7000099b5 [System: PrevIdle PrevSleep DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:06 +0800 Assertions          	PID 107(powerd) Summary InternalPreventSleep "com.apple.powermanagement.darkwakelinger" 00:00:00  id:0x0xd00009ad5 [System: PrevIdle PrevSleep DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:06 +0800 Assertions          	PID 54215(caffeinate) Summary PreventDiskIdle "caffeinate command-line tool" 00:22:51  id:0x0xf000099b6 [System: PrevIdle PrevSleep DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:11 +0800 Assertions          	PID 107(powerd) TimedOut InternalPreventSleep "com.apple.powermanagement.darkwakelinger" 00:00:05  id:0x0xd00009ad5 [System: PrevIdle PrevSleep DeclUser SysAct SRPrevSleep kCPU kDisp]          
+2026-11-13 23:16:11 +0800 Wake                	DarkWake to FullWake from Deep Idle [CDNVA] : due to UserActivity Assertion Using AC (Charge:100%)           
+2026-11-13 23:16:11 +0800 WakeDetails         	DriverReason:smc.sysState.Wake(0x70070000) - DriverDetails:                
+2026-11-13 23:16:11 +0800 WakeTime            	WakeTime: 0.005 sec                                                        	          
+2026-11-13 23:16:11 +0800 Kernel Client Acks  	Delays to Sleep notifications: [Karabiner-Core-S is slow(3177 ms)]           

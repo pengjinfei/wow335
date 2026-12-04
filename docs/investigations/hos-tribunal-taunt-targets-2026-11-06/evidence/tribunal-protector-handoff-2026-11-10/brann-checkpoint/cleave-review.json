@@ -1,0 +1,194 @@
+{
+  "realm": 1,
+  "run": 2499,
+  "clock_offsets_ms": {
+    "11537": 23,
+    "11538": 7
+  },
+  "spell_data": {
+    "spell_dbc_sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+    "range_dbc_sha256": "82d261be5e42d90f62a13642a3fd8f421fe1b0056ad8ed7dea73cdf4f8c8cb7f",
+    "spell": 42724,
+    "damage_class": 2,
+    "target_a": 6,
+    "chain_total": 2,
+    "attr_ex2": 0,
+    "attr_ex4": 0,
+    "range_id": 2,
+    "range_max_raw": 5,
+    "jump_override_rows_for_42724": 0,
+    "default_jump_radius": 10,
+    "smart_cast_entry": 27983,
+    "smart_cast_row_id": 1,
+    "smart_cast_target_type": 2
+  },
+  "fatal_window": {
+    "first_arrival_rel_ms": 363159,
+    "second_dispatch_rel_ms": 363494,
+    "tank_damage_to_177": {
+      "line": 8591,
+      "rel_ms": 363349,
+      "kind": "damage",
+      "source": 1146,
+      "target": 177,
+      "spell": 31804,
+      "entry": 0,
+      "value": 1254,
+      "detail": ""
+    },
+    "melee_179": {
+      "line": 8603,
+      "rel_ms": 363630,
+      "kind": "damage",
+      "source": 179,
+      "target": 1149,
+      "spell": 0,
+      "entry": 27983,
+      "value": 5030,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "explicit_cleave_178": {
+      "line": 8616,
+      "rel_ms": 363772,
+      "kind": "spell",
+      "source": 178,
+      "target": 1149,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 0,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0"
+    },
+    "cleave_damage_178": {
+      "line": 8615,
+      "rel_ms": 363772,
+      "kind": "damage",
+      "source": 178,
+      "target": 1149,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 6212,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "cleave_damage_177": {
+      "line": 8617,
+      "rel_ms": 363854,
+      "kind": "damage",
+      "source": 177,
+      "target": 1149,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 6810,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "death": {
+      "line": 8618,
+      "rel_ms": 363854,
+      "kind": "death",
+      "source": 1149,
+      "target": 177,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=957.14,383.25,205.99 unit_target=none unit_move=0 killer_pos=950.27,382.24,205.99 killer_target=GUID Full: 0xf130003c4e0000b5 Type: Creature Entry: 15438  Low: 181"
+    },
+    "distance_remaining_yd": 2.226
+  },
+  "observed_secondary_control": {
+    "explicit_primary": {
+      "line": 8769,
+      "rel_ms": 367636,
+      "kind": "spell",
+      "source": 179,
+      "target": 1146,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 0,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=4 reflect=0"
+    },
+    "damage_secondary": {
+      "line": 8768,
+      "rel_ms": 367636,
+      "kind": "damage",
+      "source": 179,
+      "target": 1150,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 1015,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    }
+  },
+  "conditional_geometry_177": {
+    "caveat": "177 death-snapshot position, hypothetical heading toward either tank position sample. No same-tick primary or yaw recorded.",
+    "guard_position": [
+      950.27,
+      382.24,
+      205.99
+    ],
+    "tank_samples_rel_ms": [
+      363159,
+      364158
+    ],
+    "tank_samples_xyz": [
+      [
+        957.73,
+        379.04,
+        205.99
+      ],
+      [
+        956.47,
+        379.58,
+        205.99
+      ]
+    ],
+    "points": {
+      "first_landing": {
+        "xyz": [
+          954.51,
+          383.92,
+          205.99
+        ],
+        "center_distance_2d_from_177_death_position": 4.561,
+        "angle_from_assumed_177_heading_to_tank_deg": [
+          44.832,
+          44.836
+        ],
+        "center_distance_2d_from_tank_samples": [
+          5.847,
+          4.762
+        ]
+      },
+      "death": {
+        "xyz": [
+          957.14,
+          383.25,
+          205.99
+        ],
+        "center_distance_2d_from_177_death_position": 6.944,
+        "angle_from_assumed_177_heading_to_tank_deg": [
+          31.581,
+          31.584
+        ],
+        "center_distance_2d_from_tank_samples": [
+          4.251,
+          3.731
+        ]
+      },
+      "second_unreached_landing": {
+        "xyz": [
+          959.3,
+          382.71,
+          205.99
+        ],
+        "center_distance_2d_from_177_death_position": 9.042,
+        "angle_from_assumed_177_heading_to_tank_deg": [
+          26.197,
+          26.2
+        ],
+        "center_distance_2d_from_tank_samples": [
+          3.992,
+          4.22
+        ]
+      }
+    }
+  }
+}

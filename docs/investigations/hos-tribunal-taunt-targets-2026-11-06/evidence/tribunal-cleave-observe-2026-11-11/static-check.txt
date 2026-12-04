@@ -1,0 +1,25 @@
+Starting AzerothCore CPP Codestyle check...
+ 
+Please read the C++ Code Standards for AzerothCore:
+https://www.azerothcore.org/wiki/cpp-code-standards
+ 
+
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+Qualifier alignment check : Passed
+
+Everything looks good
+
+PASS. New observation blocks pass clang-format using the module's established C++ style.
+PASS. git diff --check and reverse application of this turn's raidtest.diff.
+PASS. Existing AddUnitTarget hook is invoked for weapon spells before SpellHitResult.
+PASS. Observer keeps mutable hook parameters unused and changes no position, target, spell or damage.
+PASS. Primary and selected pet targets go to the dedicated TRACE file, independent of event membership filtering.
+PASS. Geometry is scoped to 42724, entry 27983, map 599, an active attempt, and a member in the caster's instance.
+PASS. All 62 previous archived inputs match after reversing the observation-only source delta.

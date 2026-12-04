@@ -1,0 +1,311 @@
+{
+  "at": "2026-11-12T17:09:26.781537+08:00",
+  "checks": {
+    "static-checks": {
+      "returncode": 0,
+      "command": [
+        "python3",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/check.py"
+      ],
+      "cwd": ".",
+      "log": "static-checks-final.txt"
+    },
+    "module-cpp-codestyle": {
+      "returncode": 0,
+      "command": [
+        "python3",
+        "apps/codestyle/codestyle-cpp.py"
+      ],
+      "cwd": "azerothcore-wotlk/modules/mod-playerbots",
+      "log": "module-cpp-codestyle-final.txt"
+    },
+    "core-cpp-codestyle": {
+      "returncode": 0,
+      "command": [
+        "python3",
+        "apps/codestyle/codestyle-cpp.py"
+      ],
+      "cwd": "azerothcore-wotlk",
+      "log": "core-cpp-codestyle-final.txt"
+    },
+    "python-ruff": {
+      "returncode": 0,
+      "command": [
+        "/Users/nowcoder/.cache/uv/archive-v0/BqOEDDJ60iQ51SDPxIB_q/ruff-0.17.4.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F,W,B",
+        "--line-length",
+        "120",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/check.py",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/run_checkpoint.py",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/analyze_checkpoint.py"
+      ],
+      "cwd": ".",
+      "log": "python-ruff-final.txt"
+    },
+    "management-diff-check": {
+      "returncode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": ".",
+      "log": "management-diff-check-final.txt"
+    },
+    "core-diff-check": {
+      "returncode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "azerothcore-wotlk",
+      "log": "core-diff-check-final.txt"
+    },
+    "playerbots-diff-check": {
+      "returncode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "azerothcore-wotlk/modules/mod-playerbots",
+      "log": "playerbots-diff-check-final.txt"
+    },
+    "raidtest-diff-check": {
+      "returncode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "azerothcore-wotlk/modules/mod-raidtest",
+      "log": "raidtest-diff-check-final.txt"
+    },
+    "clang-format": {
+      "returncode": 0,
+      "scope": "Changed ranges only; Allman/4-space configuration explicitly supplied for core.",
+      "files": [
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSValueContext.h",
+        "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/BuildSharedValueContexts.cpp",
+        "azerothcore-wotlk/src/server/game/Movement/MotionMaster.h",
+        "azerothcore-wotlk/src/server/game/Movement/MotionMaster.cpp"
+      ]
+    }
+  },
+  "candidate_source_sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h": "5a70764bed746b32c834b4a66c3da9a3391b2beee053d28d4216320c770e3a8f",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": "79055c6a4fa7f1c48acb2b2adc38a547a4884f7d0ea6a20511dd2e3928840087",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h": "7b23186fd818fde0aa623ddd3f210cac3852217717bbf952a12faea1cda5d756",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h": "e8ce926a67ad4955df4cb5520415f988b9150611a8122f767d72fce846153446",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp": "a6050f9d9cbb0198f095631d61b30407b21e53ce81b92a8dd3920765477c3014",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h": "c4e4f07eead1d0c1f847efa9ef2925a919df0848575108dd59b7c222bc50a6bb",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp": "0afe94daa867be2acfcf55f0522d29a2b65f5219c93183df4eeaf7da3e205c96",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSValueContext.h": "68267f1b2f5c8a598f481adfdfa55f3d781ac58180f2783f719425c014af602d",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/BuildSharedValueContexts.cpp": "effc0c9841f9a554db6f663ed061fef4ac3da8198749e67921d2df38c28d4897",
+    "azerothcore-wotlk/src/server/game/Movement/MotionMaster.h": "dcffa6b5bcc1c545d3ec47f644a9dfea47d3b7f7ef536884ae4e9d422177fc54",
+    "azerothcore-wotlk/src/server/game/Movement/MotionMaster.cpp": "098414bab40d842cffbf4fe2eeef76bd493120b450d54a4d433112fb65487031"
+  },
+  "candidate_diff_sha256": {
+    "playerbots-candidate.diff": "a123936c554543d7ea04d12adfd6390ca14da692f1bedc867c16b963456db0d6",
+    "core-candidate.diff": "9eb3aecbbde000f6923e21dc192ea1ced1c962babe5dc00831617b5d26060f7e"
+  },
+  "source_file_count": 11,
+  "cpp_tests": {
+    "generated": [
+      "boundary-test.cpp",
+      "point-test.cpp"
+    ],
+    "compiled": true,
+    "executed": true,
+    "sha256": {
+      "boundary-test.cpp": "86670d0cedeb6407cc23b5e1a9e77b2b7f5ee83b0e158280cbde4be4130e259b",
+      "point-test.cpp": "89656c537fbd783c51ff5cc32013893b061b896cca5a6c6cd0865846e5b211ac"
+    },
+    "evidence": "cpp-tests.json"
+  },
+  "independent_review": "Closed initial POINT/POSITIONING regression using existing precomputed POINT support; final static review found no remaining blocker. Two-point speed/resume re-navigation is a documented existing runtime branch.",
+  "runtime": {
+    "new_server_started": true,
+    "new_game_run": true,
+    "realm": 1,
+    "run": 2506,
+    "closed": true,
+    "result": "wipe",
+    "duration_ms": 901354,
+    "death_events": 6,
+    "distinct_dead_characters": 5,
+    "realm_listeners": [],
+    "database_queried": true,
+    "read_only_database_account": "codex_ro@127.0.0.1",
+    "final_verification": "brann-checkpoint/final-verification.json",
+    "configs_restored": 35,
+    "pmon_restored": true,
+    "changed_inputs": [],
+    "unfinished": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    }
+  },
+  "sql_check": {
+    "applicable_sql_changes": 0,
+    "module_script": "absent",
+    "core_script": "not completed: built-in git fetch failed DNS; no upstream updates obtained, not retried"
+  },
+  "authorization": "Completed and consumed: two C++ tests, MTHREADS=4 paired build, one realm1 original Brann checkpoint; no additional run dispatched.",
+  "committed": false,
+  "document_checks": {
+    "files": [
+      "docs/START-HERE.md",
+      "docs/testing/HANDOVER-2026-11-12-HOS.md",
+      "docs/testing/BOSS-LEDGER.md",
+      "docs/testing/README.md",
+      "docs/testing/bosses/heroic-hos-run/README.md",
+      "docs/testing/bosses/heroic-hos-tribunal/README.md",
+      "docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/README.md",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/brann-checkpoint/FINDINGS.md",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md"
+    ],
+    "local_links_in_changed_sections": 83,
+    "current_status_consistent": true,
+    "whitespace": "passed"
+  },
+  "unchanged_existing_hos_methods": [
+    "float TribunalGazeEscapePathLength",
+    "bool IsTribunalHandoffPointSafe",
+    "float TribunalHandoffPathLength",
+    "bool ShatterSpreadAction::Execute",
+    "bool AvoidLightningRingAction::Execute",
+    "bool TribunalLosReacquireAction::Execute",
+    "bool TribunalRangedLosRegainAction::Execute",
+    "bool TribunalBringProtectorToTankAction::isUseful",
+    "bool TribunalBringProtectorToTankAction::Execute"
+  ],
+  "repositories": {
+    "management": {
+      "path": ".",
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "88388713ae24380265325f49fe0f72344688df8f",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/HANDOVER-2026-11-09-HOS.md",
+        " M docs/testing/LESSONS.md",
+        " M docs/testing/README.md",
+        " M docs/testing/bosses/heroic-ak-run/README.md",
+        " M docs/testing/bosses/heroic-hos-run/README.md",
+        " M docs/testing/bosses/heroic-hos-tribunal/README.md",
+        " D scripts/__pycache__/fifo_relay.cpython-314.pyc",
+        " M scripts/fifo_relay.py",
+        " M scripts/restart_world.sh",
+        " M scripts/setup-human-session.sh",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/handover-2026-11-12.json",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-healer-smash-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-cleave-observe-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-position-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/mage-channel-lock.tsv",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-facing-handoff-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-movement-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-protector-handoff-2026-11-10/",
+        "?? docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "?? docs/testing/archive/START-HERE-2026-11-12-before-handover.md",
+        "?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md",
+        "?? docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+        "?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc",
+        "?? scripts/ab-arms-geo.py",
+        "?? scripts/ab-arms.sh",
+        "?? scripts/ak-cascade.py",
+        "?? scripts/ak-cc-check.py",
+        "?? scripts/ak-combat-dps.py",
+        "?? scripts/ak-mob-overheal.py",
+        "?? scripts/ak-pull-size.py",
+        "?? scripts/ak-twilight-chain.py",
+        "?? scripts/ak-wipe-geo.sh",
+        "?? scripts/batch-summary.sh",
+        "?? scripts/build-variant.sh",
+        "?? scripts/clone-realm-dbs.sh",
+        "?? scripts/make-realm.sh",
+        "?? scripts/peak-crawlers.sh",
+        "?? scripts/prune-raidtest-events.sh",
+        "?? scripts/pullback-diag.sh",
+        "?? scripts/restart_realm.sh",
+        "?? scripts/sync-realm-ports.sh"
+      ]
+    },
+    "core": {
+      "path": "azerothcore-wotlk",
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": [
+        " M src/server/game/Movement/MotionMaster.cpp",
+        " M src/server/game/Movement/MotionMaster.h",
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ]
+    },
+    "playerbots": {
+      "path": "azerothcore-wotlk/modules/mod-playerbots",
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+      "status": [
+        " M data/dungeon-routes/599-halls-of-stone.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/GenericSpellActions.cpp",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.h",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActionContext.h",
+        " M src/Ai/Dungeon/HoS/HoSActions.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActions.h",
+        " M src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.h",
+        " M src/Bot/Engine/BuildSharedValueContexts.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.h",
+        "?? src/Ai/Dungeon/HoS/HoSValueContext.h"
+      ]
+    },
+    "raidtest": {
+      "path": "azerothcore-wotlk/modules/mod-raidtest",
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": [
+        " M src/Observer/CombatEventBus.cpp",
+        "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+      ]
+    }
+  },
+  "last_validation_at": "2026-11-12T18:21:47.641261+08:00",
+  "previous_tested_binary_sha256": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+  "latest_tested_binary": {
+    "path": "azerothcore-wotlk/var/bin/ws-hos-healer-smash-1112",
+    "sha256": "cf73371765ea32c954d0bcad165e613fb02242c4b14d4c71781b43c93993dd7f",
+    "run": 2506
+  }
+}

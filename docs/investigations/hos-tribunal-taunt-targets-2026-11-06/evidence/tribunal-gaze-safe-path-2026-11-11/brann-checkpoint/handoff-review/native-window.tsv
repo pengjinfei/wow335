@@ -1,0 +1,146 @@
+498541	spell	1146	0	31786	0	0	cast:cast_ms=0
+498680	spell	1146	0	31980	0	0	cast:cast_ms=0
+498680	spell	1146	217	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+498680	spell	1146	216	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+498680	spell	1146	218	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+498680	spell	1146	1147	31789	0	0	cast:cast_ms=0 miss=0 reflect=0
+498821	spell	1149	0	68066	0	0	cast:cast_ms=0
+498821	spell	1146	0	68066	0	0	cast:cast_ms=0
+498986	state	1146	0	0	0	599	tank_state:engine=0 combat=true alive=true hp=28213 victim=0 melee=false select=1146 moving=false tank=true mt=true explicit=false entry=0
+498986	state	1146	0	0	0	599	tank_strategies:0:Strategies: avoid aoe, barmor, boost, bthreat, cast time, chat, cure, default, duel, formation, potions, prot, pull, pull back, racials, tank assist, tank face, wotlk-hos
+498986	state	1146	0	0	0	599	tank_actions:0:|A:righteous defense on party - OK
+499026	spell	1149	216	55360	0	0	cast:cast_ms=0 miss=0 reflect=0
+499244	state	1149	0	0	0	599	resource:hp=11989/15593 power_type=0 power=10301/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+499963	damage	1146	212	67485	0	1312	
+499963	spell	1146	212	67485	0	0	cast:cast_ms=0 miss=0 reflect=0
+499963	spell	1146	212	62124	0	0	cast:cast_ms=0 miss=0 reflect=0
+499986	state	1146	212	0	0	599	tank_state:engine=0 combat=true alive=true hp=28213 victim=212 melee=true select=212 moving=false tank=true mt=true explicit=false entry=27984
+499986	state	1146	212	0	0	599	tank_actions:0:|A:hand of reckoning - PREREQ|A:hand of reckoning - OK
+500247	state	1149	0	0	0	599	resource:hp=11989/15593 power_type=0 power=10343/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+500605	spell	1146	1146	4987	0	0	cast:cast_ms=0 miss=0 reflect=0
+500616	spell	159	1149	59870	30898	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0
+500838	spell	1150	1149	54648	0	0	cast:cast_ms=0 miss=0 reflect=0
+500991	state	1146	212	0	0	599	tank_state:engine=0 combat=true alive=true hp=28213 victim=212 melee=true select=212 moving=false tank=true mt=true explicit=false entry=27984
+500991	state	1146	212	0	0	599	tank_actions:0:|A:cleanse - PREREQ|A:cleanse - OK
+501247	state	1149	0	0	0	599	resource:hp=11989/15593 power_type=0 power=10385/16503 in_combat=true alive=true casting=42926 left_ms=1450 mt=1
+501541	spell	1146	0	31786	0	0	cast:cast_ms=0
+501572	damage	159	1149	59870	30898	571	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+501987	state	1146	211	0	0	599	tank_state:engine=0 combat=true alive=true hp=28894 victim=211 melee=true select=211 moving=true tank=true mt=true explicit=false entry=27984
+501987	state	1146	211	0	0	599	tank_actions:0:|A:righteous defense - IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 27.012001 
+501987	state	1146	211	0	0	599	tank_actions:1:(alt)|A:judgement of light - IMPOSSIBLE|A:consecration - USELESS|A:avenging wrath - IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee - OK
+502019	damage	1149	216	55360	0	1257	
+502043	spell	1149	216	12654	0	0	cast:cast_ms=0 miss=0 reflect=0
+502111	spell	159	1149	59870	30898	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0
+502246	state	1149	0	0	0	599	resource:hp=11418/15593 power_type=0 power=10427/16503 in_combat=true alive=true casting=42926 left_ms=450 mt=1
+502697	damage	1149	216	42926	0	1453	
+502697	damage	1149	217	42926	0	1446	
+502697	damage	1149	218	42926	0	2695	
+502697	spell	1149	0	29077	0	0	cast:cast_ms=0
+502697	spell	1149	0	44450	0	0	cast:cast_ms=0
+502697	damage	1149	218	60483	0	1646	
+502697	spell	1149	218	60483	0	0	cast:cast_ms=0 miss=0 reflect=0
+502697	spell	1149	0	42926	0	0	cast:cast_ms=1737 dst=953.19,386.26,205.99
+502845	spell	1149	218	12654	0	0	cast:cast_ms=0 miss=0 reflect=0
+502896	spell	1149	0	42940	0	0	cast:cast_ms=0 dst=953.36,383.67,205.99
+502957	damage	159	1149	59870	30898	596	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+502987	state	1146	211	0	0	599	tank_state:engine=0 combat=true alive=true hp=28894 victim=211 melee=true select=211 moving=true tank=true mt=true explicit=false entry=27984
+502987	state	1146	211	0	0	599	tank_actions:0:|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|P
+502987	state	1146	211	0	0	599	tank_actions:1:USH:tank face - 30.000000 (default)|A:pull action - USELESS|A:tribunal flee searing gaze - PREREQ|A:tribunal flee searing gaze - OK
+503246	state	1149	0	0	0	599	resource:hp=10822/15593 power_type=0 power=7316/16503 in_combat=true alive=true casting=42940 left_ms=6599 mt=1
+503322	state	1147	1149	0	0	1196	heal:receiver_hp=12018 receiver_max_hp=15593 healer_power=8523/19588 healer_power_type=0
+503322	spell	1147	1149	56160	0	0	cast:cast_ms=0 miss=0 reflect=0
+503322	spell	1147	1149	48066	0	0	cast:cast_ms=0 miss=0 reflect=0
+503764	damage	1149	216	42938	0	651	
+503764	damage	1149	217	42938	0	651	
+503764	damage	1149	218	42938	0	1138	
+503764	spell	1149	0	42938	0	0	cast:cast_ms=0 dst=953.36,383.67,205.99
+503811	spell	1146	211	48827	0	0	cast:cast_ms=0 miss=0 reflect=0
+503987	state	1146	211	0	0	599	tank_state:engine=0 combat=true alive=true hp=28894 victim=211 melee=true select=211 moving=false tank=true mt=true explicit=false entry=27984
+503987	state	1146	211	0	0	599	tank_actions:0:|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense - IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:avenger's shield - PREREQ|A:avenger's shield - OK
+504044	damage	1149	216	12654	0	226	
+504044	spell	1149	0	67545	0	0	cast:cast_ms=0
+504187	damage	1146	211	48827	0	3348	
+504187	spell	1146	211	63529	0	0	cast:cast_ms=0 miss=0 reflect=0
+504187	damage	1146	212	48827	0	1589	
+504187	spell	1146	212	63529	0	0	cast:cast_ms=0 miss=0 reflect=0
+504189	damage	218	1149	0	27983	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+504189	damage	1149	218	43044	0	192	
+504189	spell	1149	218	43044	0	0	cast:cast_ms=0 miss=0 reflect=0
+504248	state	1149	0	0	0	599	resource:hp=12018/15593 power_type=0 power=7423/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+504700	damage	1149	216	42926	0	378	
+504700	damage	1149	217	42926	0	378	
+504700	damage	1149	218	42926	0	420	
+504841	spell	1148	1149	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+504841	spell	1148	1149	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+504841	damage	1149	218	12654	0	539	
+504841	spell	1149	0	67545	0	0	cast:cast_ms=0
+504991	state	1146	211	0	0	599	tank_state:engine=0 combat=true alive=true hp=26846 victim=211 melee=true select=211 moving=true tank=true mt=true explicit=false entry=27984
+504991	state	1146	211	0	0	599	tank_actions:0:|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:consecration - USELESS|A:avenging wrath - IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee - OK
+505022	damage	1149	216	55360	0	719	
+505248	state	1149	0	0	0	599	resource:hp=12018/15593 power_type=0 power=7531/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1
+505736	spell	1146	0	54428	0	0	cast:cast_ms=0
+505891	spell	1146	0	31786	0	0	cast:cast_ms=0
+505929	damage	217	1149	42724	27983	7550	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+505930	spell	1149	1150	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+505930	spell	1149	1150	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+505930	state	1147	1149	0	0	2887	heal:receiver_hp=7355 receiver_max_hp=15593 healer_power=7785/19588 healer_power_type=0
+505930	spell	1149	0	33110	0	0	cast:cast_ms=0
+505930	spell	1146	0	20132	0	0	cast:cast_ms=0
+505930	spell	217	1149	42724	27983	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0
+505989	state	1146	217	0	0	599	tank_state:engine=0 combat=true alive=true hp=28640 victim=217 melee=true select=217 moving=false tank=true mt=true explicit=false entry=27983
+505989	state	1146	217	0	0	599	tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:hand of protection - IMPOSSIBLE|A:avoi
+505989	state	1146	217	0	0	599	tank_actions:1:d aoe - PREREQ|A:avoid aoe - FAILED|A:tribunal bring protector to tank - USELESS|A:consecration - USELESS|A:divine plea - PREREQ|A:divine plea - OK
+506042	damage	1149	216	12654	0	251	
+506042	spell	1149	0	67545	0	0	cast:cast_ms=0
+506153	spell	1150	1149	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+506153	spell	1150	1149	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+506194	damage	218	1149	42724	27983	7679	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+506194	death	1149	218	0	0	0	death_snapshot:unit_pos=958.49,383.36,205.99 unit_target=none unit_move=0 killer_pos=956.77,381.53,206.00 killer_target=none
+506194	spell	1146	0	57319	0	0	cast:cast_ms=0
+506194	spell	218	1149	42724	27983	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0
+506248	state	1149	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=1
+506468	damage	1146	217	0	0	347	
+506468	spell	1146	217	31803	0	0	cast:cast_ms=0 miss=0 reflect=0
+506468	spell	1146	0	63521	0	0	cast:cast_ms=0
+506695	damage	1149	216	42926	0	420	
+506695	damage	1149	217	42926	0	420	
+506695	damage	1149	218	42926	0	420	
+506838	damage	1149	218	12654	0	539	
+506990	state	1146	217	0	0	599	tank_state:engine=0 combat=true alive=true hp=28640 victim=217 melee=true select=217 moving=false tank=true mt=true explicit=false entry=27983
+506990	state	1146	217	0	0	599	tank_actions:0:|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:avenging wrath - IMPOSSIBLE|A:reach melee - PREREQ|A:reach mele
+506990	state	1146	217	0	0	599	tank_actions:1:e - OK
+507019	spell	1146	0	31980	0	0	cast:cast_ms=0
+507019	spell	1146	217	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+507019	spell	1146	216	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+507019	spell	1146	218	31790	0	0	cast:cast_ms=0 miss=0 reflect=0
+507019	spell	1146	1150	31789	0	0	cast:cast_ms=0 miss=0 reflect=0
+507250	state	1149	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=1
+507661	spell	1146	0	48819	0	0	cast:cast_ms=0 dst=957.49,384.55,205.99
+507933	spell	1146	0	57319	0	0	cast:cast_ms=0
+507933	spell	1146	0	57319	0	0	cast:cast_ms=0
+507989	state	1146	217	0	0	599	tank_state:engine=0 combat=true alive=true hp=25303 victim=217 melee=true select=217 moving=false tank=true mt=true explicit=false entry=27983
+507989	state	1146	217	0	0	599	tank_actions:0:|A:avoid aoe - FAILED|A:tribunal bring protector to tank - USELESS|A:consecration - PREREQ|A:consecration - OK
+508019	damage	1149	216	55360	0	1257	
+508043	spell	1149	216	12654	0	0	cast:cast_ms=0 miss=0 reflect=0
+508070	damage	1146	217	0	0	308	
+508070	damage	1146	217	42463	0	31	
+508070	spell	1146	217	42463	0	0	cast:cast_ms=0 miss=0 reflect=0
+508070	spell	1146	217	31803	0	0	cast:cast_ms=0 miss=0 reflect=0
+508070	spell	1146	0	63521	0	0	cast:cast_ms=0
+508195	spell	1146	0	20132	0	0	cast:cast_ms=0
+508195	spell	1146	0	57319	0	0	cast:cast_ms=0
+508248	state	1149	0	0	0	599	resource:hp=0/13453 power_type=0 power=0/15603 in_combat=false alive=false casting=0 left_ms=0 mt=1
+508659	damage	1146	216	48819	0	263	
+508659	damage	1146	217	48819	0	237	
+508659	damage	1146	218	48819	0	263	
+508659	damage	1146	211	48819	0	263	
+508659	damage	1146	219	48819	0	256	
+508699	damage	1149	216	42926	0	420	
+508699	damage	1149	217	42926	0	420	
+508699	damage	1149	218	42926	0	420	
+508945	damage	1146	219	67485	0	1911	
+508945	spell	1146	219	67485	0	0	cast:cast_ms=0 miss=0 reflect=0
+508945	spell	1146	219	62124	0	0	cast:cast_ms=0 miss=0 reflect=0
+508949	spell	1146	0	57319	0	0	cast:cast_ms=0
+508990	state	1146	219	0	0	599	tank_state:engine=0 combat=true alive=true hp=23791 victim=219 melee=true select=219 moving=false tank=true mt=true explicit=false entry=27985
+508990	state	1146	219	0	0	599	tank_actions:0:|A:hand of reckoning - OK

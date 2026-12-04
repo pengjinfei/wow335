@@ -1,0 +1,176 @@
+{
+  "at": "2026-11-12T19:11:29.883884+08:00",
+  "scope": "Offline replay of archived realm1/run2506 only",
+  "checks": {
+    "replay": {
+      "returncode": 0,
+      "command": [
+        "python3",
+        "/Users/nowcoder/IdeaProjects/github/wow335/docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/brann-checkpoint/late-pack-review/replay.py"
+      ],
+      "output": "{\"run\": 2506, \"frozen_inputs\": 72, \"late_static_engages\": 8, \"second_group_delay_ms\": 7477, \"burst_damage\": 6413, \"tank_heal_gap_ms\": 8106, \"cast_failure_results\": {\"67\": 86}}\n"
+    },
+    "ruff": {
+      "returncode": 0,
+      "command": [
+        "/Users/nowcoder/.cache/uv/archive-v0/BqOEDDJ60iQ51SDPxIB_q/ruff-0.17.4.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F,W,B",
+        "--line-length",
+        "120",
+        "/Users/nowcoder/IdeaProjects/github/wow335/docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/brann-checkpoint/late-pack-review/replay.py"
+      ],
+      "output": "All checks passed!\n"
+    },
+    "documents": {
+      "files": [
+        "docs/START-HERE.md",
+        "docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "docs/testing/BOSS-LEDGER.md",
+        "docs/testing/README.md",
+        "docs/testing/bosses/heroic-hos-run/README.md",
+        "docs/testing/bosses/heroic-hos-tribunal/README.md",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/README.md",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/brann-checkpoint/FINDINGS.md",
+        "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/brann-checkpoint/late-pack-review/README.md"
+      ],
+      "local_links_checked": 111,
+      "whitespace": "passed"
+    }
+  },
+  "repositories": {
+    "management": {
+      "path": ".",
+      "head": "88388713ae24380265325f49fe0f72344688df8f",
+      "branch": "codex/post-merge-stalls-1105",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/HANDOVER-2026-11-09-HOS.md",
+        " M docs/testing/LESSONS.md",
+        " M docs/testing/README.md",
+        " M docs/testing/bosses/heroic-ak-run/README.md",
+        " M docs/testing/bosses/heroic-hos-run/README.md",
+        " M docs/testing/bosses/heroic-hos-tribunal/README.md",
+        " D scripts/__pycache__/fifo_relay.cpython-314.pyc",
+        " M scripts/fifo_relay.py",
+        " M scripts/restart_world.sh",
+        " M scripts/setup-human-session.sh",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/handover-2026-11-12.json",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-healer-smash-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-cleave-observe-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-position-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/mage-channel-lock.tsv",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-facing-handoff-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-movement-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-protector-handoff-2026-11-10/",
+        "?? docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "?? docs/testing/archive/START-HERE-2026-11-12-before-handover.md",
+        "?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md",
+        "?? docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+        "?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc",
+        "?? scripts/ab-arms-geo.py",
+        "?? scripts/ab-arms.sh",
+        "?? scripts/ak-cascade.py",
+        "?? scripts/ak-cc-check.py",
+        "?? scripts/ak-combat-dps.py",
+        "?? scripts/ak-mob-overheal.py",
+        "?? scripts/ak-pull-size.py",
+        "?? scripts/ak-twilight-chain.py",
+        "?? scripts/ak-wipe-geo.sh",
+        "?? scripts/batch-summary.sh",
+        "?? scripts/build-variant.sh",
+        "?? scripts/clone-realm-dbs.sh",
+        "?? scripts/make-realm.sh",
+        "?? scripts/peak-crawlers.sh",
+        "?? scripts/prune-raidtest-events.sh",
+        "?? scripts/pullback-diag.sh",
+        "?? scripts/restart_realm.sh",
+        "?? scripts/sync-realm-ports.sh"
+      ],
+      "diff_check": 0
+    },
+    "core": {
+      "path": "azerothcore-wotlk",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "branch": "main",
+      "status": [
+        " M src/server/game/Movement/MotionMaster.cpp",
+        " M src/server/game/Movement/MotionMaster.h",
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_check": 0
+    },
+    "playerbots": {
+      "path": "azerothcore-wotlk/modules/mod-playerbots",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+      "branch": "codex/post-merge-stalls-1105",
+      "status": [
+        " M data/dungeon-routes/599-halls-of-stone.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/GenericSpellActions.cpp",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.h",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActionContext.h",
+        " M src/Ai/Dungeon/HoS/HoSActions.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActions.h",
+        " M src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.h",
+        " M src/Bot/Engine/BuildSharedValueContexts.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.h",
+        "?? src/Ai/Dungeon/HoS/HoSValueContext.h"
+      ],
+      "diff_check": 0
+    },
+    "raidtest": {
+      "path": "azerothcore-wotlk/modules/mod-raidtest",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "branch": "codex/hos-knockback-floor-1105",
+      "status": [
+        " M src/Observer/CombatEventBus.cpp",
+        "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+      ],
+      "diff_check": 0
+    }
+  },
+  "source_and_binary_inputs_unchanged": 72,
+  "product_repository_diffs_match_run_archive": true,
+  "database_queried": false,
+  "new_cpp_changes": 0,
+  "compiled": false,
+  "server_started": false,
+  "new_game_runs": 0,
+  "committed": false,
+  "output_sha256": {
+    "geometry.json": "55f91ab1a26d79804c30851bcd09adacc2c614dc73371381c80e82405881f2bf",
+    "action-history.tsv": "d12b7af613e9e372e15114d8fb932f22176d27448fc098133c7ef30d8e35f7d1",
+    "tank-targets.tsv": "7acb1ac8997dc4bbdb729d4a62094cd8e03fd7023f09a75d45f2cfd943b9ec4e",
+    "timeline.tsv": "3705afa2a666057bc7819f6252f12e551aa516f47ecb9ad4b92856f75444e882",
+    "README.md": "762149e2d5b953351ecc17b4439f1b40f4b2556db24e2958811796c684259240",
+    "replay.py": "dac17a17bbf934e6b840ed15a22e3c41ba21606241a0cc72f79076488e0816f9",
+    "inputs.json": "d7f3b40f441249430f3c88264eedfc87c425259a3a85d6527d69049513f1472e",
+    "analysis.json": "e3097c7af76886b9d305dd9a577477f9165d0818dc3b0c9c69f9a9f26a14f634",
+    "separate-first-death.json": "83a04ce938f9121230667bfad6ccbaf586c47259150b9b974da29bf1ca8abd25",
+    "log-evidence.txt": "bc54b09e4d7bb796b9b1c92ac86667773ffb668e100b16805d142b8d070dba9e"
+  },
+  "documentation_correction": {
+    "at": "2026-11-12T19:43:37.149932+08:00",
+    "detail": "main tank uses derived Check without LOS filtering; corrected prior base-class inference.",
+    "evidence": "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-stability-design-review-2026-11-12/verification.json"
+  }
+}

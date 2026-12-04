@@ -1,0 +1,67 @@
+{
+  "run": "realm1/run2503",
+  "selection_rel_ms": 504187,
+  "tank_move_rel_ms": 504452,
+  "tank_old": [
+    954.644,
+    384.467,
+    205.994
+  ],
+  "tank_new": [
+    961.691,
+    383.852,
+    205.994
+  ],
+  "tank_move_yd": 7.073784984009648,
+  "selected_point_to_old_tank_yd": 3.999539098446183,
+  "selected_point_to_new_tank_yd": 3.2417071120013925,
+  "fatal_geometry": [
+    {
+      "app_ms": 518028,
+      "guard": [
+        956.55,
+        382.064,
+        205.994
+      ],
+      "mage": [
+        958.487,
+        383.359,
+        205.994
+      ],
+      "facing_radians": 0.58921,
+      "mage_angle_from_front_deg": 0.005842492558002289,
+      "guard_mage_center_distance": 2.3300201715864906,
+      "guard_tank_center_distance": 5.443052911739938
+    },
+    {
+      "app_ms": 518293,
+      "guard": [
+        956.767,
+        381.525,
+        205.997
+      ],
+      "mage": [
+        958.487,
+        383.359,
+        205.994
+      ],
+      "facing_radians": 0.81725,
+      "mage_angle_from_front_deg": 0.012244248048042106,
+      "guard_mage_center_distance": 2.5143518051378004,
+      "guard_tank_center_distance": 5.446165072782845
+    }
+  ],
+  "checks": "Original decision bodies are identical after removing diagnostic calls/lambda.",
+  "limitations": [
+    "Static checks are not compilation or runtime evidence.",
+    "Initial guard facing was not recorded; do not infer the original choice was already unsafe.",
+    "Grid samples and center_within8 are geometric observations, not actual spell hit selection."
+  ],
+  "sha256": {
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/n1-realm1-TribunalTaunt.txt": "7ee779f582aacde785a2f9e84ab7c5c273b6c07d40139d423ef4c6ce91b2c46e",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/fatal-cleaves.tsv": "1e43712a91d737a8d33c0444fc9c5211d635b0d32f023f6476037d25ebeef53c",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/n1-realm1-protector-handoff.txt": "54e773cce2b5a48451e9a7c0928a35b719545c2781b73092d2f3d2dc2ede17ab",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp": "5e0d177f6691a100c921ae55f54c0c5adceae5c04dc74335ad5a45be7e414202",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": "fcd1ec7b2d14b3aa2d5b4c33814faeffba591b6ee3240ffb1846fb8f72a48350"
+  }
+}

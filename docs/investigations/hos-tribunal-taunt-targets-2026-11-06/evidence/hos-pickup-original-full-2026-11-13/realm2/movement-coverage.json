@@ -1,0 +1,39 @@
+{
+  "run": 2489,
+  "attempt": 1788429712,
+  "result": "wipe",
+  "duration_ms": 399722,
+  "distinct_deaths": 5,
+  "notes": "",
+  "death_events": 6,
+  "first_death": [
+    "364248",
+    "death",
+    "1143",
+    "28",
+    "0",
+    "0",
+    "0",
+    "death_snapshot:unit_pos=1027.97,669.76,202.57 unit_target=none unit_move=0 killer_pos=1009.37,676.14,201.98 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+  ],
+  "app_ms_minus_rel_ms": {},
+  "selected_clock_offset": null,
+  "healer_outcomes": {},
+  "ordinary_started": 0,
+  "ordinary_arrivals_within_6s": 0,
+  "ordinary_arrival_followed_by_heal": 0,
+  "ordinary_arrival_followed_by_tank_heal": 0,
+  "ordinary_with_source_snapshots": 0,
+  "minimum_ordinary_endpoint_smash_distance": null,
+  "gaze_choice_tiers": {},
+  "gaze_arrivals_within_6s": 0,
+  "candidate_reasons_sampled": {},
+  "healer_blocked_with_smash_aura": [],
+  "max_native_event_gap_ms": 819,
+  "uncovered_or_limited": [
+    "Candidate TRACE is throttled; missing logs do not mean no candidate.",
+    "A missing living pose sample does not prove no arrival.",
+    "Post-arrival healing is temporal coverage, not proof of net survival benefit.",
+    "Initial safety does not cover a new gaze, chase or a later re-navigation."
+  ]
+}

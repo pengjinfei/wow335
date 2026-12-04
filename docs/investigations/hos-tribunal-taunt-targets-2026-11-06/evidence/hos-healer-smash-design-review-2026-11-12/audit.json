@@ -1,0 +1,548 @@
+{
+  "at": "2026-11-12T15:03:13.000191+08:00",
+  "purpose": "Static healer-smash design review only; no product implementation, compilation or new game run",
+  "repositories": {
+    "management": {
+      "path": ".",
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "88388713ae24380265325f49fe0f72344688df8f",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/HANDOVER-2026-11-09-HOS.md",
+        " M docs/testing/LESSONS.md",
+        " M docs/testing/README.md",
+        " M docs/testing/bosses/heroic-ak-run/README.md",
+        " M docs/testing/bosses/heroic-hos-run/README.md",
+        " M docs/testing/bosses/heroic-hos-tribunal/README.md",
+        " D scripts/__pycache__/fifo_relay.cpython-314.pyc",
+        " M scripts/fifo_relay.py",
+        " M scripts/restart_world.sh",
+        " M scripts/setup-human-session.sh",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/handover-2026-11-12.json",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-cleave-observe-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-position-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/mage-channel-lock.tsv",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-facing-handoff-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-movement-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-protector-handoff-2026-11-10/",
+        "?? docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "?? docs/testing/archive/START-HERE-2026-11-12-before-handover.md",
+        "?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md",
+        "?? docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+        "?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc",
+        "?? scripts/ab-arms-geo.py",
+        "?? scripts/ab-arms.sh",
+        "?? scripts/ak-cascade.py",
+        "?? scripts/ak-cc-check.py",
+        "?? scripts/ak-combat-dps.py",
+        "?? scripts/ak-mob-overheal.py",
+        "?? scripts/ak-pull-size.py",
+        "?? scripts/ak-twilight-chain.py",
+        "?? scripts/ak-wipe-geo.sh",
+        "?? scripts/batch-summary.sh",
+        "?? scripts/build-variant.sh",
+        "?? scripts/clone-realm-dbs.sh",
+        "?? scripts/make-realm.sh",
+        "?? scripts/peak-crawlers.sh",
+        "?? scripts/prune-raidtest-events.sh",
+        "?? scripts/pullback-diag.sh",
+        "?? scripts/restart_realm.sh",
+        "?? scripts/sync-realm-ports.sh"
+      ],
+      "branch_head_match_handover": true
+    },
+    "core": {
+      "path": "azerothcore-wotlk",
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "branch_head_match_handover": true
+    },
+    "mod-playerbots": {
+      "path": "azerothcore-wotlk/modules/mod-playerbots",
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+      "status": [
+        " M data/dungeon-routes/599-halls-of-stone.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/GenericSpellActions.cpp",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.h",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActionContext.h",
+        " M src/Ai/Dungeon/HoS/HoSActions.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActions.h",
+        " M src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.h",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.h"
+      ],
+      "branch_head_match_handover": true
+    },
+    "mod-raidtest": {
+      "path": "azerothcore-wotlk/modules/mod-raidtest",
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": [
+        " M src/Observer/CombatEventBus.cpp",
+        "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+      ],
+      "branch_head_match_handover": true
+    }
+  },
+  "reference_inputs": "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/brann-checkpoint/n1-inputs.json",
+  "input_checks": [
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/worldserver.conf",
+      "expected": "b84833d5d88c6f5879ce86ab0e1f4bba56e27d298eb46d66f7358396c428d52d",
+      "actual": "b84833d5d88c6f5879ce86ab0e1f4bba56e27d298eb46d66f7358396c428d52d",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm2/worldserver.conf",
+      "expected": "7987912a2adc75640039d502eab150dc24f93b927ec6091816e24e28f03054c7",
+      "actual": "7987912a2adc75640039d502eab150dc24f93b927ec6091816e24e28f03054c7",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm3/worldserver.conf",
+      "expected": "414cf71375f7322bc0b6fcc702cd0dd488ae63cb1040cace95be7b81c074886f",
+      "actual": "414cf71375f7322bc0b6fcc702cd0dd488ae63cb1040cace95be7b81c074886f",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm4/worldserver.conf",
+      "expected": "c8094b581d120a0093ae1a419e4c8240e0a2fc8ff7785f06f7b9e0d08d3fa257",
+      "actual": "c8094b581d120a0093ae1a419e4c8240e0a2fc8ff7785f06f7b9e0d08d3fa257",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm5/worldserver.conf",
+      "expected": "7ef83ce05842a29462ad5200bc948cff88504836d1ac557ce9611d9e85c3f66a",
+      "actual": "7ef83ce05842a29462ad5200bc948cff88504836d1ac557ce9611d9e85c3f66a",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-tribunal-healer-h2-1109",
+      "expected": "4355b42204aa44a53c914b87d2c55db9f5d8268915faf9002f87440738d8f3d1",
+      "actual": "4355b42204aa44a53c914b87d2c55db9f5d8268915faf9002f87440738d8f3d1",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp",
+      "expected": "fcd1ec7b2d14b3aa2d5b4c33814faeffba591b6ee3240ffb1846fb8f72a48350",
+      "actual": "fcd1ec7b2d14b3aa2d5b4c33814faeffba591b6ee3240ffb1846fb8f72a48350",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSMultipliers.cpp",
+      "expected": "e0420f4194e039867deb8783fd56efd7819877e13d7f1387d71d59eaca80e977",
+      "actual": "e0420f4194e039867deb8783fd56efd7819877e13d7f1387d71d59eaca80e977",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h",
+      "expected": "785ed84e4784b13ba1f09a09093f783221d50f07eb4fcacd78df421ab5056412",
+      "actual": "785ed84e4784b13ba1f09a09093f783221d50f07eb4fcacd78df421ab5056412",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+      "expected": "96ec05c798d8fed01adecaee54bbed76eee0751d5e3b191fb5da2ae4727e6180",
+      "actual": "96ec05c798d8fed01adecaee54bbed76eee0751d5e3b191fb5da2ae4727e6180",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+      "expected": "ed5ddc29cdc2d12b2a609cfe45b78b3c3ff5d2c06faada6eb684476aa98b2732",
+      "actual": "ed5ddc29cdc2d12b2a609cfe45b78b3c3ff5d2c06faada6eb684476aa98b2732",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/599-halls-of-stone.route",
+      "expected": "c5e540d1b5304d19ada441488857ad0fa0735e2b5c53bc1446e1db9978778818",
+      "actual": "c5e540d1b5304d19ada441488857ad0fa0735e2b5c53bc1446e1db9978778818",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm6/worldserver.conf",
+      "expected": "ef23285f6b9e8f43e85f42972238dd435068cffa05ebf18e5d7c83c697f2097c",
+      "actual": "ef23285f6b9e8f43e85f42972238dd435068cffa05ebf18e5d7c83c697f2097c",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm7/worldserver.conf",
+      "expected": "f4597bfcbefc2abb134990b22d06238931208b6bb1f8c8dc2bc82f3c4960bc77",
+      "actual": "f4597bfcbefc2abb134990b22d06238931208b6bb1f8c8dc2bc82f3c4960bc77",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm8/worldserver.conf",
+      "expected": "4d17ceb6737b018e099c8762a1fd08f7234cdc3ea989adee20b5fcbf71c5d42c",
+      "actual": "4d17ceb6737b018e099c8762a1fd08f7234cdc3ea989adee20b5fcbf71c5d42c",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm8/modules/playerbots.conf",
+      "expected": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "actual": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-hos-run-h5g.conf",
+      "expected": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "actual": "ee70927ec691479d53f04906bd99f787c07f111eabd7b6cede6c0168e24427f6",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf",
+      "expected": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "actual": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hos-krystallus-evidenced-room-h5g.conf",
+      "expected": "1ce7055a9c07a2012ed9212d091e62bd6cf50deb3ec9285fa41091901f80a8eb",
+      "actual": "1ce7055a9c07a2012ed9212d091e62bd6cf50deb3ec9285fa41091901f80a8eb",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp",
+      "expected": "880678b994e9be9dfc581f3b83b8b118bf9ea62040e3db2f47d793e8af272ef3",
+      "actual": "880678b994e9be9dfc581f3b83b8b118bf9ea62040e3db2f47d793e8af272ef3",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+      "expected": "b205a4a6a5f7ed1a748a45a847ddfc91a655baa5e8bc3b945f7cd14011f716a4",
+      "actual": "b205a4a6a5f7ed1a748a45a847ddfc91a655baa5e8bc3b945f7cd14011f716a4",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h",
+      "expected": "93382f7f20e1c4106e760073114309abffc34a80318f14e5eaa664427489f3fb",
+      "actual": "93382f7f20e1c4106e760073114309abffc34a80318f14e5eaa664427489f3fb",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/PaladinTriggers.cpp",
+      "expected": "9cc51d00c727223240d1093228f7c8bffdc166d832800ea5dc925e2d66a0c58f",
+      "actual": "9cc51d00c727223240d1093228f7c8bffdc166d832800ea5dc925e2d66a0c58f",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+      "expected": "7a1df67dac67ac4738f2e7a8f1d9ebc7ce01f1f5609076c96f5afa77a588a7de",
+      "actual": "7a1df67dac67ac4738f2e7a8f1d9ebc7ce01f1f5609076c96f5afa77a588a7de",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Shaman/ShamanTriggers.cpp",
+      "expected": "ee17f939a4c77d960e59721b7f96b0eca555777047450b15ad9420e51239eaa4",
+      "actual": "ee17f939a4c77d960e59721b7f96b0eca555777047450b15ad9420e51239eaa4",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp",
+      "expected": "e19b9e7e9e7564bfee4ceed4ea49b8b5ba8a25e4de7ba66338968a10b4d7ea26",
+      "actual": "e19b9e7e9e7564bfee4ceed4ea49b8b5ba8a25e4de7ba66338968a10b4d7ea26",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-recall-action-probe-1109",
+      "expected": "cf7e2d2b3899047912445d250b5ec497224b5c36733725413386d79cf9c5c6e2",
+      "actual": "cf7e2d2b3899047912445d250b5ec497224b5c36733725413386d79cf9c5c6e2",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp",
+      "expected": "5e0d177f6691a100c921ae55f54c0c5adceae5c04dc74335ad5a45be7e414202",
+      "actual": "5e0d177f6691a100c921ae55f54c0c5adceae5c04dc74335ad5a45be7e414202",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-recall-self-target-1109",
+      "expected": "300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594",
+      "actual": "300b77b72ab5391d8720093de0c0ad43e1c8074154a7c7ec8a00a2a1958a6594",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Shaman/ShamanActions.h",
+      "expected": "2bbdce6cabb1419ab6615bb98e4f836e9d177624045c324cc156307335619804",
+      "actual": "2bbdce6cabb1419ab6615bb98e4f836e9d177624045c324cc156307335619804",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hos-krystallus-evidenced-room-h5g.conf",
+      "expected": "1ce7055a9c07a2012ed9212d091e62bd6cf50deb3ec9285fa41091901f80a8eb",
+      "actual": "1ce7055a9c07a2012ed9212d091e62bd6cf50deb3ec9285fa41091901f80a8eb",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-preparation-step-1110",
+      "expected": "c304efbbd5fbce83ffc5e3161f5d2c5139853f92f6f3d9a73da5781cbd8a5609",
+      "actual": "c304efbbd5fbce83ffc5e3161f5d2c5139853f92f6f3d9a73da5781cbd8a5609",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-exit-gossip-1110",
+      "expected": "8ad2dd1d8cfe80e3a8ee9ecac7f57071726c7b2a58991f86a9bb5ef874a33a82",
+      "actual": "8ad2dd1d8cfe80e3a8ee9ecac7f57071726c7b2a58991f86a9bb5ef874a33a82",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hos-run-from-brann-h5g.conf",
+      "expected": "14e079bb77abb86152f2e601c52748e0485527fcfe3280f7e89c12aba9c8ae98",
+      "actual": "14e079bb77abb86152f2e601c52748e0485527fcfe3280f7e89c12aba9c8ae98",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-spread-trigger-1110",
+      "expected": "92c9a124b1b7a5defdc371fc798672e157535b2e1d990a3b6582b00b2b6b2866",
+      "actual": "92c9a124b1b7a5defdc371fc798672e157535b2e1d990a3b6582b00b2b6b2866",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/DungeonRunActions.cpp",
+      "expected": "f8035ea819bc5d4794b55810e90bf5c37ab39f6bb000bd0d3c2817fd7717cd05",
+      "actual": "f8035ea819bc5d4794b55810e90bf5c37ab39f6bb000bd0d3c2817fd7717cd05",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Mgr/Dungeon/DungeonRouteMgr.h",
+      "expected": "dc574dba1c74c1b47f138134603ee5f09d66f35e47b318947caaf2f8ef7d4d00",
+      "actual": "dc574dba1c74c1b47f138134603ee5f09d66f35e47b318947caaf2f8ef7d4d00",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+      "expected": "22accb17399f435be48a602ea96de60a54263fc4d86cecbfc87af4185f9bb018",
+      "actual": "22accb17399f435be48a602ea96de60a54263fc4d86cecbfc87af4185f9bb018",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h",
+      "expected": "83ce7a523b264ed426f1eba44f0abf6adc43d368565235c2536aa55587c4cf89",
+      "actual": "83ce7a523b264ed426f1eba44f0abf6adc43d368565235c2536aa55587c4cf89",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h",
+      "expected": "f3fee04ff6862b1ee33f874be6ce935e3f2a1da4cfa476f6fc731af21202800f",
+      "actual": "f3fee04ff6862b1ee33f874be6ce935e3f2a1da4cfa476f6fc731af21202800f",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-protector-handoff-1110",
+      "expected": "dc2ca5225290150961e8a42f93a9777f257c2c24dee150d0584aa90e1ba4bea3",
+      "actual": "dc2ca5225290150961e8a42f93a9777f257c2c24dee150d0584aa90e1ba4bea3",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-cleave-observe-1111",
+      "expected": "6a33af0068c69e16f5e2b9812d1589fbc7e170449aa53c68032a763ca9fb130f",
+      "actual": "6a33af0068c69e16f5e2b9812d1589fbc7e170449aa53c68032a763ca9fb130f",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-facing-handoff-1111",
+      "expected": "f0816d2fdf7f4e7d196fb8945aa9189e4fa0824316e777002ec6b6a237b8dcc3",
+      "actual": "f0816d2fdf7f4e7d196fb8945aa9189e4fa0824316e777002ec6b6a237b8dcc3",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-gaze-move-observe-1111",
+      "expected": "138a7a92b6d5bb2c4418798259038d4be9225c640751646181482692d7d71706",
+      "actual": "138a7a92b6d5bb2c4418798259038d4be9225c640751646181482692d7d71706",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-gaze-safe-path-1111",
+      "expected": "5fff542200222d266ec787f53a117c7cc7e849c279845b23b1068cfbb59287cb",
+      "actual": "5fff542200222d266ec787f53a117c7cc7e849c279845b23b1068cfbb59287cb",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-consecration-position-1111",
+      "expected": "d5bde03efdd3c856a3d6043f378ab982c9190256ead58709eb4be22578d3426d",
+      "actual": "d5bde03efdd3c856a3d6043f378ab982c9190256ead58709eb4be22578d3426d",
+      "matches": true
+    },
+    {
+      "path": "azerothcore-wotlk/var/bin/ws-hos-consecration-self-1112",
+      "expected": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+      "actual": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+      "matches": true
+    }
+  ],
+  "matched_input_count": 68,
+  "matched_source_route_count": 20,
+  "latest_tested_binary": {
+    "path": "azerothcore-wotlk/var/bin/ws-hos-consecration-self-1112",
+    "sha256": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+    "actual_sha256": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+    "matches": true
+  },
+  "runtime": {
+    "realm_listeners": [],
+    "listener_check_returncode": 1,
+    "process_observation": "Read-only escalated ps found no worldserver/ws-hos/fifo_relay; standalone caffeinate -i -t 300 PID27938 PPID86387 started 2026-11-12 14:59:27 +08:00, ownership unknown, left untouched. This observation precedes this audit timestamp."
+  },
+  "database": "Not queried; eight databases unfinished=0 remains the run2505 final-verification reference, not a fresh observation.",
+  "authorization": "Design remains pending human review. No new build or game-run authorization.",
+  "document_checks": {
+    "documents": [
+      "docs/START-HERE.md",
+      "docs/testing/HANDOVER-2026-11-12-HOS.md",
+      "docs/testing/BOSS-LEDGER.md",
+      "docs/testing/bosses/heroic-hos-tribunal/README.md",
+      "docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-healer-smash-design-review-2026-11-12/README.md"
+    ],
+    "local_links_checked": 35,
+    "link_check_scope": "Entire entry/design/new review; changed top sections of handover, ledger and boss record only. Historical sections excluded.",
+    "trailing_whitespace": "passed",
+    "diff_check": "passed",
+    "pending_review_and_key_rules": "passed",
+    "post_edit_input_recheck": 68,
+    "post_edit_product_repo_status": "unchanged"
+  }
+}

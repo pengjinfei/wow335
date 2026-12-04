@@ -1,0 +1,254 @@
+{
+  "first_real_smash_flee": {
+    "app_ms": 427856,
+    "action": "flee",
+    "map": "599",
+    "instance": "2",
+    "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+    "name": "Jeisdebnfive",
+    "healer": "true",
+    "reason": "started",
+    "moved": "true",
+    "current": "GUID Full: 0xf130006d510000d5 Type: Creature Entry: 27985  Low: 213",
+    "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+    "heal_target": "none",
+    "pos": "952.931,378.582,205.994",
+    "can_move": "true",
+    "unit_state": "8388624",
+    "move_flags": "134217729",
+    "disable_move": "false",
+    "vehicle": "false",
+    "transport": "false",
+    "smash_aura": "false",
+    "smash_ms": "0",
+    "cast": "0",
+    "channel": "0",
+    "spline": "424501",
+    "spline_finalized": "false",
+    "spline_end": "949.395,375.046,207.424",
+    "line": 3406,
+    "guid": 1147,
+    "sources": [
+      {
+        "app_ms": "427856",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "source": "GUID Full: 0xf130006d510000d5 Type: Creature Entry: 27985  Low: 213",
+        "pos": "958.518,386.019,205.994",
+        "distance2d": "9.302",
+        "spline_end_distance2d": "14.270",
+        "line": 3408
+      }
+    ],
+    "anchors": [
+      {
+        "app_ms": "427856",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+        "pos": "958.255,384.617,205.994",
+        "distance3d": "8.048",
+        "spline_end_distance3d": "13.120",
+        "current_los": "true",
+        "line": 3407
+      }
+    ],
+    "rel_ms": 413496,
+    "arrival": {
+      "ms": 414195,
+      "distance": 0.007549834435287976
+    },
+    "effective_heal_after_arrival": 11832,
+    "effective_tank_heal_after_arrival": 7194,
+    "arrival_observation_end_ms": 415424,
+    "minimum_endpoint_smash_distance": 14.27,
+    "matching_candidate_logs": [
+      {
+        "app_ms": "427856",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "radius": "5",
+        "direction": "10",
+        "reason": "valid",
+        "request": "949.395,375.046,207.424",
+        "end": "949.395,375.046,207.424",
+        "length": "5.248",
+        "smash_distance": "14.270",
+        "gaze_distance": "inf",
+        "min_smash_distance": "9.302",
+        "min_gaze_distance": "inf",
+        "tank_distance": "13.120",
+        "heal_check": "valid",
+        "line": 3400
+      }
+    ]
+  },
+  "first_post_arrival_tank_heal": [
+    "417348",
+    "state",
+    "1147",
+    "1146",
+    "0",
+    "0",
+    "1241",
+    "heal:receiver_hp=11185 receiver_max_hp=28894 healer_power=10591/19588 healer_power_type=0"
+  ],
+  "all_blocked_control_samples": [
+    {
+      "app_ms": 473191,
+      "action": "tribunal flee searing gaze",
+      "map": "599",
+      "instance": "2",
+      "bot": "GUID Full: 0x000000000000047c Type: Player Low: 1148",
+      "name": "Jeisdecnfive",
+      "healer": "false",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d4f0000f1 Type: Creature Entry: 27983  Low: 241",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "960.015,382.415,205.994",
+      "can_move": "false",
+      "unit_state": "10",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "536",
+      "cast": "0",
+      "channel": "0",
+      "spline": "451109",
+      "spline_finalized": "true",
+      "spline_end": "960.015,382.415,205.994",
+      "line": 4601,
+      "guid": 1148,
+      "sources": [
+        {
+          "app_ms": "473191",
+          "bot": "GUID Full: 0x000000000000047c Type: Player Low: 1148",
+          "source": "GUID Full: 0xf130006d510000e9 Type: Creature Entry: 27985  Low: 233",
+          "pos": "962.799,381.373,205.994",
+          "distance2d": "2.972",
+          "spline_end_distance2d": "2.972",
+          "line": 4603
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "473191",
+          "bot": "GUID Full: 0x000000000000047c Type: Player Low: 1148",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.752,379.813,205.994",
+          "distance3d": "5.405",
+          "spline_end_distance3d": "5.405",
+          "current_los": "true",
+          "line": 4602
+        }
+      ]
+    },
+    {
+      "app_ms": 473457,
+      "action": "tribunal flee searing gaze",
+      "map": "599",
+      "instance": "2",
+      "bot": "GUID Full: 0x000000000000047e Type: Player Low: 1150",
+      "name": "Jeisdeenfive",
+      "healer": "false",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d510000e9 Type: Creature Entry: 27985  Low: 233",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "954.114,381.727,205.994",
+      "can_move": "false",
+      "unit_state": "8",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "270",
+      "cast": "0",
+      "channel": "0",
+      "spline": "431071",
+      "spline_finalized": "true",
+      "spline_end": "954.114,381.727,205.994",
+      "line": 4620,
+      "guid": 1150,
+      "sources": [
+        {
+          "app_ms": "473457",
+          "bot": "GUID Full: 0x000000000000047e Type: Player Low: 1150",
+          "source": "GUID Full: 0xf130006d510000e9 Type: Creature Entry: 27985  Low: 233",
+          "pos": "962.799,381.373,205.994",
+          "distance2d": "8.692",
+          "spline_end_distance2d": "8.692",
+          "line": 4622
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "473457",
+          "bot": "GUID Full: 0x000000000000047e Type: Player Low: 1150",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.752,379.813,205.994",
+          "distance3d": "10.809",
+          "spline_end_distance3d": "10.809",
+          "current_los": "true",
+          "line": 4621
+        }
+      ]
+    },
+    {
+      "app_ms": 473598,
+      "action": "tribunal flee searing gaze",
+      "map": "599",
+      "instance": "2",
+      "bot": "GUID Full: 0x000000000000047d Type: Player Low: 1149",
+      "name": "Jeisdednfive",
+      "healer": "false",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d510000e9 Type: Creature Entry: 27985  Low: 233",
+      "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+      "heal_target": "none",
+      "pos": "956.332,378.085,205.994",
+      "can_move": "false",
+      "unit_state": "8",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "131",
+      "cast": "0",
+      "channel": "0",
+      "spline": "459655",
+      "spline_finalized": "true",
+      "spline_end": "956.332,378.085,205.994",
+      "line": 4625,
+      "guid": 1149,
+      "sources": [
+        {
+          "app_ms": "473598",
+          "bot": "GUID Full: 0x000000000000047d Type: Player Low: 1149",
+          "source": "GUID Full: 0xf130006d510000e9 Type: Creature Entry: 27985  Low: 233",
+          "pos": "962.799,381.373,205.994",
+          "distance2d": "7.255",
+          "spline_end_distance2d": "7.255",
+          "line": 4627
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "473598",
+          "bot": "GUID Full: 0x000000000000047d Type: Player Low: 1149",
+          "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+          "pos": "964.752,379.813,205.994",
+          "distance3d": "8.596",
+          "spline_end_distance3d": "8.596",
+          "current_los": "true",
+          "line": 4626
+        }
+      ]
+    }
+  ]
+}

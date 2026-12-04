@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-13T10:42:22.604164+08:00",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "owned_processes_present": [],
+  "test_processes": [],
+  "input_count": 72,
+  "changed_inputs": [],
+  "original_35_configs_restored": true,
+  "five_full_scenarios_unchanged": true,
+  "pmon_restored": true,
+  "authorized_scenario_runs": 5,
+  "dispatched_run_commands": [
+    {
+      "at": "2026-11-13T09:56:38.671773+08:00",
+      "realm": 1,
+      "command": "raidtest run heroic-hos-run-h5g --attempts 1"
+    },
+    {
+      "at": "2026-11-13T09:56:52.271785+08:00",
+      "realm": 2,
+      "command": "raidtest run heroic-hos-run-h5g --attempts 1"
+    },
+    {
+      "at": "2026-11-13T09:57:05.869511+08:00",
+      "realm": 3,
+      "command": "raidtest run heroic-hos-run-h5g --attempts 1"
+    },
+    {
+      "at": "2026-11-13T09:57:19.465554+08:00",
+      "realm": 4,
+      "command": "raidtest run heroic-hos-run-h5g --attempts 1"
+    },
+    {
+      "at": "2026-11-13T09:57:35.278465+08:00",
+      "realm": 5,
+      "command": "raidtest run heroic-hos-run-h5g --attempts 1"
+    }
+  ],
+  "binary_sha256": "cf73371765ea32c954d0bcad165e613fb02242c4b14d4c71781b43c93993dd7f",
+  "plan_and_controller_hashes_match": true,
+  "read_only_database_account": "codex_ro@127.0.0.1",
+  "existing_user_caffeinate_untouched": true,
+  "private_credentials_configs_fifos_removed": true
+}

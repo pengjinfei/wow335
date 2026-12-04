@@ -1,0 +1,300 @@
+{
+  "proposals": [
+    {
+      "line": 37692,
+      "raw": "Jeisdeanfive PUSH:tribunal pickup protector - 54.000000 (trigger)",
+      "rel_ms_bracket": [
+        339010,
+        339655
+      ]
+    },
+    {
+      "line": 40848,
+      "raw": "Jeisdeanfive PUSH:tribunal pickup protector - 54.000000 (trigger)",
+      "rel_ms_bracket": [
+        359900,
+        360542
+      ]
+    },
+    {
+      "line": 61725,
+      "raw": "Jeisdeanfive PUSH:tribunal pickup protector - 54.000000 (trigger)",
+      "rel_ms_bracket": [
+        479684,
+        480430
+      ]
+    },
+    {
+      "line": 82031,
+      "raw": "Jeisdeanfive PUSH:tribunal pickup protector - 54.000000 (trigger)",
+      "rel_ms_bracket": [
+        573376,
+        574546
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "line": 37836,
+      "raw": "Jeisdeanfive A:tribunal pickup protector - USELESS",
+      "status": "USELESS",
+      "rel_ms_bracket": [
+        339655,
+        340289
+      ],
+      "candidate_native_62124": [],
+      "unique_native_alignment": false
+    },
+    {
+      "line": 40862,
+      "raw": "Jeisdeanfive A:tribunal pickup protector - OK",
+      "status": "OK",
+      "rel_ms_bracket": [
+        359900,
+        360542
+      ],
+      "candidate_native_62124": [
+        {
+          "line": 8052,
+          "ms": 360433,
+          "kind": "spell",
+          "source": 1146,
+          "target": 170,
+          "spell": 62124,
+          "entry": 0,
+          "value": 0,
+          "detail": "cast:cast_ms=0 miss=0 reflect=0"
+        }
+      ],
+      "unique_native_alignment": true,
+      "guard_check": {
+        "guard": 170,
+        "hit": {
+          "line": 8052,
+          "ms": 360433,
+          "kind": "spell",
+          "source": 1146,
+          "target": 170,
+          "spell": 62124,
+          "entry": 0,
+          "value": 0,
+          "detail": "cast:cast_ms=0 miss=0 reflect=0"
+        },
+        "decision": {
+          "ms": 360432,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 857,
+          "tag": "tribunal-taunt-cast",
+          "fields": {
+            "app_ms": "371933",
+            "instance": "1",
+            "tank": "1146",
+            "spell": "62124",
+            "target": "170",
+            "possible": "true",
+            "cd_ms": "0",
+            "gcd_ms": "0",
+            "hor_cd_ms": "0",
+            "hor_gcd_ms": "0"
+          },
+          "raw": "tribunal-taunt-cast app_ms=371933 instance=1 tank=1146 spell=62124 target=170 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+        },
+        "victim_frames": [
+          {
+            "ms": 360432,
+            "file": "TribunalTaunt.txt.gz",
+            "line": 851,
+            "tag": "tribunal-taunt-candidate",
+            "fields": {
+              "app_ms": "371933",
+              "instance": "1",
+              "tank": "1146",
+              "guard": "170",
+              "victim": "1150",
+              "current": "170",
+              "listed": "true",
+              "gate": "current_target",
+              "pressure": "0",
+              "hp_pct": "93.0",
+              "chosen": "0",
+              "chosen_pressure": "0",
+              "chosen_hp_pct": "0.0",
+              "guard_dist": "0.00",
+              "guard_los": "true",
+              "victim_dist": "7.08",
+              "victim_los": "true",
+              "rd_aura": "false",
+              "hor_aura": "false",
+              "early": "false"
+            },
+            "raw": "tribunal-taunt-candidate app_ms=371933 instance=1 tank=1146 guard=170 victim=1150 current=170 listed=true gate=current_target pressure=0 hp_pct=93.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=0.00 guard_los=true victim_dist=7.08 victim_los=true rd_aura=false hor_aura=false early=false"
+          }
+        ],
+        "classification": "observed_off_tank",
+        "direct_67485_damage": [
+          {
+            "line": 8050,
+            "ms": 360433,
+            "kind": "damage",
+            "source": 1146,
+            "target": 170,
+            "spell": 67485,
+            "entry": 0,
+            "value": 1312,
+            "detail": ""
+          }
+        ],
+        "next_live_cooldown": {
+          "ms": 361073,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 869,
+          "tag": "tribunal-taunt-cast",
+          "fields": {
+            "app_ms": "372574",
+            "instance": "1",
+            "tank": "1146",
+            "spell": "31789",
+            "target": "1147",
+            "possible": "true",
+            "cd_ms": "0",
+            "gcd_ms": "0",
+            "hor_cd_ms": "7359",
+            "hor_gcd_ms": "0"
+          },
+          "raw": "tribunal-taunt-cast app_ms=372574 instance=1 tank=1146 spell=31789 target=1147 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=7359 hor_gcd_ms=0"
+        }
+      }
+    },
+    {
+      "line": 61739,
+      "raw": "Jeisdeanfive A:tribunal pickup protector - OK",
+      "status": "OK",
+      "rel_ms_bracket": [
+        479684,
+        480430
+      ],
+      "candidate_native_62124": [
+        {
+          "line": 12056,
+          "ms": 480369,
+          "kind": "spell",
+          "source": 1146,
+          "target": 205,
+          "spell": 62124,
+          "entry": 0,
+          "value": 0,
+          "detail": "cast:cast_ms=0 miss=0 reflect=0"
+        }
+      ],
+      "unique_native_alignment": true,
+      "guard_check": {
+        "guard": 205,
+        "hit": {
+          "line": 12056,
+          "ms": 480369,
+          "kind": "spell",
+          "source": 1146,
+          "target": 205,
+          "spell": 62124,
+          "entry": 0,
+          "value": 0,
+          "detail": "cast:cast_ms=0 miss=0 reflect=0"
+        },
+        "decision": {
+          "ms": 480369,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 2202,
+          "tag": "tribunal-taunt-cast",
+          "fields": {
+            "app_ms": "491870",
+            "instance": "1",
+            "tank": "1146",
+            "spell": "62124",
+            "target": "205",
+            "possible": "true",
+            "cd_ms": "0",
+            "gcd_ms": "0",
+            "hor_cd_ms": "0",
+            "hor_gcd_ms": "0"
+          },
+          "raw": "tribunal-taunt-cast app_ms=491870 instance=1 tank=1146 spell=62124 target=205 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+        },
+        "victim_frames": [
+          {
+            "ms": 480369,
+            "file": "TribunalTaunt.txt.gz",
+            "line": 2198,
+            "tag": "tribunal-taunt-candidate",
+            "fields": {
+              "app_ms": "491870",
+              "instance": "1",
+              "tank": "1146",
+              "guard": "205",
+              "victim": "1148",
+              "current": "205",
+              "listed": "true",
+              "gate": "current_target",
+              "pressure": "0",
+              "hp_pct": "45.5",
+              "chosen": "0",
+              "chosen_pressure": "0",
+              "chosen_hp_pct": "0.0",
+              "guard_dist": "1.47",
+              "guard_los": "true",
+              "victim_dist": "2.97",
+              "victim_los": "true",
+              "rd_aura": "false",
+              "hor_aura": "false",
+              "early": "false"
+            },
+            "raw": "tribunal-taunt-candidate app_ms=491870 instance=1 tank=1146 guard=205 victim=1148 current=205 listed=true gate=current_target pressure=0 hp_pct=45.5 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=1.47 guard_los=true victim_dist=2.97 victim_los=true rd_aura=false hor_aura=false early=false"
+          }
+        ],
+        "classification": "observed_off_tank",
+        "direct_67485_damage": [
+          {
+            "line": 12054,
+            "ms": 480369,
+            "kind": "damage",
+            "source": 1146,
+            "target": 205,
+            "spell": 67485,
+            "entry": 0,
+            "value": 1312,
+            "detail": ""
+          }
+        ],
+        "next_live_cooldown": {
+          "ms": 481009,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 2206,
+          "tag": "tribunal-taunt-cast",
+          "fields": {
+            "app_ms": "492510",
+            "instance": "1",
+            "tank": "1146",
+            "spell": "31789",
+            "target": "0",
+            "possible": "false",
+            "cd_ms": "6074",
+            "gcd_ms": "0",
+            "hor_cd_ms": "7359",
+            "hor_gcd_ms": "0"
+          },
+          "raw": "tribunal-taunt-cast app_ms=492510 instance=1 tank=1146 spell=31789 target=0 possible=false cd_ms=6074 gcd_ms=0 hor_cd_ms=7359 hor_gcd_ms=0"
+        }
+      }
+    },
+    {
+      "line": 82191,
+      "raw": "Jeisdeanfive A:tribunal pickup protector - USELESS",
+      "status": "USELESS",
+      "rel_ms_bracket": [
+        574670,
+        575312
+      ],
+      "candidate_native_62124": [],
+      "unique_native_alignment": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-13T16:26:09.186575+08:00",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "owned_processes_present": [],
+  "configuration_count_restored": 35,
+  "pmon_restored": true,
+  "frozen_input_count": 73,
+  "changed_frozen_inputs": [],
+  "controllers_and_plan_fingerprints_match": true,
+  "read_only_account_verified": true,
+  "dispatched_run_commands": [
+    {
+      "at": "2026-11-13T16:11:49.519852+08:00",
+      "realm": 1,
+      "command": "raidtest run heroic-hos-run-from-brann-h5g --attempts 1"
+    }
+  ],
+  "private_credentials_config_backups_fifo_removed": true,
+  "existing_user_processes_untouched": true,
+  "sleep_wake_darkwake_rows": 0,
+  "midrun_fingerprint_attempt_note": "Audit attempt arrived after natural closure; baseline world config was already restored. Final 73-input baseline check passes."
+}

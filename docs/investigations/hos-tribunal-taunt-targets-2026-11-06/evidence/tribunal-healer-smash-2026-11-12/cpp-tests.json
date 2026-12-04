@@ -1,0 +1,42 @@
+[
+  {
+    "test": "boundary-test",
+    "command": [
+      "clang++",
+      "-std=c++20",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk",
+      "-I",
+      "azerothcore-wotlk/deps/g3dlite/include",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/boundary-test.cpp",
+      "azerothcore-wotlk/var/build/obj/deps/g3dlite/libg3dlib.a",
+      "-lz",
+      "-o",
+      "/private/tmp/hos-healer-smash-tests/boundary-test"
+    ],
+    "compile_returncode": 0,
+    "test_source_sha256": "86670d0cedeb6407cc23b5e1a9e77b2b7f5ee83b0e158280cbde4be4130e259b",
+    "run_returncode": 0,
+    "test_binary_sha256": "f1aaf8d30554592d203033bc4dfd76327a96dec36cc9e09d73aaf33074e2a64a"
+  },
+  {
+    "test": "point-test",
+    "command": [
+      "clang++",
+      "-std=c++20",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk",
+      "-I",
+      "azerothcore-wotlk/deps/g3dlite/include",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/point-test.cpp",
+      "azerothcore-wotlk/var/build/obj/deps/g3dlite/libg3dlib.a",
+      "-lz",
+      "-o",
+      "/private/tmp/hos-healer-smash-tests/point-test"
+    ],
+    "compile_returncode": 0,
+    "test_source_sha256": "89656c537fbd783c51ff5cc32013893b061b896cca5a6c6cd0865846e5b211ac",
+    "run_returncode": 0,
+    "test_binary_sha256": "f46c3a4b0562e155f6ccc519cdcab274c840bfbc3d898160c06241573812d1dd"
+  }
+]

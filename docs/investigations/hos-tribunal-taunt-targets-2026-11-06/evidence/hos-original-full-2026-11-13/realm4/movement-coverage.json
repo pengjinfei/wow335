@@ -1,0 +1,62 @@
+{
+  "run": 2504,
+  "attempt": 1788429728,
+  "result": "wipe",
+  "duration_ms": 1867812,
+  "distinct_deaths": 5,
+  "notes": "",
+  "death_events": 8,
+  "first_death": [
+    "315178",
+    "death",
+    "1143",
+    "28",
+    "0",
+    "0",
+    "0",
+    "death_snapshot:unit_pos=1038.93,667.49,201.95 unit_target=none unit_move=0 killer_pos=1012.56,673.30,201.98 killer_target=none"
+  ],
+  "app_ms_minus_rel_ms": {
+    "12881": 17,
+    "12882": 4,
+    "12879": 1,
+    "12880": 2
+  },
+  "selected_clock_offset": 12881,
+  "healer_outcomes": {
+    "flee:parent_no_hazard": 16,
+    "tribunal flee searing gaze:started": 1,
+    "tribunal flee searing gaze:previous_move_pending": 1,
+    "flee:previous_move_pending": 2,
+    "flee:started": 1,
+    "flee:no_safe_intersection": 3,
+    "tribunal flee searing gaze:no_safe_path": 1,
+    "flee:no_heal_anchor": 3
+  },
+  "ordinary_started": 1,
+  "ordinary_arrivals_within_6s": 1,
+  "ordinary_arrival_followed_by_heal": 1,
+  "ordinary_arrival_followed_by_tank_heal": 1,
+  "ordinary_with_source_snapshots": 1,
+  "minimum_ordinary_endpoint_smash_distance": 14.496,
+  "gaze_choice_tiers": {
+    "0": 1
+  },
+  "gaze_arrivals_within_6s": 17,
+  "candidate_reasons_sampled": {
+    "gaze:height": 31,
+    "gaze:collision": 3,
+    "valid": 2,
+    "smash": 42,
+    "height": 68,
+    "gaze:gaze_geometry_or_length": 5
+  },
+  "healer_blocked_with_smash_aura": [],
+  "max_native_event_gap_ms": 984,
+  "uncovered_or_limited": [
+    "Candidate TRACE is throttled; missing logs do not mean no candidate.",
+    "A missing living pose sample does not prove no arrival.",
+    "Post-arrival healing is temporal coverage, not proof of net survival benefit.",
+    "Initial safety does not cover a new gaze, chase or a later re-navigation."
+  ]
+}

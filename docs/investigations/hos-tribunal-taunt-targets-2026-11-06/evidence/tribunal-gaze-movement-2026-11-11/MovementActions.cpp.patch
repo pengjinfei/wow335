@@ -1,0 +1,171 @@
+--- mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp.before
++++ mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "MovementActions.h"
++#include "AreaDefines.h"
+ #include "Corpse.h"
+ #include "DetourNavMeshQuery.h"
+ #include "Event.h"
+@@ -28,6 +29,7 @@
+ #include "Random.h"
+ #include "ServerFacade.h"
+ #include "SharedDefines.h"
++#include "Spell.h"
+ #include "SpellAuraEffects.h"
+ #include "SpellInfo.h"
+ #include "Stances.h"
+@@ -46,6 +48,37 @@
+ namespace
+ {
+ constexpr uint32 INGVAR_THE_PLUNDERER_ENTRY = 23954;
++
++void LogTribunalMove(PlayerbotAI* botAI, Player* bot, std::string const& action, char const* result, uint32 mapId,
++                     float x, float y, float z, MovementPriority priority)
++{
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || !bot->IsInCombat() ||
++        !sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
++        return;
++
++    uint32 const now = getMSTime();
++    LastMovement const& last = botAI->GetAiObjectContext()->GetValue<LastMovement&>("last movement")->Get();
++    Spell* cast = bot->GetCurrentSpell(CURRENT_GENERIC_SPELL);
++    Spell* channel = bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
++    auto const& spline = *bot->movespline;
++    auto const end = spline.FinalDestination();
++    float const remaining = std::max(0.0f, last.lastdelayTime - float(getMSTimeDiff(last.msTime, now)));
++    LOG_TRACE("playerbots.tribunaltaunt",
++              "tribunal-move app_ms={} bot={} guid={} action='{}' result={} map={} destination={:.3f},{:.3f},{:.3f} "
++              "pos={:.3f},{:.3f},{:.3f} moving={} generator={} cast={} cast_left_ms={} channel={} channel_left_ms={} "
++              "cast_blocks_move={} spline={} spline_initialized={} spline_finalized={} spline_end={:.3f},{:.3f},{:.3f} "
++              "spline_left_ms={} priority={} last_priority={} last_issuer='{}' last_intent={} last_ms={} "
++              "last_wait_ms={:.0f} wait_remaining_ms={:.0f} last_destination={:.3f},{:.3f},{:.3f}",
++              now, bot->GetName(), bot->GetGUID().ToString(), action, result, mapId, x, y, z, bot->GetPositionX(),
++              bot->GetPositionY(), bot->GetPositionZ(), bot->isMoving(),
++              uint32(bot->GetMotionMaster()->GetCurrentMovementGeneratorType()), cast ? cast->m_spellInfo->Id : 0,
++              cast ? cast->GetCastTimeRemaining() : 0, channel ? channel->m_spellInfo->Id : 0,
++              channel ? channel->GetCastTimeRemaining() : 0, bot->IsMovementPreventedByCasting(), spline.GetId(),
++              spline.Initialized(), spline.Finalized(), end.x, end.y, end.z,
++              spline.Initialized() ? spline.timeElapsed() : 0, uint32(priority), uint32(last.priority), last.issuer,
++              uint32(last.intent), last.msTime, last.lastdelayTime, remaining, last.lastMoveShort.GetPositionX(),
++              last.lastMoveShort.GetPositionY(), last.lastMoveShort.GetPositionZ());
++}
+ 
+ void LogIngvarMove(PlayerbotAI* botAI, Player* bot, std::string const& action, uint32 mapId, float x, float y,
+                    float z, MovementPriority priority, char const* route)
+@@ -377,8 +410,10 @@
+ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle*/, bool /*react*/, bool normal_only,
+                             bool exact_waypoint, MovementPriority priority, bool lessDelay, bool backwards)
+ {
++    LogTribunalMove(botAI, bot, getName(), "begin", mapId, x, y, z, priority);
+     auto const reject = [&](char const* reason)
+     {
++        LogTribunalMove(botAI, bot, getName(), reason, mapId, x, y, z, priority);
+         if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+             sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+         {
+@@ -394,6 +429,11 @@
+         }
+         return false;
+     };
++    auto const accept = [&](char const* route, float endZ)
++    {
++        LogTribunalMove(botAI, bot, getName(), route, mapId, x, y, endZ, priority);
++        return true;
++    };
+ 
+     UpdateMovementState();
+     if (!IsMovingAllowed())
+@@ -410,7 +450,7 @@
+     SnapFloatingDestination(x, y, z);
+     LiftSunkenDestination(x, y, z);
+     if (!IsSameFloorDestination(x, y, z))
+-        return StepTowardsNavmesh(x, y, z) || reject("floor_recovery_failed");
++        return (StepTowardsNavmesh(x, y, z) && accept("accepted_floor_recovery", z)) || reject("floor_recovery_failed");
+ 
+     bool generatePath = !bot->IsFlying() && !bot->isSwimming();
+     bool disableMoveSplinePath =
+@@ -438,7 +478,7 @@
+             delay = std::min((float)sPlayerbotAIConfig.MaxWaitForMove, delay);
+             RecordLastMovement(mapId, x, y, z, delay, priority);
+             LogIngvarMove(botAI, bot, getName(), mapId, x, y, z, priority, "vehicle");
+-            return true;
++            return accept("accepted_vehicle", z);
+         }
+     }
+     else if (exact_waypoint || disableMoveSplinePath || !generatePath)
+@@ -461,7 +501,7 @@
+             delay = std::min((float)sPlayerbotAIConfig.MaxWaitForMove, delay);
+             RecordLastMovement(mapId, x, y, z, delay, priority);
+             LogIngvarMove(botAI, bot, getName(), mapId, x, y, z, priority, "direct");
+-            return true;
++            return accept("accepted_direct", z);
+         }
+     }
+     else
+@@ -473,7 +513,8 @@
+         // tank had chased a beast, every move back to the route found no path and the run stood still (Ahn'kahet,
+         // run 2094).
+         if (modifiedZ == INVALID_HEIGHT)
+-            return StepTowardsNavmesh(x, y, z) || reject("path_recovery_failed");
++            return (StepTowardsNavmesh(x, y, z) && accept("accepted_path_recovery", z)) ||
++                   reject("path_recovery_failed");
+         // The path ends well below a floor that exists where the move was asked for: the navmesh lacks that floor
+         // (the Nexus' bridge to Telestra is walkable in the collision model but not in the navmesh) and the path
+         // takes the pit under it. The tank followed such paths down to 34 yd below the bridge and the group wiped
+@@ -525,7 +566,7 @@
+                         delay -= botAI->GetReactDelay();
+                     delay = std::min((float)sPlayerbotAIConfig.MaxWaitForMove, std::max(.0f, delay));
+                     RecordLastMovement(mapId, x, y, floor, delay, priority);
+-                    return true;
++                    return accept("accepted_floor_direct", floor);
+                 }
+             }
+         }
+@@ -549,7 +590,7 @@
+             delay = std::min((float)sPlayerbotAIConfig.MaxWaitForMove, delay);
+             RecordLastMovement(mapId, x, y, modifiedZ, delay, priority);
+             LogIngvarMove(botAI, bot, getName(), mapId, x, y, modifiedZ, priority, "path");
+-            return true;
++            return accept("accepted_path", modifiedZ);
+         }
+     }
+ 
+@@ -1833,6 +1874,20 @@
+     {
+         return false;
+     }
++    uint32 candidate = 0;
++    auto const traceCandidate = [&](float angle, float x, float y, float z, bool exact)
++    {
++        if (bot->GetMapId() == MAP_HALLS_OF_STONE && bot->IsInCombat())
++            LOG_TRACE("playerbots.tribunaltaunt",
++                      "tribunal-move-away app_ms={} bot={} guid={} action='{}' candidate={} target={} "
++                      "target_pos={:.3f},{:.3f},{:.3f} distance={:.3f} raw={:.3f},{:.3f},{:.3f} "
++                      "corrected={:.3f},{:.3f},{:.3f} collision_valid={} exact={}",
++                      getMSTime(), bot->GetName(), bot->GetGUID().ToString(), getName(), candidate,
++                      target->GetGUID().ToString(), target->GetPositionX(), target->GetPositionY(),
++                      target->GetPositionZ(), distance, bot->GetPositionX() + cos(angle) * distance,
++                      bot->GetPositionY() + sin(angle) * distance, bot->GetPositionZ(), x, y, z, exact, exact);
++        ++candidate;
++    };
+     float init_angle = target->GetAngle(bot);
+     for (float delta = 0; delta <= M_PI / 2; delta += M_PI / 8)
+     {
+@@ -1850,6 +1905,7 @@
+             dz = bot->GetPositionZ();
+             exact = false;
+         }
++        traceCandidate(angle, dx, dy, dz, exact);
+         if (MoveTo(target->GetMapId(), dx, dy, dz, false, false, true, exact, MovementPriority::MOVEMENT_COMBAT, false,
+                    backwards))
+         {
+@@ -1873,6 +1929,7 @@
+             dz = bot->GetPositionZ();
+             exact = false;
+         }
++        traceCandidate(angle, dx, dy, dz, exact);
+         if (MoveTo(target->GetMapId(), dx, dy, dz, false, false, true, exact, MovementPriority::MOVEMENT_COMBAT, false,
+                    backwards))
+         {

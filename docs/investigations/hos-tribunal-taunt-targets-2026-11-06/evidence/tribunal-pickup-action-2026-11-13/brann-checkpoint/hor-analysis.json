@@ -1,0 +1,633 @@
+{
+  "run": {
+    "realm": 1,
+    "run": 2510,
+    "attempt": 1788429733,
+    "started_at": "2026-11-13 16:11:49",
+    "scenario": "heroic-hos-run-from-brann-h5g",
+    "full_hos_denominator": false
+  },
+  "terminal": {
+    "run": 2510,
+    "attempt": 1788429733,
+    "result": "wipe",
+    "duration_ms": 804190,
+    "distinct_deaths": 5,
+    "notes": "all members died within a short window",
+    "death_events": 5,
+    "first_death": [
+      "782219",
+      "death",
+      "1147",
+      "29",
+      "0",
+      "0",
+      "0",
+      "death_snapshot:unit_pos=1029.13,661.01,202.57 unit_target=none unit_move=0 killer_pos=1022.50,662.05,202.57 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    ],
+    "app_ms_minus_rel_ms": {
+      "11501": 21,
+      "11500": 10,
+      "11498": 2
+    },
+    "selected_clock_offset": 11501,
+    "healer_outcomes": {
+      "flee:parent_no_hazard": 10,
+      "flee:previous_move_pending": 4,
+      "tribunal flee searing gaze:started": 2,
+      "flee:no_safe_intersection": 16,
+      "flee:movement_blocked": 3,
+      "tribunal flee searing gaze:previous_move_pending": 1,
+      "flee:started": 4,
+      "reach party member to heal:started": 1
+    },
+    "ordinary_started": 5,
+    "ordinary_arrivals_within_6s": 4,
+    "ordinary_arrival_followed_by_heal": 4,
+    "ordinary_arrival_followed_by_tank_heal": 4,
+    "ordinary_with_source_snapshots": 4,
+    "minimum_ordinary_endpoint_smash_distance": 14.137,
+    "gaze_choice_tiers": {
+      "0": 2
+    },
+    "gaze_arrivals_within_6s": 24,
+    "candidate_reasons_sampled": {
+      "gaze:height": 74,
+      "smash": 214,
+      "height": 268,
+      "gaze:gaze_geometry_or_length": 23,
+      "gaze:collision": 5,
+      "valid": 20,
+      "heal_los": 10
+    },
+    "healer_blocked_with_smash_aura": [
+      {
+        "app_ms": 526097,
+        "action": "flee",
+        "map": "599",
+        "instance": "1",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "name": "Jeisdebnfive",
+        "healer": "true",
+        "reason": "movement_blocked",
+        "moved": "false",
+        "current": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+        "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+        "heal_target": "none",
+        "pos": "972.403,371.357,205.994",
+        "can_move": "false",
+        "unit_state": "8",
+        "move_flags": "2048",
+        "disable_move": "false",
+        "vehicle": "false",
+        "transport": "false",
+        "smash_aura": "true",
+        "smash_ms": "1861",
+        "cast": "0",
+        "channel": "0",
+        "spline": "452067",
+        "spline_finalized": "true",
+        "spline_end": "972.403,371.357,205.994",
+        "line": 2988,
+        "guid": 1147,
+        "sources": [
+          {
+            "app_ms": "526097",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "source": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+            "pos": "970.437,375.078,205.994",
+            "distance2d": "4.210",
+            "spline_end_distance2d": "4.210",
+            "line": 2990
+          }
+        ],
+        "anchors": [
+          {
+            "app_ms": "526097",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+            "pos": "970.579,372.082,205.994",
+            "distance3d": "1.963",
+            "spline_end_distance3d": "1.963",
+            "current_los": "true",
+            "line": 2989
+          }
+        ]
+      },
+      {
+        "app_ms": 526739,
+        "action": "flee",
+        "map": "599",
+        "instance": "1",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "name": "Jeisdebnfive",
+        "healer": "true",
+        "reason": "movement_blocked",
+        "moved": "false",
+        "current": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+        "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+        "heal_target": "none",
+        "pos": "972.403,371.357,205.994",
+        "can_move": "false",
+        "unit_state": "8",
+        "move_flags": "2048",
+        "disable_move": "false",
+        "vehicle": "false",
+        "transport": "false",
+        "smash_aura": "true",
+        "smash_ms": "1219",
+        "cast": "0",
+        "channel": "0",
+        "spline": "452067",
+        "spline_finalized": "true",
+        "spline_end": "972.403,371.357,205.994",
+        "line": 3013,
+        "guid": 1147,
+        "sources": [
+          {
+            "app_ms": "526739",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "source": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+            "pos": "970.437,375.078,205.994",
+            "distance2d": "4.210",
+            "spline_end_distance2d": "4.210",
+            "line": 3015
+          }
+        ],
+        "anchors": [
+          {
+            "app_ms": "526739",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+            "pos": "970.579,372.082,205.994",
+            "distance3d": "1.963",
+            "spline_end_distance3d": "1.963",
+            "current_los": "true",
+            "line": 3014
+          }
+        ]
+      },
+      {
+        "app_ms": 527383,
+        "action": "flee",
+        "map": "599",
+        "instance": "1",
+        "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "name": "Jeisdebnfive",
+        "healer": "true",
+        "reason": "movement_blocked",
+        "moved": "false",
+        "current": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+        "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+        "heal_target": "none",
+        "pos": "972.403,371.357,205.994",
+        "can_move": "false",
+        "unit_state": "8",
+        "move_flags": "2048",
+        "disable_move": "false",
+        "vehicle": "false",
+        "transport": "false",
+        "smash_aura": "true",
+        "smash_ms": "576",
+        "cast": "0",
+        "channel": "0",
+        "spline": "452067",
+        "spline_finalized": "true",
+        "spline_end": "972.403,371.357,205.994",
+        "line": 3028,
+        "guid": 1147,
+        "sources": [
+          {
+            "app_ms": "527383",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "source": "GUID Full: 0xf130006d510000e0 Type: Creature Entry: 27985  Low: 224",
+            "pos": "970.437,375.078,205.994",
+            "distance2d": "4.210",
+            "spline_end_distance2d": "4.210",
+            "line": 3030
+          }
+        ],
+        "anchors": [
+          {
+            "app_ms": "527383",
+            "bot": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "anchor": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+            "pos": "970.579,372.082,205.994",
+            "distance3d": "1.963",
+            "spline_end_distance3d": "1.963",
+            "current_los": "true",
+            "line": 3029
+          }
+        ]
+      }
+    ],
+    "max_native_event_gap_ms": 816,
+    "uncovered_or_limited": [
+      "Candidate TRACE is throttled; missing logs do not mean no candidate.",
+      "A missing living pose sample does not prove no arrival.",
+      "Post-arrival healing is temporal coverage, not proof of net survival benefit.",
+      "Initial safety does not cover a new gaze, chase or a later re-navigation."
+    ],
+    "party": {
+      "1146": "paladin_prot",
+      "1147": "priest_disc",
+      "1148": "rogue_assassination",
+      "1149": "mage_fire",
+      "1150": "shaman_elemental"
+    }
+  },
+  "guards": 33,
+  "clock_offsets": {
+    "11501": 21,
+    "11500": 10,
+    "11498": 2
+  },
+  "hor_hits_by_observed_victim": {
+    "observed_off_tank": 3
+  },
+  "hor_checks": [
+    {
+      "guard": 170,
+      "wave": 2,
+      "hit": {
+        "line": 8052,
+        "ms": 360433,
+        "kind": "spell",
+        "source": 1146,
+        "target": 170,
+        "spell": 62124,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      "decision": {
+        "ms": 360432,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 857,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "371933",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "62124",
+          "target": "170",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=371933 instance=1 tank=1146 spell=62124 target=170 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      "victim_frames": [
+        {
+          "ms": 360432,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 851,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "371933",
+            "instance": "1",
+            "tank": "1146",
+            "guard": "170",
+            "victim": "1150",
+            "current": "170",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "93.0",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "0.00",
+            "guard_los": "true",
+            "victim_dist": "7.08",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=371933 instance=1 tank=1146 guard=170 victim=1150 current=170 listed=true gate=current_target pressure=0 hp_pct=93.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=0.00 guard_los=true victim_dist=7.08 victim_los=true rd_aura=false hor_aura=false early=false"
+        }
+      ],
+      "classification": "observed_off_tank",
+      "direct_67485_damage": [
+        {
+          "line": 8050,
+          "ms": 360433,
+          "kind": "damage",
+          "source": 1146,
+          "target": 170,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1312,
+          "detail": ""
+        }
+      ],
+      "next_live_cooldown": {
+        "ms": 361073,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 869,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "372574",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "1147",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "7359",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=372574 instance=1 tank=1146 spell=31789 target=1147 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=7359 hor_gcd_ms=0"
+      }
+    },
+    {
+      "guard": 205,
+      "wave": 7,
+      "hit": {
+        "line": 12056,
+        "ms": 480369,
+        "kind": "spell",
+        "source": 1146,
+        "target": 205,
+        "spell": 62124,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      "decision": {
+        "ms": 480369,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 2202,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "491870",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "62124",
+          "target": "205",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=491870 instance=1 tank=1146 spell=62124 target=205 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      "victim_frames": [
+        {
+          "ms": 480369,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 2198,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "491870",
+            "instance": "1",
+            "tank": "1146",
+            "guard": "205",
+            "victim": "1148",
+            "current": "205",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "45.5",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "1.47",
+            "guard_los": "true",
+            "victim_dist": "2.97",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=491870 instance=1 tank=1146 guard=205 victim=1148 current=205 listed=true gate=current_target pressure=0 hp_pct=45.5 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=1.47 guard_los=true victim_dist=2.97 victim_los=true rd_aura=false hor_aura=false early=false"
+        }
+      ],
+      "classification": "observed_off_tank",
+      "direct_67485_damage": [
+        {
+          "line": 12054,
+          "ms": 480369,
+          "kind": "damage",
+          "source": 1146,
+          "target": 205,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1312,
+          "detail": ""
+        }
+      ],
+      "next_live_cooldown": {
+        "ms": 481009,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 2206,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "492510",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "6074",
+          "gcd_ms": "0",
+          "hor_cd_ms": "7359",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=492510 instance=1 tank=1146 spell=31789 target=0 possible=false cd_ms=6074 gcd_ms=0 hor_cd_ms=7359 hor_gcd_ms=0"
+      }
+    },
+    {
+      "guard": 231,
+      "wave": 9,
+      "hit": {
+        "line": 13763,
+        "ms": 525480,
+        "kind": "spell",
+        "source": 1146,
+        "target": 231,
+        "spell": 62124,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      "decision": {
+        "ms": 525479,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 3411,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "536980",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "62124",
+          "target": "231",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=536980 instance=1 tank=1146 spell=62124 target=231 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      "victim_frames": [
+        {
+          "ms": 525479,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 3400,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "536980",
+            "instance": "1",
+            "tank": "1146",
+            "guard": "231",
+            "victim": "1147",
+            "current": "231",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "100.0",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "11.86",
+            "guard_los": "true",
+            "victim_dist": "0.00",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=536980 instance=1 tank=1146 guard=231 victim=1147 current=231 listed=true gate=current_target pressure=0 hp_pct=100.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=11.86 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+        },
+        {
+          "ms": 525479,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 3407,
+          "tag": "tribunal-consecration-enemy",
+          "fields": {
+            "app_ms": "536980",
+            "instance": "1",
+            "tank": "GUID Full: 0x000000000000047a Type: Player Low: 1146",
+            "phase": "useful",
+            "enemy": "GUID Full: 0xf130006d4f0000e7 Type: Creature Entry: 27983  Low: 231",
+            "entry": "27983",
+            "victim": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+            "valid_attack": "true",
+            "center_within8": "false",
+            "dist3d": "14.855",
+            "tank_melee": "false",
+            "tank_in_front": "true",
+            "pos": "959.566,382.051,205.994",
+            "facing": "-0.69462"
+          },
+          "raw": "tribunal-consecration-enemy app_ms=536980 instance=1 tank=GUID Full: 0x000000000000047a Type: Player Low: 1146 phase=useful enemy=GUID Full: 0xf130006d4f0000e7 Type: Creature Entry: 27983  Low: 231 entry=27983 victim=GUID Full: 0x000000000000047b Type: Player Low: 1147 valid_attack=true center_within8=false dist3d=14.855 tank_melee=false tank_in_front=true pos=959.566,382.051,205.994 facing=-0.69462"
+        }
+      ],
+      "classification": "observed_off_tank",
+      "direct_67485_damage": [
+        {
+          "line": 13761,
+          "ms": 525480,
+          "kind": "damage",
+          "source": 1146,
+          "target": 231,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1509,
+          "detail": ""
+        }
+      ],
+      "next_live_cooldown": {
+        "ms": 526120,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 3419,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "537621",
+          "instance": "1",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "7358",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=537621 instance=1 tank=1146 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=7358 hor_gcd_ms=0"
+      }
+    }
+  ],
+  "tank_hor_useless_raw_rows": 9,
+  "useless_brackets_with_held_current_candidate": 6,
+  "native_deaths": [
+    {
+      "line": 21324,
+      "ms": 782219,
+      "kind": "death",
+      "source": 1147,
+      "target": 29,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1029.13,661.01,202.57 unit_target=none unit_move=0 killer_pos=1022.50,662.05,202.57 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "line": 21514,
+      "ms": 786573,
+      "kind": "death",
+      "source": 1146,
+      "target": 30,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1035.18,663.35,202.13 unit_target=none unit_move=0 killer_pos=1024.73,659.46,202.57 killer_target=none"
+    },
+    {
+      "line": 21547,
+      "ms": 787896,
+      "kind": "death",
+      "source": 1148,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1034.96,660.62,202.14 unit_target=none unit_move=0 killer_pos=1033.10,661.96,202.57 killer_target=none"
+    },
+    {
+      "line": 21765,
+      "ms": 798894,
+      "kind": "death",
+      "source": 1150,
+      "target": 32,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1040.94,645.73,204.64 unit_target=none unit_move=0 killer_pos=1034.33,660.10,202.15 killer_target=none"
+    },
+    {
+      "line": 21875,
+      "ms": 804187,
+      "kind": "death",
+      "source": 1149,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1039.46,642.41,205.75 unit_target=none unit_move=0 killer_pos=1039.58,644.64,205.00 killer_target=none"
+    }
+  ],
+  "mechanic_acceptance": "Unclocked USELESS plus nearby victim samples is temporal evidence, not a direct branch trace; inspect representative windows before accepting.",
+  "limits": [
+    "Actual taunts, positive damage and observed victim changes are retained independently.",
+    "8-second windows can overlap; snapshots do not provide a continuous threat table.",
+    "Checkpoint results never enter the original-entry denominator.",
+    "No paired live baseline establishes performance equivalence or net survival benefit."
+  ]
+}

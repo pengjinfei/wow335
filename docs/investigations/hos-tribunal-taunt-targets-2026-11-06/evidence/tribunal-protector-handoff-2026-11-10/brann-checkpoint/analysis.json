@@ -1,0 +1,1106 @@
+{
+  "run": 2499,
+  "terminal": "wipe",
+  "duration_ms": 520133,
+  "offset_app_minus_rel_ms": 11537,
+  "offset_histogram": {
+    "11537": 23,
+    "11538": 7
+  },
+  "endpoint_tolerance_yards": 1,
+  "sampled_endpoint_count": 6,
+  "sampled_endpoint_window_ms": 3500,
+  "successful_damage_channel_cancellations": 0,
+  "mage_blizzard_cast_rel_ms": [
+    317552,
+    341104
+  ],
+  "mage_ice_block_cast_rel_ms": [
+    291267
+  ],
+  "first_death_final_damage": [
+    {
+      "rel_ms": 363630,
+      "protector": 179,
+      "spell": 0,
+      "amount": 5030
+    },
+    {
+      "rel_ms": 363772,
+      "protector": 178,
+      "spell": 42724,
+      "amount": 6212
+    },
+    {
+      "rel_ms": 363854,
+      "protector": 177,
+      "spell": 42724,
+      "amount": 6810
+    }
+  ],
+  "deaths": [
+    {
+      "rel_ms": 363854,
+      "bot": 1149,
+      "killer": 177,
+      "detail": "death_snapshot:unit_pos=957.14,383.25,205.99 unit_target=none unit_move=0 killer_pos=950.27,382.24,205.99 killer_target=GUID Full: 0xf130003c4e0000b5 Type: Creature Entry: 15438  Low: 181"
+    },
+    {
+      "rel_ms": 513989,
+      "bot": 1146,
+      "killer": 238,
+      "detail": "death_snapshot:unit_pos=952.41,379.33,205.99 unit_target=none unit_move=0 killer_pos=955.32,378.56,205.99 killer_target=none"
+    },
+    {
+      "rel_ms": 517996,
+      "bot": 1147,
+      "killer": 238,
+      "detail": "death_snapshot:unit_pos=980.79,378.30,205.99 unit_target=none unit_move=0 killer_pos=980.07,379.62,205.99 killer_target=none"
+    },
+    {
+      "rel_ms": 518119,
+      "bot": 1150,
+      "killer": 229,
+      "detail": "death_snapshot:unit_pos=969.36,385.35,205.99 unit_target=none unit_move=0 killer_pos=967.77,383.35,205.99 killer_target=none"
+    },
+    {
+      "rel_ms": 520127,
+      "bot": 1148,
+      "killer": 229,
+      "detail": "death_snapshot:unit_pos=975.83,376.88,205.99 unit_target=none unit_move=0 killer_pos=973.48,378.76,205.99 killer_target=none"
+    }
+  ],
+  "route_exit_wait_logs": 9,
+  "route_exit_gossip_seen": false,
+  "action_queue_counts": {
+    "USELESS": 425,
+    "PREREQ": 72,
+    "FAILED": 65,
+    "OK": 7
+  },
+  "moves": [
+    {
+      "app_ms": 369237,
+      "rel_ms": 357700,
+      "bot": 1150,
+      "tank": 1146,
+      "protector": 177,
+      "initial_tank_dist_2d": 12.85,
+      "path_length": 13.25,
+      "endpoint": [
+        951.61,
+        376.38,
+        206.9
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 358159,
+          "endpoint_dist_3d": 9.78,
+          "tank_dist_2d": 9.59
+        },
+        {
+          "rel_ms": 359158,
+          "endpoint_dist_3d": 2.22,
+          "tank_dist_2d": 4.07
+        },
+        {
+          "rel_ms": 360158,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        },
+        {
+          "rel_ms": 361159,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 357578,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 358219,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 358860,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 359500,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 360141,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 359759,
+          "event": "damage",
+          "source": 177,
+          "target": 1146,
+          "spell": 0,
+          "amount": 2256
+        }
+      ]
+    },
+    {
+      "app_ms": 373096,
+      "rel_ms": 361559,
+      "bot": 1149,
+      "tank": 1146,
+      "protector": 179,
+      "initial_tank_dist_2d": 10.78,
+      "path_length": 11.36,
+      "endpoint": [
+        954.51,
+        383.92,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 362158,
+          "endpoint_dist_3d": 6.82,
+          "tank_dist_2d": 10.99
+        },
+        {
+          "rel_ms": 363159,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 5.85
+        },
+        {
+          "rel_ms": 364158,
+          "endpoint_dist_3d": 2.71,
+          "tank_dist_2d": 3.73
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 361423,
+          "victim": 1149,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 362064,
+          "victim": 1149,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 362705,
+          "victim": 1149,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 363349,
+          "victim": 1149,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 363989,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 364631,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 365271,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 365914,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 366556,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 361622,
+          "event": "damage",
+          "source": 179,
+          "target": 1149,
+          "spell": 0,
+          "amount": 4751
+        },
+        {
+          "rel_ms": 363630,
+          "event": "damage",
+          "source": 179,
+          "target": 1149,
+          "spell": 0,
+          "amount": 5030
+        },
+        {
+          "rel_ms": 365630,
+          "event": "damage",
+          "source": 179,
+          "target": 1146,
+          "spell": 0,
+          "amount": 727
+        },
+        {
+          "rel_ms": 366262,
+          "event": "damage",
+          "source": 1146,
+          "target": 179,
+          "spell": 48819,
+          "amount": 316
+        }
+      ]
+    },
+    {
+      "app_ms": 375031,
+      "rel_ms": 363494,
+      "bot": 1149,
+      "tank": 1146,
+      "protector": 178,
+      "initial_tank_dist_2d": 5.84,
+      "path_length": 4.94,
+      "endpoint": [
+        959.3,
+        382.71,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 364158,
+          "endpoint_dist_3d": 2.23,
+          "tank_dist_2d": 3.73
+        },
+        {
+          "rel_ms": 365158,
+          "endpoint_dist_3d": 2.23,
+          "tank_dist_2d": 4.02
+        },
+        {
+          "rel_ms": 366160,
+          "endpoint_dist_3d": 2.23,
+          "tank_dist_2d": 4.02
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 363349,
+          "victim": 1149,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 365271,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 365914,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 366556,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 367198,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 367839,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 368485,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 363772,
+          "event": "damage",
+          "source": 178,
+          "target": 1149,
+          "spell": 42724,
+          "amount": 6212
+        },
+        {
+          "rel_ms": 363772,
+          "event": "spell",
+          "source": 178,
+          "target": 1149,
+          "spell": 42724,
+          "amount": 0
+        },
+        {
+          "rel_ms": 366262,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 48819,
+          "amount": 316
+        },
+        {
+          "rel_ms": 366556,
+          "event": "spell",
+          "source": 1146,
+          "target": 178,
+          "spell": 31790,
+          "amount": 0
+        },
+        {
+          "rel_ms": 367041,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 0,
+          "amount": 438
+        },
+        {
+          "rel_ms": 367041,
+          "event": "spell",
+          "source": 1146,
+          "target": 178,
+          "spell": 31803,
+          "amount": 0
+        },
+        {
+          "rel_ms": 367270,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 48819,
+          "amount": 316
+        },
+        {
+          "rel_ms": 368252,
+          "event": "damage",
+          "source": 178,
+          "target": 1146,
+          "spell": 0,
+          "amount": 2025
+        },
+        {
+          "rel_ms": 368262,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 48819,
+          "amount": 316
+        }
+      ]
+    },
+    {
+      "app_ms": 381656,
+      "rel_ms": 370119,
+      "bot": 1150,
+      "tank": 1146,
+      "protector": 178,
+      "initial_tank_dist_2d": 6.68,
+      "path_length": 6.28,
+      "endpoint": [
+        957.4,
+        378.54,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 370161,
+          "endpoint_dist_3d": 5.9,
+          "tank_dist_2d": 6.41
+        },
+        {
+          "rel_ms": 371161,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        },
+        {
+          "rel_ms": 372164,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 5.99
+        },
+        {
+          "rel_ms": 373164,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 5.99
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 369767,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 370406,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 370035,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 31803,
+          "amount": 88
+        },
+        {
+          "rel_ms": 370258,
+          "event": "damage",
+          "source": 178,
+          "target": 1150,
+          "spell": 0,
+          "amount": 3008
+        },
+        {
+          "rel_ms": 370269,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 48819,
+          "amount": 316
+        },
+        {
+          "rel_ms": 370406,
+          "event": "spell",
+          "source": 1146,
+          "target": 178,
+          "spell": 48806,
+          "amount": 0
+        },
+        {
+          "rel_ms": 370506,
+          "event": "damage",
+          "source": 1146,
+          "target": 178,
+          "spell": 48806,
+          "amount": 2237
+        }
+      ]
+    },
+    {
+      "app_ms": 415989,
+      "rel_ms": 404452,
+      "bot": 1150,
+      "tank": 1146,
+      "protector": 191,
+      "initial_tank_dist_2d": 9.7,
+      "path_length": 10.18,
+      "endpoint": [
+        960.95,
+        378.62,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 405180,
+          "endpoint_dist_3d": 4.69,
+          "tank_dist_2d": 2.91
+        },
+        {
+          "rel_ms": 406177,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 10.18
+        },
+        {
+          "rel_ms": 407177,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 10.18
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 406458,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 407097,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 407739,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 408381,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 409024,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 409665,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 406459,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 31790,
+          "amount": 0
+        },
+        {
+          "rel_ms": 406599,
+          "event": "damage",
+          "source": 191,
+          "target": 1146,
+          "spell": 0,
+          "amount": 1794
+        },
+        {
+          "rel_ms": 407098,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 0,
+          "amount": 318
+        },
+        {
+          "rel_ms": 407098,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 26017,
+          "amount": 0
+        },
+        {
+          "rel_ms": 407098,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 31803,
+          "amount": 0
+        },
+        {
+          "rel_ms": 408728,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 409728,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        }
+      ]
+    },
+    {
+      "app_ms": 421152,
+      "rel_ms": 409615,
+      "bot": 1150,
+      "tank": 1146,
+      "protector": 191,
+      "initial_tank_dist_2d": 10.18,
+      "path_length": 6.19,
+      "endpoint": [
+        956.97,
+        383.35,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 410178,
+          "endpoint_dist_3d": 1.93,
+          "tank_dist_2d": 5.93
+        },
+        {
+          "rel_ms": 411178,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        },
+        {
+          "rel_ms": 412178,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 409024,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 409665,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 410308,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 410950,
+          "victim": 1148,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 411592,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 412235,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 412876,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 413517,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 414158,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 414803,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 409728,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 410094,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 31803,
+          "amount": 73
+        },
+        {
+          "rel_ms": 410607,
+          "event": "damage",
+          "source": 191,
+          "target": 1148,
+          "spell": 0,
+          "amount": 0
+        },
+        {
+          "rel_ms": 410736,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 410950,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 48827,
+          "amount": 0
+        },
+        {
+          "rel_ms": 411093,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48827,
+          "amount": 1517
+        },
+        {
+          "rel_ms": 411093,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 63529,
+          "amount": 0
+        },
+        {
+          "rel_ms": 411737,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 411898,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 0,
+          "amount": 271
+        },
+        {
+          "rel_ms": 411899,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 42463,
+          "amount": 36
+        },
+        {
+          "rel_ms": 411899,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 42463,
+          "amount": 0
+        },
+        {
+          "rel_ms": 411899,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 31803,
+          "amount": 0
+        },
+        {
+          "rel_ms": 412617,
+          "event": "damage",
+          "source": 191,
+          "target": 1146,
+          "spell": 0,
+          "amount": 872
+        },
+        {
+          "rel_ms": 412734,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 413086,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 31803,
+          "amount": 146
+        },
+        {
+          "rel_ms": 413736,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 414730,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48819,
+          "amount": 263
+        },
+        {
+          "rel_ms": 414806,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 48806,
+          "amount": 0
+        },
+        {
+          "rel_ms": 414906,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 48806,
+          "amount": 1859
+        },
+        {
+          "rel_ms": 415105,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 0,
+          "amount": 330
+        },
+        {
+          "rel_ms": 415105,
+          "event": "damage",
+          "source": 1146,
+          "target": 191,
+          "spell": 42463,
+          "amount": 82
+        },
+        {
+          "rel_ms": 415105,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 42463,
+          "amount": 0
+        },
+        {
+          "rel_ms": 415105,
+          "event": "spell",
+          "source": 1146,
+          "target": 191,
+          "spell": 31803,
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "app_ms": 439915,
+      "rel_ms": 428378,
+      "bot": 1150,
+      "tank": 1146,
+      "protector": 198,
+      "initial_tank_dist_2d": 12.04,
+      "path_length": 8.09,
+      "endpoint": [
+        964.63,
+        380.76,
+        205.99
+      ],
+      "endpoint_samples": [
+        {
+          "rel_ms": 429189,
+          "endpoint_dist_3d": 1.96,
+          "tank_dist_2d": 5.94
+        },
+        {
+          "rel_ms": 430190,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        },
+        {
+          "rel_ms": 431189,
+          "endpoint_dist_3d": 0.0,
+          "tank_dist_2d": 4.0
+        }
+      ],
+      "protector_victim_samples": [
+        {
+          "rel_ms": 428267,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 428908,
+          "victim": 1150,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 429548,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 430190,
+          "victim": 1147,
+          "rd_aura": false,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 430831,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 431472,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 432114,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 432756,
+          "victim": 1146,
+          "rd_aura": true,
+          "hor_aura": false
+        },
+        {
+          "rel_ms": 433398,
+          "victim": 1146,
+          "rd_aura": false,
+          "hor_aura": false
+        }
+      ],
+      "combat_events": [
+        {
+          "rel_ms": 430190,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 31790,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432624,
+          "event": "damage",
+          "source": 1146,
+          "target": 198,
+          "spell": 48819,
+          "amount": 237
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 20186,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "damage",
+          "source": 1146,
+          "target": 198,
+          "spell": 31804,
+          "amount": 522
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 54499,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 54499,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 68055,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 31804,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 68055,
+          "amount": 0
+        },
+        {
+          "rel_ms": 432756,
+          "event": "spell",
+          "source": 1146,
+          "target": 198,
+          "spell": 53408,
+          "amount": 0
+        },
+        {
+          "rel_ms": 433621,
+          "event": "damage",
+          "source": 1146,
+          "target": 198,
+          "spell": 48819,
+          "amount": 263
+        }
+      ]
+    }
+  ]
+}

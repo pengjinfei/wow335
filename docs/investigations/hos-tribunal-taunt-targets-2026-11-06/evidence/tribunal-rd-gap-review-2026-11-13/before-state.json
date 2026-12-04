@@ -1,0 +1,108 @@
+{
+  "at": "2026-11-13T14:47:23.432315+08:00",
+  "scope": "offline archive/source investigation only; no build or run",
+  "repositories": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "88388713ae24380265325f49fe0f72344688df8f",
+      "status": [
+        "M docs/START-HERE.md",
+        " M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/HANDOVER-2026-11-09-HOS.md",
+        " M docs/testing/LESSONS.md",
+        " M docs/testing/README.md",
+        " M docs/testing/bosses/heroic-ak-run/README.md",
+        " M docs/testing/bosses/heroic-hos-run/README.md",
+        " M docs/testing/bosses/heroic-hos-tribunal/README.md",
+        " D scripts/__pycache__/fifo_relay.cpython-314.pyc",
+        " M scripts/fifo_relay.py",
+        " M scripts/restart_world.sh",
+        " M scripts/setup-human-session.sh",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/handover-2026-11-12.json",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-healer-smash-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-original-full-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-stability-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-cleave-observe-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-position-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/mage-channel-lock.tsv",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-facing-handoff-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-movement-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-handoff-review-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-protector-handoff-2026-11-10/",
+        "?? docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "?? docs/testing/HANDOVER-2026-11-13-HOS.md",
+        "?? docs/testing/archive/START-HERE-2026-11-12-before-handover.md",
+        "?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md",
+        "?? docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+        "?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc",
+        "?? scripts/ab-arms-geo.py",
+        "?? scripts/ab-arms.sh",
+        "?? scripts/ak-cascade.py",
+        "?? scripts/ak-cc-check.py",
+        "?? scripts/ak-combat-dps.py",
+        "?? scripts/ak-mob-overheal.py",
+        "?? scripts/ak-pull-size.py",
+        "?? scripts/ak-twilight-chain.py",
+        "?? scripts/ak-wipe-geo.sh",
+        "?? scripts/batch-summary.sh",
+        "?? scripts/build-variant.sh",
+        "?? scripts/clone-realm-dbs.sh",
+        "?? scripts/make-realm.sh",
+        "?? scripts/peak-crawlers.sh",
+        "?? scripts/prune-raidtest-events.sh",
+        "?? scripts/pullback-diag.sh",
+        "?? scripts/restart_realm.sh",
+        "?? scripts/sync-realm-ports.sh"
+      ]
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": [
+        "M src/server/game/Movement/MotionMaster.cpp",
+        " M src/server/game/Movement/MotionMaster.h",
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ]
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+      "status": [
+        "M data/dungeon-routes/599-halls-of-stone.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/GenericSpellActions.cpp",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.h",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActionContext.h",
+        " M src/Ai/Dungeon/HoS/HoSActions.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActions.h",
+        " M src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.h",
+        " M src/Bot/Engine/BuildSharedValueContexts.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.h",
+        "?? src/Ai/Dungeon/HoS/HoSValueContext.h"
+      ]
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": [
+        "M src/Observer/CombatEventBus.cpp",
+        "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+      ]
+    }
+  }
+}

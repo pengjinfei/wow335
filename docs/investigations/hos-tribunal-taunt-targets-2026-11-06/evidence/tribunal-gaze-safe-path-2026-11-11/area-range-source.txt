@@ -1,0 +1,41 @@
+azerothcore-wotlk/src/server/game/Spells/Spell.cpp:9468
+9468:     bool WorldObjectSpellAreaTargetCheck::operator()(WorldObject* target)
+9469:     {
+9470:         if (target->IsGameObject())
+9471:         {
+9472:             if (!target->ToGameObject()->IsInRange3d(_position->GetPositionX(), _position->GetPositionY(), _position->GetPositionZ(), _range))
+9473:                 return false;
+9474:         }
+9475:         else
+9476:         {
+9477:             if (_searchReason == Acore::WorldObjectSpellAreaTargetSearchReason::Chain)
+9478:             {
+9479:                 if (!target->IsWithinDist3d(_position, _range))
+9480:                     return false;
+9481:             }
+9482:             else if (_referenceType == TARGET_REFERENCE_TYPE_SRC
+9483:                   || _referenceType == TARGET_REFERENCE_TYPE_DEST
+9484:                   || _referenceType == TARGET_REFERENCE_TYPE_TARGET)
+9485:             {
+9486:                 float effectiveRange = _range;
+9487:                 // searcher also visits non-unit objects (corpses, dynobjects) when the spell can target them
+9488:                 Unit const* unitCaster = _caster->ToUnit();
+9489:                 if (Unit const* unitTarget = target->ToUnit())
+9490:                     if (unitCaster && unitCaster->IsControlledByPlayer() && !unitTarget->IsControlledByPlayer())
+9491:                         effectiveRange += unitTarget->GetCombatReach();
+9492: 
+9493:                 // override the range check for entry area targets
+9494:                 float dist = target->GetExactDist(_position);
+9495:                 if (_targetSelectionType == TARGET_CHECK_ENTRY)
+9496:                     dist = target->GetExactDist2d(_position);
+9497:                 if (dist > effectiveRange)
+9498:                     return false;
+9499:             }
+9500:             else
+9501:             {
+9502:                 if (!target->IsWithinDist3d(_position, _range))
+9503:                     return false;
+9504:             }
+9505:         }
+9506: 
+9507:         if (Creature* c = target->ToCreature())

@@ -1,0 +1,52 @@
+{
+  "at": "2026-11-12T18:12:01.884213+08:00",
+  "read_only_database_account": "codex_ro@127.0.0.1",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "owned_processes_present": [],
+  "test_processes": [],
+  "owned_processes_absent": true,
+  "configs_restored": 35,
+  "pmon_restored": true,
+  "input_count": 72,
+  "changed_inputs": [],
+  "authorized_scenario_runs": 1,
+  "dispatched_run_commands": [
+    {
+      "at": "2026-11-12T17:41:14.644960+08:00",
+      "realm": 1,
+      "command": "raidtest run heroic-hos-run-from-brann-h5g --attempts 1"
+    }
+  ],
+  "terminal": {
+    "realm": 1,
+    "run": 2506,
+    "attempt": 1788429729,
+    "started_at": "2026-11-12 17:41:14",
+    "scenario": "heroic-hos-run-from-brann-h5g",
+    "full_hos_denominator": false,
+    "at": "2026-11-12T17:56:20.432564+08:00",
+    "closed": true,
+    "terminal_row": "2506\t2026-11-12 17:56:16\t1788429729\twipe\t901354\t5\t"
+  },
+  "binary_sha256": "cf73371765ea32c954d0bcad165e613fb02242c4b14d4c71781b43c93993dd7f",
+  "source_compared_after_macro_rename": true,
+  "private_cleanup": {
+    "at": "2026-11-12T18:21:47.640498+08:00",
+    "removed_owned_paths": [
+      "/private/tmp/hos-healer-original-inputs-lp1wpetr",
+      "/private/tmp/hos-healer-checkpoint-f1kioq0u"
+    ],
+    "plaintext_config_and_mysql_defaults_copies_absent": true,
+    "owned_fifo_absent": true
+  }
+}

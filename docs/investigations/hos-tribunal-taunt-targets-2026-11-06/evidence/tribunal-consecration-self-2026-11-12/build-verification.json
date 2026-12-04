@@ -1,0 +1,18 @@
+{
+  "threads": 4,
+  "build_success": true,
+  "cpp_policy_tests": 21,
+  "binary": "azerothcore-wotlk/var/bin/ws-hos-consecration-self-1112",
+  "sha256": "b1e1deddfec4be0d4fa62e611b2a5afcaebc1cffe7444bed0cc3bcf553d53d64",
+  "source_changes_vs_run2504": [
+    "PaladinActions.h",
+    "PaladinActions.cpp"
+  ],
+  "prior_inputs": 67,
+  "expected_input_count_with_new_binary": 68,
+  "environment": {
+    "MTHREADS": "4",
+    "CCACHE_DISABLE": "1",
+    "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-12T17:40:07.335736+08:00",
+  "returncode": 0,
+  "threads": 4,
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk",
+  "command": "SDKROOT=... CCACHE_DISABLE=1 MTHREADS=4 cmake --build azerothcore-wotlk/var/build/obj --target worldserver --parallel 4",
+  "built_target": true,
+  "error_lines": 0,
+  "binary": "azerothcore-wotlk/var/bin/ws-hos-healer-smash-1112",
+  "binary_sha256": "cf73371765ea32c954d0bcad165e613fb02242c4b14d4c71781b43c93993dd7f",
+  "source_sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h": "5a70764bed746b32c834b4a66c3da9a3391b2beee053d28d4216320c770e3a8f",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": "79055c6a4fa7f1c48acb2b2adc38a547a4884f7d0ea6a20511dd2e3928840087",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h": "7b23186fd818fde0aa623ddd3f210cac3852217717bbf952a12faea1cda5d756",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h": "e8ce926a67ad4955df4cb5520415f988b9150611a8122f767d72fce846153446",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp": "a6050f9d9cbb0198f095631d61b30407b21e53ce81b92a8dd3920765477c3014",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h": "c4e4f07eead1d0c1f847efa9ef2925a919df0848575108dd59b7c222bc50a6bb",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp": "0afe94daa867be2acfcf55f0522d29a2b65f5219c93183df4eeaf7da3e205c96",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSValueContext.h": "68267f1b2f5c8a598f481adfdfa55f3d781ac58180f2783f719425c014af602d",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/BuildSharedValueContexts.cpp": "effc0c9841f9a554db6f663ed061fef4ac3da8198749e67921d2df38c28d4897",
+    "azerothcore-wotlk/src/server/game/Movement/MotionMaster.h": "dcffa6b5bcc1c545d3ec47f644a9dfea47d3b7f7ef536884ae4e9d422177fc54",
+    "azerothcore-wotlk/src/server/game/Movement/MotionMaster.cpp": "098414bab40d842cffbf4fe2eeef76bd493120b450d54a4d433112fb65487031"
+  },
+  "cpp_tests_passed": true,
+  "corrected_build_error": {
+    "first_attempt_log": "build-attempt1.txt",
+    "file": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp",
+    "change": "Rename local MAX_PATH_LENGTH to MAX_SMASH_PATH_LENGTH to avoid PathGenerator macro; behavior unchanged.",
+    "regression_test": "Boundary template now mirrors the core MAX_PATH_LENGTH macro namespace."
+  },
+  "configs_unchanged": true
+}

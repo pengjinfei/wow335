@@ -1,0 +1,613 @@
+{
+  "src/Ai/Base/Actions/GenericSpellActions.cpp": {
+    "before": {
+      "returncode": 1,
+      "warnings": 120
+    },
+    "after": {
+      "returncode": 1,
+      "warnings": 119
+    },
+    "format_deltas": [
+      {
+        "lines": [
+          99,
+          99
+        ],
+        "before": [
+          "    std::unordered_set<uint32> const& GetMixedTriggerTrinketSpellIds()"
+        ],
+        "after": [
+          "std::unordered_set<uint32> const& GetMixedTriggerTrinketSpellIds()",
+          "{",
+          "    static std::unordered_set<uint32> const mixedTriggerSpellIds = []()"
+        ]
+      },
+      {
+        "lines": [
+          101,
+          101
+        ],
+        "before": [
+          "        static std::unordered_set<uint32> const mixedTriggerSpellIds = []()"
+        ],
+        "after": [
+          "        std::unordered_set<uint32> onUseSpellIds;",
+          "        std::unordered_set<uint32> onEquipSpellIds;",
+          "        std::unordered_set<uint32> mixedSpellIds;",
+          "",
+          "        auto const* itemTemplates = sObjectMgr->GetItemTemplateStore();",
+          "        if (!itemTemplates)",
+          "            return mixedSpellIds;",
+          "",
+          "        auto const markSpellId = [&](int32 spellId, uint8 spellTrigger)"
+        ]
+      },
+      {
+        "lines": [
+          103,
+          105
+        ],
+        "before": [
+          "            std::unordered_set<uint32> onUseSpellIds;",
+          "            std::unordered_set<uint32> onEquipSpellIds;",
+          "            std::unordered_set<uint32> mixedSpellIds;"
+        ],
+        "after": [
+          "            if (spellId <= 0)",
+          "                return;"
+        ]
+      },
+      {
+        "lines": [
+          107,
+          109
+        ],
+        "before": [
+          "            auto const* itemTemplates = sObjectMgr->GetItemTemplateStore();",
+          "            if (!itemTemplates)",
+          "                return mixedSpellIds;"
+        ],
+        "after": [
+          "            if (spellTrigger == ITEM_SPELLTRIGGER_ON_USE)",
+          "            {",
+          "                if (onEquipSpellIds.find(spellId) != onEquipSpellIds.end())",
+          "                    mixedSpellIds.insert(spellId);"
+        ]
+      },
+      {
+        "lines": [
+          111,
+          111
+        ],
+        "before": [
+          "            auto const markSpellId = [&](int32 spellId, uint8 spellTrigger)"
+        ],
+        "after": [
+          "                onUseSpellIds.insert(spellId);",
+          "            }",
+          "            else if (spellTrigger == ITEM_SPELLTRIGGER_ON_EQUIP)"
+        ]
+      },
+      {
+        "lines": [
+          113,
+          114
+        ],
+        "before": [
+          "                if (spellId <= 0)",
+          "                    return;"
+        ],
+        "after": [
+          "                if (onUseSpellIds.find(spellId) != onUseSpellIds.end())",
+          "                    mixedSpellIds.insert(spellId);"
+        ]
+      },
+      {
+        "lines": [
+          116,
+          119
+        ],
+        "before": [
+          "                if (spellTrigger == ITEM_SPELLTRIGGER_ON_USE)",
+          "                {",
+          "                    if (onEquipSpellIds.find(spellId) != onEquipSpellIds.end())",
+          "                        mixedSpellIds.insert(spellId);"
+        ],
+        "after": [
+          "                onEquipSpellIds.insert(spellId);",
+          "            }",
+          "        };"
+        ]
+      },
+      {
+        "lines": [
+          121,
+          126
+        ],
+        "before": [
+          "                    onUseSpellIds.insert(spellId);",
+          "                }",
+          "                else if (spellTrigger == ITEM_SPELLTRIGGER_ON_EQUIP)",
+          "                {",
+          "                    if (onUseSpellIds.find(spellId) != onUseSpellIds.end())",
+          "                        mixedSpellIds.insert(spellId);"
+        ],
+        "after": [
+          "        for (auto const& itr : *itemTemplates)",
+          "        {",
+          "            ItemTemplate const& proto = itr.second;",
+          "            if (proto.InventoryType != INVTYPE_TRINKET)",
+          "                continue;"
+        ]
+      },
+      {
+        "lines": [
+          128,
+          130
+        ],
+        "before": [
+          "                    onEquipSpellIds.insert(spellId);",
+          "                }",
+          "            };"
+        ],
+        "after": [
+          "            for (uint8 spellIndex = 0; spellIndex < MAX_ITEM_PROTO_SPELLS; ++spellIndex)",
+          "            {",
+          "                auto const& spellData = proto.Spells[spellIndex];",
+          "                markSpellId(spellData.SpellId, spellData.SpellTrigger);",
+          "            }",
+          "        }"
+        ]
+      },
+      {
+        "lines": [
+          132,
+          136
+        ],
+        "before": [
+          "            for (auto const& itr : *itemTemplates)",
+          "            {",
+          "                ItemTemplate const& proto = itr.second;",
+          "                if (proto.InventoryType != INVTYPE_TRINKET)",
+          "                    continue;"
+        ],
+        "after": [
+          "        return mixedSpellIds;",
+          "    }();"
+        ]
+      },
+      {
+        "lines": [
+          138,
+          143
+        ],
+        "before": [
+          "                for (uint8 spellIndex = 0; spellIndex < MAX_ITEM_PROTO_SPELLS; ++spellIndex)",
+          "                {",
+          "                    auto const& spellData = proto.Spells[spellIndex];",
+          "                    markSpellId(spellData.SpellId, spellData.SpellTrigger);",
+          "                }",
+          "            }"
+        ],
+        "after": [
+          "    return mixedTriggerSpellIds;",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          145,
+          146
+        ],
+        "before": [
+          "            return mixedSpellIds;",
+          "        }();"
+        ],
+        "after": [
+          "bool IsManaRestoreEffect(SpellEffectInfo const& effectInfo)",
+          "{",
+          "    return (effectInfo.Effect == SPELL_EFFECT_ENERGIZE && effectInfo.MiscValue == POWER_MANA) ||",
+          "           (effectInfo.Effect == SPELL_EFFECT_APPLY_AURA && effectInfo.ApplyAuraName == SPELL_AURA_PERIODIC_ENERGIZE &&",
+          "            effectInfo.MiscValue == POWER_MANA);",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          148,
+          149
+        ],
+        "before": [
+          "        return mixedTriggerSpellIds;",
+          "    }"
+        ],
+        "after": [
+          "bool IsManaEfficiencyEffect(SpellEffectInfo const& effectInfo)",
+          "{",
+          "    return effectInfo.Effect == SPELL_EFFECT_APPLY_AURA &&",
+          "           (((effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN ||",
+          "              effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN_PERCENT) &&",
+          "             effectInfo.MiscValue == POWER_MANA) ||",
+          "            effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL ||",
+          "            effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT ||",
+          "            effectInfo.ApplyAuraName == SPELL_AURA_MOD_MANA_REGEN_INTERRUPT);",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          151,
+          151
+        ],
+        "before": [
+          "    bool IsManaRestoreEffect(SpellEffectInfo const& effectInfo)"
+        ],
+        "after": [
+          "bool IsDefensiveTankEffect(SpellEffectInfo const& effectInfo)",
+          "{",
+          "    if (effectInfo.Effect != SPELL_EFFECT_APPLY_AURA)",
+          "        return false;",
+          "",
+          "    uint32 const tankRatingsMask = (1u << CR_DEFENSE_SKILL) | (1u << CR_DODGE) | (1u << CR_PARRY) | (1u << CR_BLOCK) |",
+          "                                   (1u << CR_HIT_TAKEN_MELEE) | (1u << CR_HIT_TAKEN_RANGED) |",
+          "                                   (1u << CR_HIT_TAKEN_SPELL) | (1u << CR_CRIT_TAKEN_MELEE) |",
+          "                                   (1u << CR_CRIT_TAKEN_RANGED) | (1u << CR_CRIT_TAKEN_SPELL);",
+          "",
+          "    switch (effectInfo.ApplyAuraName)"
+        ]
+      },
+      {
+        "lines": [
+          153,
+          173
+        ],
+        "before": [
+          "        return (effectInfo.Effect == SPELL_EFFECT_ENERGIZE &&",
+          "                effectInfo.MiscValue == POWER_MANA) ||",
+          "               (effectInfo.Effect == SPELL_EFFECT_APPLY_AURA &&",
+          "                effectInfo.ApplyAuraName == SPELL_AURA_PERIODIC_ENERGIZE &&",
+          "                effectInfo.MiscValue == POWER_MANA);",
+          "    }",
+          "",
+          "    bool IsManaEfficiencyEffect(SpellEffectInfo const& effectInfo)",
+          "    {",
+          "        return effectInfo.Effect == SPELL_EFFECT_APPLY_AURA &&",
+          "               (((effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN ||",
+          "                  effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN_PERCENT) &&",
+          "                 effectInfo.MiscValue == POWER_MANA) ||",
+          "                effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL ||",
+          "                effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT ||",
+          "                effectInfo.ApplyAuraName == SPELL_AURA_MOD_MANA_REGEN_INTERRUPT);",
+          "    }",
+          "",
+          "    bool IsDefensiveTankEffect(SpellEffectInfo const& effectInfo)",
+          "    {",
+          "        if (effectInfo.Effect != SPELL_EFFECT_APPLY_AURA)"
+        ],
+        "after": [
+          "        case SPELL_AURA_MOD_RESISTANCE:",
+          "            return (effectInfo.MiscValue & SPELL_SCHOOL_MASK_NORMAL) != 0;",
+          "        case SPELL_AURA_MOD_RATING:",
+          "            return (effectInfo.MiscValue & tankRatingsMask) != 0;",
+          "        case SPELL_AURA_MOD_INCREASE_HEALTH:",
+          "        case SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT:",
+          "        case SPELL_AURA_MOD_PARRY_PERCENT:",
+          "        case SPELL_AURA_MOD_DODGE_PERCENT:",
+          "        case SPELL_AURA_MOD_BLOCK_PERCENT:",
+          "        case SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN:",
+          "            return true;",
+          "        default:"
+        ]
+      },
+      {
+        "lines": [
+          175,
+          203
+        ],
+        "before": [
+          "",
+          "        uint32 const tankRatingsMask =",
+          "            (1u << CR_DEFENSE_SKILL) |",
+          "            (1u << CR_DODGE) |",
+          "            (1u << CR_PARRY) |",
+          "            (1u << CR_BLOCK) |",
+          "            (1u << CR_HIT_TAKEN_MELEE) |",
+          "            (1u << CR_HIT_TAKEN_RANGED) |",
+          "            (1u << CR_HIT_TAKEN_SPELL) |",
+          "            (1u << CR_CRIT_TAKEN_MELEE) |",
+          "            (1u << CR_CRIT_TAKEN_RANGED) |",
+          "            (1u << CR_CRIT_TAKEN_SPELL);",
+          "",
+          "        switch (effectInfo.ApplyAuraName)",
+          "        {",
+          "            case SPELL_AURA_MOD_RESISTANCE:",
+          "                return (effectInfo.MiscValue & SPELL_SCHOOL_MASK_NORMAL) != 0;",
+          "            case SPELL_AURA_MOD_RATING:",
+          "                return (effectInfo.MiscValue & tankRatingsMask) != 0;",
+          "            case SPELL_AURA_MOD_INCREASE_HEALTH:",
+          "            case SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT:",
+          "            case SPELL_AURA_MOD_PARRY_PERCENT:",
+          "            case SPELL_AURA_MOD_DODGE_PERCENT:",
+          "            case SPELL_AURA_MOD_BLOCK_PERCENT:",
+          "            case SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN:",
+          "                return true;",
+          "            default:",
+          "                return false;",
+          "        }"
+        ],
+        "after": []
+      },
+      {
+        "lines": [
+          206,
+          205
+        ],
+        "before": [],
+        "after": [
+          "}  // namespace"
+        ]
+      },
+      {
+        "lines": [
+          208,
+          208
+        ],
+        "before": [
+          "    : Action(botAI, spell), spell(spell), range(botAI->GetRange(\"spell\")) {}"
+        ],
+        "after": [
+          "    : Action(botAI, spell), spell(spell), range(botAI->GetRange(\"spell\"))",
+          "{",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          362,
+          363
+        ],
+        "before": [
+          "CastMeleeSpellAction::CastMeleeSpellAction(",
+          "    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell)"
+        ],
+        "after": [
+          "CastMeleeSpellAction::CastMeleeSpellAction(PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell)"
+        ]
+      },
+      {
+        "lines": [
+          381,
+          383
+        ],
+        "before": [
+          "CastMeleeDebuffSpellAction::CastMeleeDebuffSpellAction(",
+          "    PlayerbotAI* botAI, std::string const spell, bool isOwner, float needLifeTime) :",
+          "    CastDebuffSpellAction(botAI, spell, isOwner, needLifeTime)"
+        ],
+        "after": [
+          "CastMeleeDebuffSpellAction::CastMeleeDebuffSpellAction(PlayerbotAI* botAI, std::string const spell, bool isOwner,",
+          "                                                       float needLifeTime)",
+          "    : CastDebuffSpellAction(botAI, spell, isOwner, needLifeTime)"
+        ]
+      },
+      {
+        "lines": [
+          432,
+          433
+        ],
+        "before": [
+          "        if (!groupVariant.empty() && !BuffBelowRefreshTarget(",
+          "                botAI, botAI->GetAura(groupVariant, target, isOwner, checkDuration), beforeDuration))"
+        ],
+        "after": [
+          "        if (!groupVariant.empty() &&",
+          "            !BuffBelowRefreshTarget(botAI, botAI->GetAura(groupVariant, target, isOwner, checkDuration),",
+          "                                    beforeDuration))"
+        ]
+      },
+      {
+        "lines": [
+          446,
+          447
+        ],
+        "before": [
+          "    std::string const castName = ai::buff::UpgradeToGroupIfAppropriate(",
+          "        bot, botAI, spell, &missingReagentGroupName);"
+        ],
+        "after": [
+          "    std::string const castName = ai::buff::UpgradeToGroupIfAppropriate(bot, botAI, spell, &missingReagentGroupName);"
+        ]
+      },
+      {
+        "lines": [
+          458,
+          459
+        ],
+        "before": [
+          "CastEnchantItemMainHandAction::CastEnchantItemMainHandAction(",
+          "    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}"
+        ],
+        "after": [
+          "CastEnchantItemMainHandAction::CastEnchantItemMainHandAction(PlayerbotAI* botAI, std::string const spell)",
+          "    : CastSpellAction(botAI, spell)",
+          "{",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          480,
+          481
+        ],
+        "before": [
+          "CastEnchantItemOffHandAction::CastEnchantItemOffHandAction(",
+          "    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}"
+        ],
+        "after": [
+          "CastEnchantItemOffHandAction::CastEnchantItemOffHandAction(PlayerbotAI* botAI, std::string const spell)",
+          "    : CastSpellAction(botAI, spell)",
+          "{",
+          "}"
+        ]
+      },
+      {
+        "lines": [
+          512,
+          513
+        ],
+        "before": [
+          "CastCureSpellAction::CastCureSpellAction(",
+          "    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell)"
+        ],
+        "after": [
+          "CastCureSpellAction::CastCureSpellAction(PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell)"
+        ]
+      },
+      {
+        "lines": [
+          533,
+          534
+        ],
+        "before": [
+          "CastShootAction::CastShootAction(",
+          "    PlayerbotAI* botAI) : CastSpellAction(botAI, \"shoot\"), shootSpellId(0)"
+        ],
+        "after": [
+          "CastShootAction::CastShootAction(PlayerbotAI* botAI) : CastSpellAction(botAI, \"shoot\"), shootSpellId(0)"
+        ]
+      },
+      {
+        "lines": [
+          592,
+          593
+        ],
+        "before": [
+          "CastBuffSpellAction::CastBuffSpellAction(",
+          "    PlayerbotAI* botAI, std::string const spell, bool checkIsOwner, uint32 beforeDuration)"
+        ],
+        "after": [
+          "CastBuffSpellAction::CastBuffSpellAction(PlayerbotAI* botAI, std::string const spell, bool checkIsOwner,",
+          "                                         uint32 beforeDuration)"
+        ]
+      },
+      {
+        "lines": [
+          812,
+          815
+        ],
+        "before": [
+          "OffhealAction::OffhealAction(PlayerbotAI* botAI)",
+          "    : CastSpellAction(botAI, OffhealSpellName(botAI->GetBot()))",
+          "{",
+          "}"
+        ],
+        "after": [
+          "OffhealAction::OffhealAction(PlayerbotAI* botAI) : CastSpellAction(botAI, OffhealSpellName(botAI->GetBot())) {}"
+        ]
+      }
+    ],
+    "changed_line_format_deltas": 0
+  },
+  "src/Ai/Dungeon/HoS/HoSActions.cpp": {
+    "before": {
+      "returncode": 1,
+      "warnings": 13
+    },
+    "after": {
+      "returncode": 1,
+      "warnings": 13
+    },
+    "format_deltas": [
+      {
+        "lines": [
+          192,
+          192
+        ],
+        "before": [
+          "    if (!boss) { return false; }"
+        ],
+        "after": [
+          "    if (!boss)",
+          "    {",
+          "        return false;",
+          "    }"
+        ]
+      },
+      {
+        "lines": [
+          308,
+          308
+        ],
+        "before": [
+          "        float const ground = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);"
+        ],
+        "after": [
+          "        float const ground =",
+          "            bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);"
+        ]
+      },
+      {
+        "lines": [
+          400,
+          400
+        ],
+        "before": [
+          "    if (!boss) { return false; }"
+        ],
+        "after": [
+          "    if (!boss)",
+          "    {",
+          "        return false;",
+          "    }"
+        ]
+      },
+      {
+        "lines": [
+          443,
+          444
+        ],
+        "before": [
+          "    LOG_INFO(\"playerbots\", \"tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} \"",
+          "                           \"bot_pos={:.2f},{:.2f},{:.2f} target_pos={:.2f},{:.2f},{:.2f} moved={}\","
+        ],
+        "after": [
+          "    LOG_INFO(\"playerbots\",",
+          "             \"tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} \"",
+          "             \"bot_pos={:.2f},{:.2f},{:.2f} target_pos={:.2f},{:.2f},{:.2f} moved={}\","
+        ]
+      },
+      {
+        "lines": [
+          461,
+          462
+        ],
+        "before": [
+          "        LOG_INFO(\"playerbots\", \"tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} \"",
+          "                               \"tank=none moved=false\","
+        ],
+        "after": [
+          "        LOG_INFO(\"playerbots\",",
+          "                 \"tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} \"",
+          "                 \"tank=none moved=false\","
+        ]
+      },
+      {
+        "lines": [
+          469,
+          470
+        ],
+        "before": [
+          "    LOG_INFO(\"playerbots\", \"tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} \"",
+          "                           \"tank_dist={:.1f} bot_pos={:.1f},{:.1f},{:.1f} moved={}\","
+        ],
+        "after": [
+          "    LOG_INFO(\"playerbots\",",
+          "             \"tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} \"",
+          "             \"tank_dist={:.1f} bot_pos={:.1f},{:.1f},{:.1f} moved={}\","
+        ]
+      }
+    ],
+    "changed_line_format_deltas": 0
+  }
+}

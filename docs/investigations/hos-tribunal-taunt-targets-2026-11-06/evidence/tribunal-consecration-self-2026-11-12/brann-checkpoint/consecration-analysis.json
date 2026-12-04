@@ -1,0 +1,83 @@
+{
+  "runs": [
+    {
+      "phase": "n1",
+      "realm": 1,
+      "run": 2505,
+      "attempt": 1788429728,
+      "started_at": "2026-11-12 10:35:03",
+      "scenario": "heroic-hos-run-from-brann-h5g",
+      "full_hos_denominator": false,
+      "closed": true,
+      "finished_at": "2026-11-12 10:49:52",
+      "terminal_row": "2505\t2026-11-12 10:49:52\t1788429728\taborted\t887783\t3\troute stalled at 1861 yd (tank at 974.3,377.2,206.0)"
+    }
+  ],
+  "offset_histogram": {
+    "11961": 19,
+    "11960": 17,
+    "11958": 1,
+    "11959": 1
+  },
+  "native_consecration_casts": 31,
+  "joined_casts": 31,
+  "all_casts_linked_to_self_target": true,
+  "actual_casts_with_no_current_target": 0,
+  "actual_casts_with_old_melee_gate_reject": 6,
+  "newly_allowed_casts_with_guards_hitting_teammates": 1,
+  "damaged_guards_in_newly_allowed_cast_windows": 1,
+  "observed_on_tank_after_damage": 1,
+  "local_range_outcomes": {
+    "false": 10,
+    "true": 316
+  },
+  "deaths": [
+    {
+      "ms": 552744,
+      "kind": "death",
+      "source": 1147,
+      "target": 155,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=983.44,373.07,205.99 unit_target=none unit_move=0 killer_pos=928.00,331.28,219.73 killer_target=none"
+    },
+    {
+      "ms": 571273,
+      "kind": "death",
+      "source": 1148,
+      "target": 249,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=977.04,376.18,205.99 unit_target=none unit_move=0 killer_pos=974.21,378.47,205.99 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "ms": 581166,
+      "kind": "death",
+      "source": 1150,
+      "target": 251,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=979.51,382.54,205.99 unit_target=none unit_move=0 killer_pos=974.29,379.21,205.99 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "ms": 589974,
+      "kind": "death",
+      "source": 1150,
+      "target": 250,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=979.51,382.54,205.99 unit_target=none unit_move=0 killer_pos=972.80,379.19,205.99 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    }
+  ],
+  "long_event_gaps": [],
+  "limits": [
+    "Window counts can include the same guard more than once; they are not distinct captures.",
+    "Observed damage followed by tank target does not by itself prove Consecration caused aggro.",
+    "Nearby taunts and other tank damage are retained as competing explanations.",
+    "center_within8 is geometry, not the core's exact target-selection predicate."
+  ]
+}

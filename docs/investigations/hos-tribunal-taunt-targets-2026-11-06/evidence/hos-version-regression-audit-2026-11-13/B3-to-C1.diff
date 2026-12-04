@@ -1,0 +1,172 @@
+--- B3/playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ C1/playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -756,6 +756,12 @@
+               bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(SPELL_HAND_OF_RECKONING)));
+ }
+ 
++bool CastHandOfReckoningAction::isUseful()
++{
++    Unit* target = GetTarget();
++    return target && target->GetVictim() != bot && CastSpellAction::isUseful();
++}
++
+ bool CastHandOfReckoningAction::isPossible()
+ {
+     bool const possible = CastSpellAction::isPossible();
+--- B3/playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ C1/playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -271,6 +271,7 @@
+ {
+ public:
+     CastHandOfReckoningAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "hand of reckoning") {}
++    bool isUseful() override;
+     bool isPossible() override;
+ };
+ 
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h
+@@ -23,8 +23,11 @@
+             creators["tribunal ranged los regain"] = &WotlkDungeonHoSActionContext::tribunal_ranged_los_regain;
+             creators["tribunal flee searing gaze"] = &WotlkDungeonHoSActionContext::tribunal_flee_searing_gaze;
+             creators["tribunal bring protector to tank"] = &WotlkDungeonHoSActionContext::bring_protector_to_tank;
++            creators["tribunal pickup protector"] = &WotlkDungeonHoSActionContext::pickup_protector;
+         }
+     private:
++        static Action* pickup_protector(PlayerbotAI* botAI) { return new TribunalPickupProtectorAction(botAI); }
++
+         static Action* healer_flee(PlayerbotAI* botAI) { return new TribunalHealerFleeAction(botAI); }
+         static Action* healer_reach_to_heal(PlayerbotAI* botAI) { return new TribunalHealerReachToHealAction(botAI); }
+ 
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -25,6 +25,14 @@
+ #include "Spell.h"
+ #include "SpellAuraEffects.h"
+ #include "Timer.h"
++
++Unit* TribunalPickupProtectorAction::GetTarget() { return HoSTribunal::FindPickupProtectorTarget(botAI); }
++
++bool TribunalPickupProtectorAction::Execute(Event event)
++{
++    // A queued high-priority pickup must not carry over to an unrelated current target.
++    return GetTarget() && CastHandOfReckoningAction::Execute(event);
++}
+ 
+ namespace
+ {
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSActions.h
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSActions.h
+@@ -10,9 +10,19 @@
+ #include "Action.h"
+ #include "AttackAction.h"
+ #include "HoSTriggers.h"
++#include "PaladinActions.h"
+ #include "PlayerbotAI.h"
+ #include "Playerbots.h"
+ #include "ReachTargetActions.h"
++
++class TribunalPickupProtectorAction : public CastHandOfReckoningAction
++{
++public:
++    TribunalPickupProtectorAction(PlayerbotAI* ai) : CastHandOfReckoningAction(ai) {}
++    std::string const getName() override { return "tribunal pickup protector"; }
++    Unit* GetTarget() override;
++    bool Execute(Event event) override;
++};
+ 
+ class TribunalHealerFleeAction : public FleeAction
+ {
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -17,6 +17,8 @@
+     triggers.push_back(new TriggerNode("ground slam"));
+ 
+     // Tribunal of Ages
++    triggers.push_back(new TriggerNode("tribunal pickup protector", {NextAction("tribunal pickup protector", 54.0f)}));
++
+     triggers.push_back(new TriggerNode("tribunal healer avoid smash", {NextAction("flee", ACTION_MOVE + 9)}));
+ 
+     // Keep the heal approach available when dropping a DPS target leaves the healer in the non-combat engine.
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+@@ -17,6 +17,7 @@
+         {
+             creators["ground slam"] = &WotlkDungeonHoSTriggerContext::ground_slam;
+             creators["tribunal protector handoff"] = &WotlkDungeonHoSTriggerContext::tribunal_protector_handoff;
++            creators["tribunal pickup protector"] = &WotlkDungeonHoSTriggerContext::tribunal_pickup_protector;
+             creators["lightning ring"] = &WotlkDungeonHoSTriggerContext::lightning_ring;
+             creators["tribunal los reacquire"] = &WotlkDungeonHoSTriggerContext::tribunal_los_reacquire;
+             creators["tribunal searing gaze"] = &WotlkDungeonHoSTriggerContext::tribunal_searing_gaze;
+@@ -26,6 +27,11 @@
+             creators["tribunal healer avoid smash"] = &WotlkDungeonHoSTriggerContext::tribunal_healer_avoid_smash;
+         }
+     private:
++        static Trigger* tribunal_pickup_protector(PlayerbotAI* botAI)
++        {
++            return new TribunalPickupProtectorTrigger(botAI);
++        }
++
+         static Trigger* tribunal_healer_avoid_smash(PlayerbotAI* botAI)
+         {
+             return new TribunalHealerAvoidSmashTrigger(botAI);
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -22,6 +22,40 @@
+ #include "ThreatManager.h"
+ #include "Timer.h"
+ 
++Unit* HoSTribunal::FindPickupProtectorTarget(PlayerbotAI* botAI)
++{
++    Player* bot = botAI->GetBot();
++    constexpr uint32 TRIBUNAL_BOSS_INDEX = 2;
++    constexpr uint32 PROTECTOR_ENTRY = 27983;
++    InstanceScript const* instance = bot->GetInstanceScript();
++    Group const* group = bot->GetGroup();
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || !bot->GetMap()->IsHeroic() || !bot->IsAlive() || !bot->IsInCombat() ||
++        bot->getClass() != CLASS_PALADIN || !PlayerbotAI::IsTank(bot) || bot->HasUnitState(UNIT_STATE_LOST_CONTROL) ||
++        !instance || instance->GetBossState(TRIBUNAL_BOSS_INDEX) != IN_PROGRESS || !group)
++        return nullptr;
++
++    AiObjectContext* context = botAI->GetAiObjectContext();
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || target->GetEntry() != PROTECTOR_ENTRY || !target->IsAlive() || !target->IsInWorld() ||
++        !bot->IsInMap(target) || !bot->InSamePhase(target) || !bot->IsValidAttackTarget(target) ||
++        !bot->IsWithinMeleeRange(target))
++        return nullptr;
++
++    Unit* holder = target->GetVictim();
++    Player* victim = holder ? holder->ToPlayer() : nullptr;
++    if (!victim || !victim->IsAlive() || !victim->IsInWorld() || !group->IsMember(victim->GetGUID()) ||
++        !bot->IsInMap(victim) || !bot->InSamePhase(victim) || PlayerbotAI::IsTank(victim))
++        return nullptr;
++
++    return target;
++}
++
++bool TribunalPickupProtectorTrigger::IsActive()
++{
++    Unit* target = HoSTribunal::FindPickupProtectorTarget(botAI);
++    return target && botAI->CanCastSpell("hand of reckoning", target);
++}
++
+ bool HoSTribunal::IsHealerActive(PlayerbotAI* botAI)
+ {
+     Player* bot = botAI->GetBot();
+--- B3/playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ C1/playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -45,7 +45,15 @@
+ bool IsHealerActive(PlayerbotAI* botAI);
+ bool IsSmashSource(Player const* bot, Creature const* source);
+ bool CalculateHealerSmashExposure(PlayerbotAI* botAI);
++Unit* FindPickupProtectorTarget(PlayerbotAI* botAI);
+ }  // namespace HoSTribunal
++
++class TribunalPickupProtectorTrigger : public Trigger
++{
++public:
++    TribunalPickupProtectorTrigger(PlayerbotAI* ai) : Trigger(ai, "tribunal pickup protector") {}
++    bool IsActive() override;
++};
+ 
+ class TribunalHealerAvoidSmashTrigger : public Trigger
+ {

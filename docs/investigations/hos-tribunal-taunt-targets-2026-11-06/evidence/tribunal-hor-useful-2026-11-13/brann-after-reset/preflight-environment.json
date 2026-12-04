@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-13T14:27:51.914115+08:00",
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "read_only_account": "codex_ro@127.0.0.1",
+  "reset_query": "SELECT resettime,UNIX_TIMESTAMP(),FROM_UNIXTIME(resettime),NOW() FROM instance_reset WHERE mapid=599 AND difficulty=1",
+  "reset_row": [
+    "1794628800",
+    "1794551271",
+    "2026-11-14 12:00:00",
+    "2026-11-13 14:27:51"
+  ],
+  "remaining_seconds": 77529,
+  "required_seconds": 5100,
+  "scenario_timeout_seconds": 4500,
+  "startup_margin_seconds": 600,
+  "existing_relevant_processes": [
+    "4784 77004 caffeinate -i -t 300"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "by_guid": {
+    "1146": {
+      "actions": 13,
+      "outcomes": {
+        "started": 7,
+        "previous_move_pending": 3,
+        "movement_blocked": 3
+      },
+      "started": 7,
+      "non_radial": 1,
+      "lateral": 1,
+      "beyond_90_degrees": 1
+    },
+    "1147": {
+      "actions": 15,
+      "outcomes": {
+        "started": 2,
+        "previous_move_pending": 3,
+        "no_safe_path": 4,
+        "movement_blocked": 6
+      },
+      "started": 2,
+      "non_radial": 1,
+      "lateral": 1,
+      "beyond_90_degrees": 0
+    },
+    "1148": {
+      "actions": 12,
+      "outcomes": {
+        "started": 10,
+        "movement_blocked": 2
+      },
+      "started": 10,
+      "non_radial": 2,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1149": {
+      "actions": 10,
+      "outcomes": {
+        "started": 3,
+        "casting": 4,
+        "movement_blocked": 1,
+        "previous_move_pending": 2
+      },
+      "started": 3,
+      "non_radial": 1,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1150": {
+      "actions": 4,
+      "outcomes": {
+        "started": 3,
+        "previous_move_pending": 1
+      },
+      "started": 3,
+      "non_radial": 1,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    }
+  },
+  "app_ms_minus_rel_ms": {
+    "11961": 19,
+    "11960": 17,
+    "11958": 1,
+    "11959": 1
+  },
+  "started": 25,
+  "arrival_within_6s": 24,
+  "arrival_max_delay_ms": 2148,
+  "selected_candidates": {
+    "0": 19,
+    "2": 2,
+    "1": 2,
+    "7": 1,
+    "11": 1
+  },
+  "actual_endpoint_min_clearance": 11.925131487744649,
+  "spawn_window_endpoint_min_clearance": 11.925131487744649,
+  "gaze_damage_by_guid": {
+    "1147": 5870,
+    "1149": 13482,
+    "1146": 11759,
+    "1150": 2910,
+    "1148": 1455
+  },
+  "same_gaze_damage_after_arrival": 0,
+  "terminal": {
+    "run": 2505,
+    "attempt": 1788429728,
+    "result": "aborted",
+    "duration_ms": 887783,
+    "distinct_deaths": 3,
+    "death_events": 4,
+    "first_death_rel_ms": 552744,
+    "first_dead_guid": 1147
+  }
+}

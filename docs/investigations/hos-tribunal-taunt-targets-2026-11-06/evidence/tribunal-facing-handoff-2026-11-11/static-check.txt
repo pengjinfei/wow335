@@ -1,0 +1,25 @@
+Starting AzerothCore CPP Codestyle check...
+ 
+Please read the C++ Code Standards for AzerothCore:
+https://www.azerothcore.org/wiki/cpp-code-standards
+ 
+
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+Qualifier alignment check : Passed
+
+Everything looks good
+
+PASS. New action blocks, declaration and trigger dispatch pass clang-format.
+PASS. Action and new O(1) trigger names match creator tables and strategy wiring.
+PASS. Four historical endpoint geometry checks and nine handoff-confirmation boundary checks.
+PASS. Death/despawn cleanup does not emit a confirmed handoff.
+PASS. Requested and actual navigated endpoints both pass facing filters before dispatch.
+PASS. Existing full-path, terrain, gaze, LOS and movement-lock checks remain.
+LIMIT. These checks cover static geometry and source. Subsequent build and live results are under brann-checkpoint.

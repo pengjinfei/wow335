@@ -1,0 +1,39 @@
+<stdin>:192:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+<stdin>:192:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+<stdin>:192:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+<stdin>:308:29: error: code should be clang-formatted [-Wclang-format-violations]
+        float const ground = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);
+                            ^
+<stdin>:400:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+<stdin>:400:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+<stdin>:400:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+<stdin>:443:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                          ^
+<stdin>:443:113: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                                                                                                                ^
+<stdin>:461:31: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                              ^
+<stdin>:461:107: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                          ^
+<stdin>:469:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                          ^
+<stdin>:469:103: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                      ^

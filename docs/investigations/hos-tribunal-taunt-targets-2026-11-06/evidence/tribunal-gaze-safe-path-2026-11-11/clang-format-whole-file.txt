@@ -1,0 +1,39 @@
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:192:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:192:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:192:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:308:29: error: code should be clang-formatted [-Wclang-format-violations]
+        float const ground = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);
+                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:400:15: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:400:17: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:400:31: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!boss) { return false; }
+                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:443:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                          ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:443:113: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-los-reacquire app_ms={} bot={} target={} victim_low={} healer_dist={:.2f} "
+                                                                                                                ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:461:31: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:461:107: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                          ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:469:27: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                          ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:469:103: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("playerbots", "tribunal-ranged-los-regain app_ms={} bot={} target={} target_dist={:.1f} "
+                                                                                                      ^

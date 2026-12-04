@@ -1,0 +1,64 @@
+{
+  "spells": {
+    "35010": {
+      "name": "Lightning Bolt",
+      "cast_index": 14,
+      "targetA": [
+        6,
+        0,
+        0
+      ],
+      "radius_indices": [
+        0,
+        0,
+        0
+      ],
+      "chain_targets": [
+        0,
+        0,
+        0
+      ]
+    },
+    "42724": {
+      "name": "Cleave",
+      "cast_index": 1,
+      "targetA": [
+        6,
+        0,
+        0
+      ],
+      "radius_indices": [
+        0,
+        0,
+        0
+      ],
+      "chain_targets": [
+        2,
+        0,
+        0
+      ]
+    },
+    "59152": {
+      "name": "Forked Lightning",
+      "cast_index": 5,
+      "targetA": [
+        24,
+        0,
+        0
+      ],
+      "radius_indices": [
+        10,
+        0,
+        0
+      ],
+      "chain_targets": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "forked_dbc_radius": 30.0,
+  "forked_dbc_cast_ms": 2000,
+  "limit": "Runtime spell_cone overrides and caster facing are not sampled; no exact cone reconstruction."
+}

@@ -1,0 +1,1865 @@
+[
+  {
+    "realm": 1,
+    "run": 2510,
+    "archived_result": "wipe",
+    "party": {
+      "1146": "paladin_prot",
+      "1147": "priest_disc",
+      "1148": "rogue_assassination",
+      "1149": "mage_fire",
+      "1150": "shaman_elemental"
+    },
+    "exit": {
+      "line": 89143,
+      "raw": "dungeon-run bot=Jeisdeanfive gossip item=39 Brann Bronzebeard menu=0 option=0",
+      "rel_ms_bracket": [
+        608233,
+        657359
+      ]
+    },
+    "group_first_engage_ms": {
+      "200": 758732,
+      "202": 769196,
+      "204": 779049
+    },
+    "group200_to202_ms": 10464,
+    "route_join_rows": [
+      {
+        "line": 9479,
+        "raw": "dungeon-run bot=Jeisdeanfive joins the route at 1451 yd"
+      }
+    ],
+    "creatures": [
+      {
+        "spawn_id": 126688,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          23
+        ],
+        "engagements": [
+          {
+            "line": 21281,
+            "ms": 781051,
+            "kind": "state",
+            "source": 23,
+            "target": 1147,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdebnfive victim_entry=0 victim_member=true victim_dist=17.62 pos=1016.21,677.06,202.04 nearest_member=17.62 origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "priest_disc",
+        "positive_damage_span": [
+          783567,
+          804187
+        ],
+        "last_positive_party_damage": {
+          "line": 21871,
+          "ms": 804140,
+          "kind": "damage",
+          "source": 1149,
+          "target": 23,
+          "spell": 42938,
+          "entry": 0,
+          "value": 730,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 21405,
+            "ms": 783567,
+            "kind": "damage",
+            "source": 23,
+            "target": 1146,
+            "spell": 0,
+            "entry": 27960,
+            "value": 2225,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21457,
+            "ms": 785573,
+            "kind": "damage",
+            "source": 23,
+            "target": 1146,
+            "spell": 59035,
+            "entry": 27960,
+            "value": 2145,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21546,
+            "ms": 787896,
+            "kind": "damage",
+            "source": 23,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27960,
+            "value": 8876,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21627,
+            "ms": 792175,
+            "kind": "damage",
+            "source": 23,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27960,
+            "value": 2804,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21676,
+            "ms": 794580,
+            "kind": "damage",
+            "source": 23,
+            "target": 1150,
+            "spell": 42724,
+            "entry": 27960,
+            "value": 4960,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21678,
+            "ms": 794580,
+            "kind": "damage",
+            "source": 23,
+            "target": 1149,
+            "spell": 42724,
+            "entry": 27960,
+            "value": 7950,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21725,
+            "ms": 796980,
+            "kind": "damage",
+            "source": 23,
+            "target": 1150,
+            "spell": 59035,
+            "entry": 27960,
+            "value": 3236,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21827,
+            "ms": 801784,
+            "kind": "damage",
+            "source": 23,
+            "target": 1149,
+            "spell": 0,
+            "entry": 27960,
+            "value": 4768,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21873,
+            "ms": 804187,
+            "kind": "damage",
+            "source": 23,
+            "target": 1149,
+            "spell": 42724,
+            "entry": 27960,
+            "value": 6973,
+            "detail": "origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      },
+      {
+        "spawn_id": 126689,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [],
+        "engagements": [],
+        "first_target_role": null,
+        "positive_damage_span": null,
+        "last_positive_party_damage": null,
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126694,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          25
+        ],
+        "engagements": [
+          {
+            "line": 20793,
+            "ms": 769196,
+            "kind": "state",
+            "source": 25,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=19.47 pos=1016.99,658.85,202.24 nearest_member=19.47 origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "rogue_assassination",
+        "positive_damage_span": [
+          771536,
+          783366
+        ],
+        "last_positive_party_damage": {
+          "line": 21406,
+          "ms": 783619,
+          "kind": "damage",
+          "source": 1149,
+          "target": 25,
+          "spell": 42833,
+          "entry": 0,
+          "value": 4402,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 20897,
+            "ms": 771536,
+            "kind": "damage",
+            "source": 25,
+            "target": 1146,
+            "spell": 0,
+            "entry": 27960,
+            "value": 435,
+            "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21006,
+            "ms": 773750,
+            "kind": "damage",
+            "source": 25,
+            "target": 1146,
+            "spell": 0,
+            "entry": 27960,
+            "value": 2393,
+            "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21091,
+            "ms": 776152,
+            "kind": "damage",
+            "source": 25,
+            "target": 1146,
+            "spell": 59035,
+            "entry": 27960,
+            "value": 2228,
+            "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21279,
+            "ms": 780961,
+            "kind": "damage",
+            "source": 25,
+            "target": 1147,
+            "spell": 42724,
+            "entry": 27960,
+            "value": 7172,
+            "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21394,
+            "ms": 783366,
+            "kind": "damage",
+            "source": 25,
+            "target": 1146,
+            "spell": 0,
+            "entry": 27960,
+            "value": 879,
+            "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      },
+      {
+        "spawn_id": 126706,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          28
+        ],
+        "engagements": [
+          {
+            "line": 21201,
+            "ms": 779049,
+            "kind": "state",
+            "source": 28,
+            "target": 1147,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdebnfive victim_entry=0 victim_member=true victim_dist=15.97 pos=1016.93,673.04,202.14 nearest_member=15.97 origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "priest_disc",
+        "positive_damage_span": [
+          786278,
+          786278
+        ],
+        "last_positive_party_damage": {
+          "line": 21236,
+          "ms": 780217,
+          "kind": "damage",
+          "source": 1146,
+          "target": 28,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1575,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 21510,
+            "ms": 786278,
+            "kind": "damage",
+            "source": 28,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 3301,
+            "detail": "origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      },
+      {
+        "spawn_id": 126711,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          29
+        ],
+        "engagements": [
+          {
+            "line": 20794,
+            "ms": 769196,
+            "kind": "state",
+            "source": 29,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=19.84 pos=1016.86,661.82,202.16 nearest_member=19.84 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21660,
+            "ms": 793654,
+            "kind": "state",
+            "source": 29,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=15.84 pos=1029.37,660.39,202.13 nearest_member=0.00 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21868,
+            "ms": 803838,
+            "kind": "state",
+            "source": 29,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=15.77 pos=1029.39,660.39,202.57 nearest_member=0.00 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "rogue_assassination",
+        "positive_damage_span": [
+          776334,
+          782426
+        ],
+        "last_positive_party_damage": {
+          "line": 21755,
+          "ms": 798443,
+          "kind": "damage",
+          "source": 1150,
+          "target": 29,
+          "spell": 49271,
+          "entry": 0,
+          "value": 4442,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 21110,
+            "ms": 776334,
+            "kind": "damage",
+            "source": 29,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4126,
+            "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21323,
+            "ms": 782219,
+            "kind": "damage",
+            "source": 29,
+            "target": 1147,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 6569,
+            "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21359,
+            "ms": 782426,
+            "kind": "damage",
+            "source": 29,
+            "target": 1148,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 7591,
+            "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      },
+      {
+        "spawn_id": 126712,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          30
+        ],
+        "engagements": [
+          {
+            "line": 20795,
+            "ms": 769196,
+            "kind": "state",
+            "source": 30,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=16.60 pos=1019.86,658.41,202.46 nearest_member=16.60 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21659,
+            "ms": 793654,
+            "kind": "state",
+            "source": 30,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=16.16 pos=1031.97,662.52,202.44 nearest_member=0.21 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21867,
+            "ms": 803838,
+            "kind": "state",
+            "source": 30,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=16.15 pos=1031.99,662.53,202.57 nearest_member=0.23 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "rogue_assassination",
+        "positive_damage_span": [
+          772959,
+          786573
+        ],
+        "last_positive_party_damage": {
+          "line": 21754,
+          "ms": 798443,
+          "kind": "damage",
+          "source": 1150,
+          "target": 30,
+          "spell": 49271,
+          "entry": 0,
+          "value": 3013,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 20971,
+            "ms": 772959,
+            "kind": "damage",
+            "source": 30,
+            "target": 1148,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4613,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21094,
+            "ms": 776182,
+            "kind": "damage",
+            "source": 30,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4484,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21230,
+            "ms": 780173,
+            "kind": "damage",
+            "source": 30,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 3540,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21358,
+            "ms": 782415,
+            "kind": "damage",
+            "source": 30,
+            "target": 1146,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 5620,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21365,
+            "ms": 782486,
+            "kind": "damage",
+            "source": 30,
+            "target": 1148,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 7310,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21513,
+            "ms": 786573,
+            "kind": "damage",
+            "source": 30,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 3435,
+            "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      },
+      {
+        "spawn_id": 126715,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          31
+        ],
+        "engagements": [
+          {
+            "line": 20379,
+            "ms": 758732,
+            "kind": "state",
+            "source": 31,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=18.43 pos=1023.49,665.86,202.57 nearest_member=18.10 origin:spawn_id=126715 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20500,
+            "ms": 761993,
+            "kind": "state",
+            "source": 31,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=8.47 pos=1035.71,665.59,202.45 nearest_member=8.12 origin:spawn_id=126715 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "rogue_assassination",
+        "positive_damage_span": null,
+        "last_positive_party_damage": {
+          "line": 21078,
+          "ms": 775322,
+          "kind": "damage",
+          "source": 1148,
+          "target": 31,
+          "spell": 57970,
+          "entry": 0,
+          "value": 1280,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126716,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          32
+        ],
+        "engagements": [
+          {
+            "line": 20380,
+            "ms": 758732,
+            "kind": "state",
+            "source": 32,
+            "target": 1148,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdecnfive victim_entry=0 victim_member=true victim_dist=16.12 pos=1023.39,660.86,202.54 nearest_member=16.12 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20413,
+            "ms": 759331,
+            "kind": "state",
+            "source": 32,
+            "target": 1146,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeanfive victim_entry=0 victim_member=true victim_dist=15.03 pos=1024.98,660.83,202.52 nearest_member=14.65 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21617,
+            "ms": 791653,
+            "kind": "state",
+            "source": 32,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=17.93 pos=1031.98,664.52,202.40 nearest_member=0.41 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21832,
+            "ms": 801843,
+            "kind": "state",
+            "source": 32,
+            "target": 1150,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Jeisdeenfive victim_entry=0 victim_member=true victim_dist=17.91 pos=1031.98,664.52,202.57 nearest_member=0.43 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "rogue_assassination",
+        "positive_damage_span": [
+          763027,
+          798894
+        ],
+        "last_positive_party_damage": {
+          "line": 21758,
+          "ms": 798443,
+          "kind": "damage",
+          "source": 1150,
+          "target": 32,
+          "spell": 49271,
+          "entry": 0,
+          "value": 1523,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": [
+          {
+            "line": 20541,
+            "ms": 763027,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4915,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20713,
+            "ms": 766536,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 455,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20860,
+            "ms": 770797,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4020,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20954,
+            "ms": 772928,
+            "kind": "damage",
+            "source": 32,
+            "target": 1148,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 7353,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 20960,
+            "ms": 772939,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 6159,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21112,
+            "ms": 776491,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4471,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21255,
+            "ms": 780409,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 3860,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21322,
+            "ms": 782170,
+            "kind": "damage",
+            "source": 32,
+            "target": 1147,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 7252,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21327,
+            "ms": 782250,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 2503,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21344,
+            "ms": 782334,
+            "kind": "damage",
+            "source": 32,
+            "target": 1148,
+            "spell": 59152,
+            "entry": 27963,
+            "value": 6320,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21495,
+            "ms": 786146,
+            "kind": "damage",
+            "source": 32,
+            "target": 1146,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4066,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21695,
+            "ms": 795469,
+            "kind": "damage",
+            "source": 32,
+            "target": 1150,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 4744,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          },
+          {
+            "line": 21764,
+            "ms": 798894,
+            "kind": "damage",
+            "source": 32,
+            "target": 1150,
+            "spell": 35010,
+            "entry": 27963,
+            "value": 5620,
+            "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "realm": 1,
+    "run": 2507,
+    "archived_result": "kill",
+    "party": {
+      "1141": "paladin_prot",
+      "1142": "priest_disc",
+      "1143": "rogue_assassination",
+      "1144": "mage_fire",
+      "1145": "shaman_elemental"
+    },
+    "exit": {
+      "line": 312700,
+      "raw": "dungeon-run bot=Wxiwgdanfive gossip item=39 Brann Bronzebeard menu=0 option=0",
+      "rel_ms_bracket": [
+        2154882,
+        2238537
+      ]
+    },
+    "group_first_engage_ms": {
+      "200": 335993,
+      "202": 391999,
+      "204": 338000
+    },
+    "group200_to202_ms": 56006,
+    "route_join_rows": [],
+    "creatures": [
+      {
+        "spawn_id": 126688,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          23
+        ],
+        "engagements": [
+          {
+            "line": 9101,
+            "ms": 338000,
+            "kind": "state",
+            "source": 23,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=45.99 pos=1013.66,679.96,201.98 nearest_member=42.22 origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          344377,
+          353988
+        ],
+        "last_positive_party_damage": {
+          "line": 9748,
+          "ms": 354549,
+          "kind": "damage",
+          "source": 1141,
+          "target": 23,
+          "spell": 48806,
+          "entry": 0,
+          "value": 1976,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126689,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          24
+        ],
+        "engagements": [
+          {
+            "line": 11532,
+            "ms": 438777,
+            "kind": "state",
+            "source": 24,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=25.06 pos=1008.88,678.96,201.98 nearest_member=25.06 origin:spawn_id=126689 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          444849,
+          444849
+        ],
+        "last_positive_party_damage": {
+          "line": 12142,
+          "ms": 458772,
+          "kind": "damage",
+          "source": 1141,
+          "target": 24,
+          "spell": 48819,
+          "entry": 0,
+          "value": 276,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126694,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          25
+        ],
+        "engagements": [
+          {
+            "line": 10377,
+            "ms": 391999,
+            "kind": "state",
+            "source": 25,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=27.63 pos=1017.87,659.68,202.38 nearest_member=27.63 origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          402037,
+          407062
+        ],
+        "last_positive_party_damage": {
+          "line": 10959,
+          "ms": 408604,
+          "kind": "damage",
+          "source": 1145,
+          "target": 25,
+          "spell": 60043,
+          "entry": 0,
+          "value": 7980,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126706,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          28
+        ],
+        "engagements": [
+          {
+            "line": 11570,
+            "ms": 440785,
+            "kind": "state",
+            "source": 28,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=41.81 pos=1002.03,676.04,202.17 nearest_member=33.69 origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          444796,
+          450816
+        ],
+        "last_positive_party_damage": {
+          "line": 11999,
+          "ms": 454417,
+          "kind": "damage",
+          "source": 1143,
+          "target": 28,
+          "spell": 0,
+          "entry": 0,
+          "value": 889,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126711,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          29
+        ],
+        "engagements": [
+          {
+            "line": 10378,
+            "ms": 391999,
+            "kind": "state",
+            "source": 29,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=27.14 pos=1017.70,662.65,202.33 nearest_member=27.14 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": null,
+        "last_positive_party_damage": {
+          "line": 10964,
+          "ms": 408771,
+          "kind": "damage",
+          "source": 1143,
+          "target": 29,
+          "spell": 48665,
+          "entry": 0,
+          "value": 1999,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126712,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          30
+        ],
+        "engagements": [
+          {
+            "line": 10379,
+            "ms": 391999,
+            "kind": "state",
+            "source": 30,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=24.96 pos=1020.78,659.27,202.52 nearest_member=24.96 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          399878,
+          405553
+        ],
+        "last_positive_party_damage": {
+          "line": 11198,
+          "ms": 416265,
+          "kind": "damage",
+          "source": 1141,
+          "target": 30,
+          "spell": 48819,
+          "entry": 0,
+          "value": 276,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126715,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          31
+        ],
+        "engagements": [
+          {
+            "line": 9045,
+            "ms": 335993,
+            "kind": "state",
+            "source": 31,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=26.40 pos=1027.44,665.77,202.57 nearest_member=26.40 origin:spawn_id=126715 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          344295,
+          357450
+        ],
+        "last_positive_party_damage": {
+          "line": 9908,
+          "ms": 359274,
+          "kind": "damage",
+          "source": 1145,
+          "target": 31,
+          "spell": 49238,
+          "entry": 0,
+          "value": 6827,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126716,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          32
+        ],
+        "engagements": [
+          {
+            "line": 9046,
+            "ms": 335993,
+            "kind": "state",
+            "source": 32,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=25.90 pos=1028.01,669.70,202.62 nearest_member=25.90 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          348366,
+          348366
+        ],
+        "last_positive_party_damage": {
+          "line": 9597,
+          "ms": 350278,
+          "kind": "damage",
+          "source": 1143,
+          "target": 32,
+          "spell": 57965,
+          "entry": 0,
+          "value": 848,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      }
+    ]
+  },
+  {
+    "realm": 3,
+    "run": 2502,
+    "archived_result": "kill",
+    "party": {
+      "1141": "paladin_prot",
+      "1142": "priest_disc",
+      "1143": "rogue_assassination",
+      "1144": "mage_fire",
+      "1145": "shaman_elemental"
+    },
+    "exit": {
+      "line": 299858,
+      "raw": "dungeon-run bot=Wxiwgdanfive gossip item=39 Brann Bronzebeard menu=0 option=0",
+      "rel_ms_bracket": [
+        2273989,
+        2400480
+      ]
+    },
+    "group_first_engage_ms": {
+      "200": 335144,
+      "202": 413130,
+      "204": 454371
+    },
+    "group200_to202_ms": 77986,
+    "route_join_rows": [],
+    "creatures": [
+      {
+        "spawn_id": 126688,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          23
+        ],
+        "engagements": [
+          {
+            "line": 12067,
+            "ms": 454371,
+            "kind": "state",
+            "source": 23,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=17.56 pos=1014.78,678.69,201.98 nearest_member=17.56 origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          462223,
+          471895
+        ],
+        "last_positive_party_damage": {
+          "line": 12843,
+          "ms": 475096,
+          "kind": "damage",
+          "source": 1144,
+          "target": 23,
+          "spell": 42926,
+          "entry": 0,
+          "value": 2069,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126689,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          24
+        ],
+        "engagements": [
+          {
+            "line": 12069,
+            "ms": 454666,
+            "kind": "state",
+            "source": 24,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=17.14 pos=1013.60,673.61,201.98 nearest_member=17.14 origin:spawn_id=126689 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          457226,
+          476043
+        ],
+        "last_positive_party_damage": {
+          "line": 12938,
+          "ms": 477304,
+          "kind": "damage",
+          "source": 1143,
+          "target": 24,
+          "spell": 57970,
+          "entry": 0,
+          "value": 1060,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126694,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          25
+        ],
+        "engagements": [
+          {
+            "line": 10976,
+            "ms": 413130,
+            "kind": "state",
+            "source": 25,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=27.02 pos=1016.01,657.94,202.12 nearest_member=27.02 origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          421122,
+          429145
+        ],
+        "last_positive_party_damage": {
+          "line": 11549,
+          "ms": 429678,
+          "kind": "damage",
+          "source": 1141,
+          "target": 25,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1312,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126706,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          28
+        ],
+        "engagements": [
+          {
+            "line": 12070,
+            "ms": 454917,
+            "kind": "state",
+            "source": 28,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=25.15 pos=1006.86,679.36,201.98 nearest_member=25.15 origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          462670,
+          475187
+        ],
+        "last_positive_party_damage": {
+          "line": 12944,
+          "ms": 477685,
+          "kind": "damage",
+          "source": 1145,
+          "target": 28,
+          "spell": 49271,
+          "entry": 0,
+          "value": 3086,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126711,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          29
+        ],
+        "engagements": [
+          {
+            "line": 10977,
+            "ms": 413130,
+            "kind": "state",
+            "source": 29,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=26.23 pos=1016.53,658.97,202.16 nearest_member=26.23 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          421596,
+          434140
+        ],
+        "last_positive_party_damage": {
+          "line": 11803,
+          "ms": 437290,
+          "kind": "damage",
+          "source": 1144,
+          "target": 29,
+          "spell": 55360,
+          "entry": 0,
+          "value": 1368,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126712,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          30
+        ],
+        "engagements": [
+          {
+            "line": 10978,
+            "ms": 413130,
+            "kind": "state",
+            "source": 30,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=25.92 pos=1017.04,658.34,202.30 nearest_member=25.92 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          428165,
+          428165
+        ],
+        "last_positive_party_damage": {
+          "line": 11515,
+          "ms": 428932,
+          "kind": "damage",
+          "source": 1143,
+          "target": 30,
+          "spell": 57965,
+          "entry": 0,
+          "value": 1267,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126715,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          31
+        ],
+        "engagements": [
+          {
+            "line": 9610,
+            "ms": 335144,
+            "kind": "state",
+            "source": 31,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=27.45 pos=1029.58,665.73,202.57 nearest_member=24.88 origin:spawn_id=126715 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          344127,
+          350345
+        ],
+        "last_positive_party_damage": {
+          "line": 10109,
+          "ms": 350365,
+          "kind": "damage",
+          "source": 1145,
+          "target": 31,
+          "spell": 49233,
+          "entry": 0,
+          "value": 1535,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126716,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          32
+        ],
+        "engagements": [
+          {
+            "line": 9611,
+            "ms": 335144,
+            "kind": "state",
+            "source": 32,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=26.27 pos=1030.76,668.15,202.69 nearest_member=23.74 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": null,
+        "last_positive_party_damage": {
+          "line": 10084,
+          "ms": 350091,
+          "kind": "damage",
+          "source": 1143,
+          "target": 32,
+          "spell": 57970,
+          "entry": 0,
+          "value": 1060,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      }
+    ]
+  },
+  {
+    "realm": 5,
+    "run": 2466,
+    "archived_result": "kill",
+    "party": {
+      "1141": "paladin_prot",
+      "1142": "priest_disc",
+      "1143": "rogue_assassination",
+      "1144": "mage_fire",
+      "1145": "shaman_elemental"
+    },
+    "exit": {
+      "line": 300506,
+      "raw": "dungeon-run bot=Wxiwgdanfive gossip item=39 Brann Bronzebeard menu=0 option=0",
+      "rel_ms_bracket": [
+        2080389,
+        2154166
+      ]
+    },
+    "group_first_engage_ms": {
+      "200": 412279,
+      "202": 491705,
+      "204": 557548
+    },
+    "group200_to202_ms": 79426,
+    "route_join_rows": [],
+    "creatures": [
+      {
+        "spawn_id": 126688,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          23
+        ],
+        "engagements": [
+          {
+            "line": 14870,
+            "ms": 558207,
+            "kind": "state",
+            "source": 23,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=20.70 pos=1016.27,677.00,202.04 nearest_member=20.70 origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          564893,
+          579634
+        ],
+        "last_positive_party_damage": {
+          "line": 15733,
+          "ms": 583188,
+          "kind": "damage",
+          "source": 1144,
+          "target": 23,
+          "spell": 55360,
+          "entry": 0,
+          "value": 876,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126689,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          24
+        ],
+        "engagements": [
+          {
+            "line": 14890,
+            "ms": 559556,
+            "kind": "state",
+            "source": 24,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=35.62 pos=1011.36,676.16,201.98 nearest_member=24.19 origin:spawn_id=126689 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          562676,
+          572821
+        ],
+        "last_positive_party_damage": {
+          "line": 15592,
+          "ms": 578544,
+          "kind": "damage",
+          "source": 1141,
+          "target": 24,
+          "spell": 48819,
+          "entry": 0,
+          "value": 276,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126694,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          25
+        ],
+        "engagements": [
+          {
+            "line": 13384,
+            "ms": 491705,
+            "kind": "state",
+            "source": 25,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27960,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=28.28 pos=1017.75,659.57,202.38 nearest_member=28.28 origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          501080,
+          503324
+        ],
+        "last_positive_party_damage": {
+          "line": 13936,
+          "ms": 507260,
+          "kind": "damage",
+          "source": 1145,
+          "target": 25,
+          "spell": 49238,
+          "entry": 0,
+          "value": 6801,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126706,
+        "pack": {
+          "along": 204,
+          "definition": "pack 204 1003.8 678.3 202.1 radius=5.2 side=0 elite=3 spawns=126688,126689,126706 hold=1060.0,667.0,202.2 pull=34 from=1038.0,668.0,202.3 # 2xDark Rune Warrior, 1xDark Rune Theurgist"
+        },
+        "guids": [
+          28
+        ],
+        "engagements": [
+          {
+            "line": 14851,
+            "ms": 557548,
+            "kind": "state",
+            "source": 28,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=21.66 pos=1014.58,675.71,201.98 nearest_member=21.66 origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          563585,
+          570513
+        ],
+        "last_positive_party_damage": {
+          "line": 15531,
+          "ms": 576941,
+          "kind": "damage",
+          "source": 1143,
+          "target": 28,
+          "spell": 0,
+          "entry": 0,
+          "value": 918,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126711,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          29
+        ],
+        "engagements": [
+          {
+            "line": 13385,
+            "ms": 491705,
+            "kind": "state",
+            "source": 29,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=27.62 pos=1017.72,662.35,202.29 nearest_member=27.62 origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          502035,
+          512375
+        ],
+        "last_positive_party_damage": {
+          "line": 14251,
+          "ms": 515981,
+          "kind": "damage",
+          "source": 1145,
+          "target": 29,
+          "spell": 49238,
+          "entry": 0,
+          "value": 6830,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126712,
+        "pack": {
+          "along": 202,
+          "definition": "pack 202 1013.3 655.4 202.0 radius=6.1 side=0 elite=3 spawns=126694,126711,126712 hold=1060.0,667.0,202.2 pull=33 from=1048.0,668.0,201.8 # 1xDark Rune Warrior, 2xDark Rune Theurgist"
+        },
+        "guids": [
+          30
+        ],
+        "engagements": [
+          {
+            "line": 13386,
+            "ms": 491705,
+            "kind": "state",
+            "source": 30,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=25.75 pos=1020.48,659.31,202.50 nearest_member=25.75 origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          499533,
+          511872
+        ],
+        "last_positive_party_damage": {
+          "line": 14139,
+          "ms": 512896,
+          "kind": "damage",
+          "source": 1143,
+          "target": 30,
+          "spell": 57965,
+          "entry": 0,
+          "value": 787,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126715,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          31
+        ],
+        "engagements": [
+          {
+            "line": 11966,
+            "ms": 412279,
+            "kind": "state",
+            "source": 31,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=24.37 pos=1032.67,665.66,202.54 nearest_member=22.91 origin:spawn_id=126715 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": null,
+        "last_positive_party_damage": {
+          "line": 12313,
+          "ms": 424082,
+          "kind": "damage",
+          "source": 1144,
+          "target": 31,
+          "spell": 42833,
+          "entry": 0,
+          "value": 3946,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      },
+      {
+        "spawn_id": 126716,
+        "pack": {
+          "along": 200,
+          "definition": "pack 200 1009.8 666.2 202.8 radius=22.9 side=0 elite=2 spawns=126715,126716 pull=26 from=1060.0,667.0,202.2 # 2xDark Rune Theurgist"
+        },
+        "guids": [
+          32
+        ],
+        "engagements": [
+          {
+            "line": 11974,
+            "ms": 412986,
+            "kind": "state",
+            "source": 32,
+            "target": 1141,
+            "spell": 0,
+            "entry": 27963,
+            "value": 0,
+            "detail": "creature_engage:victim=Wxiwgdanfive victim_entry=0 victim_member=true victim_dist=24.81 pos=1032.19,666.79,202.66 nearest_member=23.37 origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+          }
+        ],
+        "first_target_role": "paladin_prot",
+        "positive_damage_span": [
+          425166,
+          425196
+        ],
+        "last_positive_party_damage": {
+          "line": 12479,
+          "ms": 428380,
+          "kind": "damage",
+          "source": 1143,
+          "target": 32,
+          "spell": 57965,
+          "entry": 0,
+          "value": 787,
+          "detail": ""
+        },
+        "post_exit_positive_damage_rows": []
+      }
+    ]
+  }
+]

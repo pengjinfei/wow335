@@ -1,0 +1,578 @@
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:76:76: error: code should be clang-formatted [-Wclang-format-violations]
+           bot->IsWithinLOS(player->GetPositionX(), player->GetPositionY(),
+                                                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:80:29: error: code should be clang-formatted [-Wclang-format-violations]
+static bool HasBlessingAura(
+                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:92:47: error: code should be clang-formatted [-Wclang-format-violations]
+static bool IsGreaterBlessingMode(Player* bot)
+                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:93:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:94:73: error: code should be clang-formatted [-Wclang-format-violations]
+    return ai::gbless::IsEligibleGroupForAutoBlessings(bot->GetGroup());
+                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:98:33: error: code should be clang-formatted [-Wclang-format-violations]
+static Unit* FindBlessingTarget(
+                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:132:56: error: code should be clang-formatted [-Wclang-format-violations]
+    std::vector<std::vector<Player*>*> orderedLists = {
+                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:133:44: error: code should be clang-formatted [-Wclang-format-violations]
+        &masters, &healers, &tanks, &others };
+                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:156:66: error: code should be clang-formatted [-Wclang-format-violations]
+        if (otherAI->HasStrategy("prot", BOT_STATE_NON_COMBAT) ||
+                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:157:59: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("prot", BOT_STATE_COMBAT)     ||
+                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:158:66: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank", BOT_STATE_NON_COMBAT) ||
+                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:159:59: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank", BOT_STATE_COMBAT)     ||
+                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:161:64: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank face", BOT_STATE_COMBAT)     ||
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:161:71: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank face", BOT_STATE_COMBAT)     ||
+                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:183:45: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!player || !player->IsInWorld()) continue;
+                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:184:49: error: code should be clang-formatted [-Wclang-format-violations]
+        if (player->getClass() == CLASS_PALADIN) ++paladins;
+                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:262:29: error: code should be clang-formatted [-Wclang-format-violations]
+        if (Unit* mainTank =
+                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:281:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:281:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:282:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:283:47: error: code should be clang-formatted [-Wclang-format-violations]
+        return !HasBlessingAura(botAI, player,
+                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:284:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:284:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:285:66: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of wisdom", "greater blessing of wisdom",
+                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:286:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:286:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:302:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:303:33: error: code should be clang-formatted [-Wclang-format-violations]
+    "party member without aura",
+                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:304:70: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of might,greater blessing of might,blessing of wisdom,"
+                                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:305:56: error: code should be clang-formatted [-Wclang-format-violations]
+    "greater blessing of wisdom,blessing of sanctuary,"
+                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:306:36: error: code should be clang-formatted [-Wclang-format-violations]
+    "greater blessing of sanctuary"
+                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:338:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:338:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:339:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:340:87: error: code should be clang-formatted [-Wclang-format-violations]
+        if (botAI->HasStrategy("bwisdom", BOT_STATE_NON_COMBAT) && IsTankRole(player))
+                                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:341:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:343:47: error: code should be clang-formatted [-Wclang-format-violations]
+        return !HasBlessingAura(botAI, player,
+                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:344:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:344:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:345:66: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of wisdom", "greater blessing of wisdom",
+                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:346:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:346:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:352:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:353:33: error: code should be clang-formatted [-Wclang-format-violations]
+    "party member without aura",
+                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:354:97: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of wisdom,greater blessing of wisdom,blessing of might,greater blessing of might,"
+                                                                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:355:58: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of sanctuary,greater blessing of sanctuary"
+                                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:374:63: error: code should be clang-formatted [-Wclang-format-violations]
+    if (botAI->HasStrategy("bwisdom", BOT_STATE_NON_COMBAT) &&
+                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:387:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:388:37: error: code should be clang-formatted [-Wclang-format-violations]
+        "party member without aura",
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:389:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of sanctuary,greater blessing of sanctuary"
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:407:54: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto HasSanctAura = [&](Unit* unit) -> bool {
+                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:407:56: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto HasSanctAura = [&](Unit* unit) -> bool {
+                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:408:64: error: code should be clang-formatted [-Wclang-format-violations]
+        return botAI->HasAura("blessing of sanctuary", unit) ||
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:409:70: error: code should be clang-formatted [-Wclang-format-violations]
+               botAI->HasAura("greater blessing of sanctuary", unit);
+                                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:447:29: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!player) continue;
+                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:448:64: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!player->IsInWorld() || !player->IsAlive()) continue;
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:449:41: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!IsTankRole(player)) continue;
+                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:487:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:487:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:488:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:489:37: error: code should be clang-formatted [-Wclang-format-violations]
+        return IsTankRole(player) &&
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:490:47: error: code should be clang-formatted [-Wclang-format-violations]
+               !HasBlessingAura(botAI, player,
+                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:491:21: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:491:78: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:491:82: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:497:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:498:37: error: code should be clang-formatted [-Wclang-format-violations]
+        "party member without aura",
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:499:55: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of kings,greater blessing of kings,"
+                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:500:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of sanctuary,greater blessing of sanctuary"
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:513:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:513:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:514:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:515:48: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool isTank = IsTankRole(player);
+                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:516:37: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasKingsOrSanct = HasBlessingAura(botAI, player,
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:516:68: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasKingsOrSanct = HasBlessingAura(botAI, player,
+                                                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:517:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of kings", "greater blessing of kings",
+             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:517:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of kings", "greater blessing of kings",
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:518:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:518:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:520:29: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasKingsOrSanct)
+                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:521:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:523:24: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasBwisdom)
+                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:524:27: error: code should be clang-formatted [-Wclang-format-violations]
+            return isTank;
+                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:526:23: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasBkings)
+                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:527:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:528:24: error: code should be clang-formatted [-Wclang-format-violations]
+            if (isTank)
+                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:529:30: error: code should be clang-formatted [-Wclang-format-violations]
+                return false;
+                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:531:53: error: code should be clang-formatted [-Wclang-format-violations]
+            if (onlyPaladinInGroup && player == bot)
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:532:30: error: code should be clang-formatted [-Wclang-format-violations]
+                return false;
+                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:533:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:535:21: error: code should be clang-formatted [-Wclang-format-violations]
+        return true;
+                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:552:62: error: code should be clang-formatted [-Wclang-format-violations]
+    if (botAI->HasStrategy("bkings", BOT_STATE_NON_COMBAT) &&
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:572:36: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasSanctFromMe =
+                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:573:89: error: code should be clang-formatted [-Wclang-format-violations]
+            target->HasAura(ai::paladin::SPELL_BLESSING_OF_SANCTUARY, bot->GetGUID()) ||
+                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:576:63: error: code should be clang-formatted [-Wclang-format-violations]
+            botAI->HasAura("blessing of sanctuary", target) ||
+                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:589:37: error: code should be clang-formatted [-Wclang-format-violations]
+bool CastSealSpellAction::isUseful()
+                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:590:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:591:53: error: code should be clang-formatted [-Wclang-format-violations]
+    return AI_VALUE2(bool, "combat", "self target");
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:594:53: error: code should be clang-formatted [-Wclang-format-violations]
+Value<Unit*>* CastTurnUndeadAction::GetTargetValue()
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:595:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:596:61: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>("cc target", getName());
+                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:602:29: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const hasSelfHand =
+                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:630:46: error: code should be clang-formatted [-Wclang-format-violations]
+    return CastBuffSpellAction::isUseful() &&
+                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:644:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:645:42: error: code should be clang-formatted [-Wclang-format-violations]
+    // 正义防御 31789 的施法距离
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:646:53: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr float RIGHTEOUS_DEFENSE_RANGE = 30.0f;
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:647:53: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 NPC_TRIBUNAL_PROTECTOR = 27983;
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:648:54: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_RIGHTEOUS_DEFENSE = 31789;
+                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:649:61: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_RIGHTEOUS_DEFENSE_EFFECT = 31790;
+                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:650:54: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_HAND_OF_RECKONING = 62124;
+                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:651:57: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 TRIBUNAL_PICKUP_LOOKAHEAD_MS = 500;
+                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:653:76: error: code should be clang-formatted [-Wclang-format-violations]
+    std::optional<Position> PositionAfter(Unit const* unit, int32 windowMs)
+                                                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:654:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:655:64: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::MoveSpline const& spline = *unit->movespline;
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:656:34: error: code should be clang-formatted [-Wclang-format-violations]
+        if (unit->GetTransGUID())
+                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:657:33: error: code should be clang-formatted [-Wclang-format-violations]
+            return std::nullopt;
+                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:658:32: error: code should be clang-formatted [-Wclang-format-violations]
+        if (spline.Finalized())
+                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:659:89: error: code should be clang-formatted [-Wclang-format-violations]
+            return unit->isMoving() ? std::nullopt : std::optional{unit->GetPosition()};
+                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:660:102: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!spline.Initialized() || spline.onTransport || spline.isCyclic() || spline.isFalling() ||
+                                                                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:661:53: error: code should be clang-formatted [-Wclang-format-violations]
+            unit->HasUnitState(UNIT_STATE_NOT_MOVE))
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:662:33: error: code should be clang-formatted [-Wclang-format-violations]
+            return std::nullopt;
+                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:664:49: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::MoveSpline projected = spline;
+                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:665:73: error: code should be clang-formatted [-Wclang-format-violations]
+        projected.updateState(std::min(windowMs, spline.timeElapsed()));
+                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:666:70: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::Location const point = projected.ComputePosition();
+                                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:667:52: error: code should be clang-formatted [-Wclang-format-violations]
+        return Position(point.x, point.y, point.z);
+                                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:668:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:670:94: error: code should be clang-formatted [-Wclang-format-violations]
+    bool CanTauntApproachingProtector(Player* bot, Unit* guard, Unit* victim, int32 windowMs)
+                                                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:671:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:672:86: error: code should be clang-formatted [-Wclang-format-violations]
+        if (guard->GetEntry() != NPC_TRIBUNAL_PROTECTOR || !guard->isAttackReady() ||
+                                                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:673:93: error: code should be clang-formatted [-Wclang-format-violations]
+            !guard->HasUnitState(UNIT_STATE_CHASE_MOVE) || guard->movespline->Finalized() ||
+                                                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:674:99: error: code should be clang-formatted [-Wclang-format-violations]
+            ServerFacade::instance().GetChaseTarget(guard) != victim || !guard->IsInMap(victim) ||
+                                                                                                  ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:675:93: error: code should be clang-formatted [-Wclang-format-violations]
+            !guard->InSamePhase(victim) || guard->HasAura(SPELL_RIGHTEOUS_DEFENSE_EFFECT) ||
+                                                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:676:53: error: code should be clang-formatted [-Wclang-format-violations]
+            guard->HasAura(SPELL_HAND_OF_RECKONING))
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:677:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:679:63: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const guardNext = PositionAfter(guard, windowMs);
+                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:680:65: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const victimNext = PositionAfter(victim, windowMs);
+                                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:681:39: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!guardNext || !victimNext)
+                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:682:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:684:110: error: code should be clang-formatted [-Wclang-format-violations]
+        // shortcut: project the active paths for one decision without predicting replans or movement leeway.
+                                                                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:685:73: error: code should be clang-formatted [-Wclang-format-violations]
+        float const nextDistance = guardNext->GetExactDist(*victimNext);
+                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:686:105: error: code should be clang-formatted [-Wclang-format-violations]
+        if (nextDistance >= guard->GetMeleeRange(victim) || nextDistance >= guard->GetExactDist(victim))
+                                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:687:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:689:56: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const& attackers = victim->getAttackers();
+                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:690:79: error: code should be clang-formatted [-Wclang-format-violations]
+        return attackers.contains(guard) && bot->IsValidAttackTarget(guard) &&
+                                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:691:65: error: code should be clang-formatted [-Wclang-format-violations]
+               std::count_if(attackers.begin(), attackers.end(),
+                                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:692:111: error: code should be clang-formatted [-Wclang-format-violations]
+                             [bot](Unit const* attacker) { return bot->IsValidAttackTarget(attacker); }) <= 3;
+                                                                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:693:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:695:47: error: code should be clang-formatted [-Wclang-format-violations]
+    class RighteousDefenseProbe : public Spell
+                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:696:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:697:12: error: code should be clang-formatted [-Wclang-format-violations]
+    public:
+           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:698:28: error: code should be clang-formatted [-Wclang-format-violations]
+        using Spell::Spell;
+                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:700:44: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellCastResult Check(Unit* victim)
+                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:701:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:702:38: error: code should be clang-formatted [-Wclang-format-violations]
+            SpellCastTargets targets;
+                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:703:43: error: code should be clang-formatted [-Wclang-format-violations]
+            targets.SetUnitTarget(victim);
+                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:704:42: error: code should be clang-formatted [-Wclang-format-violations]
+            InitExplicitTargets(targets);
+                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:705:53: error: code should be clang-formatted [-Wclang-format-violations]
+            if (m_targets.GetUnitTarget() != victim)
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:706:49: error: code should be clang-formatted [-Wclang-format-violations]
+                return SPELL_FAILED_BAD_TARGETS;
+                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:708:100: error: code should be clang-formatted [-Wclang-format-violations]
+            // Run the real validation without prepare(), which schedules and may execute the cast.
+                                                                                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:709:27: error: code should be clang-formatted [-Wclang-format-violations]
+            LoadScripts();
+                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:710:98: error: code should be clang-formatted [-Wclang-format-violations]
+            m_powerCost = GetSpellInfo()->CalcPowerCost(GetCaster(), GetSpellSchoolMask(), this);
+                                                                                                 ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:711:36: error: code should be clang-formatted [-Wclang-format-violations]
+            return CheckCast(true);
+                                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:712:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:713:7: error: code should be clang-formatted [-Wclang-format-violations]
+    };
+      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:715:99: error: code should be clang-formatted [-Wclang-format-violations]
+    void TraceRighteousDefensePrehit(Player* bot, Creature* guard, Unit* victim, uint32 traceTime)
+                                                                                                  ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:716:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:717:87: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(SPELL_RIGHTEOUS_DEFENSE);
+                                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:718:54: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!spellInfo || bot->m_spellModTakingSpell)
+                                                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:719:20: error: code should be clang-formatted [-Wclang-format-violations]
+            return;
+                   ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:721:56: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const& attackers = victim->getAttackers();
+                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:722:106: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const canTaunt = [bot](Unit const* attacker) { return bot->IsValidAttackTarget(attacker); };
+                                                                                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:723:69: error: code should be clang-formatted [-Wclang-format-violations]
+        RighteousDefenseProbe probe(bot, spellInfo, TRIGGERED_NONE);
+                                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:724:60: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellCastResult const result = probe.Check(victim);
+                                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:725:46: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_TRACE("playerbots.tribunaltaunt",
+                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:726:89: error: code should be clang-formatted [-Wclang-format-violations]
+                  "tribunal-rd-prehit app_ms={} instance={} tank={} guard={} victim={} "
+                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:727:97: error: code should be clang-formatted [-Wclang-format-violations]
+                  "center_dist={:.3f} melee_limit={:.3f} swing_ms={} strict_result={} known={} "
+                                                                                                ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:728:105: error: code should be clang-formatted [-Wclang-format-violations]
+                  "lost_control={} channeling={} cd_ms={} gcd_ms={} effect_candidate={} effect_pool={}",
+                                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:729:111: error: code should be clang-formatted [-Wclang-format-violations]
+                  traceTime, bot->GetInstanceId(), bot->GetGUID().GetCounter(), guard->GetGUID().GetCounter(),
+                                                                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:730:79: error: code should be clang-formatted [-Wclang-format-violations]
+                  victim->GetGUID().GetCounter(), guard->GetExactDist(victim),
+                                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:731:121: error: code should be clang-formatted [-Wclang-format-violations]
+                  guard->GetMeleeRange(victim) + guard->GetLeewayBonusRange(victim), guard->getAttackTimer(BASE_ATTACK),
+                                                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:732:87: error: code should be clang-formatted [-Wclang-format-violations]
+                  static_cast<uint32>(result), bot->HasSpell(SPELL_RIGHTEOUS_DEFENSE),
+                                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:733:120: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->HasUnitState(UNIT_STATE_LOST_CONTROL), bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL) != nullptr,
+                                                                                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:734:71: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetSpellCooldownDelay(SPELL_RIGHTEOUS_DEFENSE),
+                                                                      ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:735:76: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetGlobalCooldownMgr().GetGlobalCooldown(spellInfo),
+                                                                           ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:736:64: error: code should be clang-formatted [-Wclang-format-violations]
+                  attackers.contains(guard) && canTaunt(guard),
+                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:737:80: error: code should be clang-formatted [-Wclang-format-violations]
+                  std::count_if(attackers.begin(), attackers.end(), canTaunt));
+                                                                               ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:739:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:889:53: error: code should be clang-formatted [-Wclang-format-violations]
+Unit* CastRighteousDefenseOnPartyAction::GetTarget()
+                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:890:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:891:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return ai::paladin::SelectMeleeAggroedPartyMember(botAI);
+                                                             ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:894:51: error: code should be clang-formatted [-Wclang-format-violations]
+bool CastRighteousDefenseOnPartyAction::isUseful()
+                                                  ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:895:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp:896:55: error: code should be clang-formatted [-Wclang-format-violations]
+    return GetTarget() && CastSpellAction::isUseful();
+                                                      ^

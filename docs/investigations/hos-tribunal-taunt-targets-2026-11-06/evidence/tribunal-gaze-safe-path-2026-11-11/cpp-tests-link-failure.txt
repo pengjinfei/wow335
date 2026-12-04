@@ -1,0 +1,22 @@
+Historical boundary check: 3 dangerous endpoints rejected; 7.826/12yd endpoints retained
+Undefined symbols for architecture arm64:
+  "_compress2", referenced from:
+      G3D::BinaryOutput::compress(int) in libg3dlib.a[7](BinaryOutput.cpp.o)
+  "_uncompress", referenced from:
+      G3D::BinaryInput::BinaryInput(unsigned char const*, long long, G3D::G3DEndian, bool, bool) in libg3dlib.a[6](BinaryInput.cpp.o)
+      G3D::BinaryInput::decompress() in libg3dlib.a[6](BinaryInput.cpp.o)
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+Traceback (most recent call last):
+  File "/Users/nowcoder/IdeaProjects/github/wow335/docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/check_paths.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nowcoder/IdeaProjects/github/wow335/docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/check_paths.py", line 102, in main
+    subprocess.run(["clang++", "-std=c++20", "-I", str(CORE / "deps/g3dlite/include"), str(cpp),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(CORE / "var/build/obj/deps/g3dlite/libg3dlib.a"), "-o", str(binary)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['clang++', '-std=c++20', '-I', '/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/deps/g3dlite/include', '/var/folders/c4/c_mn19l51xs1j7653gxyry580000gn/T/hos-gaze-path-test-n4h00irl/test.cpp', '/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/var/build/obj/deps/g3dlite/libg3dlib.a', '-o', '/var/folders/c4/c_mn19l51xs1j7653gxyry580000gn/T/hos-gaze-path-test-n4h00irl/test']' returned non-zero exit status 1.

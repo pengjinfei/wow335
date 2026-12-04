@@ -1,0 +1,290 @@
+[
+  {
+    "wait": {
+      "begin": {
+        "app_ms": "510278",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000d5 Type: Creature Entry: 28265  Low: 213",
+        "distance2d": "5.202",
+        "line": 1233,
+        "guid_low": 1147
+      },
+      "routes": [],
+      "end": {
+        "app_ms": "510278",
+        "started_ms": "510278",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000d5 Type: Creature Entry: 28265  Low: 213",
+        "reason": "previous_move_pending",
+        "moved": "false",
+        "spline": "462513",
+        "spline_finalized": "false",
+        "spline_end": "975.733,376.632,205.994",
+        "line": 1234,
+        "guid_low": 1147
+      }
+    },
+    "preceding_escape": {
+      "begin": {
+        "app_ms": "509565",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000d5 Type: Creature Entry: 28265  Low: 213",
+        "distance2d": "0.000",
+        "line": 1225,
+        "guid_low": 1147
+      },
+      "routes": [
+        {
+          "app_ms": "509565",
+          "bot": "Jeisdebnfive",
+          "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "candidate": "0",
+          "collision_free": "true",
+          "request": "975.733,376.632,205.994",
+          "end": "975.733,376.632,205.994",
+          "path_length": "12.000",
+          "gaze_distance": "12.000",
+          "line": 1226,
+          "guid_low": 1147
+        }
+      ],
+      "end": {
+        "app_ms": "509568",
+        "started_ms": "509565",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000d5 Type: Creature Entry: 28265  Low: 213",
+        "reason": "started",
+        "moved": "true",
+        "spline": "461932",
+        "spline_finalized": "false",
+        "spline_end": "975.733,376.632,205.994",
+        "line": 1227,
+        "guid_low": 1147
+      },
+      "selected": {
+        "app_ms": "509565",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "candidate": "0",
+        "collision_free": "true",
+        "request": "975.733,376.632,205.994",
+        "end": "975.733,376.632,205.994",
+        "path_length": "12.000",
+        "gaze_distance": "12.000",
+        "line": 1226,
+        "guid_low": 1147
+      },
+      "rel_ms": 497469,
+      "actual_center_distance_2d": 12.003000166624938,
+      "spawn_window_clearances": {
+        "213": 12.003000166624938
+      },
+      "arrival": {
+        "ms": 500247,
+        "distance": 0.005385164807091607
+      },
+      "same_gaze_damage_after_arrival": 0
+    },
+    "other_accepted_coordinate_commands": []
+  },
+  {
+    "wait": {
+      "begin": {
+        "app_ms": "540473",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000e5 Type: Creature Entry: 28265  Low: 229",
+        "distance2d": "4.847",
+        "line": 1516,
+        "guid_low": 1147
+      },
+      "routes": [],
+      "end": {
+        "app_ms": "540473",
+        "started_ms": "540473",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000e5 Type: Creature Entry: 28265  Low: 229",
+        "reason": "previous_move_pending",
+        "moved": "false",
+        "spline": "486234",
+        "spline_finalized": "false",
+        "spline_end": "984.218,385.117,205.994",
+        "line": 1517,
+        "guid_low": 1147
+      }
+    },
+    "preceding_escape": {
+      "begin": {
+        "app_ms": "539830",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000e5 Type: Creature Entry: 28265  Low: 229",
+        "distance2d": "0.000",
+        "line": 1509,
+        "guid_low": 1147
+      },
+      "routes": [
+        {
+          "app_ms": "539830",
+          "bot": "Jeisdebnfive",
+          "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "candidate": "3",
+          "collision_free": "true",
+          "request": "984.218,385.117,205.994",
+          "end": "984.218,385.117,205.994",
+          "path_length": "12.000",
+          "gaze_distance": "12.000",
+          "line": 1510,
+          "guid_low": 1147
+        }
+      ],
+      "end": {
+        "app_ms": "539830",
+        "started_ms": "539830",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000e5 Type: Creature Entry: 28265  Low: 229",
+        "reason": "started",
+        "moved": "true",
+        "spline": "486234",
+        "spline_finalized": "false",
+        "spline_end": "984.218,385.117,205.994",
+        "line": 1511,
+        "guid_low": 1147
+      },
+      "selected": {
+        "app_ms": "539830",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "candidate": "3",
+        "collision_free": "true",
+        "request": "984.218,385.117,205.994",
+        "end": "984.218,385.117,205.994",
+        "path_length": "12.000",
+        "gaze_distance": "12.000",
+        "line": 1510,
+        "guid_low": 1147
+      },
+      "rel_ms": 527731,
+      "actual_center_distance_2d": 12.003137631469508,
+      "spawn_window_clearances": {
+        "229": 12.003137631469508
+      },
+      "arrival": {
+        "ms": 529263,
+        "distance": 0.4207481431925947
+      },
+      "same_gaze_damage_after_arrival": 0
+    },
+    "other_accepted_coordinate_commands": []
+  },
+  {
+    "wait": {
+      "begin": {
+        "app_ms": "570026",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000f5 Type: Creature Entry: 28265  Low: 245",
+        "distance2d": "4.847",
+        "line": 1763,
+        "guid_low": 1147
+      },
+      "routes": [],
+      "end": {
+        "app_ms": "570026",
+        "started_ms": "570026",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000f5 Type: Creature Entry: 28265  Low: 245",
+        "reason": "previous_move_pending",
+        "moved": "false",
+        "spline": "525562",
+        "spline_finalized": "false",
+        "spline_end": "977.064,383.480,205.994",
+        "line": 1764,
+        "guid_low": 1147
+      }
+    },
+    "preceding_escape": {
+      "begin": {
+        "app_ms": "569387",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "begin",
+        "gaze": "GUID Full: 0xf130006e690000f5 Type: Creature Entry: 28265  Low: 245",
+        "distance2d": "0.000",
+        "line": 1753,
+        "guid_low": 1147
+      },
+      "routes": [
+        {
+          "app_ms": "569387",
+          "bot": "Jeisdebnfive",
+          "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+          "candidate": "0",
+          "collision_free": "true",
+          "request": "977.064,383.480,205.994",
+          "end": "977.064,383.480,205.994",
+          "path_length": "12.000",
+          "gaze_distance": "12.000",
+          "line": 1754,
+          "guid_low": 1147
+        }
+      ],
+      "end": {
+        "app_ms": "569387",
+        "started_ms": "569387",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "result": "end",
+        "gaze": "GUID Full: 0xf130006e690000f5 Type: Creature Entry: 28265  Low: 245",
+        "reason": "started",
+        "moved": "true",
+        "spline": "525562",
+        "spline_finalized": "false",
+        "spline_end": "977.064,383.480,205.994",
+        "line": 1755,
+        "guid_low": 1147
+      },
+      "selected": {
+        "app_ms": "569387",
+        "bot": "Jeisdebnfive",
+        "guid": "GUID Full: 0x000000000000047b Type: Player Low: 1147",
+        "candidate": "0",
+        "collision_free": "true",
+        "request": "977.064,383.480,205.994",
+        "end": "977.064,383.480,205.994",
+        "path_length": "12.000",
+        "gaze_distance": "12.000",
+        "line": 1754,
+        "guid_low": 1147
+      },
+      "rel_ms": 557288,
+      "actual_center_distance_2d": 12.004000000000019,
+      "spawn_window_clearances": {
+        "245": 12.004000000000019
+      },
+      "arrival": {
+        "ms": 559276,
+        "distance": 0.005656854249499294
+      },
+      "same_gaze_damage_after_arrival": 0
+    },
+    "other_accepted_coordinate_commands": []
+  }
+]

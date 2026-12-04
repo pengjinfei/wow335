@@ -1,0 +1,29 @@
+[  0%] Built target sfmt
+[  0%] Built target argon2
+[  0%] Built target Detour
+[  0%] Built target fmt
+[  1%] Built target libsidecar
+[  1%] Built target gsoap
+[  1%] Built target revision.h
+[  3%] Built target g3dlib
+[  6%] Built target common
+[  8%] Built target database
+[  9%] Built target shared
+[ 27%] Built target game
+[ 60%] Built target scripts
+[ 61%] Building CXX object modules/CMakeFiles/modules.dir/mod-playerbots/src/Ai/Dungeon/HoS/HoSMultipliers.cpp.o
+[ 61%] Building CXX object modules/CMakeFiles/modules.dir/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp.o
+[ 61%] Building CXX object modules/CMakeFiles/modules.dir/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp.o
+[ 61%] Building CXX object modules/CMakeFiles/modules.dir/mod-playerbots/src/Bot/Engine/BuildSharedActionContexts.cpp.o
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp:448:21: fatal error: expected unqualified-id
+  448 |     constexpr float MAX_PATH_LENGTH = 30.0f;
+      |                     ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/src/server/game/Movement/MovementGenerators/PathGenerator.h:39:33: note: expanded from macro 'MAX_PATH_LENGTH'
+   39 | #define MAX_PATH_LENGTH         512
+      |                                 ^
+1 error generated.
+gmake[3]: *** [modules/CMakeFiles/modules.dir/build.make:6015: modules/CMakeFiles/modules.dir/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/Makefile2:1704: modules/CMakeFiles/modules.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:1313: src/server/apps/CMakeFiles/worldserver.dir/rule] Error 2
+gmake: *** [Makefile:338: worldserver] Error 2

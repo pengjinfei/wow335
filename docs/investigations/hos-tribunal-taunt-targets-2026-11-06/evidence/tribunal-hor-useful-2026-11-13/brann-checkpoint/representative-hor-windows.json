@@ -1,0 +1,226 @@
+[
+  {
+    "useless_row": {
+      "line": 37049,
+      "raw": "Jeisdeanfive A:hand of reckoning - USELESS",
+      "rel_ms_bracket": [
+        318364,
+        319006
+      ],
+      "held_current_candidates_in_bracket": [
+        {
+          "ms": 318527,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 856,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "330584",
+            "instance": "3",
+            "tank": "1146",
+            "guard": "174",
+            "victim": "1146",
+            "current": "174",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "69.7",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "0.00",
+            "guard_los": "true",
+            "victim_dist": "0.00",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=330584 instance=3 tank=1146 guard=174 victim=1146 current=174 listed=true gate=current_target pressure=0 hp_pct=69.7 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=0.00 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+        }
+      ]
+    },
+    "surrounding_rd_decisions_with_hor_cooldown": [
+      {
+        "line": 840,
+        "ms": 317888,
+        "raw": "tribunal-taunt-cast app_ms=329945 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=4787 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "329945",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "4787",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 857,
+        "ms": 318527,
+        "raw": "tribunal-taunt-cast app_ms=330584 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=4148 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "330584",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "4148",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 874,
+        "ms": 319168,
+        "raw": "tribunal-taunt-cast app_ms=331225 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=3507 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "331225",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "3507",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 891,
+        "ms": 319810,
+        "raw": "tribunal-taunt-cast app_ms=331867 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=2865 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "331867",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "2865",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      }
+    ],
+    "interpretation": "Held-current samples and zero cooldown bracket an unclocked USELESS row; directionally consistent, not a direct reason-coded branch trace."
+  },
+  {
+    "useless_row": {
+      "line": 75176,
+      "raw": "Jeisdeanfive A:hand of reckoning - USELESS",
+      "rel_ms_bracket": [
+        508539,
+        509057
+      ],
+      "held_current_candidates_in_bracket": [
+        {
+          "ms": 508581,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 4194,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "520638",
+            "instance": "3",
+            "tank": "1146",
+            "guard": "243",
+            "victim": "1146",
+            "current": "243",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "52.5",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "0.00",
+            "guard_los": "true",
+            "victim_dist": "0.00",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=520638 instance=3 tank=1146 guard=243 victim=1146 current=243 listed=true gate=current_target pressure=0 hp_pct=52.5 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=0.00 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+        }
+      ]
+    },
+    "surrounding_rd_decisions_with_hor_cooldown": [
+      {
+        "line": 4179,
+        "ms": 507941,
+        "raw": "tribunal-taunt-cast app_ms=519998 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=5432 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "519998",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "5432",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 4196,
+        "ms": 508581,
+        "raw": "tribunal-taunt-cast app_ms=520638 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=4792 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "520638",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "4792",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 4213,
+        "ms": 509224,
+        "raw": "tribunal-taunt-cast app_ms=521281 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=4149 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "521281",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "4149",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      },
+      {
+        "line": 4230,
+        "ms": 509864,
+        "raw": "tribunal-taunt-cast app_ms=521921 instance=3 tank=1146 spell=31789 target=0 possible=false cd_ms=3509 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0",
+        "fields": {
+          "app_ms": "521921",
+          "instance": "3",
+          "tank": "1146",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "3509",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        }
+      }
+    ],
+    "interpretation": "Held-current samples and zero cooldown bracket an unclocked USELESS row; directionally consistent, not a direct reason-coded branch trace."
+  }
+]

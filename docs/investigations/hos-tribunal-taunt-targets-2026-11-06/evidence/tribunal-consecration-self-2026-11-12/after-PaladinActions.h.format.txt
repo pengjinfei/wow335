@@ -1,0 +1,39 @@
+<stdin>:138:45: error: code should be clang-formatted [-Wclang-format-violations]
+    Value<Unit*>* GetTargetValue() override; // added for Sanctuary priority
+                                            ^
+<stdin>:139:40: error: code should be clang-formatted [-Wclang-format-violations]
+    bool Execute(Event event) override;      // added for 2 paladins logic
+                                       ^
+<stdin>:169:88: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy shock", 25.0f, HealingManaEfficiency::LOW) {}
+                                                                                       ^
+<stdin>:169:90: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy shock", 25.0f, HealingManaEfficiency::LOW) {}
+                                                                                         ^
+<stdin>:176:91: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy light", 50.0f, HealingManaEfficiency::MEDIUM) {}
+                                                                                          ^
+<stdin>:176:93: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy light", 50.0f, HealingManaEfficiency::MEDIUM) {}
+                                                                                            ^
+<stdin>:189:93: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "flash of light", 15.0f, HealingManaEfficiency::HIGH) {}
+                                                                                            ^
+<stdin>:189:95: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "flash of light", 15.0f, HealingManaEfficiency::HIGH) {}
+                                                                                              ^
+<stdin>:360:67: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastSpellOnEnemyHealerAction(botAI, "hammer of justice") {}
+                                                                  ^
+<stdin>:360:69: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastSpellOnEnemyHealerAction(botAI, "hammer of justice") {}
+                                                                    ^
+<stdin>:387:105: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastBuffSpellAction(botAI, "hand of freedom"), PartyMemberActionNameSupport("hand of freedom") {}
+                                                                                                        ^
+<stdin>:387:107: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastBuffSpellAction(botAI, "hand of freedom"), PartyMemberActionNameSupport("hand of freedom") {}
+                                                                                                          ^
+<stdin>:465:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^

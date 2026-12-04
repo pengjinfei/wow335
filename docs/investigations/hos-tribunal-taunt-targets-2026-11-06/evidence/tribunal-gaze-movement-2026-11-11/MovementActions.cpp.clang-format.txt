@@ -1,0 +1,210 @@
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:7:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "MovementActions.h"
+^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:83:111: error: code should be clang-formatted [-Wclang-format-violations]
+void LogIngvarMove(PlayerbotAI* botAI, Player* bot, std::string const& action, uint32 mapId, float x, float y,
+                                                                                                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:84:28: error: code should be clang-formatted [-Wclang-format-violations]
+                   float z, MovementPriority priority, char const* route)
+                           ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:91:115: error: code should be clang-formatted [-Wclang-format-violations]
+              "Ingvar diagnostic: move submit bot={} action={} route={} map={} destination=({:.2f},{:.2f},{:.2f}) priority={}",
+                                                                                                                  ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:94:2: error: code should be clang-formatted [-Wclang-format-violations]
+} // namespace
+ ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:101:94: error: code should be clang-formatted [-Wclang-format-violations]
+void MovementAction::RecordLastMovement(uint32 mapId, float x, float y, float z, float delay,
+                                                                                             ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:110:119: error: code should be clang-formatted [-Wclang-format-violations]
+// Off the navmesh no path starts: Taldaram's lowered platform is a game object, and after him four of the group stood on
+                                                                                                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:110:122: error: code should be clang-formatted [-Wclang-format-violations]
+// Off the navmesh no path starts: Taldaram's lowered platform is a game object, and after him four of the group stood on
+                                                                                                                         ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:111:1: error: code should be clang-formatted [-Wclang-format-violations]
+// it for ten minutes, every move to the hold point below refused (Ahn'kahet, run 2056; the leader's own way off it
+^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:217:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} refused dest=({:.1f},{:.1f},{:.1f}) from=({:.1f},{:.1f},{:.1f}) dist2d={:.1f} dz={:.1f}",
+                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:217:127: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} refused dest=({:.1f},{:.1f},{:.1f}) from=({:.1f},{:.1f},{:.1f}) dist2d={:.1f} dz={:.1f}",
+                                                                                                                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:218:117: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetName(), getName(), x, y, z, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), dist2d, dz);
+                                                                                                                    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:283:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "floor-guard bot={} action={} lifted dest=({:.1f},{:.1f}) z {:.1f}->{:.1f} (ground from z {:.1f})",
+                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:456:33: error: code should be clang-formatted [-Wclang-format-violations]
+    bool disableMoveSplinePath =
+                                ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:457:57: error: code should be clang-formatted [-Wclang-format-violations]
+        sPlayerbotAIConfig.DisableMoveSplinePath >= 2 ||
+                                                        ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:539:40: error: code should be clang-formatted [-Wclang-format-violations]
+                LOG_DEBUG("playerbots", "floor-guard bot={} action={} path under the map refused dest=({:.1f},{:.1f},"
+                                       ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:540:51: error: code should be clang-formatted [-Wclang-format-violations]
+                          "{:.1f}) path z {:.1f}", bot->GetName(), getName(), x, y, z, modifiedZ);
+                                                  ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:551:78: error: code should be clang-formatted [-Wclang-format-violations]
+                                    std::fabs(bot->GetPositionZ() - floor) <=
+                                                                             ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:555:44: error: code should be clang-formatted [-Wclang-format-violations]
+                    LOG_DEBUG("playerbots", "floor-guard bot={} action={} path ends below floor dest=({:.1f},{:.1f}) "
+                                           ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:556:62: error: code should be clang-formatted [-Wclang-format-violations]
+                              "z {:.1f} path z {:.1f} -> {}", bot->GetName(), getName(), x, y, z, modifiedZ,
+                                                             ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:556:109: error: code should be clang-formatted [-Wclang-format-violations]
+                              "z {:.1f} path z {:.1f} -> {}", bot->GetName(), getName(), x, y, z, modifiedZ,
+                                                                                                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:722:114: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     LOG_DEBUG("playerbots", "ServerFacade::instance().IsDistanceGreaterThan(totalDistance, maxDist * 3)");
+                                                                                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:722:130: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     LOG_DEBUG("playerbots", "ServerFacade::instance().IsDistanceGreaterThan(totalDistance, maxDist * 3)");
+                                                                                                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:723:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //                     return false;
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:741:117: error: code should be clang-formatted [-Wclang-format-violations]
+    //     path.CalculatePath(movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), false);
+                                                                                                                    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:741:125: error: code should be clang-formatted [-Wclang-format-violations]
+    //     path.CalculatePath(movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), false);
+                                                                                                                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:742:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     PathType type = path.GetPathType();
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:742:47: error: code should be clang-formatted [-Wclang-format-violations]
+    //     PathType type = path.GetPathType();
+                                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:743:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     Movement::PointsArray const& points = path.GetPath();
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:805:96: error: code should be clang-formatted [-Wclang-format-violations]
+    //             return bot->TeleportTo(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:805:125: error: code should be clang-formatted [-Wclang-format-violations]
+    //             return bot->TeleportTo(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:806:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //             movePosition.GetPositionZ(), movePosition.GetOrientation(), 0);
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:937:119: error: code should be clang-formatted [-Wclang-format-violations]
+    //         CreateWp(bot, movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), 0, 2334, true);
+                                                                                                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1001:98: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionX(), movePosition.GetPositionY(), movePosition.GetPositionZ(), startPosition.getAngleTo(movePosition));
+                                                                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1023:99: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                  ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1023:128: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1024:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), generatePath); WaitForReach(startPosition.distance(movePosition));
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1024:55: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), generatePath); WaitForReach(startPosition.distance(movePosition));
+                                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1025:92: error: code should be clang-formatted [-Wclang-format-violations]
+    //     // LOG_DEBUG("playerbots", "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+                                                                                           ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1071:108: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), Position(movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                           ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1071:137: error: code should be clang-formatted [-Wclang-format-violations]
+    //     bot->GetMotionMaster()->MovePoint(movePosition.GetMapId(), Position(movePosition.GetPositionX(), movePosition.GetPositionY(),
+                                                                                                                                        ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1072:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1072:47: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+                                              ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1072:123: error: code should be clang-formatted [-Wclang-format-violations]
+    //     movePosition.GetPositionZ(), 0.f)); WaitForReach(startPosition.distance(movePosition)); LOG_DEBUG("playerbots",
+                                                                                                                          ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1073:5: error: code should be clang-formatted [-Wclang-format-violations]
+    //     "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1073:36: error: code should be clang-formatted [-Wclang-format-violations]
+    //     "Movepoint to ({}, {})", movePosition.GetPositionX(), movePosition.GetPositionY());
+                                   ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1197:32: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Ingvar diagnostic: reach-melee bot={} moved={} bot_dist={:.2f} "
+                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1197:98: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_DEBUG("playerbots", "Ingvar diagnostic: reach-melee bot={} moved={} bot_dist={:.2f} "
+                                                                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1198:107: error: code should be clang-formatted [-Wclang-format-violations]
+                                   "requested_dist={:.2f} boss_moving={} endpoint=({:.2f},{:.2f},{:.2f}) "
+                                                                                                          ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1274:39: error: code should be clang-formatted [-Wclang-format-violations]
+bool MovementAction::IsMovingAllowed()
+                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1275:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1276:29: error: code should be clang-formatted [-Wclang-format-violations]
+    return botAI->CanMove();
+                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1452:34: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1452:138: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                                         ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1461:106: error: code should be clang-formatted [-Wclang-format-violations]
+        && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target->GetPositionX(),
+                                                                                                         ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1461:130: error: code should be clang-formatted [-Wclang-format-violations]
+        && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target->GetPositionX(),
+                                                                                                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1529:115: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ServerFacade::instance().IsDistanceGreaterOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                  ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1552:109: error: code should be clang-formatted [-Wclang-format-violations]
+                        return MoveTo(longMove.GetMapId(), longMove.GetPositionX(), longMove.GetPositionY(), longMove.GetPositionZ());
+                                                                                                            ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1576:112: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1586:34: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:1586:138: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!bot->InBattleground() && ServerFacade::instance().IsDistanceLessOrEqualThan(ServerFacade::instance().GetDistance2d(bot, target),
+                                                                                                                                         ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2346:71: error: code should be clang-formatted [-Wclang-format-violations]
+        if (sPlayerbotAIConfig.AoeAvoidSpellWhitelist.find(spellId) !=
+                                                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2460:25: error: code should be clang-formatted [-Wclang-format-violations]
+        bool isTanking = (!currentTarget->isFrozen()
+                        ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2460:53: error: code should be clang-formatted [-Wclang-format-violations]
+        bool isTanking = (!currentTarget->isFrozen()
+                                                    ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2913:39: error: code should be clang-formatted [-Wclang-format-violations]
+Unit* BossRearFlankAction::GetTarget()
+                                      ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2914:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:2915:54: error: code should be clang-formatted [-Wclang-format-violations]
+    return AI_VALUE2(Unit*, "find target", bossName);
+                                                     ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:3203:48: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                               ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:3203:50: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                                 ^
+azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp:3203:123: error: code should be clang-formatted [-Wclang-format-violations]
+bool MoveInsideAction::Execute(Event /*event*/) { return MoveInside(bot->GetMapId(), x, y, bot->GetPositionZ(), distance); }
+                                                                                                                          ^

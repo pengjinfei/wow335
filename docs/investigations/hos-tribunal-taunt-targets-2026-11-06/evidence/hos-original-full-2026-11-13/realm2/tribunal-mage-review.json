@@ -1,0 +1,1017 @@
+{
+  "first_tribunal_mage_death": {
+    "death": {
+      "line": 46756,
+      "ms": 1769744,
+      "kind": "death",
+      "source": 1144,
+      "target": 314,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=936.94,384.32,207.42 unit_target=none unit_move=0 killer_pos=938.17,386.46,207.42 killer_target=none"
+    },
+    "role": "mage_fire",
+    "killer_entry": 27983,
+    "phase_by_killer": "Tribunal/adds",
+    "killer_party_role": null,
+    "recent_boss_activity": [],
+    "route_sample": {
+      "line": 46529,
+      "ms": 1765134,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2105 pos=940.5,386.1,207.2 alive=5/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 46610,
+        "ms": 1767093,
+        "kind": "damage",
+        "source": 312,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 5564,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 46664,
+        "ms": 1767739,
+        "kind": "damage",
+        "source": 314,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 4509,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 46728,
+        "ms": 1769099,
+        "kind": "damage",
+        "source": 312,
+        "target": 1144,
+        "spell": 42724,
+        "entry": 27983,
+        "value": 643,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 46755,
+        "ms": 1769744,
+        "kind": "damage",
+        "source": 314,
+        "target": 1144,
+        "spell": 42724,
+        "entry": 27983,
+        "value": 8179,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    ],
+    "heal_before_10s": [
+      {
+        "line": 46361,
+        "ms": 1761537,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 628,
+        "detail": "heal:receiver_hp=15593 receiver_max_hp=15593 healer_power=18090/19588 healer_power_type=0"
+      },
+      {
+        "line": 46649,
+        "ms": 1767537,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 1381,
+        "detail": "heal:receiver_hp=11410 receiver_max_hp=15593 healer_power=17522/19588 healer_power_type=0"
+      },
+      {
+        "line": 46680,
+        "ms": 1768301,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 1290,
+        "detail": "heal:receiver_hp=8191 receiver_max_hp=15593 healer_power=16923/19588 healer_power_type=0"
+      }
+    ],
+    "incoming_by_source": {
+      "312": 6207,
+      "314": 12688
+    },
+    "incoming_by_spell": {
+      "0": 10073,
+      "42724": 8822
+    },
+    "actual_heal_total": 3299,
+    "resource": {
+      "line": 46748,
+      "ms": 1769642,
+      "kind": "state",
+      "source": 1144,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=7548/15593 power_type=0 power=14136/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 46744,
+      "ms": 1769642,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15333/16110 power_type=0 power=16864/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 4610
+  },
+  "clock_offset_ms": 12855,
+  "tank_damage_to_killer_last15s": [
+    [
+      "1762075",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1763072",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1764042",
+      "damage",
+      "1141",
+      "314",
+      "0",
+      "0",
+      "337",
+      ""
+    ],
+    [
+      "1764077",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1765070",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1766071",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1767073",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1768074",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "276",
+      ""
+    ],
+    [
+      "1769069",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "318",
+      ""
+    ],
+    [
+      "1770344",
+      "damage",
+      "1141",
+      "314",
+      "48819",
+      "0",
+      "318",
+      ""
+    ]
+  ],
+  "taunts_last15s": [
+    [
+      "1761715",
+      "spell",
+      "1141",
+      "313",
+      "31790",
+      "0",
+      "0",
+      "cast:cast_ms=0 miss=0 reflect=0"
+    ],
+    [
+      "1761715",
+      "spell",
+      "1141",
+      "314",
+      "31790",
+      "0",
+      "0",
+      "cast:cast_ms=0 miss=0 reflect=0"
+    ],
+    [
+      "1761715",
+      "spell",
+      "1141",
+      "1145",
+      "31789",
+      "0",
+      "0",
+      "cast:cast_ms=0 miss=0 reflect=0"
+    ],
+    [
+      "1763624",
+      "spell",
+      "1141",
+      "314",
+      "62124",
+      "0",
+      "0",
+      "cast:cast_ms=0 miss=0 reflect=0"
+    ]
+  ],
+  "trace": [
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 221744,
+      "rel_ms": 1761526,
+      "text": "tribunal-protector-handoff app_ms=1774381 bot=Wxiwgdenfive protector=313 state=tracking"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 221745,
+      "rel_ms": 1761526,
+      "text": "tribunal-protector-handoff app_ms=1774381 bot=Wxiwgdenfive protector=314 state=tracking"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 221746,
+      "rel_ms": 1761527,
+      "text": "tribunal-protector-handoff app_ms=1774382 bot=Wxiwgdenfive protector=313 tank=1141 tank_dist=11.34 path_length=16.21 end=(940.84,390.01,206.11)"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 222228,
+      "rel_ms": 1764089,
+      "text": "tribunal-protector-handoff app_ms=1776944 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 222393,
+      "rel_ms": 1764729,
+      "text": "tribunal-protector-handoff app_ms=1777584 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 222565,
+      "rel_ms": 1765372,
+      "text": "tribunal-protector-handoff app_ms=1778227 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 222751,
+      "rel_ms": 1766010,
+      "text": "tribunal-protector-handoff app_ms=1778865 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 222938,
+      "rel_ms": 1766650,
+      "text": "tribunal-protector-handoff app_ms=1779505 bot=Wxiwgdenfive protector=313 state=waiting pending=2 all_on_tank=false"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223019,
+      "rel_ms": 1766841,
+      "text": "tribunal-protector-handoff app_ms=1779696 bot=Wxiwgddnfive protector=314 state=tracking"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223020,
+      "rel_ms": 1766841,
+      "text": "tribunal-protector-handoff app_ms=1779696 bot=Wxiwgddnfive protector=314 cancelled_spell=42940"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223021,
+      "rel_ms": 1766841,
+      "text": "tribunal-protector-handoff app_ms=1779696 bot=Wxiwgddnfive protector=314 tank=1141 tank_dist=5.14 path_length=8.47 end=(938.70,389.70,207.12)"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223088,
+      "rel_ms": 1767291,
+      "text": "tribunal-protector-handoff app_ms=1780146 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223159,
+      "rel_ms": 1767479,
+      "text": "tribunal-protector-handoff app_ms=1780334 bot=Wxiwgddnfive protector=312 state=tracking"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223238,
+      "rel_ms": 1767931,
+      "text": "tribunal-protector-handoff app_ms=1780786 bot=Wxiwgdenfive protector=313 tank=1141 tank_dist=3.90 path_length=7.51 end=(937.46,383.54,207.42)"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223304,
+      "rel_ms": 1768118,
+      "text": "tribunal-protector-handoff app_ms=1780973 bot=Wxiwgddnfive protector=314 tank=1141 tank_dist=4.00 path_length=6.19 end=(936.94,384.32,207.42)"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223551,
+      "rel_ms": 1769212,
+      "text": "tribunal-protector-handoff app_ms=1782067 bot=Wxiwgdenfive protector=313 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223612,
+      "rel_ms": 1769396,
+      "text": "tribunal-protector-handoff app_ms=1782251 bot=Wxiwgddnfive protector=314 state=no_safe_path pending=2"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223696,
+      "rel_ms": 1769855,
+      "text": "tribunal-protector-handoff app_ms=1782710 bot=Wxiwgdenfive protector=313 state=confirmed victim=1141 tank=1141"
+    },
+    {
+      "log": "Playerbots.txt.gz",
+      "line": 223697,
+      "rel_ms": 1769855,
+      "text": "tribunal-protector-handoff app_ms=1782710 bot=Wxiwgdenfive protector=314 state=confirmed victim=1141 tank=1141"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7725,
+      "rel_ms": 1755173,
+      "text": "tribunal-move app_ms=1768028 bot=Wxiwgddnfive guid=GUID Full: 0x0000000000000478 Type: Player Low: 1144 action='follow' result=begin map=599 destination=938.909,381.239,207.422 pos=941.968,373.089,207.421 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1438385 spline_initialized=true spline_finalized=false spline_end=938.909,381.239,207.422 spline_left_ms=1151 priority=2 last_priority=2 last_issuer='follow' last_intent=1 last_ms=1767388 last_wait_ms=1290 wait_remaining_ms=650 last_destination=938.909,381.239,207.422"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7726,
+      "rel_ms": 1755173,
+      "text": "tribunal-move app_ms=1768028 bot=Wxiwgddnfive guid=GUID Full: 0x0000000000000478 Type: Player Low: 1144 action='follow' result=duplicate_destination map=599 destination=938.909,381.239,207.422 pos=941.968,373.089,207.421 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=1438385 spline_initialized=true spline_finalized=false spline_end=938.909,381.239,207.422 spline_left_ms=1151 priority=2 last_priority=2 last_issuer='follow' last_intent=1 last_ms=1767388 last_wait_ms=1290 wait_remaining_ms=650 last_destination=938.909,381.239,207.422"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7735,
+      "rel_ms": 1760442,
+      "text": "tribunal-taunt-cast app_ms=1773297 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7741,
+      "rel_ms": 1761078,
+      "text": "tribunal-taunt-cast app_ms=1773933 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7742,
+      "rel_ms": 1761078,
+      "text": "tribunal-consecration app_ms=1773933 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=0 mana=6469 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7747,
+      "rel_ms": 1761078,
+      "text": "tribunal-consecration app_ms=1773933 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=0 mana=6469 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7764,
+      "rel_ms": 1761714,
+      "text": "tribunal-taunt-cast app_ms=1774569 instance=6 tank=1141 spell=31789 target=1145 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7770,
+      "rel_ms": 1762353,
+      "text": "tribunal-taunt-cast app_ms=1775208 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=7361 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7771,
+      "rel_ms": 1762353,
+      "text": "tribunal-consecration app_ms=1775208 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=6725 cd_active=true gcd_ms=153 mana=5849 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7776,
+      "rel_ms": 1762353,
+      "text": "tribunal-consecration app_ms=1775208 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=6725 cd_active=true gcd_ms=153 mana=5849 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7783,
+      "rel_ms": 1762987,
+      "text": "tribunal-taunt-cast app_ms=1775842 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=6727 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7784,
+      "rel_ms": 1762987,
+      "text": "tribunal-consecration app_ms=1775842 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=6091 cd_active=true gcd_ms=0 mana=5860 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7789,
+      "rel_ms": 1762987,
+      "text": "tribunal-consecration app_ms=1775842 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=6091 cd_active=true gcd_ms=0 mana=5860 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7796,
+      "rel_ms": 1763623,
+      "text": "tribunal-taunt-cast app_ms=1776478 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=6091 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7797,
+      "rel_ms": 1763623,
+      "text": "tribunal-consecration app_ms=1776478 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=5455 cd_active=true gcd_ms=0 mana=5941 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7802,
+      "rel_ms": 1763623,
+      "text": "tribunal-consecration app_ms=1776478 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=5455 cd_active=true gcd_ms=0 mana=5941 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7806,
+      "rel_ms": 1763623,
+      "text": "tribunal-taunt-cast app_ms=1776478 instance=6 tank=1141 spell=62124 target=314 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7814,
+      "rel_ms": 1764259,
+      "text": "tribunal-taunt-cast app_ms=1777114 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=5455 gcd_ms=0 hor_cd_ms=7364 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7815,
+      "rel_ms": 1764259,
+      "text": "tribunal-consecration app_ms=1777114 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=4819 cd_active=true gcd_ms=0 mana=6430 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7820,
+      "rel_ms": 1764259,
+      "text": "tribunal-consecration app_ms=1777114 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=4819 cd_active=true gcd_ms=0 mana=6430 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7831,
+      "rel_ms": 1764895,
+      "text": "tribunal-taunt-cast app_ms=1777750 instance=6 tank=1141 spell=31789 target=1143 possible=false cd_ms=4819 gcd_ms=0 hor_cd_ms=6728 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7832,
+      "rel_ms": 1764895,
+      "text": "tribunal-consecration app_ms=1777750 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=4183 cd_active=true gcd_ms=0 mana=6442 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7837,
+      "rel_ms": 1764895,
+      "text": "tribunal-consecration app_ms=1777750 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=4183 cd_active=true gcd_ms=0 mana=6442 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7848,
+      "rel_ms": 1765533,
+      "text": "tribunal-taunt-cast app_ms=1778388 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=4181 gcd_ms=0 hor_cd_ms=6090 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7849,
+      "rel_ms": 1765534,
+      "text": "tribunal-consecration app_ms=1778389 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=3544 cd_active=true gcd_ms=0 mana=6454 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7854,
+      "rel_ms": 1765534,
+      "text": "tribunal-consecration app_ms=1778389 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=3544 cd_active=true gcd_ms=0 mana=6454 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7858,
+      "rel_ms": 1765534,
+      "text": "tribunal-taunt-cast app_ms=1778389 instance=6 tank=1141 spell=62124 target=313 possible=false cd_ms=6089 gcd_ms=0 hor_cd_ms=6089 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7866,
+      "rel_ms": 1766170,
+      "text": "tribunal-taunt-cast app_ms=1779025 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=3544 gcd_ms=0 hor_cd_ms=5453 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7867,
+      "rel_ms": 1766170,
+      "text": "tribunal-consecration app_ms=1779025 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=2908 cd_active=true gcd_ms=789 mana=5979 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7872,
+      "rel_ms": 1766170,
+      "text": "tribunal-consecration app_ms=1779025 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=2908 cd_active=true gcd_ms=789 mana=5979 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7876,
+      "rel_ms": 1766170,
+      "text": "tribunal-taunt-cast app_ms=1779025 instance=6 tank=1141 spell=62124 target=313 possible=false cd_ms=5453 gcd_ms=0 hor_cd_ms=5453 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7879,
+      "rel_ms": 1766650,
+      "text": "tribunal-handoff-guard app_ms=1779505 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=940.352,384.099,207.424 facing=4.24491 moving=true point_dist2d=5.935 point_in_front=false tank_dist3d=2.051 tank_melee=true bot_dist3d=6.079"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7884,
+      "rel_ms": 1766803,
+      "text": "tribunal-taunt-cast app_ms=1779658 instance=6 tank=1141 spell=31789 target=1144 possible=false cd_ms=2911 gcd_ms=0 hor_cd_ms=4820 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7885,
+      "rel_ms": 1766803,
+      "text": "tribunal-consecration app_ms=1779658 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=2275 cd_active=true gcd_ms=156 mana=5991 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7887,
+      "rel_ms": 1766803,
+      "text": "tribunal-consecration-enemy app_ms=1779658 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=3.081 tank_melee=true tank_in_front=false pos=939.861,383.127,207.424 facing=4.24492"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7890,
+      "rel_ms": 1766803,
+      "text": "tribunal-consecration app_ms=1779658 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=2275 cd_active=true gcd_ms=156 mana=5991 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7892,
+      "rel_ms": 1766803,
+      "text": "tribunal-consecration-enemy app_ms=1779658 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=3.081 tank_melee=true tank_in_front=false pos=939.861,383.127,207.424 facing=4.24492"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7894,
+      "rel_ms": 1766803,
+      "text": "tribunal-taunt-cast app_ms=1779658 instance=6 tank=1141 spell=62124 target=313 possible=false cd_ms=4820 gcd_ms=0 hor_cd_ms=4820 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7895,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-position app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 stage=evaluate pending=1 bot_pos=938.909,381.239,207.422 tank_pos=940.511,386.128,207.171 tank_target=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 tank_moving=false tank_spline=1442133 tank_spline_active=false tank_end=940.511,386.128,207.171 point=938.909,381.239,207.422 point_tank_dist2d=5.145 bot_spline=1438385 bot_spline_active=false"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7896,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 victim=GUID Full: 0x0000000000000477 Type: Player Low: 1143 pending=false pos=938.656,384.270,207.424 facing=4.36092 moving=false point_dist2d=3.041 point_in_front=true tank_dist3d=2.637 tank_melee=true bot_dist3d=3.041"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7897,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.742,382.890,207.424 facing=4.24490 moving=true point_dist2d=1.849 point_in_front=true tank_dist3d=3.338 tank_melee=true bot_dist3d=1.849"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7898,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pending=false pos=940.233,387.746,206.980 facing=4.88253 moving=false point_dist2d=6.640 point_in_front=true tank_dist3d=1.653 tank_melee=true bot_dist3d=6.655"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7899,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-position app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 stage=selected pending=1 bot_pos=938.909,381.239,207.422 tank_pos=940.511,386.128,207.171 tank_target=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 tank_moving=false tank_spline=1442133 tank_spline_active=false tank_end=940.511,386.128,207.171 point=938.705,389.697,207.117 point_tank_dist2d=4.000 bot_spline=1438385 bot_spline_active=false"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7900,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 victim=GUID Full: 0x0000000000000477 Type: Player Low: 1143 pending=false pos=938.656,384.270,207.424 facing=4.36092 moving=false point_dist2d=5.427 point_in_front=false tank_dist3d=2.637 tank_melee=true bot_dist3d=3.041"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7901,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.742,382.890,207.424 facing=4.24490 moving=true point_dist2d=6.885 point_in_front=false tank_dist3d=3.338 tank_melee=true bot_dist3d=1.849"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7902,
+      "rel_ms": 1766841,
+      "text": "tribunal-handoff-guard app_ms=1779696 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pending=false pos=940.233,387.746,206.980 facing=4.88253 moving=false point_dist2d=2.478 point_in_front=false tank_dist3d=1.653 tank_melee=true bot_dist3d=6.655"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7905,
+      "rel_ms": 1767291,
+      "text": "tribunal-handoff-guard app_ms=1780146 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.666,382.742,207.424 facing=1.98965 moving=false point_dist2d=7.366 point_in_front=true tank_dist3d=3.499 tank_melee=true bot_dist3d=7.482"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7906,
+      "rel_ms": 1767291,
+      "text": "tribunal-handoff-guard app_ms=1780146 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=false pos=939.751,386.565,207.215 facing=4.26758 moving=true point_dist2d=3.616 point_in_front=false tank_dist3d=0.878 tank_melee=true bot_dist3d=3.781"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7910,
+      "rel_ms": 1767440,
+      "text": "tribunal-taunt-cast app_ms=1780295 instance=6 tank=1141 spell=31789 target=1144 possible=false cd_ms=2274 gcd_ms=0 hor_cd_ms=4183 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7911,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=1638 cd_active=true gcd_ms=0 mana=6325 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7913,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration-enemy app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=3.433 tank_melee=true tank_in_front=true pos=939.644,382.816,207.424 facing=1.85275"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7914,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration-enemy app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=0.956 tank_melee=true tank_in_front=false pos=939.603,386.283,207.425 facing=3.74588"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7916,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=1638 cd_active=true gcd_ms=0 mana=6325 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7918,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration-enemy app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=3.433 tank_melee=true tank_in_front=true pos=939.644,382.816,207.424 facing=1.85275"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7919,
+      "rel_ms": 1767440,
+      "text": "tribunal-consecration-enemy app_ms=1780295 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=0.956 tank_melee=true tank_in_front=false pos=939.603,386.283,207.425 facing=3.74588"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7920,
+      "rel_ms": 1767440,
+      "text": "tribunal-taunt-cast app_ms=1780295 instance=6 tank=1141 spell=62124 target=313 possible=false cd_ms=4183 gcd_ms=0 hor_cd_ms=4183 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7923,
+      "rel_ms": 1767931,
+      "text": "tribunal-handoff-guard app_ms=1780786 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.048,386.161,207.425 facing=1.67407 moving=true point_dist2d=4.248 point_in_front=true tank_dist3d=1.486 tank_melee=true bot_dist3d=4.447"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7924,
+      "rel_ms": 1767931,
+      "text": "tribunal-handoff-guard app_ms=1780786 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=false pos=939.538,386.497,207.424 facing=1.84794 moving=true point_dist2d=3.749 point_in_front=true tank_dist3d=1.071 tank_melee=true bot_dist3d=3.973"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7927,
+      "rel_ms": 1767931,
+      "text": "tribunal-handoff-guard app_ms=1780786 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=selected guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.048,386.161,207.425 facing=1.67407 moving=true point_dist2d=3.062 point_in_front=false tank_dist3d=1.486 tank_melee=true bot_dist3d=4.447"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7928,
+      "rel_ms": 1767931,
+      "text": "tribunal-handoff-guard app_ms=1780786 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=selected guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=false pos=939.538,386.497,207.424 facing=1.84794 moving=true point_dist2d=3.612 point_in_front=false tank_dist3d=1.071 tank_melee=true bot_dist3d=3.973"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7932,
+      "rel_ms": 1768075,
+      "text": "tribunal-taunt-cast app_ms=1780930 instance=6 tank=1141 spell=31789 target=1144 possible=false cd_ms=1639 gcd_ms=0 hor_cd_ms=3548 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7933,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=1003 cd_active=true gcd_ms=864 mana=6205 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7935,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration-enemy app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=1.920 tank_melee=true tank_in_front=false pos=938.945,387.210,207.425 facing=1.66720"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7936,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration-enemy app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=1.872 tank_melee=true tank_in_front=false pos=939.270,387.516,207.363 facing=1.82447"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7938,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=1003 cd_active=true gcd_ms=864 mana=6205 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7940,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration-enemy app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=1.920 tank_melee=true tank_in_front=false pos=938.945,387.210,207.425 facing=1.66720"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7941,
+      "rel_ms": 1768075,
+      "text": "tribunal-consecration-enemy app_ms=1780930 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=1.872 tank_melee=true tank_in_front=false pos=939.270,387.516,207.363 facing=1.82447"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7942,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-position app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 stage=evaluate pending=2 bot_pos=938.705,389.697,207.117 tank_pos=940.511,386.128,207.171 tank_target=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 tank_moving=false tank_spline=1442133 tank_spline_active=false tank_end=940.511,386.128,207.171 point=938.705,389.697,207.117 point_tank_dist2d=4.000 bot_spline=1446314 bot_spline_active=false"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7943,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pending=false pos=938.656,384.270,207.424 facing=0.78622 moving=false point_dist2d=5.427 point_in_front=true tank_dist3d=2.637 tank_melee=true bot_dist3d=5.436"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7944,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=938.916,387.509,207.425 facing=1.66721 moving=true point_dist2d=2.198 point_in_front=true tank_dist3d=2.125 tank_melee=true bot_dist3d=2.220"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7945,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.195,387.806,207.344 facing=1.82448 moving=true point_dist2d=1.953 point_in_front=true tank_dist3d=2.140 tank_melee=true bot_dist3d=1.967"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7946,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-position app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 stage=selected pending=2 bot_pos=938.705,389.697,207.117 tank_pos=940.511,386.128,207.171 tank_target=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 tank_moving=false tank_spline=1442133 tank_spline_active=false tank_end=940.511,386.128,207.171 point=936.942,384.322,207.423 point_tank_dist2d=4.000 bot_spline=1446314 bot_spline_active=false"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7947,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pending=false pos=938.656,384.270,207.424 facing=0.78622 moving=false point_dist2d=1.715 point_in_front=false tank_dist3d=2.637 tank_melee=true bot_dist3d=5.436"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7948,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=938.916,387.509,207.425 facing=1.66721 moving=true point_dist2d=3.749 point_in_front=false tank_dist3d=2.125 tank_melee=true bot_dist3d=2.220"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7949,
+      "rel_ms": 1768118,
+      "text": "tribunal-handoff-guard app_ms=1780973 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=selected guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=939.195,387.806,207.344 facing=1.82448 moving=true point_dist2d=4.149 point_in_front=false tank_dist3d=2.140 tank_melee=true bot_dist3d=1.967"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7953,
+      "rel_ms": 1768712,
+      "text": "tribunal-taunt-cast app_ms=1781567 instance=6 tank=1141 spell=31789 target=1144 possible=false cd_ms=1002 gcd_ms=0 hor_cd_ms=2911 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7954,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=366 cd_active=true gcd_ms=227 mana=6285 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7956,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration-enemy app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.376 tank_melee=true tank_in_front=true pos=938.882,387.839,207.425 facing=4.47495"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7957,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration-enemy app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.397 tank_melee=true tank_in_front=true pos=939.337,388.218,207.154 facing=4.35602"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7959,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=366 cd_active=true gcd_ms=227 mana=6285 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7961,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration-enemy app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.376 tank_melee=true tank_in_front=true pos=938.882,387.839,207.425 facing=4.47495"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7962,
+      "rel_ms": 1768712,
+      "text": "tribunal-consecration-enemy app_ms=1781567 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.397 tank_melee=true tank_in_front=true pos=939.337,388.218,207.154 facing=4.35602"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7963,
+      "rel_ms": 1768712,
+      "text": "tribunal-taunt-cast app_ms=1781567 instance=6 tank=1141 spell=62124 target=312 possible=false cd_ms=2911 gcd_ms=0 hor_cd_ms=2911 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7966,
+      "rel_ms": 1769212,
+      "text": "tribunal-handoff-guard app_ms=1782067 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=938.175,386.463,207.424 facing=4.19016 moving=false point_dist2d=3.005 point_in_front=true tank_dist3d=2.374 tank_melee=true bot_dist3d=3.005"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7967,
+      "rel_ms": 1769212,
+      "text": "tribunal-handoff-guard app_ms=1782067 instance=6 bot=GUID Full: 0x0000000000000479 Type: Player Low: 1145 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=false pos=938.438,386.557,207.353 facing=4.12269 moving=false point_dist2d=3.168 point_in_front=true tank_dist3d=2.125 tank_melee=true bot_dist3d=3.168"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7971,
+      "rel_ms": 1769348,
+      "text": "tribunal-taunt-cast app_ms=1782203 instance=6 tank=1141 spell=31789 target=1144 possible=false cd_ms=366 gcd_ms=0 hor_cd_ms=2275 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7972,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=0 mana=6297 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7974,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration-enemy app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.374 tank_melee=true tank_in_front=false pos=938.175,386.463,207.424 facing=4.19016"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7975,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration-enemy app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.125 tank_melee=true tank_in_front=false pos=938.438,386.557,207.353 facing=4.12269"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7977,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=0 cd_active=false gcd_ms=0 mana=6297 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7979,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration-enemy app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.374 tank_melee=true tank_in_front=false pos=938.175,386.463,207.424 facing=4.19016"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7980,
+      "rel_ms": 1769348,
+      "text": "tribunal-consecration-enemy app_ms=1782203 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible enemy=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 entry=27983 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 valid_attack=true center_within8=true dist3d=2.125 tank_melee=true tank_in_front=false pos=938.438,386.557,207.353 facing=4.12269"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7981,
+      "rel_ms": 1769396,
+      "text": "tribunal-handoff-position app_ms=1782251 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 stage=evaluate pending=2 bot_pos=936.942,384.322,207.423 tank_pos=940.511,386.128,207.171 tank_target=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 tank_moving=false tank_spline=1442133 tank_spline_active=false tank_end=940.511,386.128,207.171 point=936.942,384.322,207.423 point_tank_dist2d=4.000 bot_spline=1447168 bot_spline_active=false"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7982,
+      "rel_ms": 1769396,
+      "text": "tribunal-handoff-guard app_ms=1782251 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000139 Type: Creature Entry: 27983  Low: 313 victim=GUID Full: 0x0000000000000475 Type: Player Low: 1141 pending=false pos=938.656,384.270,207.424 facing=0.78622 moving=false point_dist2d=1.715 point_in_front=false tank_dist3d=2.637 tank_melee=true bot_dist3d=1.715"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7983,
+      "rel_ms": 1769396,
+      "text": "tribunal-handoff-guard app_ms=1782251 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f00013a Type: Creature Entry: 27983  Low: 314 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=938.175,386.463,207.424 facing=4.19016 moving=false point_dist2d=2.470 point_in_front=true tank_dist3d=2.374 tank_melee=true bot_dist3d=2.470"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7984,
+      "rel_ms": 1769396,
+      "text": "tribunal-handoff-guard app_ms=1782251 instance=6 bot=GUID Full: 0x0000000000000478 Type: Player Low: 1144 stage=evaluate guard=GUID Full: 0xf130006d4f000138 Type: Creature Entry: 27983  Low: 312 victim=GUID Full: 0x0000000000000478 Type: Player Low: 1144 pending=true pos=938.438,386.557,207.353 facing=4.12269 moving=false point_dist2d=2.689 point_in_front=true tank_dist3d=2.125 tank_melee=true bot_dist3d=2.690"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7992,
+      "rel_ms": 1769985,
+      "text": "tribunal-taunt-cast app_ms=1782840 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=1638 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7993,
+      "rel_ms": 1769985,
+      "text": "tribunal-consecration app_ms=1782840 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=7363 cd_active=true gcd_ms=791 mana=5343 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 7998,
+      "rel_ms": 1769985,
+      "text": "tribunal-consecration app_ms=1782840 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.000 cd_ms=7363 cd_active=true gcd_ms=791 mana=5343 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 8005,
+      "rel_ms": 1770621,
+      "text": "tribunal-taunt-cast app_ms=1783476 instance=6 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=1002 hor_gcd_ms=0"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 8006,
+      "rel_ms": 1770621,
+      "text": "tribunal-consecration app_ms=1783476 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=useful reason=passed result=true spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.233 cd_ms=6727 cd_active=true gcd_ms=155 mana=5677 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    },
+    {
+      "log": "TribunalTaunt.txt.gz",
+      "line": 8011,
+      "rel_ms": 1770621,
+      "text": "tribunal-consecration app_ms=1783476 instance=6 tank=GUID Full: 0x0000000000000475 Type: Player Low: 1141 phase=possible reason=cast_check result=false spell=48819 target=GUID Full: 0x0000000000000475 Type: Player Low: 1141 target_entry=0 target_in_world=true target_same_map=true target_dist3d=0.000 target_melee=true melee_limit=5.233 cd_ms=6727 cd_active=true gcd_ms=155 mana=5677 base_cost=0 cost_pct=22 pos=940.511,386.128,207.171 moving=false spline=1442133 spline_active=false end=940.511,386.128,207.171"
+    }
+  ]
+}

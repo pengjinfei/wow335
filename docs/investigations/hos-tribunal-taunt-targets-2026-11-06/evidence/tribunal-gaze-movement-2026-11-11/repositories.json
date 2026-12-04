@@ -1,0 +1,22 @@
+{
+  ".": {
+    "branch": "codex/post-merge-stalls-1105",
+    "head": "88388713ae24380265325f49fe0f72344688df8f",
+    "tracked_status": "M docs/START-HERE.md\n M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md\n M docs/testing/BOSS-LEDGER.md\n M docs/testing/HANDOVER-2026-11-09-HOS.md\n M docs/testing/bosses/heroic-ak-run/README.md\n M docs/testing/bosses/heroic-hos-tribunal/README.md\n D scripts/__pycache__/fifo_relay.cpython-314.pyc\n M scripts/fifo_relay.py\n M scripts/restart_world.sh\n M scripts/setup-human-session.sh"
+  },
+  "azerothcore-wotlk": {
+    "branch": "main",
+    "head": "162f697b64e4cd17097218a99d9157072407809e",
+    "tracked_status": ""
+  },
+  "azerothcore-wotlk/modules/mod-playerbots": {
+    "branch": "codex/post-merge-stalls-1105",
+    "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+    "tracked_status": "M data/dungeon-routes/599-halls-of-stone.route\n M src/Ai/Base/Actions/DungeonRunActions.cpp\n M src/Ai/Base/Actions/GenericSpellActions.cpp\n M src/Ai/Base/Actions/MovementActions.cpp\n M src/Ai/Class/Paladin/Actions/PaladinActions.cpp\n M src/Ai/Class/Paladin/Actions/PaladinActions.h\n M src/Ai/Class/Paladin/PaladinTriggers.cpp\n M src/Ai/Class/Shaman/ShamanTriggers.cpp\n M src/Ai/Dungeon/HoS/HoSActionContext.h\n M src/Ai/Dungeon/HoS/HoSActions.cpp\n M src/Ai/Dungeon/HoS/HoSActions.h\n M src/Ai/Dungeon/HoS/HoSStrategy.cpp\n M src/Ai/Dungeon/HoS/HoSTriggerContext.h\n M src/Ai/Dungeon/HoS/HoSTriggers.cpp\n M src/Ai/Dungeon/HoS/HoSTriggers.h\n M src/Mgr/Dungeon/DungeonRouteMgr.cpp\n M src/Mgr/Dungeon/DungeonRouteMgr.h"
+  },
+  "azerothcore-wotlk/modules/mod-raidtest": {
+    "branch": "codex/hos-knockback-floor-1105",
+    "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+    "tracked_status": "M src/Observer/CombatEventBus.cpp"
+  }
+}

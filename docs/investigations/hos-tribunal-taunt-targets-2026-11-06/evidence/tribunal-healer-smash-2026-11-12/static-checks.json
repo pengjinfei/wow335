@@ -1,0 +1,97 @@
+{
+  "changed_files": {
+    "playerbots": [
+      "src/Ai/Dungeon/HoS/HoSActions.h",
+      "src/Ai/Dungeon/HoS/HoSActions.cpp",
+      "src/Ai/Dungeon/HoS/HoSActionContext.h",
+      "src/Ai/Dungeon/HoS/HoSTriggers.h",
+      "src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+      "src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+      "src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+      "src/Ai/Dungeon/HoS/HoSValueContext.h",
+      "src/Bot/Engine/BuildSharedValueContexts.cpp"
+    ],
+    "core": [
+      "src/server/game/Movement/MotionMaster.h",
+      "src/server/game/Movement/MotionMaster.cpp"
+    ]
+  },
+  "preserved_frozen_inputs": 61,
+  "changed_frozen_inputs": [
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h"
+  ],
+  "registration_and_guard_checks": "passed",
+  "historical_endpoint_calculations": [
+    {
+      "app_ms": "556229",
+      "endpoint_distance": 4.231333714090635,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "556873",
+      "endpoint_distance": 4.400815378995162,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "557515",
+      "endpoint_distance": 4.4233960935011085,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "558161",
+      "endpoint_distance": 4.539649766226532,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "558799",
+      "endpoint_distance": 4.605107707752341,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "559443",
+      "endpoint_distance": 3.542865083516493,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "560725",
+      "endpoint_distance": 2.6702426855999497,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "561367",
+      "endpoint_distance": 2.703798994008238,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "562009",
+      "endpoint_distance": 2.7196795767148725,
+      "endpoint_rejected": true
+    },
+    {
+      "app_ms": "562650",
+      "endpoint_distance": 2.73388533044088,
+      "endpoint_rejected": true
+    }
+  ],
+  "cpp_harness": {
+    "generated": true,
+    "compiled": true,
+    "executed": true,
+    "matching_passed_tests": {
+      "boundary-test": true,
+      "point-test": true
+    },
+    "sha256": "86670d0cedeb6407cc23b5e1a9e77b2b7f5ee83b0e158280cbde4be4130e259b"
+  },
+  "limits": [
+    "Static checks and historical endpoint arithmetic do not execute product C++.",
+    "Harness uses engine/navigation doubles, not live-core integration.",
+    "Path availability, real control state, dispatch and pmon still need an authorized run."
+  ]
+}

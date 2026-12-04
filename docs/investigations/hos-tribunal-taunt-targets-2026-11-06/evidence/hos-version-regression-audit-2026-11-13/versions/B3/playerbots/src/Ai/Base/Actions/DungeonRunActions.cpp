@@ -1,0 +1,1984 @@
+/*
+ * This file is part of the mod-playerbots module for AzerothCore. See AUTHORS file for Copyright
+ * information; released under GNU GPL v2 license, redistribute/modify under version 2 of the License,
+ * or (at your option) any later version.
+ */
+
+#include "DungeonRunActions.h"
+
+#include <algorithm>
+#include <cmath>
+
+#include "DetourNavMeshQuery.h"
+#include "DungeonRouteMgr.h"
+#include "InstanceScript.h"
+#include "LastMovementValue.h"
+#include "PathGenerator.h"
+#include "Playerbots.h"
+#include "PositionValue.h"
+#include "PullStrategy.h"
+#include "RtiTargetValue.h"
+#include "ScriptMgr.h"
+#include "SpellDefines.h"
+
+bool DungeonRunAdvanceAction::isUseful()
+{
+    if ((!bot->IsAlive() || bot->IsInCombat()) && (_backtracking || _backtrackWaitSinceMs))
+        ReleaseGroup();
+    // Let the existing recovery approach combat holders excluded by the target selector's LOS check.
+    return bot->IsAlive() && (!bot->IsInCombat() || AI_VALUE_REF(GuidVector, "attackers").empty()) &&
+           DungeonRouteMgr::instance().Get(bot->GetMapId());
+}
+
+bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+{
+    DungeonRoute const* route = DungeonRouteMgr::instance().Get(bot->GetMapId());
+    if (!route)
+        return false;
+
+    // Joined part way along the route (players who brought the group there, a test started at a later stretch): go
+    // on from the nearest node on the leader's floor; what lies behind it is not walked back to.
+    if (!_started)
+    {
+        _started = true;
+        _startAlong = StartAlong(*route);
+        if (_startAlong > 0.0f)
+        {
+            SET_AI_VALUE(float, "dungeon run progress", _startAlong);
+            LOG_DEBUG("playerbots", "dungeon-run bot={} joins the route at {:.0f} yd", bot->GetName(), _startAlong);
+        }
+    }
+
+    UpdateProgress(*route);
+    // The pack the crowd-control gate pinned is done: stop signalling a pending pull to the trash-cc strategy.
+    ObjectGuid const pinned = AI_VALUE(ObjectGuid, "pull target");
+    if (pinned)
+    {
+        Unit* unit = botAI->GetUnit(pinned);
+        if (!unit || !unit->IsAlive())
+            context->GetValue<ObjectGuid>("pull target")->Set(ObjectGuid::Empty);
+    }
+    // Down a hole ahead of the group: bring the rest down before anything else (they are out of range above).
+    if (_dropItem < route->items.size())
+    {
+        DungeonRouteItem const& drop = route->items[_dropItem];
+        // Still above: the step over was cut short (run 1865: the leader stayed on the ledge while it pushed the
+        // others). Step over again.
+        if (bot->GetPositionZ() > drop.z - DROP_DEPTH)
+        {
+            PushOverDrop(drop, GROUP_RANGE);
+            StepOverDrop(drop);
+            return true;
+        }
+        if (PushOverDrop(drop, 1000.0f))
+            return false;
+        _dropItem = UINT32_MAX;
+    }
+    // Over a walkway ahead of the group: bring everyone over before anything else (on the far side the navmesh has no
+    // way back to them).
+    if (_crossItem < route->items.size())
+    {
+        if (!CrossOver(route->items[_crossItem], _crossItem))
+            return true;
+        _crossesDone.insert(_crossItem);
+        _crossItem = UINT32_MAX;
+    }
+    // Waiting yields the tick: eating, drinking, resurrecting and rebuffing are other actions.
+    std::string waitReason;
+    Player* dead = nullptr;
+    Player* fighting = nullptr;
+    // Waves wait only so long: the Violet Hold's invaders walk to the seal, not to the group, and with the group
+    // waiting on a dead mage they broke it and the event started over (run 2319). Not at all left the healer no
+    // time between portals to resurrect anyone, and the group was worn down (runs 2322-2325).
+    Unit* waveTarget = nullptr;
+    GameObject* waveObject = nullptr;
+    uint32 waveIndex = 0;
+    DungeonRouteItem const* wave = nullptr;
+    bool const ready = GroupReady(waitReason, dead, fighting);
+    if (!ready)
+        wave = NextItem(*route, waveTarget, waveObject, waveIndex);
+    // Meet the moving member's floor (Ahn'kahet item 52, realm 3 run 2472); also twilight hold, run 2462.
+    static constexpr float BACKTRACK_DISTANCE_PROGRESS = 10.0f;
+    auto const resetBacktrack = [this]()
+    {
+        _backtracking = false;
+        _backtrackWaitSinceMs = 0;
+        _backtrackItem = UINT32_MAX;
+    };
+    bool const distanceWaiting = !ready && waitReason.ends_with(" yd away");
+    if (_backtracking || distanceWaiting)
+    {
+        Group* group = bot->GetGroup();
+        bool canRegroup = group && bot->IsAlive() && !bot->IsInCombat();
+        bool resourcesReady = true, gathered = true;
+        Player* straggler = nullptr;
+        float farthest = 0.0f;
+        if (group)
+            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+            {
+                Player* member = ref->GetSource();
+                if (!member || !member->IsInWorld() || member->GetMapId() != bot->GetMapId() || !member->IsAlive())
+                {
+                    canRegroup = false;
+                    continue;
+                }
+                canRegroup = canRegroup && !member->IsInCombat();
+                if ((member->IsSitState() && (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                     (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN))) ||
+                    member->GetHealthPct() < READY_HEALTH_PCT ||
+                    (member->getPowerType() == POWER_MANA && member->GetMaxPower(POWER_MANA) > 0 &&
+                     member->GetPowerPct(POWER_MANA) < READY_MANA_PCT))
+                    resourcesReady = false;
+                float const distance = bot->GetDistance(member);
+                bool const offFloor = std::fabs(member->GetPositionZ() - bot->GetPositionZ()) > NODE_AHEAD_FLOOR;
+                bool const away = distance > GROUP_RANGE;
+                gathered = gathered && !away && !offFloor;
+                if ((_backtracking ? away || offFloor : away && offFloor) && (!straggler || distance > farthest))
+                {
+                    straggler = member;
+                    farthest = distance;
+                }
+            }
+        if (!canRegroup)
+            resetBacktrack();
+        else if (_backtracking && gathered)
+        {
+            bot->StopMoving();
+            LOG_DEBUG("playerbots", "dungeon-run bot={} backtrack gathered item={}", bot->GetName(), _backtrackItem);
+            ReleaseGroup();
+            _stuckSinceMs = 0;
+            _stuckWindows = 0;
+            return false;  // GroupReady is checked again next tick, before the hold and its watchdog.
+        }
+        else if (!_backtracking && (!resourcesReady || !straggler || !wave))
+            resetBacktrack();
+        else
+        {
+            if (!resourcesReady)
+                return false;
+            uint32 const now = getMSTime();
+            if (!_backtracking)
+            {
+                if (!_backtrackWaitSinceMs || _backtrackItem != waveIndex ||
+                    farthest < _backtrackClosest - BACKTRACK_DISTANCE_PROGRESS)
+                {
+                    _backtrackItem = waveIndex;
+                    _backtrackWaitSinceMs = now;
+                    _backtrackClosest = farthest;
+                    if (!botAI->HasStrategy("dungeon run", BOT_STATE_COMBAT))
+                        botAI->ChangeStrategy("+dungeon run", BOT_STATE_COMBAT);
+                }
+                if (getMSTimeDiff(_backtrackWaitSinceMs, now) >= STUCK_PROGRESS_MS)
+                {
+                    ReleaseGroup();
+                    _backtracking = true;
+                    _backtrackItem = waveIndex;
+                    _backtrackMinAlong = std::max(0.0f, wave->along - BACKTRACK_RANGE);
+                    _stuckSinceMs = 0;
+                    _stuckWindows = 0;
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} backtrack enter item={} member={} min_along={:.0f}",
+                              bot->GetName(), _backtrackItem, straggler->GetName(), _backtrackMinAlong);
+                }
+            }
+            if (_backtracking)
+            {
+                if (!straggler || _backtrackItem >= route->items.size())
+                    return false;
+                auto const inAir = [this](DungeonRouteNode const& node)
+                {
+                    return bot->GetExactDist2d(node.x, node.y) < AIR_NODE_RANGE &&
+                           std::fabs(node.z - bot->GetPositionZ()) > AIR_NODE_HEIGHT;
+                };
+                float const maxAlong = route->items[_backtrackItem].along;
+                uint32 goal = UINT32_MAX, first = UINT32_MAX, last = UINT32_MAX;
+                float nearest = 0.0f, anchorDistance = BACKTRACK_RANGE;
+                bool const anchoring = _backtrackNode == UINT32_MAX;
+                for (uint32 i = 0; i < route->nodes.size(); ++i)
+                {
+                    DungeonRouteNode const& node = route->nodes[i];
+                    if (node.along < _backtrackMinAlong || node.along > maxAlong || inAir(node))
+                        continue;
+                    float const distance = straggler->GetExactDist(node.x, node.y, node.z);
+                    bool const sameFloor = std::fabs(node.z - straggler->GetPositionZ()) <= NODE_AHEAD_FLOOR;
+                    first = std::min(first, i);
+                    last = i;
+                    if (sameFloor && (goal == UINT32_MAX || distance < nearest))
+                    {
+                        goal = i;
+                        nearest = distance;
+                    }
+                    float const fromLeader = anchoring ? bot->GetExactDist(node.x, node.y, node.z) : anchorDistance;
+                    if (anchoring && std::fabs(node.z - bot->GetPositionZ()) <= NODE_AHEAD_FLOOR &&
+                        fromLeader < anchorDistance)
+                    {
+                        anchorDistance = fromLeader;
+                        _backtrackNode = i;
+                    }
+                }
+                bool const limited = goal == UINT32_MAX;
+                if (limited && first != UINT32_MAX)
+                    goal =
+                        straggler->GetExactDist(route->nodes[first].x, route->nodes[first].y, route->nodes[first].z) <
+                                straggler->GetExactDist(route->nodes[last].x, route->nodes[last].y,
+                                                        route->nodes[last].z)
+                            ? first
+                            : last;
+                if (_backtrackNode < route->nodes.size() && goal < route->nodes.size())
+                {
+                    DungeonRouteNode const& current = route->nodes[_backtrackNode];
+                    // Finish this adjacent step before selecting the next one, including when the member passes us.
+                    if (bot->GetExactDist(current.x, current.y, current.z) <= STOP_REACHED && _backtrackNode != goal)
+                    {
+                        if (TraceDue())
+                            LOG_DEBUG("playerbots", "dungeon-run bot={} backtrack reached node={:.0f} item={}",
+                                      bot->GetName(), current.along, _backtrackItem);
+                        int32 const direction = goal > _backtrackNode ? 1 : -1;
+                        do
+                            _backtrackNode = uint32(int32(_backtrackNode) + direction);
+                        while (_backtrackNode != goal && inAir(route->nodes[_backtrackNode]));
+                    }
+                    DungeonRouteNode const& next = route->nodes[_backtrackNode];
+                    if (!inAir(next) && bot->GetExactDist(next.x, next.y, next.z) > STOP_REACHED)
+                        return MoveTo(bot->GetMapId(), next.x, next.y, next.z, false, false, false, false,
+                                      MovementPriority::MOVEMENT_NORMAL);
+                }
+                bot->StopMoving();
+                if (TraceDue())
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} backtrack {} item={} node={} goal={} - waiting",
+                              bot->GetName(), limited ? "limit" : "at rendezvous", _backtrackItem, _backtrackNode,
+                              goal);
+                return false;
+            }
+        }
+    }
+    else
+        resetBacktrack();
+    bool const waveWaiting = !ready && wave && wave->repeat && waveTarget;
+    if (!waveWaiting)
+        _waveWaitSinceMs = 0;
+    else if (!_waveWaitSinceMs)
+        _waveWaitSinceMs = getMSTime();
+    if (!ready && !(waveWaiting && getMSTimeDiff(_waveWaitSinceMs, getMSTime()) >= WAVE_WAIT_MS))
+    {
+        // Go to a member something is fighting out of the leader's sight: the Azure Magus caught the priest 16 yd off
+        // the entrance corridor while the others had walked on 40 yd round the corner, and the leader waited there
+        // for eight minutes while the priest fought him alone (run 1936).
+        if (!dead && fighting && fighting != bot &&
+            (bot->GetDistance(fighting) > 10.0f || !bot->IsWithinLOSInMap(fighting)))
+            MoveTo(fighting->GetMapId(), fighting->GetPositionX(), fighting->GetPositionY(), fighting->GetPositionZ(),
+                   false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+        // To what holds a member in combat for long: a Mindless Servant off the walkway, out of everyone's sight,
+        // kept the priest in combat at full health and the leader beside her waited until the run was stopped
+        // (Utgarde Pinnacle, my-mac run 100239); a Strategist stood 18 yd off the tank, out of its sight, the same
+        // way (Utgarde Keep, run 100123). Walked to, it is in sight and fought.
+        uint32 const nowMs = getMSTime();
+        if (dead || !fighting)
+            _fightingSince = ObjectGuid::Empty;
+        else if (fighting->GetGUID() != _fightingSince)
+        {
+            _fightingSince = fighting->GetGUID();
+            _fightingSinceMs = nowMs;
+        }
+        else if (getMSTimeDiff(_fightingSinceMs, nowMs) >= HELD_IN_COMBAT_MS)
+        {
+            Unit* holder = nullptr;
+            for (Unit* attacker : fighting->getAttackers())
+                if (attacker && attacker->IsAlive() && attacker->GetMapId() == bot->GetMapId() &&
+                    (!holder || bot->GetDistance(attacker) < bot->GetDistance(holder)))
+                    holder = attacker;
+            if (holder && (bot->GetDistance(holder) > 5.0f || !bot->IsWithinLOSInMap(holder)))
+            {
+                if (TraceDue())
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} to {} holding {} in combat dist={:.1f} los={}",
+                              bot->GetName(), holder->GetName(), fighting->GetName(), bot->GetDistance(holder),
+                              bot->IsWithinLOSInMap(holder));
+                MoveTo(holder->GetMapId(), holder->GetPositionX(), holder->GetPositionY(), holder->GetPositionZ(),
+                       false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+            }
+        }
+        // Take the group to a dead member so the healers are in range and in sight of the body: a rogue who died
+        // on the ledge above the ramp lay 34 yd away and 11 yd up and was never resurrected (run 1810).
+        // A member who released its spirit stands wherever its ghost is; the body is what gets resurrected.
+        if (dead)
+        {
+            WorldLocation const body = dead->HasPlayerFlag(PLAYER_FLAGS_GHOST) ? dead->GetCorpseLocation()
+                                                                                 : dead->GetWorldLocation();
+            if (body.GetMapId() == bot->GetMapId() && bot->GetDistance(body) > 10.0f)
+            {
+                bool const moved = MoveTo(bot->GetMapId(), body.GetPositionX(), body.GetPositionY(),
+                                          body.GetPositionZ(), false, false, false, false,
+                                          MovementPriority::MOVEMENT_NORMAL);
+                if (TraceDue())
+                {
+                    LastMovement& lastMove = *context->GetValue<LastMovement&>("last movement");
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} to body of {} dist={:.1f} moved={} can_move={} "
+                              "last_priority={} last_age_ms={}", bot->GetName(), dead->GetName(),
+                              bot->GetDistance(body), moved, botAI->CanMove(), uint32(lastMove.priority),
+                              getMSTimeDiff(lastMove.msTime, getMSTime()));
+                }
+            }
+        }
+        uint32 const now = getMSTime();
+        if (getMSTimeDiff(_lastWaitLogMs, now) >= WAIT_LOG_INTERVAL_MS)
+        {
+            _lastWaitLogMs = now;
+            LOG_DEBUG("playerbots", "dungeon-run bot={} waiting: {} progress={:.0f}", bot->GetName(), waitReason,
+                      AI_VALUE(float, "dungeon run progress"));
+            if (dead)
+                LOG_DEBUG("playerbots", "dungeon-run bot={} dead member {} death_state={} ghost={} rez_requested={} "
+                          "dist={:.1f}", bot->GetName(), dead->GetName(), uint32(dead->getDeathState()),
+                          dead->HasPlayerFlag(PLAYER_FLAGS_GHOST), dead->isResurrectRequested(),
+                          bot->GetDistance(dead));
+        }
+        return false;
+    }
+
+    Unit* target = nullptr;
+    GameObject* object = nullptr;
+    uint32 index = 0;
+    DungeonRouteItem const* item = NextItem(*route, target, object, index);
+    // A pack the route fights at a hold point: the group waits there and the leader pulls alone, as players stand
+    // round the corner while the tank goes for the pull. Following the leader to the pull, the others were caught in
+    // the pack (Kolurg, Nexus run 1963; Ahn'kahet's crawlers, run 1972).
+    // The leader walks to the hold point first and the group follows it there; only then are they held. Sent there
+    // ahead, members took their own ways: from Amanitar's cave the next hold point lay 157 yd off and the mage's move
+    // found no path (Ahn'kahet, run 2118); from Taldaram's room the mage stood over the ledge 23 yd above it, its way
+    // down the ramp the leader's (run 2127). Not while any of the group still fights: the tank out of combat with the
+    // Nexus rift's surges on the others, the group was held again out of sight of the rift, which was never killed and
+    // kept summoning them for seven minutes (run 2124).
+    // 拉脱了、怪还在的包：不用 target 也要走到集合点守着（下面的 StuckWithoutProgress 给出等待上限）。
+    // 没有这条，「等它回来」的 item 会落到函数末尾的 `!target && ...` 早返回，人站在原地、
+    // 既不守集合点也没有看门狗 —— 位置对但没有任何机制把它拉出来。
+    // Only a pack this item itself pulled: "anyone held" let it pick Drak'Tharon's scenery corpses (unselectable,
+    // never pulled) next to a held pack and wait on them forever (DTK pack 302, runs after 2026-11-04).
+    bool const waitingForPack = !target && item && item->hold && _pullAttempts.count(index) && AnySpawnAlive(*item);
+    if (item && item->hold && (target || waitingForPack) && !GroupFighting())
+    {
+        bool const heldHere =
+            !_held.empty() && _holdX == item->holdX && _holdY == item->holdY && _holdZ == item->holdZ;
+        if (!heldHere && bot->GetExactDist(item->holdX, item->holdY, item->holdZ) > HOLD_ARRIVED)
+        {
+            bool moved = MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                                MovementPriority::MOVEMENT_NORMAL);
+            // The hold point out of the leader's reach: left on Taldaram's lowered platform it stands 44 yd from the
+            // Twilight hall's hold point and 28 yd above it, and every move straight there was refused for eight
+            // minutes (Ahn'kahet, run 2402). The route's own nodes lead to that hold point, so walk them instead.
+            if (!moved)
+                moved = MoveToFloorNodeAhead(*route, AI_VALUE(float, "dungeon run progress")) != nullptr;
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} leading the group to the hold point of item={} moved={}",
+                          bot->GetName(), index, moved);
+            return moved;
+        }
+        if (!HoldGroupAt(*item))
+        {
+            // The group never gathers: stragglers left on the floor above the hold point sit there as long as the
+            // leader waits, and nothing asks whether the wait is going anywhere. Ahn'kahet's Twilight hall: two
+            // members stuck on node 826, 43 yd off and a floor up, held the leader at (497.3,-806.1,-24.2) for eight
+            // minutes. The stuck watchdog further down covers every other shape but is never reached from here - this
+            // return comes first (the boss-untouchable branch's own comment notes the same for its shape). Ask it
+            // here too: a hold the group cannot come to is walked away from, not waited out.
+            float const heldProgress = AI_VALUE(float, "dungeon run progress");
+            if (StuckWithoutProgress(index, heldProgress))
+            {
+                bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                    MoveToFloorNodeAhead(*route, heldProgress) != nullptr;
+                if (!walked)
+                {
+                    _pullAttempts[index] = MAX_PULL_ATTEMPTS;
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} target={} - hold never "
+                              "gathered", bot->GetName(), index, item->along, target ? target->GetName() : "object");
+                }
+                return walked;
+            }
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} sending the group to the hold point of item={}",
+                          bot->GetName(), index);
+            return false;
+        }
+    }
+    else
+        ReleaseGroup();
+    // The boss is there but cannot be attacked yet: wait for it where the route says.
+    if (item && item->boss && !target)
+    {
+        if (item->hold && !AtHold(*item))
+            return MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                          MovementPriority::MOVEMENT_NORMAL);
+        // 站到集合点上了、boss 还是不可打：等一会儿可以，无限等不行。耶戈达（AK item 49）就死在这 ——
+        // 她的集合点离入会者中心 24.8 码，而入会者要 26 码内才起身，跪着时 IsValidAttackTarget() 为假，
+        // NearestLivingMember 恒空，事件永不开始（realm2 run2429 与 realm3 run2442 各 45 次
+        // `waiting for boss item=49`，坦克钉在 (366.2,-729.8,-16.2) 一直耗到 8 分钟 route stalled）。
+        // 真人这时是走上去把事件开起来，不是站着等。超时后朝 boss 走；走不过去就顺路线的同层节点往前。
+        uint32 const nowMs = getMSTime();
+        if (_bossWaitItem != index)
+        {
+            _bossWaitItem = index;
+            _bossWaitSinceMs = nowMs;
+        }
+        if (getMSTimeDiff(_bossWaitSinceMs, nowMs) >= BOSS_ATTACKABLE_WAIT_MS)
+        {
+            bool moved = MoveTo(bot->GetMapId(), item->x, item->y, item->z, false, false, false, false,
+                                MovementPriority::MOVEMENT_NORMAL);
+            if (!moved)
+                moved = MoveToFloorNodeAhead(*route, AI_VALUE(float, "dungeon run progress")) != nullptr;
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} boss item={} not attackable for {}ms, walking in moved={}",
+                          bot->GetName(), index, BOSS_ATTACKABLE_WAIT_MS, moved);
+            if (moved)
+                return true;
+        }
+        else if (TraceDue())
+            LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for boss item={} to be attackable", bot->GetName(),
+                      index);
+        return false;
+    }
+    if (!item || (!target && !item->object && !item->drop && !item->cross && !item->waitMs && !item->gossipEntry &&
+                  item->summonEntries.empty()))
+    {
+        if (TraceDue())
+            LOG_DEBUG("playerbots", "dungeon-run bot={} route cleared progress={:.0f}", bot->GetName(),
+                      AI_VALUE(float, "dungeon run progress"));
+        return false;
+    }
+
+    float const progress = AI_VALUE(float, "dungeon run progress");
+    if (object && bot->IsWithinDistInMap(object, object->GetInteractionDistance() - 1.0f))
+        return UseObject(*item, index, object);
+
+    if (item->waitMs)
+    {
+        if (bot->GetExactDist(item->x, item->y, item->z) > 3.0f)
+            return MoveTo(bot->GetMapId(), item->x, item->y, item->z, false, false, false, false,
+                          MovementPriority::MOVEMENT_NORMAL);
+        uint32 const now = getMSTime();
+        if (_waitItem != index)
+        {
+            _waitItem = index;
+            _waitSinceMs = now;
+        }
+        if (getMSTimeDiff(_waitSinceMs, now) < item->waitMs)
+            return false;
+        _waitsDone.insert(index);
+        LOG_DEBUG("playerbots", "dungeon-run bot={} waited item={} along={:.0f}", bot->GetName(), index, item->along);
+        return false;
+    }
+
+    // Talk to an event's starter, as a player clicks the gossip option: Lieutenant Sinclari opens the Violet Hold.
+    if (item->gossipEntry)
+    {
+        if (item->gossipWaitBossActive)
+        {
+            uint32 const bossId = *item->gossipWaitBossActive;
+            InstanceScript const* instance = bot->GetInstanceScript();
+            if (!instance || bossId >= instance->GetEncounterCount())
+            {
+                if (TraceDue())
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} gossip item={} invalid wait_boss_active={}",
+                              bot->GetName(), index, bossId);
+            }
+            else if (instance->GetBossState(bossId) == IN_PROGRESS)
+            {
+                if (TraceDue())
+                    LOG_DEBUG("playerbots",
+                              "dungeon-run bot={} gossip item={} along={:.0f} waiting for boss={} state=IN_PROGRESS "
+                              "app_ms={}",
+                              bot->GetName(), index, item->along, bossId, getMSTime());
+                return false;
+            }
+        }
+
+        Creature* npc = bot->FindNearestCreature(item->gossipEntry, SUMMON_SIGHT);
+        if (!npc && TraceDue())
+            LOG_DEBUG("playerbots", "dungeon-run bot={} gossip item={} entry={} not within {:.0f} yd (alive)",
+                      bot->GetName(), index, item->gossipEntry, SUMMON_SIGHT);
+        if (!npc || bot->GetExactDist(npc) > GOSSIP_DISTANCE)
+        {
+            float const x = npc ? npc->GetPositionX() : item->x;
+            float const y = npc ? npc->GetPositionY() : item->y;
+            float const z = npc ? npc->GetPositionZ() : item->z;
+            return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+        }
+        // Not offering it yet (walking an escort, a fight still on): wait by it, as a player waits for the "!" to
+        // come back. Brann Bronzebeard offers the Tribunal of Ages only once his escort reaches it.
+        if (!npc->HasNpcFlag(UNIT_NPC_FLAG_GOSSIP))
+        {
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} gossip item={} waiting for {} to offer it", bot->GetName(),
+                          index, npc->GetName());
+            return false;
+        }
+        if (!sScriptMgr->OnGossipSelect(bot, npc, item->gossipMenu, item->gossipOption) && npc->AI())
+            npc->AI()->sGossipSelect(bot, item->gossipMenu, item->gossipOption);
+        _gossipsDone.insert(index);
+        LOG_DEBUG("playerbots", "dungeon-run bot={} gossip item={} {} menu={} option={}", bot->GetName(), index,
+                  npc->GetName(), item->gossipMenu, item->gossipOption);
+        return true;
+    }
+
+    // Waves with none in the room: wait at the hold point for the next.
+    if (item->repeat && !target)
+    {
+        if (!AtHold(*item))
+            return MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                          MovementPriority::MOVEMENT_NORMAL);
+        if (TraceDue())
+        {
+            LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for the next wave of item={}", bot->GetName(), index);
+            // What of the wave is still about but cannot be fought: a wave that never ends holds the next one back.
+            std::list<Creature*> left;
+            bot->GetCreatureListWithEntryInGrid(left, item->summonEntries, SUMMON_SIGHT + item->radius);
+            for (Creature* creature : left)
+                if (creature->IsAlive())
+                    LOG_DEBUG("playerbots", "dungeon-run bot={} wave item={} left: {} entry={} at ({:.1f},{:.1f},{:.1f}) "
+                              "dist={:.1f} seen={} attackable={} combat={}", bot->GetName(), index,
+                              creature->GetName(), creature->GetEntry(), creature->GetPositionX(),
+                              creature->GetPositionY(), creature->GetPositionZ(), bot->GetExactDist(creature),
+                              bot->CanSeeOrDetect(creature), bot->IsValidAttackTarget(creature),
+                              creature->IsInCombat());
+        }
+        return false;
+    }
+
+    // A hole to jump down (Azjol-Nerub: from Hadronox's pit into the pool of Anub'arak's cavern, 360 yd below; the
+    // water takes the fall as it does for a player). Walk to the rim, then everyone steps over; gravity does the rest.
+    if (item->drop)
+    {
+        // Walk to the rim on the navmesh; a path aimed at the hole itself ends wherever the navmesh has a floor
+        // under it - z 0 here - and took the tank straight down through the level (run 1867).
+        if (bot->GetExactDist(item->rimX, item->rimY, item->rimZ) > DROP_AT_RIM)
+            return MoveTo(bot->GetMapId(), item->rimX, item->rimY, item->rimZ, false, false, false, false,
+                          MovementPriority::MOVEMENT_NORMAL);
+        _dropItem = index;
+        PushOverDrop(*item, GROUP_RANGE);
+        StepOverDrop(*item);
+        LOG_DEBUG("playerbots", "dungeon-run bot={} drop item={} along={:.0f} at ({:.1f},{:.1f},{:.1f})",
+                  bot->GetName(), index, item->along, item->x, item->y, item->z);
+        return true;
+    }
+
+    // A walkway the navmesh does not have: Gundrak's way to Gal'darah is the centre's keystone, raised once the three
+    // altars are used - a game object. The path went down into the pit under it instead, ended under his room and
+    // the tank fell through the map (run 2159). The group gathers at its start and walks straight over it together.
+    if (item->cross)
+    {
+        if (!CrossOver(*item, index))
+            return true;
+        _crossesDone.insert(index);
+        _crossItem = UINT32_MAX;
+        return false;
+    }
+
+    // A pack the encounter sends by itself: stand and wait for it. Krik'thir sends his watchers one at a time once
+    // the first is engaged; the leader pulling the next one as well brought two groups at once and wiped (run 1856).
+    if (item->sent)
+    {
+        uint32 const now = getMSTime();
+        if (_sentItem != index)
+        {
+            _sentItem = index;
+            _sentSinceMs = now;
+        }
+        // Summoned, arrived and standing: it is not coming. Pit of Saron's ambushers walk to their marks on the ramp to
+        // the tunnel and wait there; they are pulled down from below once in place.
+        bool const settled = target && !item->summonEntries.empty() && !target->isMoving() && !target->IsInCombat();
+        if (!settled && getMSTimeDiff(_sentSinceMs, now) < SENT_WAIT_MS)
+        {
+            // Wait where the route says: Hadronox has to be met on the upper platform, where she webs the tunnel doors
+            // shut; met halfway down the ramp she kept eating the crypt fiends that poured out and never died (run
+            // 1868). Only while waiting: once the pack stands, the pull spot is the place, and sent back to the hold
+            // from it every tick the leader stood under Pit of Saron's first ambush and never pulled (run 2270).
+            if (item->hold && !AtHold(*item))
+                return MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                              MovementPriority::MOVEMENT_NORMAL);
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} holding for sent item={} target={} waited={}ms",
+                          bot->GetName(), index, target ? target->GetName() : "-",
+                          getMSTimeDiff(_sentSinceMs, now));
+            return false;
+        }
+    }
+
+    // A pack with a pull spot is pulled from there, as a tank stops in a doorway: walking the route into the room
+    // took the leader from first sight of Kolurg's escort (36 yd) to 20 yd of it in one step, and Kolurg came too
+    // (run 1923). Away from the spot, nothing else is pulled on the way.
+    bool atSpot = false;
+    bool spotRefused = false;
+    // A patrol passing the spot comes with whatever is pulled there: wait where the group holds until it has walked
+    // off. Going down to the swarmers' spot as the lower room's patrol passed 22 yd from it brought the patrol and the
+    // squad it walks through (Ahn'kahet, run 2057, wipe).
+    if (target && item->from && item->awaySpawn && bot->GetExactDist(item->fromX, item->fromY, item->fromZ) > 3.0f)
+    {
+        auto const bounds = bot->GetMap()->GetCreatureBySpawnIdStore().equal_range(item->awaySpawn);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        {
+            Creature* patrol = itr->second;
+            if (!patrol || !patrol->IsAlive() || patrol->IsInCombat() ||
+                patrol->GetExactDist2d(item->fromX, item->fromY) >= item->awayDistance)
+                continue;
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for {} to walk off the spot of item={} dist={:.1f}",
+                          bot->GetName(), patrol->GetName(), index,
+                          patrol->GetExactDist2d(item->fromX, item->fromY));
+            return false;
+        }
+    }
+    if (target && item->from)
+    {
+        // Over the spot counts as at it: a spot written at the floor's height under a ledge (z -31.6 for -25.1) kept
+        // the leader 6.5 yd "away" standing on it, the move went nowhere and the spot was taken as refused, and the
+        // leader walked at the patrol it was to wait for (Ahn'kahet, run 2025).
+        if (bot->GetExactDist2d(item->fromX, item->fromY) > 3.0f ||
+            std::fabs(bot->GetPositionZ() - item->fromZ) > SPOT_HEIGHT_TOLERANCE)
+        {
+            if (MoveTo(bot->GetMapId(), item->fromX, item->fromY, item->fromZ, false, false, false, false,
+                       MovementPriority::MOVEMENT_NORMAL))
+                return true;
+            // Not refused, only not yet: the move there under way, or another one still running out. Walking at the
+            // pack instead started a move of its own every tick, the spot was "refused" again for waiting on it, and
+            // the leader stood under Pit of Saron's first ambush for ten minutes (runs 2259, 2264).
+            if (IsDuplicateMove(item->fromX, item->fromY, item->fromZ) ||
+                IsWaitingForLastMove(MovementPriority::MOVEMENT_NORMAL))
+                return false;
+            // Refused (another floor from where the leader stands): walk the route on towards it instead. On a ledge
+            // over Ahn'kahet's lower room the spot 18 yd below was refused every tick and the run stood still
+            // (run 2013).
+            spotRefused = true;
+        }
+        else
+            atSpot = true;
+    }
+    // A pack whose aggro reaches past the default pull distance is engaged from farther, before anyone walks into
+    // it: Krik'thir's first watcher group aggroed while the leader was still closing in, before any crowd control.
+    // At a spot the route's own pull distance still holds: a patrol is pulled only at the end of its walk, away from
+    // the squad it passes (Ahn'kahet's lower room, run 1969).
+    float const pullDistance = item->pullDistance > 0.0f ? item->pullDistance
+                               : atSpot                  ? PULL_FROM_SPOT_DISTANCE
+                                                         : PULL_DISTANCE;
+    // At the spot, any member of the pack in reach and in sight is the one pulled, not only the nearest: from
+    // Drak'Tharon's spot over the Scourge Brutes the nearest was out of sight, the leader waited two minutes there and
+    // then walked into the four of them, wipe in 12 s (run 2216); the Nexus squad before Telestra the same (runs 2188,
+    // 2192).
+    if (atSpot && !(bot->GetDistance(target) <= pullDistance && bot->IsWithinLOSInMap(target)))
+        if (Map* map = bot->GetMap())
+            for (uint32 spawnId : item->spawnIds)
+            {
+                auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+                for (auto itr = bounds.first; itr != bounds.second; ++itr)
+                {
+                    Creature* member = itr->second;
+                    if (member && member->IsAlive() && bot->IsValidAttackTarget(member) &&
+                        bot->GetDistance(member) <= pullDistance && bot->IsWithinLOSInMap(member))
+                    {
+                        target = member;
+                        break;
+                    }
+                }
+                if (bot->GetDistance(target) <= pullDistance && bot->IsWithinLOSInMap(target))
+                    break;
+            }
+    // At the spot with the pack out of reach: wait there, as players wait in a doorway for a patrol to come by. Walking
+    // after it took the tank past the next squad (Ahn'kahet's first hall, run 1965), and a step off the spot sent the
+    // leader straight back to it. A pack that never comes is walked to after a while.
+    if (atSpot && !(bot->GetDistance(target) <= pullDistance && bot->IsWithinLOSInMap(target)))
+    {
+        uint32 const now = getMSTime();
+        if (_spotItem != index)
+        {
+            _spotItem = index;
+            _spotSinceMs = now;
+        }
+        // A patrol whose loop takes longer than the default wait: Halls of Lightning's south Vanguard pair was walked to
+        // after 60 s, beside the squad it passes, and both came (my-mac run 100259).
+        if (getMSTimeDiff(_spotSinceMs, now) < (item->spotWaitMs ? item->spotWaitMs : SPOT_WAIT_MS))
+        {
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} waiting at the pull spot of item={} for {} dist={:.1f}",
+                          bot->GetName(), index, target->GetName(), bot->GetDistance(target));
+            return false;
+        }
+    }
+    // A patrol walking past the pack comes with it: wait until it is far off and walking away before the
+    // crowd-control chain starts (once it has, the casters may already be casting). Drak'Tharon's first hall: the
+    // south Belcher on the near half of its loop, 7 yd from the north corner's tormentor, came within 2-7 s with the
+    // tormentors of the west corner behind it - 6 wipes (my-mac runs 100063-100098). Far off alone was not enough: let
+    // go at 17 yd on its way back, it was there 2 s after the pull (run 100099).
+    if (target && item->clearSpawn && _ccGateTarget != target->GetGUID())
+    {
+        auto const bounds = bot->GetMap()->GetCreatureBySpawnIdStore().equal_range(item->clearSpawn);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        {
+            Creature* patrol = itr->second;
+            if (!patrol || !patrol->IsAlive() || patrol->IsInCombat())
+                continue;
+            float const distance = patrol->GetExactDist2d(item->x, item->y);
+            bool const measured = _clearItem == index;
+            bool const away = measured && distance >= item->clearDistance && distance >= _clearLastDist - 0.1f;
+            _clearItem = index;
+            _clearLastDist = distance;
+            if (away)
+            {
+                LOG_DEBUG("playerbots", "dungeon-run bot={} {} walking off item={} dist={:.1f}: pull", bot->GetName(),
+                          patrol->GetName(), index, distance);
+                continue;
+            }
+            if (TraceDue())
+                LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for {} to walk off item={} dist={:.1f}",
+                          bot->GetName(), patrol->GetName(), index, distance);
+            return false;
+        }
+    }
+    // Nothing to show for a whole window while the group stands ready and nobody fights. The harness' stall watchdog
+    // cannot see this shape: the tank keeps moving a few yards every tick, which is progress to it while the run goes
+    // nowhere (Ahn'kahet, run 2402: 84 minutes of "approach item=41 ... moved=true" 150 yd from the pack it was after,
+    // until the run was stopped by hand; after a pull the same shape left the leader standing, run 2401). A player
+    // would have gone round the obstacle or given the pack up long before. Walk the nearest node on the leader's own
+    // floor; when even that is refused, give up on the item - a boss that stays unhittable never reaches here (the
+    // "waiting for boss item to be attackable" branch above returns first, and the encounter's own fix belongs there).
+    if (StuckWithoutProgress(index, progress))
+    {
+        // Walk at it for STUCK_WALK_WINDOWS windows, then give the item up; when that leaves nothing to walk at, stand
+        // still. Walking on moves the tank a few yards every tick, which is progress to the harness' watchdog, so a
+        // leader that keeps doing it never looks stalled and the run stays up for hours (Ahn'kahet, run 2409: 7445 s,
+        // stopped by hand). A quiet end is worth more than an endless run: standing still lets the harness report it.
+        bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                            MoveToFloorNodeAhead(*route, progress) != nullptr;
+        if (!walked)
+        {
+            _pullAttempts[index] = MAX_PULL_ATTEMPTS;
+            LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} target={} - no progress for {}s",
+                      bot->GetName(), index, item->along, target ? target->GetName() : "object",
+                      STUCK_PROGRESS_MS / 1000);
+        }
+        return walked;
+    }
+
+    if (target && !spotRefused && bot->GetDistance(target) <= pullDistance && bot->IsWithinLOSInMap(target))
+    {
+        // A pack of three or more gets the trash crowd-control chain first; the leader stands still until the
+        // casters have it held (see CcGateOpen). One pull attempt is counted per gate, not per waiting tick.
+        // Not where the sapper is seen first: the rogue walking up to Kolurg's escort was hit at 7 yd and the whole
+        // group came while the tank stood at the doorway spot, so nothing was pulled back round the bend (run 1929).
+        if (!item->noCc && !CcGateOpen(*item, target))
+            return true;
+        // Off the mount and pull in the same tick: the outdoor stretch before Ingvar lets the bots ride, and every
+        // pull spell failed with "not mounted" until the boss was skipped as unpullable (normal, run 1898); a
+        // dismount that yielded the tick was undone by "check mount state" every time (run 1900).
+        if (bot->IsMounted())
+        {
+            WorldPacket packet;
+            bot->GetSession()->HandleCancelMountAuraOpcode(packet);
+            bot->RemoveAurasByType(SPELL_AURA_MOUNTED);
+        }
+        // The skull only when it marks this pack: a skull left on a Crystalline Keeper of another pack had the leader
+        // pull that one from 100 yd short of the item, and the Keepers, Tenders and Frayers there came (Nexus, run 2007).
+        Unit* pullUnit = TrashCcIconUnit(botAI, TRASH_CC_SKULL_ICON);
+        if (!pullUnit || !pullUnit->IsAlive() || !InItem(*item, pullUnit))
+            pullUnit = target;
+        // A sheep can already be the skull when only its caster is in combat (Ahn'kahet pack 1745, runs 2454/2459).
+        // Pull a loose member of this item instead; keep the old target only when none is left.
+        auto controlled = [&](Unit* unit)
+        {
+            if (TrashCcIncapacitated(unit, bot))
+                return true;
+            for (uint8 icon : TRASH_CC_ICONS)
+                if (TrashCcIconUnit(botAI, icon) == unit)
+                    return true;
+            return false;
+        };
+        if (controlled(pullUnit))
+        {
+            Unit* best = nullptr;
+            bool bestInReach = false;
+            float bestDistance = 0.0f;
+            auto consider = [&](Creature* member)
+            {
+                if (!member || !member->IsAlive() || !InItem(*item, member) || !bot->IsValidAttackTarget(member) ||
+                    controlled(member))
+                    return;
+                float const distance = bot->GetDistance(member);
+                bool const inReach = distance <= pullDistance && bot->IsWithinLOSInMap(member);
+                if (!best || (inReach && !bestInReach) || (inReach == bestInReach && distance < bestDistance))
+                {
+                    best = member;
+                    bestInReach = inReach;
+                    bestDistance = distance;
+                }
+            };
+            if (!item->summonEntries.empty())
+            {
+                std::list<Creature*> creatures;
+                bot->GetCreatureListWithEntryInGrid(creatures, item->summonEntries, SUMMON_SIGHT + item->radius);
+                for (Creature* member : creatures)
+                    consider(member);
+            }
+            else if (Map* map = bot->GetMap())
+                for (uint32 spawnId : item->spawnIds)
+                {
+                    auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+                    for (auto itr = bounds.first; itr != bounds.second; ++itr)
+                        consider(itr->second);
+                }
+            if (best)
+                pullUnit = best;
+        }
+        uint32& attempts = _pullAttempts[index];
+        ++attempts;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} pull item={} along={:.0f} target={} attempt={} progress={:.0f}",
+                  bot->GetName(), index, item->along, pullUnit->GetName(), attempts, progress);
+        return Pull(*route, *item, pullUnit, progress);
+    }
+
+    // Where the item is: the pack member, the object, or - an object not loaded yet - the route's position for it.
+    Position const destination = target ? target->GetPosition()
+                                 : object ? object->GetPosition()
+                                          : Position(item->x, item->y, item->z);
+    std::string const name = target ? target->GetName() : object ? object->GetName() : "object";
+    float const distance = target ? bot->GetDistance(target) : bot->GetExactDist(destination);
+
+    // Walk the skeleton up to the pack: the next node about STEP yd ahead, never past the pack itself.
+    float const goal = std::min(progress + STEP, item->along);
+    DungeonRouteNode const* next = nullptr;
+    for (DungeonRouteNode const& node : route->nodes)
+    {
+        if (node.along < goal)
+            continue;
+        // A node straight above or below (a stair landing over the leader's head) projects onto the leader's own
+        // floor and the move goes nowhere (run 1784 stood under node 937 for 8 minutes); aim past it.
+        if (bot->GetExactDist2d(node.x, node.y) < 8.0f && std::fabs(node.z - bot->GetPositionZ()) > 4.0f &&
+            node.along < item->along)
+            continue;
+        // A node high in the air over the leader's floor: the travel node of a boss that floats (Taldaram's at z 42,
+        // 30 yd over his lowered platform) is not walked to - every move there was refused (Ahn'kahet, run 1989).
+        if (bot->GetExactDist2d(node.x, node.y) < AIR_NODE_RANGE &&
+            std::fabs(node.z - bot->GetPositionZ()) > AIR_NODE_HEIGHT && node.along < item->along)
+            continue;
+        next = &node;
+        break;
+    }
+    // Past the last node before the pack, or the pack sits off the skeleton (a forge around a corner): walk to the
+    // pack itself on the navmesh. MoveNear only picks points in sight and fails for a target behind a wall.
+    // A node already inside pull range of the pack is walked at as the pack itself, so the stop short below holds:
+    // node 630 lies 16 yd from Telestra's first mage-hunter group and the leader walked into it (run 1927).
+    // A pack nearer than the next node is walked at too: the leader reached the Twilight hall by its pull spots, the
+    // route behind it, and walked back and forth to the nodes under Taldaram's platform for half an hour while the
+    // last Twilight Apostle stood 24 yd off (Ahn'kahet, run 2223).
+    bool const toTarget = !next || next->along > item->along || bot->GetDistance(next->x, next->y, next->z) < 3.0f ||
+                          (target && target->GetExactDist(next->x, next->y, next->z) < pullDistance) ||
+                          (target && distance < NEAR_TARGET && distance < bot->GetDistance(next->x, next->y, next->z));
+    // Give up on a pack (never a boss) the leader cannot get closer to while walking straight at it - an unreachable
+    // ledge: 45 s of continuous walking without gaining 2 yd. Walking the route nodes does not count; a leader that
+    // cannot follow the route is a route problem and the stall watchdog reports it (run 1784 skipped Skarvald).
+    if (toTarget && !item->boss && ApproachTimedOut(index, distance))
+    {
+        // A wave's member out of reach from here: back to the hold point and on from there. The Violet Hold leader
+        // walked into Ichoron's pool after a Portal Guardian on the ledge above, the move up was refused from the pool
+        // and the guardians of every later wave were given up with the item; the portal never closed (run 2288). Back
+        // to the wave item's own point (the middle of the room) and on from there.
+        if (item->repeat)
+        {
+            _approachSinceMs = getMSTime();
+            return MoveTo(bot->GetMapId(), item->x, item->y, item->z, false, false, false, false,
+                          MovementPriority::MOVEMENT_NORMAL);
+        }
+        _pullAttempts[index] = MAX_PULL_ATTEMPTS;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} target={} - no closer than {:.0f} yd",
+                  bot->GetName(), index, item->along, name, _approachBest);
+        return false;
+    }
+    // Straight at a pack, stop short of it and pull on the next tick: walking at the pack member itself took the
+    // leader from 36 yd to 15 yd of the mage hunters past Telestra within one tick, inside their aggro (run 1925).
+    // Out of sight there, the next tick walks on at the member.
+    Position approach = destination;
+    // A wave's member whose stop short lay in a pool under its ledge: from the middle of the room, straight at it -
+    // the path up the ramps is whole from there.
+    bool const direct = item->repeat && target && _waveDirect.count(target->GetGUID());
+    if (toTarget && target && distance > pullDistance && !direct)
+    {
+        float const angle = target->GetAngle(bot);
+        float const shortOf = pullDistance - PULL_APPROACH_MARGIN;
+        float x = target->GetPositionX() + shortOf * std::cos(angle);
+        float y = target->GetPositionY() + shortOf * std::sin(angle);
+        // Short of every member, not only the one walked at: a spread pack's steward stood 5 yd nearer the leader,
+        // 15 yd from the stop, and pulled the pack before the leader did (run 1939).
+        float deficit = 0.0f;
+        if (Map* map = bot->GetMap())
+            for (uint32 spawnId : item->spawnIds)
+            {
+                auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+                // Not one that cannot be fought yet: the frozen Drakkari Colossus kept the stop at the leader's
+                // own spot, and it stood there out of sight of the Living Mojo it was to pull (Gundrak, runs 2203,
+                // 2205).
+                for (auto itr = bounds.first; itr != bounds.second; ++itr)
+                    if (itr->second && itr->second->IsAlive() && bot->IsValidAttackTarget(itr->second))
+                        deficit = std::max(deficit, shortOf - itr->second->GetExactDist2d(x, y));
+            }
+        x += deficit * std::cos(angle);
+        y += deficit * std::sin(angle);
+        // The target's height, not a ground search: where the collision model has no floor (Ahn'kahet's ledges) the
+        // search found the void under the map and the tank walked straight down through the ledge (run 1968). The
+        // path search puts the point on the navmesh.
+        approach.Relocate(x, y, target->GetPositionZ());
+        // On the pack's level: a stop over a hole puts the path's end on the floor below. The stop past Taldaram's
+        // second ramp lay over the space under it; the navmesh took the tank down to z -23, from where no path
+        // led back up, and the run stood still (Ahn'kahet, run 2050). Above it alike: a stop over the cave tunnel
+        // before Amanitar took the tank along a ledge 20 yd over the beasts it was to pull (run 2073). Step towards
+        // the pack until the path ends on its level.
+        // Off the navmesh alike: the stop short of the first Soulguard pair of the Forge of Souls lay over the
+        // chasm in the entrance hall, the path search gave a straight line to it, and the tank walked into the air
+        // and fell 213 yd (run 2206). Inside a floor as well: the stop short of a Scourge Hulk in Svala's hall lay in
+        // the floor of the walkway 18 yd over it, and the tank sank into it and fell to z -176 (Utgarde Pinnacle,
+        // my-mac run 100192).
+        bool onLevel = false;
+        for (uint32 step = 0; step < STOP_LEVEL_TRIES; ++step)
+        {
+            PathGenerator path(bot);
+            if (!path.CalculatePath(approach.GetPositionX(), approach.GetPositionY(), approach.GetPositionZ(), false) ||
+                path.GetPath().empty())
+            {
+                onLevel = true;
+                break;
+            }
+            bool const offNavmesh = path.GetPathType() & (PATHFIND_NOT_USING_PATH | PATHFIND_SHORTCUT);
+            if (!offNavmesh && std::fabs(path.GetPath().back().z - target->GetPositionZ()) <= STOP_LEVEL_DROP)
+            {
+                onLevel = true;
+                break;
+            }
+            approach.Relocate(approach.GetPositionX() - STOP_LEVEL_STEP * std::cos(angle),
+                              approach.GetPositionY() - STOP_LEVEL_STEP * std::sin(angle), target->GetPositionZ());
+        }
+        // No stop on the pack's level within the tries: the pack itself is walked at, the path search finds the way
+        // down (Utgarde Pinnacle, my-mac run 100192).
+        if (!onLevel)
+            approach.Relocate(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+        // Already at the stop and still out of reach: on at the member, as out of sight there.
+        if (bot->GetExactDist2d(approach.GetPositionX(), approach.GetPositionY()) < STOP_REACHED)
+            approach = destination;
+    }
+    bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                                   approach.GetPositionZ(), false, false, false, false,
+                                   MovementPriority::MOVEMENT_NORMAL)
+                          : MoveTo(bot->GetMapId(), next->x, next->y, next->z, false, false, false, false,
+                                   MovementPriority::MOVEMENT_NORMAL);
+    // The stop short refused, the member itself: a stop by a wandering Tunneling Ghoul in Utgarde Keep was refused
+    // every tick and the leader stood ten minutes (run 2230).
+    if (!moved && toTarget && target && approach.GetExactDist(destination) > 0.5f)
+        moved = MoveTo(bot->GetMapId(), destination.GetPositionX(), destination.GetPositionY(),
+                       destination.GetPositionZ(), false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+    // A wave's member refused from where the leader stands (a pool below its ledge): back to the wave item's own
+    // point (the middle of the room), from where the room's ways lead everywhere.
+    if (!moved && item->repeat && target)
+        _waveDirect.insert(target->GetGUID());
+    if (!moved && item->repeat && bot->GetExactDist(item->x, item->y, item->z) > 5.0f)
+        moved = MoveTo(bot->GetMapId(), item->x, item->y, item->z, false, false, false, false,
+                       MovementPriority::MOVEMENT_NORMAL);
+    // The node a step ahead refused, the nearest one ahead instead: up the ramp from Jedoga's room the path to the
+    // node 36 yd on dived to a level 60 yd below and the leader stood at the ramp's middle ten minutes (Ahn'kahet,
+    // run 2088); the node 18 yd on is reached straight up the ramp.
+    if (!moved && !toTarget)
+        for (DungeonRouteNode const& node : route->nodes)
+        {
+            if (node.along <= progress || node.along >= next->along)
+                continue;
+            if (bot->GetExactDist(node.x, node.y, node.z) < 3.0f)
+                continue;
+            moved = MoveTo(bot->GetMapId(), node.x, node.y, node.z, false, false, false, false,
+                           MovementPriority::MOVEMENT_NORMAL);
+            if (moved)
+                next = &node;
+            break;
+        }
+    // Nothing anywhere between the leader and the node ahead, and that node unwalkable: Taldaram's travel node at
+    // z 42 stands 62 yd sideways of the Twilight hall, past AIR_NODE_RANGE, so it became the node ahead while the
+    // leader stood 66 yd under it - every move to it refused, and the one-node-ahead fallback has no node at all
+    // between 859 and 901 to try, so the leader stood still (Ahn'kahet, run 2401; the 826-947 yd stalls before it).
+    if (!moved && !toTarget)
+        if (DungeonRouteNode const* onFloor = MoveToFloorNodeAhead(*route, progress))
+        {
+            moved = true;
+            next = onFloor;
+        }
+    // Every path refused, so walk a step straight towards where the route wants the leader and re-path from there:
+    // a player under WASD always has this and never becomes unable to move, while a bot is left with the path search
+    // alone. It is not only off the navmesh that this matters: on Taldaram's lowered platform the leader stands on a
+    // navmesh island of its own, with the Twilight hall's floor on another, so a polygon is under it while every
+    // move is still refused (runs 1981, 2401, 2402 - the 826-947 yd stalls).
+    if (!moved && bot->movespline->Finalized())
+        moved = StepTowards(toTarget ? approach.GetPositionX() : next->x, toTarget ? approach.GetPositionY() : next->y);
+    if (TraceDue())
+        LOG_DEBUG("playerbots", "dungeon-run bot={} approach item={} target={} dist={:.1f} los={} to={} moved={} "
+                  "progress={:.0f}", bot->GetName(), index, name, distance,
+                  target ? bot->IsWithinLOSInMap(target) : true, toTarget ? "target" : "node", moved, progress);
+    return moved;
+}
+
+// Use an object on the route the way a client click does. The Nexus' containment spheres must be used after their
+// bosses die before Keristrasza leaves her prison; bots never click objects on their own.
+bool DungeonRunAdvanceAction::UseObject(DungeonRouteItem const& item, uint32 index, GameObject* object)
+{
+    uint32& attempts = _pullAttempts[index];
+    if (++attempts > MAX_USE_ATTEMPTS)
+    {
+        attempts = MAX_PULL_ATTEMPTS;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} skip item={} along={:.0f} object={} - still usable after {} uses",
+                  bot->GetName(), index, item.along, object->GetName(), MAX_USE_ATTEMPTS);
+        return false;
+    }
+    LOG_DEBUG("playerbots", "dungeon-run bot={} use item={} along={:.0f} object={} attempt={}", bot->GetName(), index,
+              item.along, object->GetName(), attempts);
+    WorldPacket packet(CMSG_GAMEOBJ_USE);
+    packet << object->GetGUID();
+    bot->GetSession()->HandleGameObjectUseOpcode(packet);
+    return true;
+}
+
+void DungeonRunAdvanceAction::StepOverDrop(DungeonRouteItem const& item)
+{
+    if (!bot->movespline->Finalized())
+        return;
+    if (bot->GetExactDist(item.rimX, item.rimY, item.rimZ) > DROP_AT_RIM)
+        MoveTo(bot->GetMapId(), item.rimX, item.rimY, item.rimZ, false, false, false, false,
+               MovementPriority::MOVEMENT_NORMAL);
+    else
+        // Jump, as a player does: a straight walk to the hole stopped at the web's edge for all five (run 1875).
+        bot->GetMotionMaster()->MoveJump(item.x, item.y, item.z + DROP_JUMP_HEIGHT, DROP_JUMP_SPEED_XY,
+                                         DROP_JUMP_SPEED_Z);
+}
+
+bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 index)
+{
+    // To the start on the navmesh first, as the group follows.
+    if (_crossItem != index)
+    {
+        if (bot->GetExactDist(item.fromX, item.fromY, item.fromZ) > CROSS_AT_START)
+        {
+            MoveTo(bot->GetMapId(), item.fromX, item.fromY, item.fromZ, false, false, false, false,
+                   MovementPriority::MOVEMENT_NORMAL);
+            return false;
+        }
+        _crossItem = index;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} cross item={} along={:.0f} to ({:.1f},{:.1f},{:.1f})",
+                  bot->GetName(), index, item.along, item.x, item.y, item.z);
+    }
+    Group* group = bot->GetGroup();
+    if (!group)
+        return true;
+    bool across = true;
+    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+    {
+        Player* member = ref->GetSource();
+        if (!member || !member->IsAlive() || member->GetMapId() != bot->GetMapId() ||
+            (member != bot && !GET_PLAYERBOT_AI(member)))
+            continue;
+        if (member->GetExactDist(item.x, item.y, item.z) <= CROSS_ARRIVED)
+            continue;
+        across = false;
+        // Mid-walk: let it finish; a new order every tick restarted it.
+        if (!member->movespline->Finalized())
+            continue;
+        // At the start: straight over, no path (there is none). Elsewhere: to the start on the navmesh. In the
+        // controlled slot, so the member's own follow movement does not replace it.
+        bool const atStart = member->GetExactDist(item.fromX, item.fromY, item.fromZ) <= CROSS_AT_START;
+        member->GetMotionMaster()->MovePoint(0, atStart ? item.x : item.fromX, atStart ? item.y : item.fromY,
+                                             atStart ? item.z : item.fromZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f,
+                                             !atStart, true, MOTION_SLOT_CONTROLLED);
+    }
+    return across;
+}
+
+bool DungeonRunAdvanceAction::PushOverDrop(DungeonRouteItem const& item, float range)
+{
+    Group* group = bot->GetGroup();
+    if (!group)
+        return false;
+    bool above = false;
+    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+    {
+        Player* member = ref->GetSource();
+        if (!member || member == bot || !member->IsAlive() || member->GetMapId() != bot->GetMapId() ||
+            !GET_PLAYERBOT_AI(member))
+            continue;
+        if (member->GetPositionZ() < item.z - DROP_DEPTH)
+        {
+            // Caught on a web strand partway down, 2 yd off the line the others fell (run 1958: a member stood at
+            // z 380 over the pool at 288 and the leader waited for it until the run stalled). Once the leader is
+            // down, a member well above it over the hole steps sideways onto that line and falls the rest.
+            bool const leaderDown = bot->GetPositionZ() < item.z - DROP_DEPTH;
+            if (!leaderDown || member->GetPositionZ() < bot->GetPositionZ() + DROP_LEDGE_HEIGHT ||
+                member->GetExactDist2d(item.x, item.y) > DROP_LEDGE_RADIUS)
+                continue;
+            above = true;
+            if (member->movespline->Finalized())
+                member->GetMotionMaster()->MoveJump(item.x, item.y, member->GetPositionZ() + 1.0f, DROP_JUMP_SPEED_XY,
+                                                    DROP_JUMP_SPEED_Z);
+            continue;
+        }
+        above = true;
+        // Mid-jump or mid-walk to the rim: let it finish; a new order every tick restarted the jump.
+        if (member->GetExactDist2d(item.x, item.y) > range || !member->movespline->Finalized())
+            continue;
+        // At the rim: straight over it, no path (there is none). Farther: walk to the rim first. In the controlled
+        // slot, so the member's own follow movement does not replace it (only one of five went over in run 1865).
+        if (member->GetExactDist(item.rimX, item.rimY, item.rimZ) > DROP_AT_RIM)
+            member->GetMotionMaster()->MovePoint(0, item.rimX, item.rimY, item.rimZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f,
+                                                 true, true, MOTION_SLOT_CONTROLLED);
+        else
+            member->GetMotionMaster()->MoveJump(item.x, item.y, item.z + DROP_JUMP_HEIGHT, DROP_JUMP_SPEED_XY,
+                                                DROP_JUMP_SPEED_Z);
+    }
+    if (above && TraceDue())
+        LOG_DEBUG("playerbots", "dungeon-run bot={} bringing the group down the hole at ({:.1f},{:.1f})",
+                  bot->GetName(), item.x, item.y);
+    return above;
+}
+
+bool DungeonRunAdvanceAction::PendingObject(DungeonRouteItem const& item, GameObject*& object) const
+{
+    object = nullptr;
+    // Beyond this the object's grid may not be loaded: walk there and judge it on arrival.
+    if (bot->GetExactDist(item.x, item.y, item.z) > OBJECT_SIGHT)
+        return true;
+    std::list<GameObject*> objects;
+    bot->GetGameObjectListWithEntryInGrid(objects, item.objectEntries, OBJECT_SIGHT + 20.0f);
+    for (GameObject* candidate : objects)
+    {
+        if (candidate->GetExactDist(item.x, item.y, item.z) > 10.0f || !candidate->isSpawned())
+            continue;
+        // Not selectable: its condition is unmet (a sphere whose boss lives, when that boss was skipped) - pass on.
+        // Activated: already used.
+        if (!candidate->HasGameObjectFlag(GO_FLAG_NOT_SELECTABLE) && candidate->GetGoState() == GO_STATE_READY)
+        {
+            object = candidate;
+            return true;
+        }
+    }
+    return false;
+}
+
+// Pull the way the "pull" strategy does it on a chat command: a ranged pull, then back to the pull position so the
+// pack comes to the group. The pull position is the route node PULL_BACK yd behind, away from the packs ahead: a
+// melee pull where the leader stood brought the neighbouring forge packs along (run 1787, six elites, wipe).
+bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem const& item, Unit* target,
+                                   float progress)
+{
+    // The pull is on: the others come again. Kept at the hold point, they stood 60 yd off while the patrol the
+    // leader pulled killed it alone (Ahn'kahet, run 1974); following, they meet the leader on its way back.
+    ReleaseGroup();
+    PullStrategy* strategy = PullStrategy::Get(botAI);
+    if (!strategy || strategy->HasPullStarted() || !strategy->CanDoPullAction(target))
+        return Attack(target);
+
+    // Only a node on the leader's floor: below a drop the nodes behind are 360 yd up, and a pull back to one sent
+    // the tank down a path ending at z 0, through the level (run 1878).
+    DungeonRouteNode const* back = nullptr;
+    for (DungeonRouteNode const& node : route.nodes)
+    {
+        if (node.along > progress - PULL_BACK)
+            break;
+        if (std::fabs(node.z - bot->GetPositionZ()) <= 10.0f)
+            back = &node;
+    }
+    PositionMap& positions = AI_VALUE(PositionMap&, "position");
+    PositionInfo pullPosition = positions["pull"];
+    // A pack with a hold point is fought there, as players do: Krik'thir's watchers are pulled back up the entrance
+    // ramp, round the corner, so the casters have to come into melee and the groups he sends arrive one at a time.
+    if (item.hold)
+        pullPosition.Set(item.holdX, item.holdY, item.holdZ, bot->GetMapId());
+    else if (back)
+        pullPosition.Set(back->x, back->y, back->z, bot->GetMapId());
+    else
+        pullPosition.Set(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bot->GetMapId());
+    positions["pull"] = pullPosition;
+
+    strategy->RequestPull(target);
+    context->GetValue<Unit*>("current target")->Set(target);
+    botAI->ChangeEngine(BOT_STATE_COMBAT);
+    botAI->SetNextCheckDelay(sPlayerbotAIConfig.ReactDelay);
+    return true;
+}
+
+// Crowd control before the pull, the leader's side of the chain the test harness used to run (AttemptRunner
+// CcPullGateReady): pin "pull target" on the pack - the trash-cc strategy of the dungeon marks it and the mage,
+// shaman and rogue cast on their icons - then open when every crowd-control icon is held, when something loose in
+// the pack is already fighting, or when the wait runs out. Two elite packs pulled together wiped the group on
+// Utgarde Keep's upper floor (run 1798).
+bool DungeonRunAdvanceAction::CcGateOpen(DungeonRouteItem const& item, Unit* nearest)
+{
+    // The trash-cc chain sees the pack as what stands within 15 yd of the pinned unit; pin the member nearest the
+    // pack's centre, not the one nearest the leader, or a spread pack (four elites over 18 yd) never counts as one.
+    // This is the pack anchor, not the pull strategy's target; the ranged pull selects a loose member separately.
+    Unit* target = nearest;
+    float best = nearest->GetExactDist(item.x, item.y, item.z);
+    if (Map* map = bot->GetMap())
+        for (uint32 spawnId : item.spawnIds)
+        {
+            auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+            for (auto itr = bounds.first; itr != bounds.second; ++itr)
+            {
+                Creature* creature = itr->second;
+                if (!creature || !creature->IsAlive() || !bot->IsValidAttackTarget(creature))
+                    continue;
+                float const distance = creature->GetExactDist(item.x, item.y, item.z);
+                if (distance < best)
+                {
+                    best = distance;
+                    target = creature;
+                }
+            }
+        }
+    std::vector<Creature*> const pack = TrashCcCollectPack(botAI, bot, target);
+    if (pack.empty())
+    {
+        // Who the leader could count: the pack is built from "possible targets", which needs sight from the leader.
+        uint32 inSight = 0;
+        uint32 anySight = 0;
+        for (ObjectGuid const& guid : context->GetValue<GuidVector>("possible targets")->Get())
+            if (Unit* unit = botAI->GetUnit(guid))
+                if (unit != target && unit->GetDistance(target) <= 15.0f)
+                    ++inSight;
+        for (ObjectGuid const& guid : context->GetValue<GuidVector>("possible targets no los")->Get())
+            if (Unit* unit = botAI->GetUnit(guid))
+                if (unit != target && unit->GetDistance(target) <= 15.0f)
+                    ++anySight;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate skipped: fewer than three around {} leader=({:.1f},{:.1f},"
+                  "{:.1f}) near_in_sight={} near_any={}", bot->GetName(), target->GetName(), bot->GetPositionX(),
+                  bot->GetPositionY(), bot->GetPositionZ(), inSight, anySight);
+        return true;  // fewer than three: nothing to control
+    }
+
+    uint32 const now = getMSTime();
+    // 只换 item 才重置等待计时（2026-10-11）：目标在同一个包里来回翻时也重置的话，`waited` 永远归零，
+    // `no_plan`/`timeout` 两条都到不了，领队在集合点站到 8 分钟判据收尾。钉住的目标仍然每 tick 更新。
+    if (_ccGateAlong != item.along)
+    {
+        _ccGateAlong = item.along;
+        _ccGateSinceMs = now;
+    }
+    if (_ccGateTarget != target->GetGUID())
+    {
+        _ccGateTarget = target->GetGUID();
+        context->GetValue<ObjectGuid>("pull target")->Set(target->GetGUID());
+        return false;
+    }
+
+    uint32 icons = 0;
+    uint32 held = 0;
+    for (uint8 icon : TRASH_CC_ICONS)
+        if (Unit* unit = TrashCcIconUnit(botAI, icon))
+        {
+            ++icons;
+            if (TrashCcIncapacitated(unit, bot))
+                ++held;
+        }
+    bool engaged = false;
+    for (Creature* creature : pack)
+        if (creature->IsAlive() && creature->IsInCombat() && !TrashCcIncapacitated(creature, bot))
+            engaged = true;
+
+    uint32 const waited = getMSTimeDiff(_ccGateSinceMs, now);
+    char const* reason = nullptr;
+    if (icons && held == icons)
+        reason = "cc_ready";
+    else if (engaged)
+        reason = "pack_engaged";
+    else if (!icons && waited >= CC_NO_PLAN_MS)
+        reason = "no_plan";
+    else if (waited >= CC_WAIT_MS)
+        reason = "timeout";
+    if (!reason)
+        return false;
+    LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate open: {} icons={} held={} waited={}ms", bot->GetName(),
+              reason, icons, held, waited);
+    return true;
+}
+
+bool DungeonRunAdvanceAction::ApproachTimedOut(uint32 index, float distance)
+{
+    // Only continuous walking counts: a fight or a rest in between starts the clock again.
+    uint32 const now = getMSTime();
+    bool const resumed = getMSTimeDiff(_lastApproachTickMs, now) > 5000;
+    _lastApproachTickMs = now;
+    if (resumed || index != _approachItem || distance < _approachBest - 2.0f)
+    {
+        _approachItem = index;
+        _approachBest = distance;
+        _approachSinceMs = now;
+        return false;
+    }
+    return getMSTimeDiff(_approachSinceMs, now) >= APPROACH_TIMEOUT_MS;
+}
+
+// Variant G: present, never called. Only the class layout it forces is under test - if the server still goes down
+// with this and nothing else, adding members to this class is what breaks it, not any behaviour in them.
+bool DungeonRunAdvanceAction::MemberHeldNotFighting(Player* member) const
+{
+    uint32 const now = getMSTime();
+    uint32 const pct = member->GetHealthPct();
+    // A fall in health starts the watch again, and so does healing it back up: a member whose health moves is in a
+    // fight, however slowly it goes. Only one that stays where it is has nothing hitting it that matters.
+    if (member->GetGUID() != _heldWatched || pct + 5 < _heldWatchedPct || pct > _heldWatchedPct + 5)
+    {
+        _heldWatched = member->GetGUID();
+        _heldWatchedPct = pct;
+        _heldWatchedSinceMs = now;
+        _heldLogged = false;
+        return false;
+    }
+    // Nothing is exchanging damage at all: the member's health has not moved, and neither has any attacker's. A real
+    // fight takes health off one side or the other - a member kept at full health behind a shield or under a healer
+    // is fighting, not held, and leaving it behind pulled the next pack onto the group (two early wipes in a row:
+    // Ahn'kahet, runs 2405/2405 in the H arm, 290 s and 512 s, deaths at the Deep Crawler packs).
+    for (Unit* attacker : member->getAttackers())
+        if (attacker && attacker->IsAlive() && attacker->GetHealthPct() < 99)
+        {
+            _heldLogged = false;
+            return false;
+        }
+    if (getMSTimeDiff(_heldWatchedSinceMs, now) < MEMBER_HELD_WAIT_MS)
+    {
+        _heldLogged = false;
+        return false;
+    }
+    // Said once per member watched: a run that goes on proves nothing on its own, this line proves the rule fired.
+    if (!_heldLogged)
+    {
+        _heldLogged = true;
+        LOG_DEBUG("playerbots", "dungeon-run bot={} walking on, {} held in combat at {}% for {}ms", bot->GetName(),
+                  member->GetName(), pct, getMSTimeDiff(_heldWatchedSinceMs, now));
+    }
+    return true;
+}
+
+bool DungeonRunAdvanceAction::StuckWithoutProgress(uint32 index, float progress)
+{
+    uint32 const now = getMSTime();
+    if (!_stuckSinceMs || index != _stuckItem || progress > _stuckProgress + 1.0f)
+    {
+        if (index != _stuckItem)
+            _stuckWindows = 0;
+        _stuckItem = index;
+        _stuckProgress = progress;
+        _stuckSinceMs = now;
+        return false;
+    }
+    if (getMSTimeDiff(_stuckSinceMs, now) < STUCK_PROGRESS_MS)
+        return false;
+    _stuckSinceMs = now;
+    return true;
+}
+
+bool DungeonRunAdvanceAction::TraceDue()
+{
+    uint32 const now = getMSTime();
+    if (getMSTimeDiff(_lastTraceMs, now) < WAIT_LOG_INTERVAL_MS)
+        return false;
+    _lastTraceMs = now;
+    return true;
+}
+
+// A step straight towards (x, y) and re-path from there. A player under WASD moves like this and so never becomes
+// unable to move; a bot is left with the path search alone, and where no path starts the leader used to stand until
+// the run timed out. MovementAction::StepTowardsNavmesh() does the same from inside MoveTo and with more care (its
+// reverse path across a cut-off navmesh patch, a nearer polygon at the bot's height), but it is guarded by how far
+// and how far down that patch may be - left on Taldaram's platform the hold point and the way down to the Twilight
+// hall are both past those guards, so MoveTo returns false there and nothing else stepped (runs 2401, 2402). This is
+// the last resort behind it: one step, onto ground within a few yards of the leader's own height, and re-path.
+bool DungeonRunAdvanceAction::StepTowards(float x, float y)
+{
+    float const distance = bot->GetExactDist2d(x, y);
+    float const step = std::min(STRAIGHT_STEP, distance);
+    if (step < 0.5f)
+        return false;
+    float const angle = bot->GetAngle(x, y);
+    float const stepX = bot->GetPositionX() + step * std::cos(angle);
+    float const stepY = bot->GetPositionY() + step * std::sin(angle);
+    float const ground =
+        bot->GetMap()->GetHeight(bot->GetPhaseMask(), stepX, stepY, bot->GetPositionZ() + 2.0f, true, 6.0f);
+    if (ground <= INVALID_HEIGHT || std::fabs(ground - bot->GetPositionZ()) >= 4.0f)
+        return false;
+    bot->GetMotionMaster()->MovePoint(0, stepX, stepY, ground, FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false, true);
+    return true;
+}
+
+// Every move the route asked for was refused: walk at the nearest node ahead that lies on the leader's own floor.
+// Taldaram's death lowers his platform and the leader ends up 44 yd from the Twilight hall's hold point and 28 yd
+// above it, with every move straight there refused (Ahn'kahet, runs 2401, 2402: the same room stands 55 yd from the
+// ledge the route's descent starts at, node 931). The route's own nodes are the way on - that descent ends at the
+// pack's hold point itself - so walking them beats standing still. Null when no node qualifies or its move was
+// refused as well; the refusal is logged on the normal trace.
+DungeonRouteNode const* DungeonRunAdvanceAction::MoveToFloorNodeAhead(DungeonRoute const& route, float progress)
+{
+    DungeonRouteNode const* onFloor = nullptr;
+    float bestDistance = NODE_AHEAD_RANGE;
+    for (DungeonRouteNode const& node : route.nodes)
+    {
+        if (node.along <= progress || std::fabs(node.z - bot->GetPositionZ()) > NODE_AHEAD_FLOOR)
+            continue;
+        float const distance = bot->GetExactDist(node.x, node.y, node.z);
+        if (distance < STOP_REACHED || distance >= bestDistance)
+            continue;
+        onFloor = &node;
+        bestDistance = distance;
+    }
+    if (!onFloor)
+        return nullptr;
+    bool moved = MoveTo(bot->GetMapId(), onFloor->x, onFloor->y, onFloor->z, false, false, false, false,
+                        MovementPriority::MOVEMENT_NORMAL);
+    // The node's own move refused as well (its polygon on another island): step towards it and re-path from there.
+    if (!moved && bot->movespline->Finalized())
+        moved = StepTowards(onFloor->x, onFloor->y);
+    if (!moved)
+        return nullptr;
+    if (TraceDue())
+        LOG_DEBUG("playerbots", "dungeon-run bot={} every move refused, on at the floor node along={:.0f} "
+                  "({:.1f} yd) progress={:.0f}", bot->GetName(), onFloor->along, bestDistance, progress);
+    return onFloor;
+}
+
+float DungeonRunAdvanceAction::StartAlong(DungeonRoute const& route) const
+{
+    DungeonRouteNode const* best = nullptr;
+    float bestDistance = START_NODE_RANGE;
+    for (DungeonRouteNode const& node : route.nodes)
+    {
+        if (std::fabs(node.z - bot->GetPositionZ()) > 8.0f)
+            continue;
+        float const distance = bot->GetDistance(node.x, node.y, node.z);
+        if (distance < bestDistance)
+        {
+            best = &node;
+            bestDistance = distance;
+        }
+    }
+    // At the entrance the route starts as usual.
+    return best && best->along > START_AT_ENTRANCE ? best->along : 0.0f;
+}
+
+void DungeonRunAdvanceAction::UpdateProgress(DungeonRoute const& route)
+{
+    float progress = AI_VALUE(float, "dungeon run progress");
+    // Only look near the current progress so a node on another floor straight above or below never counts.
+    DungeonRouteNode const* best = nullptr;
+    float const bestDistance = NODE_REACHED;
+    for (DungeonRouteNode const& node : route.nodes)
+    {
+        // 100 yd ahead, past a node in the air the leader never reaches (Taldaram's at 901 between 859 and 931: with
+        // 60 yd the progress stuck at 859 while the leader walked on, run 1992). Riding that platform down into the
+        // Twilight hall jumps some 280 yd of route at once and no window covers that, so the progress stays at 859
+        // for the rest of the run (run 2401): the stall watchdog therefore has to keep counting the tank's own
+        // movement as progress, or a group that walks on is aborted.
+        bool const inWindow = node.along >= progress - 20.0f && node.along <= progress + PROGRESS_WINDOW;
+        float const distance = bot->GetDistance(node.x, node.y, node.z);
+        // Beyond the window but on the leader's own floor and under its feet: riding Taldaram's platform down carries
+        // the leader 280 yd along the route in one move and no window covers that, so the progress stayed at 859 for
+        // the rest of the run (runs 2401, 2402). Re-anchor to what the leader stands on.
+        if (!inWindow && (distance >= bestDistance || std::fabs(node.z - bot->GetPositionZ()) > NODE_AHEAD_FLOOR))
+            continue;
+        // The farthest along of the nodes the leader stands on, not the nearest: past Jedoga the recorded path loops
+        // in place, a dozen nodes from 2017 to 2242 within 10 yd, and the nearest kept the progress at 2017 while
+        // the next one ahead could not be walked to (Ahn'kahet, run 1996).
+        if (distance < bestDistance && (!best || node.along > best->along))
+            best = &node;
+    }
+    if (best && best->along > progress)
+        SET_AI_VALUE(float, "dungeon run progress", best->along);
+}
+
+bool DungeonRunAdvanceAction::GroupReady(std::string& reason, Player*& dead, Player*& fighting) const
+{
+    Group* group = bot->GetGroup();
+    if (!group)
+        return true;
+
+    // In a pass stretch only the dead and the far behind are waited for: a member fighting what keeps respawning
+    // there, or sitting down to drink, would hold the group in it for good.
+    DungeonRoute const* route = DungeonRouteMgr::instance().Get(bot->GetMapId());
+    DungeonRoutePass const* pass = route ? route->PassAt(AI_VALUE(float, "dungeon run progress")) : nullptr;
+
+    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+    {
+        Player* member = ref->GetSource();
+        if (!member || !member->IsInWorld() || member->GetMapId() != bot->GetMapId())
+            continue;
+        if (pass && member->IsAlive())
+        {
+            if (member != bot && bot->GetDistance(member) > GROUP_RANGE)
+            {
+                reason = Acore::StringFormat("{} {:.0f} yd away", member->GetName(), bot->GetDistance(member));
+                return false;
+            }
+            if (!member->IsInCombat() || OnlyPassAttackers(*pass, member))
+                continue;
+        }
+        // "In combat" only counts while something actually attacks the member: a combat flag that lingers with no
+        // attacker kept the leader waiting for five minutes on Utgarde Keep's stairs (run 1806).
+        if (!member->IsAlive() || (member->IsInCombat() && !member->getAttackers().empty()))
+        {
+            if (member->IsAlive() && MemberHeldNotFighting(member))
+                continue;  // held, not fighting (see MemberHeldNotFighting): walked past, not waited for
+            reason = Acore::StringFormat("{} {}", member->GetName(), member->IsAlive() ? "in combat" : "dead");
+            if (!member->IsAlive())
+                dead = member;
+            else
+                fighting = member;
+        }
+        // Require the standing interrupt flag so passive MP5 buffs cannot hold the group.
+        else if (member->IsSitState() && (member->GetInterruptMask() & AURA_INTERRUPT_FLAG_NOT_SEATED) &&
+                 (member->HasAuraType(SPELL_AURA_MOD_POWER_REGEN) || member->HasAuraType(SPELL_AURA_MOD_REGEN)))
+            reason = Acore::StringFormat("{} eating or drinking", member->GetName());
+        else if (member != bot && _held.count(member->GetGUID()))
+        {
+            // Waiting at the hold point while the leader pulls: ready there, however far the leader stands.
+            if (member->GetExactDist(_holdX, _holdY, _holdZ) > GROUP_RANGE)
+            {
+                reason = Acore::StringFormat("{} {:.0f} yd from the hold point", member->GetName(),
+                                             member->GetExactDist(_holdX, _holdY, _holdZ));
+                // Sent there again: a reset after a fight cleared its stay, and with the group not ready the hold
+                // was never set again - the shaman stood 40 yd off it in the first hall ten minutes (Ahn'kahet,
+                // run 2107), and 56 yd off after a death (Drak'Tharon Keep, my-mac run100075).
+                if (PlayerbotAI* memberAI = GET_PLAYERBOT_AI(member))
+                {
+                    if (!memberAI->HasStrategy("stay", BOT_STATE_NON_COMBAT) ||
+                        memberAI->HasStrategy("follow", BOT_STATE_NON_COMBAT))
+                        memberAI->ChangeStrategy("+stay,-follow", BOT_STATE_NON_COMBAT);
+                    PositionMap& positions = memberAI->GetAiObjectContext()->GetValue<PositionMap&>("position")->Get();
+                    PositionInfo stay = positions["stay"];
+                    if (!stay.isSet() || stay.x != _holdX || stay.y != _holdY || stay.z != _holdZ)
+                    {
+                        stay.Set(_holdX, _holdY, _holdZ, bot->GetMapId());
+                        positions["stay"] = stay;
+                    }
+                }
+            }
+        }
+        else if (member != bot && bot->GetDistance(member) > GROUP_RANGE)
+            reason = Acore::StringFormat("{} {:.0f} yd away", member->GetName(), bot->GetDistance(member));
+        else if (member->GetHealthPct() < READY_HEALTH_PCT)
+            reason = Acore::StringFormat("{} health {:.0f}%", member->GetName(), member->GetHealthPct());
+        else if (member->getPowerType() == POWER_MANA && member->GetMaxPower(POWER_MANA) > 0 &&
+                 100.0f * member->GetPower(POWER_MANA) / member->GetMaxPower(POWER_MANA) < READY_MANA_PCT)
+            reason = Acore::StringFormat("{} mana low", member->GetName());
+        if (!reason.empty())
+            return false;
+    }
+    return true;
+}
+
+DungeonRouteItem const* DungeonRunAdvanceAction::NextItem(DungeonRoute const& route, Unit*& target,
+                                                          GameObject*& object, uint32& index) const
+{
+    Map* map = bot->GetMap();
+    if (!map)
+        return nullptr;
+
+    uint32 idle = UINT32_MAX;  // a wave item with none there, to wait at if nothing else is open
+    for (uint32 i = 0; i < route.items.size(); ++i)
+    {
+        DungeonRouteItem const& item = route.items[i];
+        if (!ItemOpen(route, i) || item.along < _startAlong)
+            continue;
+        if (item.object)
+        {
+            // Once seen used it stays done: out of sight again it read as "not loaded yet, walk there" and the leader
+            // walked back to Taldaram's first device four times from the hall below (Ahn'kahet, run 1970).
+            if (_objectsDone.count(i))
+                continue;
+            if (!PendingObject(item, object))
+            {
+                if (bot->GetExactDist(item.x, item.y, item.z) <= OBJECT_SIGHT)
+                    _objectsDone.insert(i);
+                continue;
+            }
+            index = i;
+            return &item;
+        }
+        // A wait stands once at its point: Halls of Lightning's Hall of Watchers wakes two to four Titanium statues at
+        // each of three trigger lines 5 s after the leader crosses one; walking on through the next lines woke six
+        // to eight at once and killed the shaman in four full runs of six (my-mac runs 100150-100157).
+        if (item.waitMs)
+        {
+            if (_waitsDone.count(i))
+                continue;
+            target = nullptr;
+            index = i;
+            return &item;
+        }
+        if (item.cross)
+        {
+            if (_crossesDone.count(i))
+                continue;
+            target = nullptr;
+            index = i;
+            return &item;
+        }
+        if (item.gossipEntry)
+        {
+            if (_gossipsDone.count(i))
+                continue;
+            target = nullptr;
+            index = i;
+            return &item;
+        }
+        // Waves: the Violet Hold's portals open one after another until Cyanigosa; whatever of them is in the room
+        // is fought, and with none there the group waits at the hold point for the next.
+        if (item.repeat && !item.summonEntries.empty())
+        {
+            if (Unit* member = NearestLivingMember(item))
+            {
+                target = member;
+                index = i;
+                return &item;
+            }
+            // None of this one there: the next wave item may have some; with none at all, wait at the first's hold.
+            if (item.hold && idle == UINT32_MAX)
+                idle = i;
+            continue;
+        }
+        if (item.drop)
+        {
+            if (bot->GetPositionZ() < item.z - DROP_DEPTH)
+                continue;  // already down
+            target = nullptr;
+            index = i;
+            return &item;
+        }
+
+        // A pack a script summons has no spawn ids; beyond grid-search range it cannot be seen yet: walk there. Once
+        // seen cleared it stays done - out of sight again it read as not yet seen and the leader walked back up
+        // from Hadronox's pit to the crusher pack it had killed (run 1873).
+        if (!item.summonEntries.empty() && _summonedDone.count(i))
+            continue;
+        if (!item.summonEntries.empty() && bot->GetExactDist(item.x, item.y, item.z) > SUMMON_SIGHT)
+        {
+            target = nullptr;
+            index = i;
+            return &item;
+        }
+        Unit* nearest = NearestLivingMember(item);
+        // A pack the encounter sends and summons is not cleared before it was ever there: Pit of Saron's ambushes on
+        // the way to the tunnel appear only when the freed slaves' leader reaches his marks, after the group got close.
+        if (!item.summonEntries.empty() && item.sent)
+        {
+            if (nearest)
+                _summonedSeen.insert(i);
+            else if (!_summonedSeen.count(i))
+            {
+                target = nullptr;
+                index = i;
+                return &item;
+            }
+        }
+        if (!nearest)
+        {
+            // 这个包刚被拉过（或队伍正扣在它的集合点）却暂时没有可打的成员：**不换包**，回到它的集合点等它回来。
+            // 2026-10-12 实测：安卡赫特 along=245 那片，领队在 280 秒里发了 61 次 `pull action`、39 次 `trash cc mark`，
+            // 全是 `attempt=1` —— 因为怪一 evade/暂不可攻击，`nearest` 就为空，下面那个 `continue` 直接跳到下一个包，
+            // 循环往复。这正是「全员脱战站着」占掉单场 30% 时长的来源（realm2 run2426: 280 秒 / 985 秒）。
+            // 真人不会这样：拉脱了就守在原地等怪回来，不会跑去拉下一组。
+            // 只有「怪还在」才守：包已经清掉（全死）时这里必须照旧 continue，让领队往前走。
+            // ws-V 当初漏了这一条，把「已清的包」也扣成等待 —— pack 的 item 在清掉后并不会自动退休
+            // （只有 _pullAttempts 到 MAX_PULL_ATTEMPTS 才关），于是领队抱着一个空包原地不动：
+            // realm1 run2430 在 466.4,-1027.0,30.3（pack 199/221 的集合点）站了 455 秒后 aborted。
+            if (item.hold && _pullAttempts.count(i) && AnySpawnAlive(item))
+            {
+                target = nullptr;
+                index = i;
+                return &item;
+            }
+            // A boss alive but out of reach for now (evading home, resetting) is not cleared: Hadronox evaded, the
+            // next item was the hole in her pit, and the leader walked down into the tunnel her adds pour out of
+            // (run 1955).
+            // Or one a creature of its own starts: the Drakkari Colossus stands frozen until a player engages one of
+            // the Living Mojos he summons round him, which do not attack (Gundrak, run 2153 waited 7 minutes).
+            if (item.boss && BossAlive(item))
+            {
+                target = BossSummon(item);
+                index = i;
+                return &item;
+            }
+            // Which boss the route takes for done, and how it stood: Jedoga was left at 53% mid-ritual and the leader
+            // walked on to the next pack (Ahn'kahet, run 2039).
+            if (item.boss)
+                for (uint32 spawnId : item.spawnIds)
+                {
+                    auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+                    for (auto itr = bounds.first; itr != bounds.second; ++itr)
+                        if (Creature* creature = itr->second; creature && creature->IsAlive())
+                            LOG_DEBUG("playerbots", "dungeon-run bot={} boss item={} taken as done: {} entry={} alive={} "
+                                      "hp={:.0f}% attackable={}", bot->GetName(), i, creature->GetName(),
+                                      creature->GetEntry(), creature->IsAlive(), creature->GetHealthPct(),
+                                      bot->IsValidAttackTarget(creature));
+                }
+            if (!item.summonEntries.empty())
+                _summonedDone.insert(i);
+            continue;
+        }
+        // Clear what stands around a boss before pulling it, even when the route reaches it only after the boss: a
+        // boss fight spreads over its room, and a pack 60 yd past Telestra joined her split phase and wiped the
+        // group (run 1819).
+        if (item.boss)
+            for (uint32 j = i + 1; j < route.items.size(); ++j)
+            {
+                DungeonRouteItem const& after = route.items[j];
+                if (after.along > item.along + BOSS_AREA_AHEAD)
+                    break;
+                // Not a pack right beside the boss: reaching it means walking past the boss, and it joins the boss
+                // fight anyway (Kolurg's berserkers 21 yd behind him: the leader walked into the boss, wipe, run 1829).
+                float const fromBoss = std::hypot(after.x - item.x, after.y - item.y);
+                if (after.boss || after.object || !ItemOpen(route, j) || fromBoss < BOSS_AREA_MIN_RADIUS ||
+                    fromBoss > BOSS_AREA_RADIUS || std::fabs(after.z - item.z) > 10.0f)
+                    continue;
+                if (Unit* member = NearestLivingMember(after))
+                {
+                    target = member;
+                    index = j;
+                    return &after;
+                }
+            }
+        target = nearest;
+        index = i;
+        return &item;
+    }
+    if (idle != UINT32_MAX)
+    {
+        target = nullptr;
+        index = idle;
+        return &route.items[idle];
+    }
+    return nullptr;
+}
+
+bool DungeonRunAdvanceAction::ItemOpen(DungeonRoute const& route, uint32 index) const
+{
+    if (route.items[index].side)
+        return false;
+    // Waves are never given up: each is a new pack, and a wave left standing holds back the next.
+    if (route.items[index].repeat)
+        return true;
+    auto const attempts = _pullAttempts.find(index);
+    return attempts == _pullAttempts.end() || attempts->second < MAX_PULL_ATTEMPTS;
+}
+
+bool DungeonRunAdvanceAction::InItem(DungeonRouteItem const& item, Unit* unit) const
+{
+    Creature* creature = unit->ToCreature();
+    if (!creature)
+        return false;
+    if (!item.summonEntries.empty())
+        return creature->GetExactDist(item.x, item.y, item.z) <= item.radius;
+    return std::find(item.spawnIds.begin(), item.spawnIds.end(), creature->GetSpawnId()) != item.spawnIds.end();
+}
+
+bool DungeonRunAdvanceAction::GroupFighting() const
+{
+    Group* group = bot->GetGroup();
+    if (!group)
+        return false;
+    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+        if (Player* member = ref->GetSource())
+            if (member->IsAlive() && member->IsInCombat() && !member->getAttackers().empty())
+                return true;
+    return false;
+}
+
+bool DungeonRunAdvanceAction::HoldGroupAt(DungeonRouteItem const& item)
+{
+    Group* group = bot->GetGroup();
+    if (!group)
+        return true;
+    if (!_held.empty() && (_holdX != item.holdX || _holdY != item.holdY || _holdZ != item.holdZ))
+        ReleaseGroup();
+    _holdX = item.holdX;
+    _holdY = item.holdY;
+    _holdZ = item.holdZ;
+    // In combat the release is the combat engine's: a pack that comes by itself starts the fight without a pull.
+    if (!botAI->HasStrategy("dungeon run", BOT_STATE_COMBAT))
+        botAI->ChangeStrategy("+dungeon run", BOT_STATE_COMBAT);
+    bool allThere = true;
+    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+    {
+        Player* member = ref->GetSource();
+        PlayerbotAI* memberAI = member ? GET_PLAYERBOT_AI(member) : nullptr;
+        if (!memberAI || member == bot || !member->IsAlive() || member->GetMapId() != bot->GetMapId())
+            continue;
+        // The "stay" a player orders, at the hold point: the member walks there and stays; in combat it fights as
+        // usual, and after a fight it walks back there. Set again whenever it is gone: a reset after a fight cleared
+        // the stay position, and a member stood where the fight had been while the leader waited (Nexus, run 2004).
+        if (!memberAI->HasStrategy("stay", BOT_STATE_NON_COMBAT) || memberAI->HasStrategy("follow", BOT_STATE_NON_COMBAT))
+            memberAI->ChangeStrategy("+stay,-follow", BOT_STATE_NON_COMBAT);
+        PositionMap& positions = memberAI->GetAiObjectContext()->GetValue<PositionMap&>("position")->Get();
+        PositionInfo stay = positions["stay"];
+        if (!stay.isSet() || stay.x != item.holdX || stay.y != item.holdY || stay.z != item.holdZ)
+        {
+            stay.Set(item.holdX, item.holdY, item.holdZ, bot->GetMapId());
+            positions["stay"] = stay;
+        }
+        _held.insert(member->GetGUID());
+        // A member in a fight is the combat engine's to release - a pack that walks up by itself starts the fight
+        // without a pull, and waiting for the fighters would leave the leader standing. But that exemption was total:
+        // a member fighting a floor away counted as "here", so the hold never reported the group incomplete. At
+        // Ahn'kahet's pack 708 the tank stood on the ledge hold (656.8,-787.6,8.5) while a member fought 11.7 yd
+        // straight below it (z -3.19, so only 11.8 yd away and a distance test would miss it), and HoldGroupAt said
+        // the group was ready - which is what kept the hold watchdog from ever running, eight minutes of standing
+        // still. On a different floor is not "here", in combat or not.
+        bool const offFloor = std::fabs(member->GetPositionZ() - item.holdZ) > NODE_AHEAD_FLOOR;
+        if (member->GetExactDist(item.holdX, item.holdY, item.holdZ) > HOLD_ARRIVED && (!member->IsInCombat() || offFloor))
+            allThere = false;
+    }
+    return allThere;
+}
+
+void DungeonRunAdvanceAction::ReleaseGroup()
+{
+    _backtracking = false;
+    _backtrackWaitSinceMs = 0;
+    _backtrackItem = UINT32_MAX;
+    _backtrackNode = UINT32_MAX;
+    _backtrackClosest = 0.0f;
+    for (ObjectGuid const& guid : _held)
+    {
+        Player* member = ObjectAccessor::FindPlayer(guid);
+        PlayerbotAI* memberAI = member ? GET_PLAYERBOT_AI(member) : nullptr;
+        if (!memberAI)
+            continue;
+        memberAI->ChangeStrategy("-stay,+follow", BOT_STATE_NON_COMBAT);
+        PositionMap& positions = memberAI->GetAiObjectContext()->GetValue<PositionMap&>("position")->Get();
+        PositionInfo stay = positions["stay"];
+        stay.Reset();
+        positions["stay"] = stay;
+    }
+    _held.clear();
+}
+
+bool DungeonRunAdvanceAction::BossAlive(DungeonRouteItem const& item) const
+{
+    Map* map = bot->GetMap();
+    if (!map)
+        return false;
+    for (uint32 spawnId : item.spawnIds)
+    {
+        auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        {
+            Creature* creature = itr->second;
+            if (!creature || !creature->IsAlive())
+                continue;
+            // The boss itself, not whoever stands with it: Kolurg's room has an Alliance Commander no one fights.
+            // The spawn's own entry counts too, for a boss swapped by faction (Stoutbeard's spawn is Kolurg's).
+            CreatureData const* data = creature->GetCreatureData();
+            for (uint32 entry : item.bossEntries)
+                if (creature->GetEntry() == entry || (data && data->id == entry))
+                    return true;
+        }
+    }
+    return false;
+}
+
+Unit* DungeonRunAdvanceAction::BossSummon(DungeonRouteItem const& item) const
+{
+    Map* map = bot->GetMap();
+    if (!map)
+        return nullptr;
+    Creature* boss = nullptr;
+    for (uint32 spawnId : item.spawnIds)
+    {
+        auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+        for (auto itr = bounds.first; itr != bounds.second && !boss; ++itr)
+        {
+            Creature* creature = itr->second;
+            if (creature && creature->IsAlive() && std::find(item.bossEntries.begin(), item.bossEntries.end(),
+                                                             creature->GetEntry()) != item.bossEntries.end())
+                boss = creature;
+        }
+    }
+    if (!boss)
+        return nullptr;
+    Unit* best = nullptr;
+    for (ObjectGuid const& guid : context->GetValue<GuidVector>("possible targets no los")->Get())
+    {
+        Creature* creature = ObjectAccessor::GetCreature(*bot, guid);
+        if (!creature || !creature->IsAlive() || !creature->IsSummon() ||
+            creature->ToTempSummon()->GetSummonerGUID() != boss->GetGUID() ||
+            creature->GetExactDist(boss) > BOSS_SUMMON_RANGE || !bot->IsValidAttackTarget(creature))
+            continue;
+        if (!best || bot->GetExactDist(creature) < bot->GetExactDist(best))
+            best = creature;
+    }
+    return best;
+}
+
+// Over the hold counts as at it, as over a pull spot: Pit of Saron's ambush hold written at z 516 lies in a hole of the
+// collision model, the move was lifted to the navmesh at 521.8, and the leader stood 5.8 yd "away" on it, moving to it
+// every tick and never waiting for the ambush (run 2258).
+bool DungeonRunAdvanceAction::AtHold(DungeonRouteItem const& item) const
+{
+    return bot->GetExactDist2d(item.holdX, item.holdY) <= 5.0f &&
+           std::fabs(bot->GetPositionZ() - item.holdZ) <= SPOT_HEIGHT_TOLERANCE;
+}
+
+Unit* DungeonRunAdvanceAction::NearestLivingMember(DungeonRouteItem const& item) const
+{
+    Map* map = bot->GetMap();
+    Unit* nearest = nullptr;
+    if (!item.summonEntries.empty())
+    {
+        std::list<Creature*> creatures;
+        bot->GetCreatureListWithEntryInGrid(creatures, item.summonEntries, SUMMON_SIGHT + item.radius);
+        for (Creature* creature : creatures)
+        {
+            if (!creature->IsAlive() || !bot->IsValidAttackTarget(creature) ||
+                creature->GetExactDist(item.x, item.y, item.z) > item.radius)
+                continue;
+            if (!nearest || bot->GetDistance(creature) < bot->GetDistance(nearest))
+                nearest = creature;
+        }
+        return nearest;
+    }
+    for (uint32 spawnId : item.spawnIds)
+    {
+        auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        {
+            Creature* creature = itr->second;
+            if (!creature || !creature->IsAlive() || !bot->IsValidAttackTarget(creature))
+                continue;
+            if (!nearest || bot->GetDistance(creature) < bot->GetDistance(nearest))
+                nearest = creature;
+        }
+    }
+    return nearest;
+}
+
+bool DungeonRunAdvanceAction::AnySpawnAlive(DungeonRouteItem const& item) const
+{
+    Map* map = bot->GetMap();
+    if (!map)
+        return false;
+    if (!item.summonEntries.empty())
+    {
+        std::list<Creature*> creatures;
+        bot->GetCreatureListWithEntryInGrid(creatures, item.summonEntries, SUMMON_SIGHT + item.radius);
+        for (Creature* creature : creatures)
+            if (creature && creature->IsAlive() && creature->GetExactDist(item.x, item.y, item.z) <= item.radius)
+                return true;
+        return false;
+    }
+    for (uint32 spawnId : item.spawnIds)
+    {
+        auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+            if (Creature* creature = itr->second; creature && creature->IsAlive())
+                return true;
+    }
+    return false;
+}
+
+bool DungeonRunReleaseGroupAction::Execute(Event /*event*/)
+{
+    auto* advance = dynamic_cast<DungeonRunAdvanceAction*>(context->GetAction("dungeon run advance"));
+    if (!advance || !advance->HoldsGroup())
+        return false;
+    advance->ReleaseGroup();
+    return true;
+}

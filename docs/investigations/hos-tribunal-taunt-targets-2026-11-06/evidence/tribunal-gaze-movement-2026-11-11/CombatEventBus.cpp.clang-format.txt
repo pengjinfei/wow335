@@ -1,0 +1,570 @@
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:1:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "CombatEventBus.h"
+^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:61:89: error: code should be clang-formatted [-Wclang-format-violations]
+    return Acore::StringFormat("origin:spawn_id={} summoner={}", creature->GetSpawnId(),
+                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:113:41: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_TRACE("raidtest.krystallus",
+                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:114:113: error: code should be clang-formatted [-Wclang-format-violations]
+            "krystallus-add-engage app_ms={} attempt={} instance={} add={} entry={} spawn={} victim={} tank={} "
+                                                                                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:115:105: error: code should be clang-formatted [-Wclang-format-violations]
+            "tank_alive={} tank_select={} tank_control_lost={} add_to_tank={:.2f} add_to_healer={:.2f} "
+                                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:116:110: error: code should be clang-formatted [-Wclang-format-violations]
+            "tank_to_healer={:.2f} add_los={} healer_los={} add_threat_tank={:.1f} add_threat_healer={:.1f} "
+                                                                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:117:92: error: code should be clang-formatted [-Wclang-format-violations]
+            "rd_known={} rd_cd_ms={} rd_gcd_ms={} hor_known={} hor_cd_ms={} hor_gcd_ms={}",
+                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:118:110: error: code should be clang-formatted [-Wclang-format-violations]
+            getMSTime(), bus.AttemptId(), add->GetInstanceId(), add->GetGUID().GetCounter(), add->GetEntry(),
+                                                                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:119:107: error: code should be clang-formatted [-Wclang-format-violations]
+            add->ToCreature()->GetSpawnId(), healer->GetGUID().GetCounter(), tank->GetGUID().GetCounter(),
+                                                                                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:120:106: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->IsAlive(), tank->GetTarget().GetCounter(), tank->HasUnitState(UNIT_STATE_LOST_CONTROL),
+                                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:121:89: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->GetDistance(add), add->GetDistance(healer), tank->GetDistance(healer),
+                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:122:69: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->IsWithinLOSInMap(add, VMAP::ModelIgnoreFlags::M2),
+                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:123:96: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->IsWithinLOSInMap(healer, VMAP::ModelIgnoreFlags::M2), threat.GetThreat(tank), threat.GetThreat(healer),
+                                                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:123:122: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->IsWithinLOSInMap(healer, VMAP::ModelIgnoreFlags::M2), threat.GetThreat(tank), threat.GetThreat(healer),
+                                                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:124:52: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->HasSpell(kRighteousDefenseSpell), tank->GetSpellCooldownDelay(kRighteousDefenseSpell),
+                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:124:105: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->HasSpell(kRighteousDefenseSpell), tank->GetSpellCooldownDelay(kRighteousDefenseSpell),
+                                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:125:108: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->GetGlobalCooldownMgr().GetGlobalCooldown(defense), tank->HasSpell(kHandOfReckoningSpell),
+                                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:126:64: error: code should be clang-formatted [-Wclang-format-violations]
+            tank->GetSpellCooldownDelay(kHandOfReckoningSpell), tank->GetGlobalCooldownMgr().GetGlobalCooldown(hand));
+                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:129:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:136:77: error: code should be clang-formatted [-Wclang-format-violations]
+    void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* spellInfo,
+                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:138:83: error: code should be clang-formatted [-Wclang-format-violations]
+    void OnSpellCastCancel(Spell* spell, Unit* caster, SpellInfo const* spellInfo,
+                                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:157:85: error: code should be clang-formatted [-Wclang-format-violations]
+    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override;
+                                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:163:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:164:106: error: code should be clang-formatted [-Wclang-format-violations]
+    // (attacker, victim) -> 最近一次伤害计算的法术 id 与时刻。只在世界线程读写。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:165:27: error: code should be clang-formatted [-Wclang-format-violations]
+    struct DamageSpellHint
+                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:166:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:167:27: error: code should be clang-formatted [-Wclang-format-violations]
+        uint32 spellId{0};
+                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:168:24: error: code should be clang-formatted [-Wclang-format-violations]
+        uint32 atMs{0};
+                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:169:7: error: code should be clang-formatted [-Wclang-format-violations]
+    };
+      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:170:84: error: code should be clang-formatted [-Wclang-format-violations]
+    std::map<std::pair<ObjectGuid, ObjectGuid>, DamageSpellHint> sDamageSpellHints;
+                                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:171:147: error: code should be clang-formatted [-Wclang-format-violations]
+    // 同一次 Unit::DealDamage 调用链里打在训练木桩上的原始伤害（DealDamage 钩子 → AI DamageTaken 置 0 → OnDamage）。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:172:26: error: code should be clang-formatted [-Wclang-format-violations]
+    struct DummyRawDamage
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:173:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:174:29: error: code should be clang-formatted [-Wclang-format-violations]
+        ObjectGuid attacker;
+                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:175:27: error: code should be clang-formatted [-Wclang-format-violations]
+        ObjectGuid victim;
+                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:176:26: error: code should be clang-formatted [-Wclang-format-violations]
+        uint32 damage{0};
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:177:7: error: code should be clang-formatted [-Wclang-format-violations]
+    };
+      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:178:36: error: code should be clang-formatted [-Wclang-format-violations]
+    DummyRawDamage sDummyRawDamage;
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:180:43: error: code should be clang-formatted [-Wclang-format-violations]
+    bool IsTrainingDummy(Unit const* unit)
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:181:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:182:72: error: code should be clang-formatted [-Wclang-format-violations]
+        Creature const* creature = unit ? unit->ToCreature() : nullptr;
+                                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:183:78: error: code should be clang-formatted [-Wclang-format-violations]
+        return creature && creature->GetScriptName() == "npc_training_dummy";
+                                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:184:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:185:123: error: code should be clang-formatted [-Wclang-format-violations]
+    // 玩家最近一次经 OnUnitDeath 记下死亡的时刻，供 OnPlayerJustDied 去重。只在世界线程读写。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:186:53: error: code should be clang-formatted [-Wclang-format-violations]
+    std::map<ObjectGuid, uint32> sPlayerUnitDeathAt;
+                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:187:119: error: code should be clang-formatted [-Wclang-format-violations]
+    // 同一调用链内即被取用；超过这个时间仍未取用（伤害被完全吸收等）就视为过期。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:188:52: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 kDamageSpellHintMaxAgeMs = 50;
+                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:190:71: error: code should be clang-formatted [-Wclang-format-violations]
+    void NoteDamageSpell(Unit* attacker, Unit* target, uint32 spellId)
+                                                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:191:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:192:76: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!attacker || !target || !CombatEventBus::instance().IsActive())
+                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:193:20: error: code should be clang-formatted [-Wclang-format-violations]
+            return;
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:194:138: error: code should be clang-formatted [-Wclang-format-violations]
+        // 未被取用的提示（治疗走同一周期钩子、伤害被完全吸收）不会自行消失，封顶防止无界增长。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:195:45: error: code should be clang-formatted [-Wclang-format-violations]
+        if (sDamageSpellHints.size() > 4096)
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:196:39: error: code should be clang-formatted [-Wclang-format-violations]
+            sDamageSpellHints.clear();
+                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:197:28: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints[{ attacker->GetGUID(), target->GetGUID() }] = { spellId, getMSTime() };
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:197:67: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints[{ attacker->GetGUID(), target->GetGUID() }] = { spellId, getMSTime() };
+                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:197:74: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints[{ attacker->GetGUID(), target->GetGUID() }] = { spellId, getMSTime() };
+                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:197:95: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints[{ attacker->GetGUID(), target->GetGUID() }] = { spellId, getMSTime() };
+                                                                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:197:98: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints[{ attacker->GetGUID(), target->GetGUID() }] = { spellId, getMSTime() };
+                                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:198:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:200:57: error: code should be clang-formatted [-Wclang-format-violations]
+    uint32 TakeDamageSpell(Unit* attacker, Unit* victim)
+                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:201:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:202:63: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!attacker || !victim || sDamageSpellHints.empty())
+                                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:203:22: error: code should be clang-formatted [-Wclang-format-violations]
+            return 0;
+                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:204:43: error: code should be clang-formatted [-Wclang-format-violations]
+        auto it = sDamageSpellHints.find({ attacker->GetGUID(), victim->GetGUID() });
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:204:82: error: code should be clang-formatted [-Wclang-format-violations]
+        auto it = sDamageSpellHints.find({ attacker->GetGUID(), victim->GetGUID() });
+                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:204:86: error: code should be clang-formatted [-Wclang-format-violations]
+        auto it = sDamageSpellHints.find({ attacker->GetGUID(), victim->GetGUID() });
+                                                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:205:43: error: code should be clang-formatted [-Wclang-format-violations]
+        if (it == sDamageSpellHints.end())
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:206:22: error: code should be clang-formatted [-Wclang-format-violations]
+            return 0;
+                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:207:49: error: code should be clang-formatted [-Wclang-format-violations]
+        DamageSpellHint const hint = it->second;
+                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:208:37: error: code should be clang-formatted [-Wclang-format-violations]
+        sDamageSpellHints.erase(it);
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:209:101: error: code should be clang-formatted [-Wclang-format-violations]
+        return getMSTimeDiff(hint.atMs, getMSTime()) <= kDamageSpellHintMaxAgeMs ? hint.spellId : 0;
+                                                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:211:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:219:77: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestCreatureScript() : AllCreatureScript("RaidTestCreatureScript") { }
+                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:239:69: error: code should be clang-formatted [-Wclang-format-violations]
+           std::hash<std::thread::id>{}(std::this_thread::get_id()),
+                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:247:86: error: code should be clang-formatted [-Wclang-format-violations]
+    return static_cast<uint32>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:282:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:283:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Spell:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:284:34: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Damage:
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:285:99: error: code should be clang-formatted [-Wclang-format-violations]
+        // 波及本 attempt 实体的任意方向都收：bot/boss 施法、bot/boss 被施法、
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:286:107: error: code should be clang-formatted [-Wclang-format-violations]
+        // bot/boss 造成/承受的伤害。世界其他实体（NPC 战斗、路过玩家）直接丢。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:287:57: error: code should be clang-formatted [-Wclang-format-violations]
+        return IsMember(e.source) || IsMember(e.target);
+                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:289:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Death:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:290:87: error: code should be clang-formatted [-Wclang-format-violations]
+        // 只记「本 attempt 实体（bot/boss）被击杀」。source=死亡者；
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:291:79: error: code should be clang-formatted [-Wclang-format-violations]
+        // actor_entry == boss entry 是 Task 7 判定 boss 死亡的信号。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:292:35: error: code should be clang-formatted [-Wclang-format-violations]
+        return IsMember(e.source);
+                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:294:34: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::BossHp:
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:295:91: error: code should be clang-formatted [-Wclang-format-violations]
+        // 只接受当前 attempt boss 的血量采样（source 必须 == boss guid）。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:296:38: error: code should be clang-formatted [-Wclang-format-violations]
+        return e.source == _bossGuid;
+                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:298:39: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::CombatStart:
+                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:299:37: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::CombatEnd:
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:300:36: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Strategy:
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:301:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::State:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:302:71: error: code should be clang-formatted [-Wclang-format-violations]
+        // attempt 级事件：全部收，语义由调用方负责。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:312:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:313:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Spell:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:314:20: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evSpell;
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:315:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:316:34: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Damage:
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:317:21: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evDamage;
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:318:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:319:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Death:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:320:20: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evDeath;
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:321:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:322:34: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::BossHp:
+                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:323:21: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evBossHp;
+                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:324:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:325:39: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::CombatStart:
+                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:326:26: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evCombatStart;
+                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:327:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:328:37: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::CombatEnd:
+                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:329:24: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evCombatEnd;
+                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:330:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:331:36: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::Strategy:
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:332:23: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evStrategy;
+                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:333:15: error: code should be clang-formatted [-Wclang-format-violations]
+        break;
+              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:334:33: error: code should be clang-formatted [-Wclang-format-violations]
+    case CombatEventType::State:
+                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:335:20: error: code should be clang-formatted [-Wclang-format-violations]
+        ++_evState;
+                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:340:93: error: code should be clang-formatted [-Wclang-format-violations]
+void CombatEventBus::StartAttempt(uint32 attemptId, std::vector<ObjectGuid> const& botGuids,
+                                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:341:62: error: code should be clang-formatted [-Wclang-format-violations]
+                                  ObjectGuid const& bossGuid, uint32 bossEntry)
+                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:389:25: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("raidtest", "CombatEventBus: attempt {} ended - spell={} damage={} death={} "
+                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:389:91: error: code should be clang-formatted [-Wclang-format-violations]
+    LOG_INFO("raidtest", "CombatEventBus: attempt {} ended - spell={} damage={} death={} "
+                                                                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:390:84: error: code should be clang-formatted [-Wclang-format-violations]
+        "boss_hp={} combat_start={} combat_end={} strategy={} state={} dropped={}",
+                                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:391:92: error: code should be clang-formatted [-Wclang-format-violations]
+        _attemptId, _evSpell, _evDamage, _evDeath, _evBossHp, _evCombatStart, _evCombatEnd,
+                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:392:31: error: code should be clang-formatted [-Wclang-format-violations]
+        _evStrategy, _evState, _evDropped);
+                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:459:30: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_ERROR("raidtest",
+                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:460:93: error: code should be clang-formatted [-Wclang-format-violations]
+            "CombatEventBus::FlushToStore: attempt {} DB batch insert failed ({} events) - "
+                                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:461:93: error: code should be clang-formatted [-Wclang-format-violations]
+            "batch rolled back, DATA LOST for this flush (see sql.sql log for MySQL error)",
+                                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:506:94: error: code should be clang-formatted [-Wclang-format-violations]
+void RaidTestSpellScript::OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* spellInfo,
+                                                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:529:69: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail += Acore::StringFormat(" dst={:.2f},{:.2f},{:.2f}",
+                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:530:54: error: code should be clang-formatted [-Wclang-format-violations]
+            dst->GetPositionX(), dst->GetPositionY(), dst->GetPositionZ());
+                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:536:67: error: code should be clang-formatted [-Wclang-format-violations]
+            e.detail += Acore::StringFormat(" miss={} reflect={}",
+                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:537:50: error: code should be clang-formatted [-Wclang-format-violations]
+                uint32(targetInfo.missCondition), uint32(targetInfo.reflectResult));
+                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:573:73: error: code should be clang-formatted [-Wclang-format-violations]
+            spellInfo->Id == kIngvarDarkSmashHeroicSpell ? "dark_" : "",
+                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:574:46: error: code should be clang-formatted [-Wclang-format-violations]
+            uint32(targetInfo.missCondition), uint32(targetInfo.reflectResult), targetInfo.effectMask,
+                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:582:72: error: code should be clang-formatted [-Wclang-format-violations]
+void RaidTestSpellScript::OnSpellCastCancel(Spell* spell, Unit* caster,
+                                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:598:88: error: code should be clang-formatted [-Wclang-format-violations]
+    e.detail = Acore::StringFormat("cast_cancel:by_self={} cast_ms={} remaining_ms={}",
+                                                                                       ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:599:38: error: code should be clang-formatted [-Wclang-format-violations]
+        bySelf, spell->GetCastTime(), spell->GetCastTimeRemaining());
+                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:613:45: error: code should be clang-formatted [-Wclang-format-violations]
+    : UnitScript("RaidTestUnitScript", true, { UNITHOOK_ON_HEAL, UNITHOOK_ON_DAMAGE, UNITHOOK_ON_UNIT_DEATH,
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:613:47: error: code should be clang-formatted [-Wclang-format-violations]
+    : UnitScript("RaidTestUnitScript", true, { UNITHOOK_ON_HEAL, UNITHOOK_ON_DAMAGE, UNITHOOK_ON_UNIT_DEATH,
+                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:613:109: error: code should be clang-formatted [-Wclang-format-violations]
+    : UnitScript("RaidTestUnitScript", true, { UNITHOOK_ON_HEAL, UNITHOOK_ON_DAMAGE, UNITHOOK_ON_UNIT_DEATH,
+                                                                                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:614:43: error: code should be clang-formatted [-Wclang-format-violations]
+        UNITHOOK_ON_UNIT_ENTER_EVADE_MODE, UNITHOOK_ON_UNIT_ENTER_COMBAT, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_MELEE_DAMAGE })
+                                          ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:614:118: error: code should be clang-formatted [-Wclang-format-violations]
+        UNITHOOK_ON_UNIT_ENTER_EVADE_MODE, UNITHOOK_ON_UNIT_ENTER_COMBAT, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_MELEE_DAMAGE })
+                                                                                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:614:183: error: code should be clang-formatted [-Wclang-format-violations]
+        UNITHOOK_ON_UNIT_ENTER_EVADE_MODE, UNITHOOK_ON_UNIT_ENTER_COMBAT, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_MELEE_DAMAGE })
+                                                                                                                                                                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:638:36: error: code should be clang-formatted [-Wclang-format-violations]
+    e.detail = Acore::StringFormat(
+                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:639:90: error: code should be clang-formatted [-Wclang-format-violations]
+        "heal:receiver_hp={} receiver_max_hp={} healer_power={}/{} healer_power_type={}",
+                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:640:92: error: code should be clang-formatted [-Wclang-format-violations]
+        receiver->GetHealth(), receiver->GetMaxHealth(), healer->GetPower(healerPowerType),
+                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:646:105: error: code should be clang-formatted [-Wclang-format-violations]
+void RaidTestUnitScript::ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& /*damage*/,
+                                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:652:97: error: code should be clang-formatted [-Wclang-format-violations]
+void RaidTestUnitScript::ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& /*damage*/, SpellInfo const* spellInfo)
+                                                                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:665:28: error: code should be clang-formatted [-Wclang-format-violations]
+        sDummyRawDamage = { attacker ? attacker->GetGUID() : ObjectGuid::Empty, victim->GetGUID(), damage };
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:665:106: error: code should be clang-formatted [-Wclang-format-violations]
+        sDummyRawDamage = { attacker ? attacker->GetGUID() : ObjectGuid::Empty, victim->GetGUID(), damage };
+                                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:709:41: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail += Acore::StringFormat(" gaze_tick:ms={} trigger_pos={:.2f},{:.2f},{:.2f} target_dist={:.2f} "
+                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:710:64: error: code should be clang-formatted [-Wclang-format-violations]
+            "target_moving={} target_pos={:.2f},{:.2f},{:.2f}", getMSTime(), attacker->GetPositionX(),
+                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:710:103: error: code should be clang-formatted [-Wclang-format-violations]
+            "target_moving={} target_pos={:.2f},{:.2f},{:.2f}", getMSTime(), attacker->GetPositionX(),
+                                                                                                      ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:711:64: error: code should be clang-formatted [-Wclang-format-violations]
+            attacker->GetPositionY(), attacker->GetPositionZ(), attacker->GetDistance2d(victim), victim->isMoving(),
+                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:711:117: error: code should be clang-formatted [-Wclang-format-violations]
+            attacker->GetPositionY(), attacker->GetPositionZ(), attacker->GetDistance2d(victim), victim->isMoving(),
+                                                                                                                    ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:712:60: error: code should be clang-formatted [-Wclang-format-violations]
+            victim->GetPositionX(), victim->GetPositionY(), victim->GetPositionZ());
+                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:737:17: error: code should be clang-formatted [-Wclang-format-violations]
+    bus.Push(e);
+                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:757:49: error: code should be clang-formatted [-Wclang-format-violations]
+    e.detail = entry == kSearingGazeTriggerEntry
+                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:758:108: error: code should be clang-formatted [-Wclang-format-violations]
+        ? Acore::StringFormat("gaze_spawn:ms={} trigger_pos={:.2f},{:.2f},{:.2f} summoner={}", getMSTime(),
+                                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:759:90: error: code should be clang-formatted [-Wclang-format-violations]
+            creature->GetPositionX(), creature->GetPositionY(), creature->GetPositionZ(), creature->GetSummonerGUID().ToString())
+                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:759:130: error: code should be clang-formatted [-Wclang-format-violations]
+            creature->GetPositionX(), creature->GetPositionY(), creature->GetPositionZ(), creature->GetSummonerGUID().ToString())
+                                                                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:760:89: error: code should be clang-formatted [-Wclang-format-violations]
+        : Acore::StringFormat("tribunal_add_spawn:pos={:.2f},{:.2f},{:.2f} summoner={}", creature->GetPositionX(),
+                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:760:115: error: code should be clang-formatted [-Wclang-format-violations]
+        : Acore::StringFormat("tribunal_add_spawn:pos={:.2f},{:.2f},{:.2f} summoner={}", creature->GetPositionX(),
+                                                                                                                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:761:64: error: code should be clang-formatted [-Wclang-format-violations]
+            creature->GetPositionY(), creature->GetPositionZ(), creature->GetSummonerGUID().ToString());
+                                                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:793:32: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail = fmt::format("death_snapshot:unit_pos={:.2f},{:.2f},{:.2f} unit_target={} unit_move={} "
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:799:52: error: code should be clang-formatted [-Wclang-format-violations]
+            killer ? killer->GetPositionZ() : 0.0f,
+                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:804:38: error: code should be clang-formatted [-Wclang-format-violations]
+    if (unit && unit->IsCreature() && (unit->GetEntry() == kTribunalProtectorEntry ||
+                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:804:86: error: code should be clang-formatted [-Wclang-format-violations]
+    if (unit && unit->IsCreature() && (unit->GetEntry() == kTribunalProtectorEntry ||
+                                                                                     ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:805:57: error: code should be clang-formatted [-Wclang-format-violations]
+        unit->GetEntry() == kTribunalStormcallerEntry || unit->GetEntry() == kTribunalCustodianEntry))
+                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:820:103: error: code should be clang-formatted [-Wclang-format-violations]
+// 是谁、因何先 evade。只记录与本次 roster 同一副本地图的生物 evade（阵亡 bot 回到大陆墓地时不算）：原因码（CreatureAI::EvadeReason，
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:820:175: error: code should be clang-formatted [-Wclang-format-violations]
+// 是谁、因何先 evade。只记录与本次 roster 同一副本地图的生物 evade（阵亡 bot 回到大陆墓地时不算）：原因码（CreatureAI::EvadeReason，
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:821:1: error: code should be clang-formatted [-Wclang-format-violations]
+// 0=无仇恨 1=边界 2=前置未完成 3=无路径 4=其他）、位置、离出生点距离、最近成员距离与仍在战斗的成员数。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:821:54: error: code should be clang-formatted [-Wclang-format-violations]
+// 0=无仇恨 1=边界 2=前置未完成 3=无路径 4=其他）、位置、离出生点距离、最近成员距离与仍在战斗的成员数。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:821:147: error: code should be clang-formatted [-Wclang-format-violations]
+// 0=无仇恨 1=边界 2=前置未完成 3=无路径 4=其他）、位置、离出生点距离、最近成员距离与仍在战斗的成员数。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:822:1: error: code should be clang-formatted [-Wclang-format-violations]
+// 串联时内层（boss）的钩子先于外层触发，原因码非 4 的那一条才是源头。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:822:73: error: code should be clang-formatted [-Wclang-format-violations]
+// 串联时内层（boss）的钩子先于外层触发，原因码非 4 的那一条才是源头。
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:866:116: error: code should be clang-formatted [-Wclang-format-violations]
+            coEvading += fmt::format(" co_evade=[{} {:.1f},{:.1f},{:.1f} unreachable={} combat={}]", c->GetEntry(),
+                                                                                                                   ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:867:97: error: code should be clang-formatted [-Wclang-format-violations]
+                c->GetPositionX(), c->GetPositionY(), c->GetPositionZ(), c->CanNotReachTarget(), c->IsInCombat());
+                                                                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:876:28: error: code should be clang-formatted [-Wclang-format-violations]
+    e.detail = fmt::format("creature_evade:reason={} pos={:.2f},{:.2f},{:.2f} home_dist={:.2f} "
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:914:28: error: code should be clang-formatted [-Wclang-format-violations]
+    e.detail = fmt::format("creature_engage:victim={} victim_entry={} victim_member={} victim_dist={:.2f} "
+                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:925:121: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_TRACE("raidtest.krystallus", "krystallus-boss-engage app_ms={} attempt={} instance={} boss={}", getMSTime(),
+                                                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:942:32: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestPlayerDeathScript() : PlayerScript("RaidTestPlayerDeathScript", { PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:942:78: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestPlayerDeathScript() : PlayerScript("RaidTestPlayerDeathScript", { PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
+                                                                             ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:942:140: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestPlayerDeathScript() : PlayerScript("RaidTestPlayerDeathScript", { PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
+                                                                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:942:143: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestPlayerDeathScript() : PlayerScript("RaidTestPlayerDeathScript", { PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
+                                                                                                                                              ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:942:145: error: code should be clang-formatted [-Wclang-format-violations]
+    RaidTestPlayerDeathScript() : PlayerScript("RaidTestPlayerDeathScript", { PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
+                                                                                                                                                ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:956:19: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail = fmt::format("death_snapshot:via=player_just_died out_of_bounds={} unit_pos={:.2f},{:.2f},{:.2f} map={}",
+                  ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:956:124: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail = fmt::format("death_snapshot:via=player_just_died out_of_bounds={} unit_pos={:.2f},{:.2f},{:.2f} map={}",
+                                                                                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:957:90: error: code should be clang-formatted [-Wclang-format-violations]
+            player->HasPlayerFlag(PLAYER_FLAGS_IS_OUT_OF_BOUNDS), player->GetPositionX(), player->GetPositionY(),
+                                                                                         ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:957:114: error: code should be clang-formatted [-Wclang-format-violations]
+            player->HasPlayerFlag(PLAYER_FLAGS_IS_OUT_OF_BOUNDS), player->GetPositionX(), player->GetPositionY(),
+                                                                                                                 ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:977:32: error: code should be clang-formatted [-Wclang-format-violations]
+        e.detail = fmt::format("teleport:to_map={} to=({:.1f},{:.1f},{:.1f}) from_map={} from=({:.1f},{:.1f},{:.1f}) "
+                               ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:978:45: error: code should be clang-formatted [-Wclang-format-violations]
+            "options={} target={} alive={}", mapid, x, y, z, player->GetMapId(), player->GetPositionX(),
+                                            ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:978:105: error: code should be clang-formatted [-Wclang-format-violations]
+            "options={} target={} alive={}", mapid, x, y, z, player->GetMapId(), player->GetPositionX(),
+                                                                                                        ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:979:60: error: code should be clang-formatted [-Wclang-format-violations]
+            player->GetPositionY(), player->GetPositionZ(), options, target ? target->GetName() : "none",
+                                                           ^
+azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp:979:106: error: code should be clang-formatted [-Wclang-format-violations]
+            player->GetPositionY(), player->GetPositionZ(), options, target ? target->GetName() : "none",
+                                                                                                         ^

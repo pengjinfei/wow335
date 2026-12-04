@@ -1,0 +1,198 @@
+{
+  "at": "2026-11-13T11:26:35.034942+08:00",
+  "checks_passed": true,
+  "scope": "Accepted single-variable implementation; independent C++ method tests only, no worldserver build, game run, database access or new commit.",
+  "source_delta": {
+    "files": [
+      "src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+      "src/Ai/Class/Paladin/Actions/PaladinActions.h"
+    ],
+    "added_lines": 7,
+    "other_module_cpp_files_unchanged": 1451,
+    "original_isPossible_unchanged": true,
+    "execute_inherited": true,
+    "factories_aliases_and_pull_unchanged": true
+  },
+  "cpp_boundary_cases_passed": 14,
+  "before_implementation_negative_control_failed_as_expected": true,
+  "compiler_sdk": "Existing MacOSX26.5.sdk selected for independent tests only; default SDK27 linker failure preserved in cpp-test-verification.json.",
+  "cpp_codestyle": {
+    "command": "python3 apps/codestyle/codestyle-cpp.py",
+    "cwd": "/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots",
+    "exit_code": 0,
+    "result": "All nine checks passed; Everything looks good"
+  },
+  "sql_codestyle": {
+    "applicable": false,
+    "sql_changed": false,
+    "module_script_present": false,
+    "core_script_not_executed": "It automatically fetches origin/master; no upstream synchronization authorized or needed."
+  },
+  "clang_format": [
+    {
+      "file": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h",
+      "full_file_returncode": 1,
+      "baseline_returncode": 1,
+      "existing_diagnostic_count": 13,
+      "diagnostics_unchanged": true,
+      "changed_line_range": [
+        274,
+        274
+      ],
+      "changed_line_format_passed": true
+    },
+    {
+      "file": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+      "full_file_returncode": 1,
+      "baseline_returncode": 1,
+      "existing_diagnostic_count": 193,
+      "diagnostics_unchanged": true,
+      "changed_line_range": [
+        759,
+        764
+      ],
+      "changed_line_format_passed": true
+    }
+  ],
+  "python_ruff_passed": true,
+  "markdown_links_checked": 63,
+  "frozen_72_input_changes_expected": [
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h"
+  ],
+  "server_binary_unchanged": true,
+  "current_tested_cohort": {
+    "kills": 3,
+    "slots": 5
+  },
+  "repositories": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "88388713ae24380265325f49fe0f72344688df8f",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/HANDOVER-2026-11-09-HOS.md",
+        " M docs/testing/LESSONS.md",
+        " M docs/testing/README.md",
+        " M docs/testing/bosses/heroic-ak-run/README.md",
+        " M docs/testing/bosses/heroic-hos-run/README.md",
+        " M docs/testing/bosses/heroic-hos-tribunal/README.md",
+        " D scripts/__pycache__/fifo_relay.cpython-314.pyc",
+        " M scripts/fifo_relay.py",
+        " M scripts/restart_world.sh",
+        " M scripts/setup-human-session.sh",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/handover-2026-11-12.json",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-healer-smash-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-original-full-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-stability-design-review-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-cleave-observe-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-position-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-exit-gossip-gate-2026-11-10/brann-checkpoint/mage-channel-lock.tsv",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-facing-handoff-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-movement-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-handoff-review-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/",
+        "?? docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-protector-handoff-2026-11-10/",
+        "?? docs/testing/HANDOVER-2026-11-12-HOS.md",
+        "?? docs/testing/HANDOVER-2026-11-13-HOS.md",
+        "?? docs/testing/archive/START-HERE-2026-11-12-before-handover.md",
+        "?? docs/testing/bosses/heroic-ak-run/HANDOVER-2026-10-13.md",
+        "?? docs/testing/specs/2026-11-12-hos-healer-smash-design.md",
+        "?? scripts/__pycache__/audit_roster_snapshots.cpython-314.pyc",
+        "?? scripts/ab-arms-geo.py",
+        "?? scripts/ab-arms.sh",
+        "?? scripts/ak-cascade.py",
+        "?? scripts/ak-cc-check.py",
+        "?? scripts/ak-combat-dps.py",
+        "?? scripts/ak-mob-overheal.py",
+        "?? scripts/ak-pull-size.py",
+        "?? scripts/ak-twilight-chain.py",
+        "?? scripts/ak-wipe-geo.sh",
+        "?? scripts/batch-summary.sh",
+        "?? scripts/build-variant.sh",
+        "?? scripts/clone-realm-dbs.sh",
+        "?? scripts/make-realm.sh",
+        "?? scripts/peak-crawlers.sh",
+        "?? scripts/prune-raidtest-events.sh",
+        "?? scripts/pullback-diag.sh",
+        "?? scripts/restart_realm.sh",
+        "?? scripts/sync-realm-ports.sh"
+      ],
+      "diff_sha256": "c8f4a39be40b26ae6ee305a66c2984c1429c5cbe7911bc15b330f55c7c40cd84",
+      "diff_check_passed": true
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e",
+      "status": [
+        " M src/server/game/Movement/MotionMaster.cpp",
+        " M src/server/game/Movement/MotionMaster.h",
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "1c3a08fd8526c4d946e2e251b71a321e140c62297c0d04cf18eb96282a8ef23c",
+      "diff_check_passed": true
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab",
+      "status": [
+        " M data/dungeon-routes/599-halls-of-stone.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/GenericSpellActions.cpp",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+        " M src/Ai/Class/Paladin/Actions/PaladinActions.h",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActionContext.h",
+        " M src/Ai/Dungeon/HoS/HoSActions.cpp",
+        " M src/Ai/Dungeon/HoS/HoSActions.h",
+        " M src/Ai/Dungeon/HoS/HoSStrategy.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggerContext.h",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.cpp",
+        " M src/Ai/Dungeon/HoS/HoSTriggers.h",
+        " M src/Bot/Engine/BuildSharedValueContexts.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.cpp",
+        " M src/Mgr/Dungeon/DungeonRouteMgr.h",
+        "?? src/Ai/Dungeon/HoS/HoSValueContext.h"
+      ],
+      "diff_sha256": "d670eaf7ea5be9809d08c6a46f868ea40169ccb2fcfbbdb20a336711da578666",
+      "diff_check_passed": true
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef",
+      "status": [
+        " M src/Observer/CombatEventBus.cpp",
+        "?? conf/mod-raidtest-scenario-heroic-ak-run-h5g-cc.conf.dist"
+      ],
+      "diff_sha256": "ed7db435898fd081a531f3ba2dd47812b15072f8fa6284b18d93f21f3c7a7cb4",
+      "diff_check_passed": true
+    }
+  },
+  "artifact_sha256": {
+    "README.md": "b629613646d8e30e8bddea32c0aacc6930ea40370018f36e1312de306963a5c5",
+    "action-test-template.cpp": "c0ab1265c783161bf32b40ae685fddd3a3c5ebc84bd16d7a8a753aef5885765d",
+    "before-PaladinActions.cpp": "b205a4a6a5f7ed1a748a45a847ddfc91a655baa5e8bc3b945f7cd14011f716a4",
+    "before-PaladinActions.h": "93382f7f20e1c4106e760073114309abffc34a80318f14e5eaa664427489f3fb",
+    "before-state.json": "d6240c76aeb21cf87c072d51eef6a31f0cdfe899ad6671fcf82aa551b08f9483",
+    "candidate.diff": "c9d70fd6419030e6e1790b18b99c9685caf716e783d2d7f64c3885f484908af5",
+    "check.py": "303175e4633debb18283d57a60a290dd43044b4ee0045fe30154c2819defbb47",
+    "clang-format-PaladinActions.cpp.txt": "493c4b3a28d32b397102cbdcb2de4a484c11925906ea786c30e2229642c30187",
+    "clang-format-PaladinActions.h.txt": "7ec950f81a9a77d32eec408266b937490885636ebef84a44aa6327644b68224d",
+    "clang-format-before-PaladinActions.cpp.txt": "9fc758af276aefd18ac5aea9a91d7a4ffa042d70e38599601eea7fd9a05cbe6c",
+    "clang-format-before-PaladinActions.h.txt": "698ad91affcdba930c4a33713d5b8e385b2689a1f1494e2c8f9c1910258a8cde",
+    "cpp-test-verification.json": "759fe63549e0d5320662ef05b802e6fa5179f2560cbdec5d1a88454e41c7f3bd",
+    "format-verification.json": "391c4de2eca35f88065e2634ebe7374124bf3a870b51fee71bb480d69f00a7f9",
+    "hor-action-test.cpp": "8982ec6e711026e60072f98964f3e063ad902e234720d9765eeff6aeeebfe72f",
+    "hor-before-test.cpp": "7618e4c0e23d34f9c136af0c331c15354dcb1d8d4c07f69832a531bea9b4ae21",
+    "static-checks.json": "d659bc731f4a4fe397612c37374ef0ab85fe0b2f32aea6ee5dcc600d40656b86"
+  }
+}

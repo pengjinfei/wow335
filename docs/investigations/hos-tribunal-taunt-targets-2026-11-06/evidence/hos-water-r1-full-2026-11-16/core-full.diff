@@ -1,0 +1,71 @@
+diff --git a/src/server/game/Movement/MotionMaster.cpp b/src/server/game/Movement/MotionMaster.cpp
+index 5ac302288..45b58e72a 100644
+--- a/src/server/game/Movement/MotionMaster.cpp
++++ b/src/server/game/Movement/MotionMaster.cpp
+@@ -484,20 +484,28 @@ void MotionMaster::MoveFormation(Unit* leader, float dist, float angle, uint32 p
+  *
+  * For transition movement between the ground and the air, use MoveLand or MoveTakeoff instead.
+  */
+-void MotionMaster::MovePoint(uint32 id, float x, float y, float z, ForcedMovement forcedMovement, float speed, float orientation, bool generatePath, bool forceDestination, MovementSlot slot, std::optional<AnimTier> animTier)
++void MotionMaster::MovePoint(uint32 id, float x, float y, float z, ForcedMovement forcedMovement, float speed,
++                             float orientation, bool generatePath, bool forceDestination, MovementSlot slot,
++                             std::optional<AnimTier> animTier, Movement::PointsArray const* path)
+ {
+     if (_owner->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE))
+         return;
+ 
+     if (_owner->IsPlayer())
+     {
+-        LOG_DEBUG("movement.motionmaster", "Player ({}) targeted point (Id: {} X: {} Y: {} Z: {})", _owner->GetGUID().ToString(), id, x, y, z);
+-        Mutate(new PointMovementGenerator<Player>(id, x, y, z, forcedMovement, speed, orientation, nullptr, generatePath, forceDestination, animTier), slot);
++        LOG_DEBUG("movement.motionmaster", "Player ({}) targeted point (Id: {} X: {} Y: {} Z: {})",
++                  _owner->GetGUID().ToString(), id, x, y, z);
++        Mutate(new PointMovementGenerator<Player>(id, x, y, z, forcedMovement, speed, orientation, path, generatePath,
++                                                  forceDestination, animTier),
++               slot);
+     }
+     else
+     {
+-        LOG_DEBUG("movement.motionmaster", "Creature ({}) targeted point (ID: {} X: {} Y: {} Z: {})", _owner->GetGUID().ToString(), id, x, y, z);
+-        Mutate(new PointMovementGenerator<Creature>(id, x, y, z, forcedMovement, speed, orientation, nullptr, generatePath, forceDestination, animTier), slot);
++        LOG_DEBUG("movement.motionmaster", "Creature ({}) targeted point (ID: {} X: {} Y: {} Z: {})",
++                  _owner->GetGUID().ToString(), id, x, y, z);
++        Mutate(new PointMovementGenerator<Creature>(id, x, y, z, forcedMovement, speed, orientation, path, generatePath,
++                                                    forceDestination, animTier),
++               slot);
+     }
+ }
+ 
+diff --git a/src/server/game/Movement/MotionMaster.h b/src/server/game/Movement/MotionMaster.h
+index 32aa77a61..cf7d96182 100644
+--- a/src/server/game/Movement/MotionMaster.h
++++ b/src/server/game/Movement/MotionMaster.h
+@@ -240,7 +240,10 @@ public:
+     void MoveFleeing(Unit* enemy, uint32 time = 0);
+     void MovePoint(uint32 id, Position const& pos, ForcedMovement forcedMovement = FORCED_MOVEMENT_NONE, float speed = 0.f, bool generatePath = true, bool forceDestination = true, std::optional<AnimTier> animTier = std::nullopt)
+     { MovePoint(id, pos.m_positionX, pos.m_positionY, pos.m_positionZ, forcedMovement, speed, pos.GetOrientation(), generatePath, forceDestination, MOTION_SLOT_ACTIVE, animTier); }
+-    void MovePoint(uint32 id, float x, float y, float z, ForcedMovement forcedMovement = FORCED_MOVEMENT_NONE, float speed = 0.f, float orientation = 0.0f, bool generatePath = true, bool forceDestination = true, MovementSlot slot = MOTION_SLOT_ACTIVE, std::optional<AnimTier> animTier = std::nullopt);
++    void MovePoint(uint32 id, float x, float y, float z, ForcedMovement forcedMovement = FORCED_MOVEMENT_NONE,
++                   float speed = 0.f, float orientation = 0.0f, bool generatePath = true, bool forceDestination = true,
++                   MovementSlot slot = MOTION_SLOT_ACTIVE, std::optional<AnimTier> animTier = std::nullopt,
++                   Movement::PointsArray const* path = nullptr);
+     void MoveSplinePath(Movement::PointsArray* path, ForcedMovement forcedMovement = FORCED_MOVEMENT_NONE);
+     void MovePath(uint32 path_id, ForcedMovement forcedMovement = FORCED_MOVEMENT_NONE, PathSource pathSource = PathSource::WAYPOINT_MGR);
+ 
+diff --git a/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp b/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp
+index cb3ba4df0..34b91efa5 100644
+--- a/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp
++++ b/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp
+@@ -732,6 +732,12 @@ struct brann_bronzebeard : public ScriptedAI
+                 abedneum->AI()->Talk(SAY_ABEDNEUM_ONLINE);
+ 
+             summons.DespawnAll();
++            // The heads stay for the lore talk but cast nothing more. With NullCreatureAI they never evade, so their
++            // glares kept the group in combat until the 580 s despawn and a dead member could not be resurrected.
++            // Not at the end itself: a glare still in flight then (about 1 s) hit after it and held the tank again.
++            for (Creature* head : { GetAbedneum(), GetMarnak(), GetKaddrak() })
++                if (head)
++                    head->CombatStop(true);
+             me->GetMotionMaster()->MovePoint(POINT_TRIBUNAL_LORE, 917.253f, 351.925f, 203.69878f);
+             instance->SetBossState(BOSS_TRIBUNAL_OF_AGES, DONE);
+             me->CastSpell(me, SPELL_TRIBUNAL_CREDIT_MARKER, true);

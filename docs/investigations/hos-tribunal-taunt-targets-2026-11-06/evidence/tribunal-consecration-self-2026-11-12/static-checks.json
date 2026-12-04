@@ -1,0 +1,37 @@
+{
+  "changed_sources": [
+    "src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+    "src/Ai/Class/Paladin/Actions/PaladinActions.h"
+  ],
+  "preserved_source_files": 1450,
+  "original_melee_classification": true,
+  "inherited_cast_checks": true,
+  "replay_geometry": [
+    {
+      "rel_ms": 319410,
+      "current_dist": 6.611,
+      "eligible_distance": 6.611
+    },
+    {
+      "rel_ms": 370318,
+      "current_dist": 8.83,
+      "eligible_distance": 1.775
+    },
+    {
+      "rel_ms": 392643,
+      "current_dist": 6.654,
+      "eligible_distance": 6.654
+    }
+  ],
+  "cpp_harness_prepared": true,
+  "cpp_harness_compiled": true,
+  "cpp_harness_executed": true,
+  "limitations": [
+    "Geometry replay does not execute C++ or establish actual cast/aggro success.",
+    "The prepared harness uses engine doubles and is not a live-core integration test."
+  ],
+  "sha256": {
+    "src/Ai/Class/Paladin/Actions/PaladinActions.h": "93382f7f20e1c4106e760073114309abffc34a80318f14e5eaa664427489f3fb",
+    "src/Ai/Class/Paladin/Actions/PaladinActions.cpp": "b205a4a6a5f7ed1a748a45a847ddfc91a655baa5e8bc3b945f7cd14011f716a4"
+  }
+}

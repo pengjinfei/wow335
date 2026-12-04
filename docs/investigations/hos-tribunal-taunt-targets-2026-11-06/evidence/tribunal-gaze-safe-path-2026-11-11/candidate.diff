@@ -1,0 +1,182 @@
+--- HoSActions.cpp.before
++++ HoSActions.cpp
+@@ -28,6 +28,50 @@
+ {
+ constexpr uint32 SPELL_PETRIFYING_GRIP = 50836;
+ constexpr int32 STONED_STACKS = 5;
++constexpr float TRIBUNAL_GAZE_CLEARANCE = 6.0f;
++constexpr float TRIBUNAL_GAZE_ESCAPE_DISTANCE = 12.0f;
++
++float TribunalGazeEscapePathLength(Movement::PointsArray const& points, std::list<Creature*> const& gazes, float startZ)
++{
++    constexpr float MAX_GAZE_PATH_LENGTH = 30.0f;
++    constexpr float FLOOR_TOLERANCE = 4.0f;
++    constexpr float DISTANCE_TOLERANCE = 0.1f;
++    if (points.size() < 2)
++        return std::numeric_limits<float>::infinity();
++
++    float length = 0.0f;
++    for (size_t i = 0; i < points.size(); ++i)
++    {
++        if (std::fabs(points[i].z - startZ) > FLOOR_TOLERANCE)
++            return std::numeric_limits<float>::infinity();
++        if (i > 0)
++            length += (points[i] - points[i - 1]).length();
++    }
++    if (length > MAX_GAZE_PATH_LENGTH)
++        return std::numeric_limits<float>::infinity();
++
++    for (Creature const* gaze : gazes)
++    {
++        G3D::Vector3 const center(gaze->GetPositionX(), gaze->GetPositionY(), 0.0f);
++        if (gaze->GetExactDist2d(points.back().x, points.back().y) < TRIBUNAL_GAZE_CLEARANCE)
++            return std::numeric_limits<float>::infinity();
++        float clearance = std::min(gaze->GetExactDist2d(points.front().x, points.front().y), TRIBUNAL_GAZE_CLEARANCE);
++        for (size_t i = 1; i < points.size(); ++i)
++        {
++            G3D::Vector3 const from(points[i - 1].x, points[i - 1].y, 0.0f);
++            G3D::Vector3 const to(points[i].x, points[i].y, 0.0f);
++            auto const segment = G3D::LineSegment::fromTwoPoints(from, to);
++            double const distanceSquared =
++                from == to ? (center - from).squaredMagnitude() : segment.distanceSquared(center);
++            float const minimum = std::max(0.0f, clearance - DISTANCE_TOLERANCE);
++            if (distanceSquared < minimum * minimum)
++                return std::numeric_limits<float>::infinity();
++            if ((to - center).length() >= TRIBUNAL_GAZE_CLEARANCE)
++                clearance = TRIBUNAL_GAZE_CLEARANCE;
++        }
++    }
++    return length;
++}
+ 
+ bool IsTribunalHandoffPointSafe(std::vector<Creature*> const& protectors, G3D::Vector3 const& point)
+ {
+@@ -440,15 +484,122 @@
+         return false;
+     }
+ 
+-    constexpr float safeDistance = 12.0f;
+     LOG_TRACE("playerbots.tribunaltaunt",
+               "tribunal-gaze-action app_ms={} bot={} guid={} result=begin gaze={} distance2d={:.3f}", started,
+               bot->GetName(), bot->GetGUID().ToString(), gaze->GetGUID().ToString(), bot->GetExactDist2d(gaze));
+-    bool const moved = MoveAway(gaze, safeDistance - bot->GetExactDist2d(gaze));
+-    LOG_TRACE("playerbots.tribunaltaunt",
+-              "tribunal-gaze-action app_ms={} started_ms={} bot={} guid={} result=end gaze={} moved={}", getMSTime(),
+-              started, bot->GetName(), bot->GetGUID().ToString(), gaze->GetGUID().ToString(), moved);
+-    return moved;
++    auto const finish = [&](char const* reason, bool moved)
++    {
++        auto const end = bot->movespline->FinalDestination();
++        LOG_TRACE("playerbots.tribunaltaunt",
++                  "tribunal-gaze-action app_ms={} started_ms={} bot={} guid={} result=end gaze={} reason={} moved={} "
++                  "spline={} spline_finalized={} spline_end={:.3f},{:.3f},{:.3f}",
++                  getMSTime(), started, bot->GetName(), bot->GetGUID().ToString(), gaze->GetGUID().ToString(), reason,
++                  moved, bot->movespline->GetId(), bot->movespline->Finalized(), end.x, end.y, end.z);
++        return moved;
++    };
++    auto const priority = MovementPriority::MOVEMENT_COMBAT;
++    UpdateMovementState();
++    if (!IsMovingAllowed() || bot->HasUnitState(UNIT_STATE_NOT_MOVE) || bot->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE) ||
++        bot->GetVehicle() || bot->GetDirectTransport())
++        return finish("movement_blocked", false);
++    if (bot->IsMovementPreventedByCasting())
++        return finish("casting", false);
++    if (IsWaitingForLastMove(priority))
++        return finish("previous_move_pending", false);
++
++    constexpr uint32 CANDIDATE_COUNT = 16;
++    constexpr float PATH_START_TOLERANCE = 1.0f;
++    constexpr float FLOOR_TOLERANCE = 4.0f;
++    constexpr float COLLISION_TOLERANCE = 0.1f;
++    std::list<Creature*> gazes;
++    bot->GetCreatureListWithEntryInGrid(gazes, NPC_SEARING_GAZE_TRIGGER, 30.0f + TRIBUNAL_GAZE_CLEARANCE);
++    gazes.remove(gaze);
++    gazes.remove_if(
++        [this](Creature const* other)
++        {
++            return !other->IsAlive() || !bot->IsInMap(other) ||
++                   std::fabs(other->GetPositionZ() - bot->GetPositionZ()) > TRIBUNAL_GAZE_CLEARANCE;
++        });
++    gazes.push_front(gaze);
++    G3D::Vector3 const start(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ());
++    Movement::PointsArray points;
++    float length = 0.0f;
++    float const startAngle = gaze->GetAngle(bot);
++    for (uint32 i = 0; i < CANDIDATE_COUNT; ++i)
++    {
++        int32 const offset = int32((i + 1) / 2) * (i % 2 ? 1 : -1);
++        float const angle = startAngle + offset * 2.0f * float(M_PI) / CANDIDATE_COUNT;
++        float const x = gaze->GetPositionX() + TRIBUNAL_GAZE_ESCAPE_DISTANCE * std::cos(angle);
++        float const y = gaze->GetPositionY() + TRIBUNAL_GAZE_ESCAPE_DISTANCE * std::sin(angle);
++        float const z = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 2.0f, true, 6.0f);
++        if (z <= INVALID_HEIGHT || std::fabs(z - bot->GetPositionZ()) > FLOOR_TOLERANCE)
++            continue;
++
++        PathGenerator path(bot);
++        if (!path.CalculatePath(x, y, z) || path.GetPathType() != PATHFIND_NORMAL || path.GetPath().size() < 2)
++            continue;
++        Movement::PointsArray candidate = path.GetPath();
++        if ((candidate.front() - start).length() > PATH_START_TOLERANCE)
++            continue;
++        candidate.front() = start;
++        G3D::Vector3 const& end = candidate.back();
++        float const candidateLength = TribunalGazeEscapePathLength(candidate, gazes, bot->GetPositionZ());
++        if (!std::isfinite(candidateLength) || !IsSameFloorDestination(end.x, end.y, end.z, true))
++            continue;
++
++        bool collisionFree = true;
++        for (size_t j = 1; j < candidate.size(); ++j)
++        {
++            G3D::Vector3 const& from = candidate[j - 1];
++            G3D::Vector3 checked = candidate[j];
++            if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, from.x, from.y, from.z, checked.x, checked.y,
++                                                                checked.z) ||
++                (checked - candidate[j]).length() > COLLISION_TOLERANCE)
++            {
++                collisionFree = false;
++                break;
++            }
++        }
++        LOG_TRACE("playerbots.tribunaltaunt",
++                  "tribunal-gaze-route app_ms={} bot={} guid={} candidate={} collision_free={} "
++                  "request={:.3f},{:.3f},{:.3f} end={:.3f},{:.3f},{:.3f} path_length={:.3f} gaze_distance={:.3f}",
++                  getMSTime(), bot->GetName(), bot->GetGUID().ToString(), i, collisionFree, x, y, z, end.x, end.y,
++                  end.z, candidateLength, gaze->GetExactDist2d(end.x, end.y));
++        if (!collisionFree)
++            continue;
++        if (IsDuplicateMove(end.x, end.y, end.z))
++            continue;
++        points = candidate;
++        length = candidateLength;
++        break;
++    }
++    if (points.empty())
++        return finish("no_safe_path", false);
++
++    G3D::Vector3 const end = points.back();
++    // Preserve the validated path; two-point MoveSplinePath would calculate another path.
++    if (points.size() == 2)
++        points.insert(points.begin() + 1, (points.front() + end) * 0.5f);
++    if (bot->IsSitState())
++        bot->SetStandState(UNIT_STAND_STATE_STAND);
++    uint32 const previousSpline = bot->movespline->GetId();
++    bot->GetMotionMaster()->Clear();
++    bot->GetMotionMaster()->MoveSplinePath(&points);
++    if (bot->movespline->GetId() == previousSpline || bot->movespline->Finalized())
++        return finish("spline_not_started", false);
++    G3D::Vector3 const actualEnd = bot->movespline->FinalDestination();
++    if ((actualEnd - end).length() > COLLISION_TOLERANCE ||
++        std::any_of(gazes.begin(), gazes.end(), [&](Creature const* other)
++                    { return other->GetExactDist2d(actualEnd.x, actualEnd.y) < TRIBUNAL_GAZE_CLEARANCE; }))
++    {
++        bot->GetMotionMaster()->Clear();
++        bot->StopMoving();
++        return finish("spline_endpoint_rejected", false);
++    }
++    float const delay =
++        std::clamp(IN_MILLISECONDS * MoveDelay(length), 0.0f, static_cast<float>(sPlayerbotAIConfig.MaxWaitForMove));
++    RecordLastMovement(bot->GetMapId(), end.x, end.y, end.z, delay, priority);
++    return finish("started", true);
+ }
+ 
+ bool TribunalBringProtectorToTankAction::isUseful()

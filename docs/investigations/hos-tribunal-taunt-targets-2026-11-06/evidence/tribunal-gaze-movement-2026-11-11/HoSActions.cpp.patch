@@ -1,0 +1,29 @@
+--- mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp.before
++++ mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -431,12 +431,24 @@
+ 
+ bool TribunalFleeSearingGazeAction::Execute(Event /*event*/)
+ {
++    uint32 const started = getMSTime();
+     Creature* gaze = bot->FindNearestCreature(NPC_SEARING_GAZE_TRIGGER, 5.0f);
+     if (!gaze)
+-        return false;
++    {
++        LOG_TRACE("playerbots.tribunaltaunt", "tribunal-gaze-action app_ms={} bot={} guid={} result=no_gaze", started,
++                  bot->GetName(), bot->GetGUID().ToString());
++        return false;
++    }
+ 
+     constexpr float safeDistance = 12.0f;
+-    return MoveAway(gaze, safeDistance - bot->GetExactDist2d(gaze));
++    LOG_TRACE("playerbots.tribunaltaunt",
++              "tribunal-gaze-action app_ms={} bot={} guid={} result=begin gaze={} distance2d={:.3f}", started,
++              bot->GetName(), bot->GetGUID().ToString(), gaze->GetGUID().ToString(), bot->GetExactDist2d(gaze));
++    bool const moved = MoveAway(gaze, safeDistance - bot->GetExactDist2d(gaze));
++    LOG_TRACE("playerbots.tribunaltaunt",
++              "tribunal-gaze-action app_ms={} started_ms={} bot={} guid={} result=end gaze={} moved={}", getMSTime(),
++              started, bot->GetName(), bot->GetGUID().ToString(), gaze->GetGUID().ToString(), moved);
++    return moved;
+ }
+ 
+ bool TribunalBringProtectorToTankAction::isUseful()

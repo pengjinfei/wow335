@@ -1,0 +1,27 @@
+$ python3 apps/codestyle/codestyle-cpp.py
+Starting AzerothCore CPP Codestyle check...
+ 
+Please read the C++ Code Standards for AzerothCore:
+https://www.azerothcore.org/wiki/cpp-code-standards
+ 
+
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+Qualifier alignment check : Passed
+
+Everything looks good
+
+$ clang-format --dry-run --Werror (new action, declaration, and trigger lines)
+PASS. Full-file clang-format still reports existing HoS style and the matching factory layout.
+
+PASS. Module git diff --check and reverse application check for the archived patch.
+PASS. Source checks for registration, priority, native encounter state, actual victim, and cancellation and dispatch order.
+PASS. Historical trace: guard 230 was 12.877 yd horizontally from victim 1149.
+PASS. Independent geometry check covers an interior hazard, a safe segment, duplicate XY, and endpoint clamping.
+Scope: static checks only. No C++ build or live encounter.

@@ -1,0 +1,357 @@
+<stdin>:97:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+<stdin>:99:71: error: code should be clang-formatted [-Wclang-format-violations]
+    std::unordered_set<uint32> const& GetMixedTriggerTrinketSpellIds()
+                                                                      ^
+<stdin>:100:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:101:76: error: code should be clang-formatted [-Wclang-format-violations]
+        static std::unordered_set<uint32> const mixedTriggerSpellIds = []()
+                                                                           ^
+<stdin>:102:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:103:54: error: code should be clang-formatted [-Wclang-format-violations]
+            std::unordered_set<uint32> onUseSpellIds;
+                                                     ^
+<stdin>:104:56: error: code should be clang-formatted [-Wclang-format-violations]
+            std::unordered_set<uint32> onEquipSpellIds;
+                                                       ^
+<stdin>:105:54: error: code should be clang-formatted [-Wclang-format-violations]
+            std::unordered_set<uint32> mixedSpellIds;
+                                                     ^
+<stdin>:107:76: error: code should be clang-formatted [-Wclang-format-violations]
+            auto const* itemTemplates = sObjectMgr->GetItemTemplateStore();
+                                                                           ^
+<stdin>:108:32: error: code should be clang-formatted [-Wclang-format-violations]
+            if (!itemTemplates)
+                               ^
+<stdin>:109:38: error: code should be clang-formatted [-Wclang-format-violations]
+                return mixedSpellIds;
+                                     ^
+<stdin>:111:76: error: code should be clang-formatted [-Wclang-format-violations]
+            auto const markSpellId = [&](int32 spellId, uint8 spellTrigger)
+                                                                           ^
+<stdin>:112:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:113:34: error: code should be clang-formatted [-Wclang-format-violations]
+                if (spellId <= 0)
+                                 ^
+<stdin>:114:28: error: code should be clang-formatted [-Wclang-format-violations]
+                    return;
+                           ^
+<stdin>:116:62: error: code should be clang-formatted [-Wclang-format-violations]
+                if (spellTrigger == ITEM_SPELLTRIGGER_ON_USE)
+                                                             ^
+<stdin>:117:18: error: code should be clang-formatted [-Wclang-format-violations]
+                {
+                 ^
+<stdin>:118:80: error: code should be clang-formatted [-Wclang-format-violations]
+                    if (onEquipSpellIds.find(spellId) != onEquipSpellIds.end())
+                                                                               ^
+<stdin>:119:55: error: code should be clang-formatted [-Wclang-format-violations]
+                        mixedSpellIds.insert(spellId);
+                                                      ^
+<stdin>:121:51: error: code should be clang-formatted [-Wclang-format-violations]
+                    onUseSpellIds.insert(spellId);
+                                                  ^
+<stdin>:122:18: error: code should be clang-formatted [-Wclang-format-violations]
+                }
+                 ^
+<stdin>:123:69: error: code should be clang-formatted [-Wclang-format-violations]
+                else if (spellTrigger == ITEM_SPELLTRIGGER_ON_EQUIP)
+                                                                    ^
+<stdin>:124:18: error: code should be clang-formatted [-Wclang-format-violations]
+                {
+                 ^
+<stdin>:125:76: error: code should be clang-formatted [-Wclang-format-violations]
+                    if (onUseSpellIds.find(spellId) != onUseSpellIds.end())
+                                                                           ^
+<stdin>:126:55: error: code should be clang-formatted [-Wclang-format-violations]
+                        mixedSpellIds.insert(spellId);
+                                                      ^
+<stdin>:128:53: error: code should be clang-formatted [-Wclang-format-violations]
+                    onEquipSpellIds.insert(spellId);
+                                                    ^
+<stdin>:129:18: error: code should be clang-formatted [-Wclang-format-violations]
+                }
+                 ^
+<stdin>:130:15: error: code should be clang-formatted [-Wclang-format-violations]
+            };
+              ^
+<stdin>:132:51: error: code should be clang-formatted [-Wclang-format-violations]
+            for (auto const& itr : *itemTemplates)
+                                                  ^
+<stdin>:133:14: error: code should be clang-formatted [-Wclang-format-violations]
+            {
+             ^
+<stdin>:134:56: error: code should be clang-formatted [-Wclang-format-violations]
+                ItemTemplate const& proto = itr.second;
+                                                       ^
+<stdin>:135:60: error: code should be clang-formatted [-Wclang-format-violations]
+                if (proto.InventoryType != INVTYPE_TRINKET)
+                                                           ^
+<stdin>:136:30: error: code should be clang-formatted [-Wclang-format-violations]
+                    continue;
+                             ^
+<stdin>:138:93: error: code should be clang-formatted [-Wclang-format-violations]
+                for (uint8 spellIndex = 0; spellIndex < MAX_ITEM_PROTO_SPELLS; ++spellIndex)
+                                                                                            ^
+<stdin>:139:18: error: code should be clang-formatted [-Wclang-format-violations]
+                {
+                 ^
+<stdin>:140:70: error: code should be clang-formatted [-Wclang-format-violations]
+                    auto const& spellData = proto.Spells[spellIndex];
+                                                                     ^
+<stdin>:141:76: error: code should be clang-formatted [-Wclang-format-violations]
+                    markSpellId(spellData.SpellId, spellData.SpellTrigger);
+                                                                           ^
+<stdin>:142:18: error: code should be clang-formatted [-Wclang-format-violations]
+                }
+                 ^
+<stdin>:143:14: error: code should be clang-formatted [-Wclang-format-violations]
+            }
+             ^
+<stdin>:145:34: error: code should be clang-formatted [-Wclang-format-violations]
+            return mixedSpellIds;
+                                 ^
+<stdin>:146:13: error: code should be clang-formatted [-Wclang-format-violations]
+        }();
+            ^
+<stdin>:148:37: error: code should be clang-formatted [-Wclang-format-violations]
+        return mixedTriggerSpellIds;
+                                    ^
+<stdin>:149:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:151:64: error: code should be clang-formatted [-Wclang-format-violations]
+    bool IsManaRestoreEffect(SpellEffectInfo const& effectInfo)
+                                                               ^
+<stdin>:152:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:153:62: error: code should be clang-formatted [-Wclang-format-violations]
+        return (effectInfo.Effect == SPELL_EFFECT_ENERGIZE &&
+                                                             ^
+<stdin>:154:55: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.MiscValue == POWER_MANA) ||
+                                                      ^
+<stdin>:155:64: error: code should be clang-formatted [-Wclang-format-violations]
+               (effectInfo.Effect == SPELL_EFFECT_APPLY_AURA &&
+                                                               ^
+<stdin>:156:76: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.ApplyAuraName == SPELL_AURA_PERIODIC_ENERGIZE &&
+                                                                           ^
+<stdin>:157:53: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.MiscValue == POWER_MANA);
+                                                    ^
+<stdin>:158:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:160:67: error: code should be clang-formatted [-Wclang-format-violations]
+    bool IsManaEfficiencyEffect(SpellEffectInfo const& effectInfo)
+                                                                  ^
+<stdin>:161:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:162:63: error: code should be clang-formatted [-Wclang-format-violations]
+        return effectInfo.Effect == SPELL_EFFECT_APPLY_AURA &&
+                                                              ^
+<stdin>:163:76: error: code should be clang-formatted [-Wclang-format-violations]
+               (((effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN ||
+                                                                           ^
+<stdin>:164:85: error: code should be clang-formatted [-Wclang-format-violations]
+                  effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_REGEN_PERCENT) &&
+                                                                                    ^
+<stdin>:165:56: error: code should be clang-formatted [-Wclang-format-violations]
+                 effectInfo.MiscValue == POWER_MANA) ||
+                                                       ^
+<stdin>:166:80: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL ||
+                                                                               ^
+<stdin>:167:84: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT ||
+                                                                                   ^
+<stdin>:168:82: error: code should be clang-formatted [-Wclang-format-violations]
+                effectInfo.ApplyAuraName == SPELL_AURA_MOD_MANA_REGEN_INTERRUPT);
+                                                                                 ^
+<stdin>:169:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:171:66: error: code should be clang-formatted [-Wclang-format-violations]
+    bool IsDefensiveTankEffect(SpellEffectInfo const& effectInfo)
+                                                                 ^
+<stdin>:172:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:173:58: error: code should be clang-formatted [-Wclang-format-violations]
+        if (effectInfo.Effect != SPELL_EFFECT_APPLY_AURA)
+                                                         ^
+<stdin>:174:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:176:39: error: code should be clang-formatted [-Wclang-format-violations]
+        uint32 const tankRatingsMask =
+                                      ^
+<stdin>:177:39: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_DEFENSE_SKILL) |
+                                      ^
+<stdin>:178:31: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_DODGE) |
+                              ^
+<stdin>:179:31: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_PARRY) |
+                              ^
+<stdin>:180:31: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_BLOCK) |
+                              ^
+<stdin>:181:41: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_HIT_TAKEN_MELEE) |
+                                        ^
+<stdin>:182:42: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_HIT_TAKEN_RANGED) |
+                                         ^
+<stdin>:183:41: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_HIT_TAKEN_SPELL) |
+                                        ^
+<stdin>:184:42: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_CRIT_TAKEN_MELEE) |
+                                         ^
+<stdin>:185:43: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_CRIT_TAKEN_RANGED) |
+                                          ^
+<stdin>:186:41: error: code should be clang-formatted [-Wclang-format-violations]
+            (1u << CR_CRIT_TAKEN_SPELL);
+                                        ^
+<stdin>:188:42: error: code should be clang-formatted [-Wclang-format-violations]
+        switch (effectInfo.ApplyAuraName)
+                                         ^
+<stdin>:189:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:190:44: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_RESISTANCE:
+                                           ^
+<stdin>:191:79: error: code should be clang-formatted [-Wclang-format-violations]
+                return (effectInfo.MiscValue & SPELL_SCHOOL_MASK_NORMAL) != 0;
+                                                                              ^
+<stdin>:192:40: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_RATING:
+                                       ^
+<stdin>:193:70: error: code should be clang-formatted [-Wclang-format-violations]
+                return (effectInfo.MiscValue & tankRatingsMask) != 0;
+                                                                     ^
+<stdin>:194:49: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_INCREASE_HEALTH:
+                                                ^
+<stdin>:195:57: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT:
+                                                        ^
+<stdin>:196:47: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_PARRY_PERCENT:
+                                              ^
+<stdin>:197:47: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_DODGE_PERCENT:
+                                              ^
+<stdin>:198:47: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_BLOCK_PERCENT:
+                                              ^
+<stdin>:199:54: error: code should be clang-formatted [-Wclang-format-violations]
+            case SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN:
+                                                     ^
+<stdin>:200:29: error: code should be clang-formatted [-Wclang-format-violations]
+                return true;
+                            ^
+<stdin>:201:21: error: code should be clang-formatted [-Wclang-format-violations]
+            default:
+                    ^
+<stdin>:202:30: error: code should be clang-formatted [-Wclang-format-violations]
+                return false;
+                             ^
+<stdin>:203:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:205:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+<stdin>:208:74: error: code should be clang-formatted [-Wclang-format-violations]
+    : Action(botAI, spell), spell(spell), range(botAI->GetRange("spell")) {}
+                                                                         ^
+<stdin>:208:76: error: code should be clang-formatted [-Wclang-format-violations]
+    : Action(botAI, spell), spell(spell), range(botAI->GetRange("spell")) {}
+                                                                           ^
+<stdin>:362:44: error: code should be clang-formatted [-Wclang-format-violations]
+CastMeleeSpellAction::CastMeleeSpellAction(
+                                           ^
+<stdin>:381:56: error: code should be clang-formatted [-Wclang-format-violations]
+CastMeleeDebuffSpellAction::CastMeleeDebuffSpellAction(
+                                                       ^
+<stdin>:382:63: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell, bool isOwner, float needLifeTime) :
+                                                              ^
+<stdin>:382:83: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell, bool isOwner, float needLifeTime) :
+                                                                                  ^
+<stdin>:382:85: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell, bool isOwner, float needLifeTime) :
+                                                                                    ^
+<stdin>:432:37: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!groupVariant.empty() && !BuffBelowRefreshTarget(
+                                    ^
+<stdin>:432:62: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!groupVariant.empty() && !BuffBelowRefreshTarget(
+                                                             ^
+<stdin>:433:85: error: code should be clang-formatted [-Wclang-format-violations]
+                botAI, botAI->GetAura(groupVariant, target, isOwner, checkDuration), beforeDuration))
+                                                                                    ^
+<stdin>:446:72: error: code should be clang-formatted [-Wclang-format-violations]
+    std::string const castName = ai::buff::UpgradeToGroupIfAppropriate(
+                                                                       ^
+<stdin>:458:62: error: code should be clang-formatted [-Wclang-format-violations]
+CastEnchantItemMainHandAction::CastEnchantItemMainHandAction(
+                                                             ^
+<stdin>:459:49: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                ^
+<stdin>:459:81: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                                                ^
+<stdin>:459:83: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                                                  ^
+<stdin>:480:60: error: code should be clang-formatted [-Wclang-format-violations]
+CastEnchantItemOffHandAction::CastEnchantItemOffHandAction(
+                                                           ^
+<stdin>:481:49: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                ^
+<stdin>:481:81: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                                                ^
+<stdin>:481:83: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell) : CastSpellAction(botAI, spell) {}
+                                                                                  ^
+<stdin>:512:42: error: code should be clang-formatted [-Wclang-format-violations]
+CastCureSpellAction::CastCureSpellAction(
+                                         ^
+<stdin>:533:34: error: code should be clang-formatted [-Wclang-format-violations]
+CastShootAction::CastShootAction(
+                                 ^
+<stdin>:592:42: error: code should be clang-formatted [-Wclang-format-violations]
+CastBuffSpellAction::CastBuffSpellAction(
+                                         ^
+<stdin>:593:68: error: code should be clang-formatted [-Wclang-format-violations]
+    PlayerbotAI* botAI, std::string const spell, bool checkIsOwner, uint32 beforeDuration)
+                                                                   ^
+<stdin>:812:49: error: code should be clang-formatted [-Wclang-format-violations]
+OffhealAction::OffhealAction(PlayerbotAI* botAI)
+                                                ^
+<stdin>:813:64: error: code should be clang-formatted [-Wclang-format-violations]
+    : CastSpellAction(botAI, OffhealSpellName(botAI->GetBot()))
+                                                               ^
+<stdin>:814:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^

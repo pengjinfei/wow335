@@ -1,0 +1,362 @@
+{
+  "run": 2500,
+  "attempt": 1788429723,
+  "terminal": "wipe",
+  "duration_ms": 1167635,
+  "deaths_unique": 5,
+  "death_events": [
+    {
+      "rel_ms": 381111,
+      "kind": "death",
+      "source": 1149,
+      "target": 187,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=957.63,375.40,205.99 unit_target=none unit_move=0 killer_pos=954.99,376.61,206.04 killer_target=none"
+    },
+    {
+      "rel_ms": 549351,
+      "kind": "death",
+      "source": 1148,
+      "target": 256,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=981.45,380.49,205.99 unit_target=none unit_move=0 killer_pos=981.64,381.86,205.99 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "rel_ms": 1153990,
+      "kind": "death",
+      "source": 1150,
+      "target": 113,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1126.51,639.97,196.24 unit_target=none unit_move=0 killer_pos=1125.40,642.57,196.24 killer_target=none"
+    },
+    {
+      "rel_ms": 1160621,
+      "kind": "death",
+      "source": 1147,
+      "target": 126,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1130.73,637.81,196.24 unit_target=none unit_move=0 killer_pos=1144.05,637.06,196.24 killer_target=none"
+    },
+    {
+      "rel_ms": 1160713,
+      "kind": "death",
+      "source": 1150,
+      "target": 126,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1126.51,639.97,196.24 unit_target=none unit_move=0 killer_pos=1143.49,637.35,196.24 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "rel_ms": 1160836,
+      "kind": "death",
+      "source": 1148,
+      "target": 126,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1122.55,648.63,196.24 unit_target=none unit_move=0 killer_pos=1143.34,637.44,196.24 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "rel_ms": 1161517,
+      "kind": "death",
+      "source": 1149,
+      "target": 117,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1132.01,637.13,196.24 unit_target=none unit_move=0 killer_pos=1129.17,641.17,196.24 killer_target=none"
+    },
+    {
+      "rel_ms": 1167632,
+      "kind": "death",
+      "source": 1146,
+      "target": 109,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1124.49,648.57,196.24 unit_target=none unit_move=0 killer_pos=1123.31,649.81,196.24 killer_target=none"
+    }
+  ],
+  "clock_offsets_ms": {
+    "11935": 17,
+    "11934": 3
+  },
+  "trace_counts": {
+    "select": 58,
+    "member": 290,
+    "damage": 39,
+    "result": 58
+  },
+  "casts": 35,
+  "pet_primary_casts": 1,
+  "positive_damage_callbacks": 34,
+  "channel_cancellations": [
+    {
+      "rel_ms": 333626,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 42940,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast_cancel:by_self=false cast_ms=0 remaining_ms=4373"
+    },
+    {
+      "rel_ms": 352890,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 42940,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast_cancel:by_self=false cast_ms=0 remaining_ms=6305"
+    }
+  ],
+  "moves": [
+    {
+      "app_ms": 345561,
+      "bot": "Jeisdednfive",
+      "protector": "173",
+      "tank": "1146",
+      "tank_dist": "10.94",
+      "path_length": "8.45",
+      "end": "(933.68,378.49,207.42)",
+      "rel_ms": 333626,
+      "endpoint": [
+        933.68,
+        378.49,
+        207.42
+      ],
+      "guid": 1149,
+      "position_samples": [
+        {
+          "rel_ms": 334165,
+          "distance": 4.392
+        },
+        {
+          "rel_ms": 335164,
+          "distance": 3.578
+        },
+        {
+          "rel_ms": 336165,
+          "distance": 3.578
+        }
+      ],
+      "sampled_arrival": false
+    },
+    {
+      "app_ms": 364825,
+      "bot": "Jeisdednfive",
+      "protector": "174",
+      "tank": "1146",
+      "tank_dist": "9.37",
+      "path_length": "11.11",
+      "end": "(941.84,384.61,207.25)",
+      "rel_ms": 352890,
+      "endpoint": [
+        941.84,
+        384.61,
+        207.25
+      ],
+      "guid": 1149,
+      "position_samples": [
+        {
+          "rel_ms": 353176,
+          "distance": 7.682
+        },
+        {
+          "rel_ms": 354176,
+          "distance": 5.257
+        },
+        {
+          "rel_ms": 355176,
+          "distance": 5.257
+        },
+        {
+          "rel_ms": 356177,
+          "distance": 5.627
+        }
+      ],
+      "sampled_arrival": false
+    },
+    {
+      "app_ms": 386040,
+      "bot": "Jeisdednfive",
+      "protector": "185",
+      "tank": "1146",
+      "tank_dist": "9.19",
+      "path_length": "9.02",
+      "end": "(945.61,379.87,207.30)",
+      "rel_ms": 374105,
+      "endpoint": [
+        945.61,
+        379.87,
+        207.3
+      ],
+      "guid": 1149,
+      "position_samples": [
+        {
+          "rel_ms": 374187,
+          "distance": 8.39
+        },
+        {
+          "rel_ms": 375188,
+          "distance": 0.835
+        },
+        {
+          "rel_ms": 376191,
+          "distance": 0.0
+        },
+        {
+          "rel_ms": 377191,
+          "distance": 0.0
+        }
+      ],
+      "sampled_arrival": true
+    },
+    {
+      "app_ms": 391195,
+      "bot": "Jeisdednfive",
+      "protector": "187",
+      "tank": "1146",
+      "tank_dist": "13.26",
+      "path_length": "12.91",
+      "end": "(957.63,375.40,205.99)",
+      "rel_ms": 379260,
+      "endpoint": [
+        957.63,
+        375.4,
+        205.99
+      ],
+      "guid": 1149,
+      "position_samples": [
+        {
+          "rel_ms": 380191,
+          "distance": 5.857
+        },
+        {
+          "rel_ms": 381191,
+          "distance": 0.0
+        },
+        {
+          "rel_ms": 382192,
+          "distance": 0.0
+        }
+      ],
+      "sampled_arrival": true
+    },
+    {
+      "app_ms": 432174,
+      "bot": "Jeisdeenfive",
+      "protector": "198",
+      "tank": "1146",
+      "tank_dist": "15.32",
+      "path_length": "11.42",
+      "end": "(964.66,380.78,205.99)",
+      "rel_ms": 420239,
+      "endpoint": [
+        964.66,
+        380.78,
+        205.99
+      ],
+      "guid": 1150,
+      "position_samples": [
+        {
+          "rel_ms": 421203,
+          "distance": 4.138
+        },
+        {
+          "rel_ms": 422206,
+          "distance": 0.0
+        },
+        {
+          "rel_ms": 423210,
+          "distance": 0.0
+        }
+      ],
+      "sampled_arrival": true
+    }
+  ],
+  "fatal_mage_pair": [
+    {
+      "rel_ms": 380752,
+      "guard": 186,
+      "primary": 1146,
+      "mage_hits": [
+        {
+          "victim": 1149,
+          "amount": 7965,
+          "primary": false,
+          "front_at_selection": true,
+          "moving_at_selection": true,
+          "spline_active": true,
+          "position": [
+            956.115,
+            375.964,
+            206.03
+          ],
+          "end": [
+            957.633,
+            375.4,
+            205.994
+          ],
+          "end_distance": 1.62,
+          "end_angle_from_guard_deg": -48.377,
+          "end_front_at_selection": true,
+          "end_distance_from_primary": 4.0,
+          "select_line": 68,
+          "damage_line": 74
+        }
+      ]
+    },
+    {
+      "rel_ms": 381111,
+      "guard": 187,
+      "primary": 1149,
+      "mage_hits": [
+        {
+          "victim": 1149,
+          "amount": 7782,
+          "primary": true,
+          "front_at_selection": true,
+          "moving_at_selection": false,
+          "spline_active": false,
+          "position": [
+            957.633,
+            375.4,
+            205.994
+          ],
+          "end": [
+            957.633,
+            375.4,
+            205.994
+          ],
+          "end_distance": 0.0,
+          "end_angle_from_guard_deg": 0.014,
+          "end_front_at_selection": true,
+          "end_distance_from_primary": 0.0,
+          "select_line": 77,
+          "damage_line": 89
+        }
+      ]
+    }
+  ],
+  "exit_gossip_line": 101828,
+  "exit_gossip_rel_ms_bracket": [
+    881163,
+    884308
+  ],
+  "normal_exit_observed": true,
+  "next_pull_progress": 2158,
+  "limit": "One diagnostic checkpoint. The first mage/rogue deaths were in Tribunal; the final wipe was at the later Giant pull.",
+  "exit_gate_wait_logs": 7
+}

@@ -1,0 +1,1138 @@
+{
+  "run": "realm1/run2503",
+  "app_minus_rel_ms": 12099,
+  "clock_tolerance_ms": 1,
+  "fatal": [
+    {
+      "line": 13094,
+      "ms": 505929,
+      "kind": "damage",
+      "source": 217,
+      "target": 1149,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 7550,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    {
+      "line": 13112,
+      "ms": 506194,
+      "kind": "damage",
+      "source": 218,
+      "target": 1149,
+      "spell": 42724,
+      "entry": 27983,
+      "value": 7679,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    }
+  ],
+  "fatal_total": 15229,
+  "interval_ms": 265,
+  "rd_hits": [
+    {
+      "line": 12851,
+      "ms": 498680,
+      "kind": "spell",
+      "source": 1146,
+      "target": 217,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 12852,
+      "ms": 498680,
+      "kind": "spell",
+      "source": 1146,
+      "target": 216,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 12853,
+      "ms": 498680,
+      "kind": "spell",
+      "source": 1146,
+      "target": 218,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    }
+  ],
+  "last_taunts": {
+    "31789": {
+      "line": 12854,
+      "ms": 498680,
+      "kind": "spell",
+      "source": 1146,
+      "target": 1147,
+      "spell": 31789,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    "62124": {
+      "line": 12890,
+      "ms": 499963,
+      "kind": "spell",
+      "source": 1146,
+      "target": 212,
+      "spell": 62124,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    }
+  },
+  "cooldown_samples": [
+    {
+      "line": 1309,
+      "ms": 504452,
+      "ready_ms": {
+        "31789": 506680,
+        "62124": 507963
+      },
+      "raw": "tribunal-taunt-cast app_ms=516551 instance=2 tank=1146 spell=31789 target=1150 possible=false cd_ms=2228 gcd_ms=0 hor_cd_ms=3511 hor_gcd_ms=0"
+    },
+    {
+      "line": 1318,
+      "ms": 505093,
+      "ready_ms": {
+        "31789": 506680,
+        "62124": 507963
+      },
+      "raw": "tribunal-taunt-cast app_ms=517192 instance=2 tank=1146 spell=31789 target=1149 possible=false cd_ms=1587 gcd_ms=0 hor_cd_ms=2870 hor_gcd_ms=0"
+    },
+    {
+      "line": 1322,
+      "ms": 505736,
+      "ready_ms": {
+        "31789": 506680,
+        "62124": 507963
+      },
+      "raw": "tribunal-taunt-cast app_ms=517835 instance=2 tank=1146 spell=31789 target=1150 possible=false cd_ms=944 gcd_ms=0 hor_cd_ms=2227 hor_gcd_ms=0"
+    },
+    {
+      "line": 1329,
+      "ms": 506377,
+      "ready_ms": {
+        "31789": 506680,
+        "62124": 507963
+      },
+      "raw": "tribunal-taunt-cast app_ms=518476 instance=2 tank=1146 spell=31789 target=1150 possible=false cd_ms=303 gcd_ms=0 hor_cd_ms=1586 hor_gcd_ms=0"
+    }
+  ],
+  "cooldown_remaining_at_death_ms": {
+    "31789": 486,
+    "62124": 1769
+  },
+  "first_tank_damage_after_rd": {
+    "217": {
+      "line": 13135,
+      "ms": 506468,
+      "kind": "damage",
+      "source": 1146,
+      "target": 217,
+      "spell": 0,
+      "entry": 0,
+      "value": 347,
+      "detail": ""
+    },
+    "218": {
+      "line": 13231,
+      "ms": 508659,
+      "kind": "damage",
+      "source": 1146,
+      "target": 218,
+      "spell": 48819,
+      "entry": 0,
+      "value": 263,
+      "detail": ""
+    }
+  },
+  "previous_consecration": {
+    "line": 12231,
+    "ms": 478673,
+    "kind": "spell",
+    "source": 1146,
+    "target": 0,
+    "spell": 48819,
+    "entry": 0,
+    "value": 0,
+    "detail": "cast:cast_ms=0 dst=967.73,378.96,205.99"
+  },
+  "next_consecration": {
+    "line": 13174,
+    "ms": 507661,
+    "kind": "spell",
+    "source": 1146,
+    "target": 0,
+    "spell": 48819,
+    "entry": 0,
+    "value": 0,
+    "detail": "cast:cast_ms=0 dst=957.49,384.55,205.99"
+  },
+  "consecration_radius_yd": 8.0,
+  "action_ticks": [
+    {
+      "line": 65618,
+      "rel_ms_bracket": [
+        501448,
+        502093
+      ],
+      "priority_52": false,
+      "context": [
+        [
+          65573,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdebnfive, spellid: 1044, bot name: Jeisdeanfive"
+        ],
+        [
+          65574,
+          "Jeisdeanfive T:aoe"
+        ],
+        [
+          65575,
+          "Jeisdeanfive T:lose aggro"
+        ],
+        [
+          65576,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          65577,
+          "Jeisdeanfive T:avenging wrath"
+        ],
+        [
+          65578,
+          "Jeisdeanfive T:enough mana"
+        ],
+        [
+          65579,
+          "Jeisdeanfive T:enemy out of melee range"
+        ],
+        [
+          65580,
+          "Jeisdeanfive T:generic boost"
+        ],
+        [
+          65581,
+          "tribunal-tank-assist bot=Jeisdeanfive attackers=5 current=27984 tank_target=27983 active=false"
+        ],
+        [
+          65582,
+          "Jeisdeanfive T:tribunal protector handoff"
+        ],
+        [
+          65583,
+          "Jeisdeanfive PUSH:avenger's shield - 25.000000 (trigger)"
+        ],
+        [
+          65584,
+          "Jeisdeanfive PUSH:hand of reckoning - 27.000000 (trigger)"
+        ],
+        [
+          65585,
+          "Jeisdeanfive PUSH:avenging wrath - 22.000000 (trigger)"
+        ],
+        [
+          65586,
+          "Jeisdeanfive PUSH:consecration - 24.000000 (trigger)"
+        ],
+        [
+          65587,
+          "Jeisdeanfive PUSH:reach melee - 21.000000 (trigger)"
+        ],
+        [
+          65588,
+          "Jeisdeanfive PUSH:use trinket - 14.000000 (trigger)"
+        ],
+        [
+          65589,
+          "Jeisdeanfive PUSH:tribunal bring protector to tank - 89.000000 (trigger)"
+        ],
+        [
+          65590,
+          "Jeisdeanfive PUSH:avoid aoe - 90.000000 (default)"
+        ],
+        [
+          65591,
+          "Jeisdeanfive PUSH:combat formation move - 10.000000 (default)"
+        ],
+        [
+          65592,
+          "Jeisdeanfive PUSH:shield of righteousness - 5.600000 (default)"
+        ],
+        [
+          65593,
+          "Jeisdeanfive PUSH:hammer of the righteous - 5.500000 (default)"
+        ],
+        [
+          65594,
+          "Jeisdeanfive PUSH:judgement of wisdom - 5.400000 (default)"
+        ],
+        [
+          65595,
+          "Jeisdeanfive PUSH:melee - 5.000000 (default)"
+        ],
+        [
+          65596,
+          "Jeisdeanfive PUSH:pull action - 105.000000 (default)"
+        ],
+        [
+          65597,
+          "Jeisdeanfive PUSH:tank face - 30.000000 (default)"
+        ],
+        [
+          65598,
+          "Jeisdeanfive A:pull action - USELESS"
+        ],
+        [
+          65599,
+          "Jeisdeanfive A:avoid aoe - PREREQ"
+        ],
+        [
+          65600,
+          "Jeisdeanfive A:avoid aoe - FAILED"
+        ],
+        [
+          65601,
+          "Jeisdeanfive A:tribunal bring protector to tank - USELESS"
+        ],
+        [
+          65602,
+          "Jeisdeanfive A:tank face - PREREQ"
+        ],
+        [
+          65603,
+          "Jeisdeanfive A:tank face - FAILED"
+        ],
+        [
+          65604,
+          "Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Stormcaller, spellid: 62124, bot name: Jeisdeanfive"
+        ],
+        [
+          65605,
+          "Jeisdeanfive A:hand of reckoning - IMPOSSIBLE"
+        ],
+        [
+          65606,
+          "Jeisdeanfive PUSH:righteous defense - 27.003000 (alt)"
+        ],
+        [
+          65607,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdebnfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          65608,
+          "Jeisdeanfive A:righteous defense - IMPOSSIBLE"
+        ],
+        [
+          65609,
+          "Jeisdeanfive PUSH:avenger's shield - 27.006001 (alt)"
+        ],
+        [
+          65610,
+          "CanCastSpell Check Failed. - target name: Dark Rune Stormcaller, spellid: 48827, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          65611,
+          "Jeisdeanfive A:avenger's shield - IMPOSSIBLE"
+        ],
+        [
+          65612,
+          "Jeisdeanfive PUSH:judgement of wisdom - 27.009001 (alt)"
+        ],
+        [
+          65613,
+          "CanCastSpell Check Failed. - target name: Dark Rune Stormcaller, spellid: 53408, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          65614,
+          "Jeisdeanfive A:judgement of wisdom - IMPOSSIBLE"
+        ],
+        [
+          65615,
+          "Jeisdeanfive PUSH:judgement of light - 27.012001 (alt)"
+        ],
+        [
+          65616,
+          "CanCastSpell Check Failed. - target name: Dark Rune Stormcaller, spellid: 20271, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          65617,
+          "Jeisdeanfive A:judgement of light - IMPOSSIBLE"
+        ],
+        [
+          65618,
+          "Jeisdeanfive A:consecration - USELESS"
+        ],
+        [
+          65619,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeanfive, spellid: 31884, bot name: Jeisdeanfive"
+        ],
+        [
+          65620,
+          "Jeisdeanfive A:avenging wrath - IMPOSSIBLE"
+        ],
+        [
+          65621,
+          "Jeisdeanfive A:reach melee - PREREQ"
+        ],
+        [
+          65622,
+          "Jeisdeanfive A:reach melee - OK"
+        ]
+      ]
+    },
+    {
+      "line": 66461,
+      "rel_ms_bracket": [
+        504187,
+        504829
+      ],
+      "priority_52": false,
+      "context": [
+        [
+          66416,
+          "Jeisdeanfive T:enemy out of melee range"
+        ],
+        [
+          66417,
+          "Jeisdeanfive T:generic boost"
+        ],
+        [
+          66418,
+          "tribunal-tank-assist bot=Jeisdeanfive attackers=5 current=27984 tank_target=27983 active=false"
+        ],
+        [
+          66419,
+          "Jeisdeanfive T:tribunal protector handoff"
+        ],
+        [
+          66420,
+          "Jeisdeanfive PUSH:cleanse magic on party - 51.000000 (trigger)"
+        ],
+        [
+          66421,
+          "Jeisdeanfive PUSH:blessing of protection on party - 93.000000 (trigger)"
+        ],
+        [
+          66422,
+          "Jeisdeanfive PUSH:avenger's shield - 25.000000 (trigger)"
+        ],
+        [
+          66423,
+          "Jeisdeanfive PUSH:hand of reckoning - 27.000000 (trigger)"
+        ],
+        [
+          66424,
+          "Jeisdeanfive PUSH:avenging wrath - 22.000000 (trigger)"
+        ],
+        [
+          66425,
+          "Jeisdeanfive PUSH:consecration - 24.000000 (trigger)"
+        ],
+        [
+          66426,
+          "Jeisdeanfive PUSH:reach melee - 21.000000 (trigger)"
+        ],
+        [
+          66427,
+          "Jeisdeanfive PUSH:use trinket - 14.000000 (trigger)"
+        ],
+        [
+          66428,
+          "Jeisdeanfive PUSH:tribunal bring protector to tank - 89.000000 (trigger)"
+        ],
+        [
+          66429,
+          "Jeisdeanfive PUSH:avoid aoe - 90.000000 (default)"
+        ],
+        [
+          66430,
+          "Jeisdeanfive PUSH:combat formation move - 10.000000 (default)"
+        ],
+        [
+          66431,
+          "Jeisdeanfive PUSH:shield of righteousness - 5.600000 (default)"
+        ],
+        [
+          66432,
+          "Jeisdeanfive PUSH:hammer of the righteous - 5.500000 (default)"
+        ],
+        [
+          66433,
+          "Jeisdeanfive PUSH:judgement of wisdom - 5.400000 (default)"
+        ],
+        [
+          66434,
+          "Jeisdeanfive PUSH:melee - 5.000000 (default)"
+        ],
+        [
+          66435,
+          "Jeisdeanfive PUSH:pull action - 105.000000 (default)"
+        ],
+        [
+          66436,
+          "Jeisdeanfive PUSH:tank face - 30.000000 (default)"
+        ],
+        [
+          66437,
+          "Jeisdeanfive A:pull action - USELESS"
+        ],
+        [
+          66438,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 10278, bot name: Jeisdeanfive"
+        ],
+        [
+          66439,
+          "Jeisdeanfive A:hand of protection - IMPOSSIBLE"
+        ],
+        [
+          66440,
+          "Jeisdeanfive A:avoid aoe - PREREQ"
+        ],
+        [
+          66441,
+          "Jeisdeanfive A:avoid aoe - FAILED"
+        ],
+        [
+          66442,
+          "Jeisdeanfive A:tribunal bring protector to tank - USELESS"
+        ],
+        [
+          66443,
+          "CanCastSpell Check Failed. - target name: Jeisdeenfive, spellid: 4987, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          66444,
+          "Jeisdeanfive A:cleanse magic on party - IMPOSSIBLE"
+        ],
+        [
+          66445,
+          "Jeisdeanfive A:tank face - PREREQ"
+        ],
+        [
+          66446,
+          "Jeisdeanfive A:tank face - FAILED"
+        ],
+        [
+          66447,
+          "Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Stormcaller, spellid: 62124, bot name: Jeisdeanfive"
+        ],
+        [
+          66448,
+          "Jeisdeanfive A:hand of reckoning - IMPOSSIBLE"
+        ],
+        [
+          66449,
+          "Jeisdeanfive PUSH:righteous defense - 27.003000 (alt)"
+        ],
+        [
+          66450,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdebnfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          66451,
+          "Jeisdeanfive A:righteous defense - IMPOSSIBLE"
+        ],
+        [
+          66452,
+          "Jeisdeanfive PUSH:avenger's shield - 27.006001 (alt)"
+        ],
+        [
+          66453,
+          "Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Stormcaller, spellid: 48827, bot name: Jeisdeanfive"
+        ],
+        [
+          66454,
+          "Jeisdeanfive A:avenger's shield - IMPOSSIBLE"
+        ],
+        [
+          66455,
+          "Jeisdeanfive PUSH:judgement of wisdom - 27.009001 (alt)"
+        ],
+        [
+          66456,
+          "CanCastSpell Check Failed. - target name: Dark Rune Stormcaller, spellid: 53408, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          66457,
+          "Jeisdeanfive A:judgement of wisdom - IMPOSSIBLE"
+        ],
+        [
+          66458,
+          "Jeisdeanfive PUSH:judgement of light - 27.012001 (alt)"
+        ],
+        [
+          66459,
+          "CanCastSpell Check Failed. - target name: Dark Rune Stormcaller, spellid: 20271, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          66460,
+          "Jeisdeanfive A:judgement of light - IMPOSSIBLE"
+        ],
+        [
+          66461,
+          "Jeisdeanfive A:consecration - USELESS"
+        ],
+        [
+          66462,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeanfive, spellid: 31884, bot name: Jeisdeanfive"
+        ],
+        [
+          66463,
+          "Jeisdeanfive A:avenging wrath - IMPOSSIBLE"
+        ],
+        [
+          66464,
+          "Jeisdeanfive A:reach melee - PREREQ"
+        ],
+        [
+          66465,
+          "Jeisdeanfive A:reach melee - OK"
+        ]
+      ]
+    },
+    {
+      "line": 66855,
+      "rel_ms_bracket": [
+        505473,
+        505968
+      ],
+      "priority_52": true,
+      "context": [
+        [
+          66817,
+          "Jeisdeanfive --- AI Tick ---"
+        ],
+        [
+          66818,
+          "Jeisdeanfive T:protect party member"
+        ],
+        [
+          66819,
+          "Jeisdeanfive T:aoe"
+        ],
+        [
+          66820,
+          "Jeisdeanfive T:aoe"
+        ],
+        [
+          66821,
+          "Jeisdeanfive T:lose aggro"
+        ],
+        [
+          66822,
+          "Jeisdeanfive T:divine plea uptime"
+        ],
+        [
+          66823,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          66824,
+          "Jeisdeanfive T:avenging wrath"
+        ],
+        [
+          66825,
+          "Jeisdeanfive T:enough mana"
+        ],
+        [
+          66826,
+          "Jeisdeanfive T:enemy out of melee range"
+        ],
+        [
+          66827,
+          "Jeisdeanfive T:generic boost"
+        ],
+        [
+          66828,
+          "tribunal-tank-assist bot=Jeisdeanfive attackers=5 current=27983 tank_target=27983 active=false"
+        ],
+        [
+          66829,
+          "Jeisdeanfive T:tribunal protector handoff"
+        ],
+        [
+          66830,
+          "Jeisdeanfive PUSH:blessing of protection on party - 93.000000 (trigger)"
+        ],
+        [
+          66831,
+          "Jeisdeanfive PUSH:avenger's shield - 25.000000 (trigger)"
+        ],
+        [
+          66832,
+          "Jeisdeanfive PUSH:consecration - 52.000000 (trigger)"
+        ],
+        [
+          66833,
+          "Jeisdeanfive PUSH:avenger's shield - 26.000000 (trigger)"
+        ],
+        [
+          66834,
+          "Jeisdeanfive PUSH:hand of reckoning - 27.000000 (trigger)"
+        ],
+        [
+          66835,
+          "Jeisdeanfive PUSH:divine plea - 52.000000 (trigger)"
+        ],
+        [
+          66836,
+          "Jeisdeanfive PUSH:avenging wrath - 22.000000 (trigger)"
+        ],
+        [
+          66837,
+          "Jeisdeanfive PUSH:consecration - 24.000000 (trigger)"
+        ],
+        [
+          66838,
+          "Jeisdeanfive PUSH:reach melee - 21.000000 (trigger)"
+        ],
+        [
+          66839,
+          "Jeisdeanfive PUSH:use trinket - 14.000000 (trigger)"
+        ],
+        [
+          66840,
+          "Jeisdeanfive PUSH:tribunal bring protector to tank - 89.000000 (trigger)"
+        ],
+        [
+          66841,
+          "Jeisdeanfive PUSH:avoid aoe - 90.000000 (default)"
+        ],
+        [
+          66842,
+          "Jeisdeanfive PUSH:combat formation move - 10.000000 (default)"
+        ],
+        [
+          66843,
+          "Jeisdeanfive PUSH:shield of righteousness - 5.600000 (default)"
+        ],
+        [
+          66844,
+          "Jeisdeanfive PUSH:hammer of the righteous - 5.500000 (default)"
+        ],
+        [
+          66845,
+          "Jeisdeanfive PUSH:judgement of wisdom - 5.400000 (default)"
+        ],
+        [
+          66846,
+          "Jeisdeanfive PUSH:melee - 5.000000 (default)"
+        ],
+        [
+          66847,
+          "Jeisdeanfive PUSH:pull action - 105.000000 (default)"
+        ],
+        [
+          66848,
+          "Jeisdeanfive PUSH:tank face - 30.000000 (default)"
+        ],
+        [
+          66849,
+          "Jeisdeanfive A:pull action - USELESS"
+        ],
+        [
+          66850,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 10278, bot name: Jeisdeanfive"
+        ],
+        [
+          66851,
+          "Jeisdeanfive A:hand of protection - IMPOSSIBLE"
+        ],
+        [
+          66852,
+          "Jeisdeanfive A:avoid aoe - PREREQ"
+        ],
+        [
+          66853,
+          "Jeisdeanfive A:avoid aoe - FAILED"
+        ],
+        [
+          66854,
+          "Jeisdeanfive A:tribunal bring protector to tank - USELESS"
+        ],
+        [
+          66855,
+          "Jeisdeanfive A:consecration - USELESS"
+        ],
+        [
+          66856,
+          "Jeisdeanfive A:divine plea - PREREQ"
+        ],
+        [
+          66857,
+          "Jeisdeanfive A:divine plea - OK"
+        ]
+      ]
+    },
+    {
+      "line": 67055,
+      "rel_ms_bracket": [
+        506118,
+        506612
+      ],
+      "priority_52": true,
+      "context": [
+        [
+          67023,
+          "Jeisdeanfive --- AI Tick ---"
+        ],
+        [
+          67024,
+          "Jeisdeanfive T:aoe"
+        ],
+        [
+          67025,
+          "Jeisdeanfive T:aoe"
+        ],
+        [
+          67026,
+          "Jeisdeanfive T:lose aggro"
+        ],
+        [
+          67027,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          67028,
+          "Jeisdeanfive T:avenging wrath"
+        ],
+        [
+          67029,
+          "Jeisdeanfive T:enough mana"
+        ],
+        [
+          67030,
+          "Jeisdeanfive T:enemy out of melee range"
+        ],
+        [
+          67031,
+          "Jeisdeanfive T:generic boost"
+        ],
+        [
+          67032,
+          "tribunal-tank-assist bot=Jeisdeanfive attackers=5 current=27983 tank_target=27983 active=false"
+        ],
+        [
+          67033,
+          "Jeisdeanfive T:tribunal protector handoff"
+        ],
+        [
+          67034,
+          "Jeisdeanfive PUSH:avenger's shield - 25.000000 (trigger)"
+        ],
+        [
+          67035,
+          "Jeisdeanfive PUSH:consecration - 52.000000 (trigger)"
+        ],
+        [
+          67036,
+          "Jeisdeanfive PUSH:avenger's shield - 26.000000 (trigger)"
+        ],
+        [
+          67037,
+          "Jeisdeanfive PUSH:hand of reckoning - 27.000000 (trigger)"
+        ],
+        [
+          67038,
+          "Jeisdeanfive PUSH:avenging wrath - 22.000000 (trigger)"
+        ],
+        [
+          67039,
+          "Jeisdeanfive PUSH:consecration - 24.000000 (trigger)"
+        ],
+        [
+          67040,
+          "Jeisdeanfive PUSH:reach melee - 21.000000 (trigger)"
+        ],
+        [
+          67041,
+          "Jeisdeanfive PUSH:use trinket - 14.000000 (trigger)"
+        ],
+        [
+          67042,
+          "Jeisdeanfive PUSH:tribunal bring protector to tank - 89.000000 (trigger)"
+        ],
+        [
+          67043,
+          "Jeisdeanfive PUSH:avoid aoe - 90.000000 (default)"
+        ],
+        [
+          67044,
+          "Jeisdeanfive PUSH:combat formation move - 10.000000 (default)"
+        ],
+        [
+          67045,
+          "Jeisdeanfive PUSH:shield of righteousness - 5.600000 (default)"
+        ],
+        [
+          67046,
+          "Jeisdeanfive PUSH:hammer of the righteous - 5.500000 (default)"
+        ],
+        [
+          67047,
+          "Jeisdeanfive PUSH:judgement of wisdom - 5.400000 (default)"
+        ],
+        [
+          67048,
+          "Jeisdeanfive PUSH:melee - 5.000000 (default)"
+        ],
+        [
+          67049,
+          "Jeisdeanfive PUSH:pull action - 105.000000 (default)"
+        ],
+        [
+          67050,
+          "Jeisdeanfive PUSH:tank face - 30.000000 (default)"
+        ],
+        [
+          67051,
+          "Jeisdeanfive A:pull action - USELESS"
+        ],
+        [
+          67052,
+          "Jeisdeanfive A:avoid aoe - PREREQ"
+        ],
+        [
+          67053,
+          "Jeisdeanfive A:avoid aoe - FAILED"
+        ],
+        [
+          67054,
+          "Jeisdeanfive A:tribunal bring protector to tank - USELESS"
+        ],
+        [
+          67055,
+          "Jeisdeanfive A:consecration - USELESS"
+        ],
+        [
+          67056,
+          "Jeisdeanfive A:tank face - PREREQ"
+        ],
+        [
+          67057,
+          "Jeisdeanfive A:tank face - FAILED"
+        ],
+        [
+          67058,
+          "Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Protector, spellid: 62124, bot name: Jeisdeanfive"
+        ],
+        [
+          67059,
+          "Jeisdeanfive A:hand of reckoning - IMPOSSIBLE"
+        ],
+        [
+          67060,
+          "Jeisdeanfive PUSH:righteous defense - 27.003000 (alt)"
+        ],
+        [
+          67061,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeenfive, spellid: 31789, bot name: Jeisdeanfive"
+        ],
+        [
+          67062,
+          "Jeisdeanfive A:righteous defense - IMPOSSIBLE"
+        ],
+        [
+          67063,
+          "Jeisdeanfive PUSH:avenger's shield - 27.006001 (alt)"
+        ],
+        [
+          67064,
+          "Can cast spell failed. Spell not has cooldown. - target name: Dark Rune Protector, spellid: 48827, bot name: Jeisdeanfive"
+        ],
+        [
+          67065,
+          "Jeisdeanfive A:avenger's shield - IMPOSSIBLE"
+        ],
+        [
+          67066,
+          "Jeisdeanfive PUSH:judgement of wisdom - 27.009001 (alt)"
+        ],
+        [
+          67067,
+          "CanCastSpell Check Failed. - target name: Dark Rune Protector, spellid: 53408, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          67068,
+          "Jeisdeanfive A:judgement of wisdom - IMPOSSIBLE"
+        ],
+        [
+          67069,
+          "Jeisdeanfive PUSH:judgement of light - 27.012001 (alt)"
+        ],
+        [
+          67070,
+          "CanCastSpell Check Failed. - target name: Dark Rune Protector, spellid: 20271, bot name: Jeisdeanfive, result: 67"
+        ],
+        [
+          67071,
+          "Jeisdeanfive A:judgement of light - IMPOSSIBLE"
+        ],
+        [
+          67072,
+          "Can cast spell failed. Spell not has cooldown. - target name: Jeisdeanfive, spellid: 31884, bot name: Jeisdeanfive"
+        ],
+        [
+          67073,
+          "Jeisdeanfive A:avenging wrath - IMPOSSIBLE"
+        ],
+        [
+          67074,
+          "Jeisdeanfive A:reach melee - PREREQ"
+        ],
+        [
+          67075,
+          "Jeisdeanfive A:reach melee - OK"
+        ]
+      ]
+    }
+  ],
+  "heal": {
+    "line": 13097,
+    "ms": 505930,
+    "kind": "state",
+    "source": 1147,
+    "target": 1149,
+    "spell": 0,
+    "entry": 0,
+    "value": 2887,
+    "detail": "heal:receiver_hp=7355 receiver_max_hp=15593 healer_power=7785/19588 healer_power_type=0"
+  },
+  "hp_after_first_hit": 4468,
+  "hp_after_heal": 7355,
+  "mage_defenses": {
+    "45438": {
+      "last_event": {
+        "line": 9494,
+        "ms": 405876,
+        "kind": "spell",
+        "source": 1149,
+        "target": 0,
+        "spell": 45438,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "dbc_recovery_ms": 0,
+      "dbc_category_ms": 300000
+    },
+    "42917": {
+      "last_event": {
+        "line": 12496,
+        "ms": 485426,
+        "kind": "spell",
+        "source": 1149,
+        "target": 0,
+        "spell": 42917,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "dbc_recovery_ms": 0,
+      "dbc_category_ms": 25000
+    },
+    "1953": {
+      "last_event": {
+        "line": 11363,
+        "ms": 455882,
+        "kind": "spell",
+        "source": 1149,
+        "target": 0,
+        "spell": 1953,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 dst=964.89,375.24,205.99"
+      },
+      "dbc_recovery_ms": 0,
+      "dbc_category_ms": 15000
+    },
+    "55342": {
+      "last_event": {
+        "line": 11820,
+        "ms": 466090,
+        "kind": "spell",
+        "source": 1149,
+        "target": 0,
+        "spell": 55342,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "dbc_recovery_ms": 180000,
+      "dbc_category_ms": 0
+    },
+    "66": {
+      "last_event": {
+        "line": 11884,
+        "ms": 468669,
+        "kind": "spell",
+        "source": 1149,
+        "target": 0,
+        "spell": 66,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "dbc_recovery_ms": 180000,
+      "dbc_category_ms": 0
+    }
+  },
+  "sources": [
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h",
+      "sha256": "70b7cd6c4e55ba29e3ea407f5a6618053a92307bfc4b21f8a7e911b0d2465c7c"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp",
+      "sha256": "8d2aef7b0497d4f5ec5956d37c7a1fc14a01d47e4ae8455ca8a1524e4b720c42"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/SpellCastUsefulValue.cpp",
+      "sha256": "a4fc0812c31b9c58260a44aef5f1088f31149463fc37988605fea3d0b33d2329"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Trigger/RangeTriggers.cpp",
+      "sha256": "aa0596765e59e0d177b935177f1bbd1b68b91de0f116ce305aaa788dc6ea7442"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp",
+      "sha256": "516053ec12c04f47ff891c2c3e8ea3ee49e820b1df03510fe01354dc7e05c9e6"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Mage/Strategy/GenericMageStrategy.cpp",
+      "sha256": "036cd94fdb8c0ea88e6bb2bb34fcef61504492a552a33e965a95d8758e9a438e"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Mage/MageTriggers.h",
+      "sha256": "8a6cdcbb0fbf07331e90f35c8c3b0e1a0e8d005174a7462b309abfff53578fd9"
+    }
+  ],
+  "limits": [
+    "USELESS branch itself was not traced; current-target melee gate is a source-backed hypothesis.",
+    "Unclocked action rows have adjacent-anchor brackets only; state snapshots are not decision frames.",
+    "DBC cooldowns omit talent/glyph/server modifiers; taunt expiry uses live traces.",
+    "Damage establishes absent damage threat, not complete threat-table contents or counterfactual survival."
+  ],
+  "input_sha256": {
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/n1-realm1-events.tsv.gz": "ec29e99a676055808c1ad86f81a30470496e3e5d3547637b1afff9ec4b79a82d",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/n1-realm1-TribunalTaunt.txt": "7ee779f582aacde785a2f9e84ab7c5c273b6c07d40139d423ef4c6ce91b2c46e",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-gaze-safe-path-2026-11-11/brann-checkpoint/n1-realm1-playerbots.txt.gz": "04d6260e651f03cabb90a57b68879b81ab76a518d77e849c74b9426577a864f8",
+    "data/world/dbc/Spell.dbc": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+    "data/world/dbc/SpellRadius.dbc": "409b1612d19bb7860de2a2ea0f18669be1cf40477f85f5c6e12c4758277f3475",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h": "70b7cd6c4e55ba29e3ea407f5a6618053a92307bfc4b21f8a7e911b0d2465c7c",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/GenericSpellActions.cpp": "8d2aef7b0497d4f5ec5956d37c7a1fc14a01d47e4ae8455ca8a1524e4b720c42",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Value/SpellCastUsefulValue.cpp": "a4fc0812c31b9c58260a44aef5f1088f31149463fc37988605fea3d0b33d2329",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Trigger/RangeTriggers.cpp": "aa0596765e59e0d177b935177f1bbd1b68b91de0f116ce305aaa788dc6ea7442",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp": "516053ec12c04f47ff891c2c3e8ea3ee49e820b1df03510fe01354dc7e05c9e6",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Mage/Strategy/GenericMageStrategy.cpp": "036cd94fdb8c0ea88e6bb2bb34fcef61504492a552a33e965a95d8758e9a438e",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Mage/MageTriggers.h": "8a6cdcbb0fbf07331e90f35c8c3b0e1a0e8d005174a7462b309abfff53578fd9",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2"
+  }
+}

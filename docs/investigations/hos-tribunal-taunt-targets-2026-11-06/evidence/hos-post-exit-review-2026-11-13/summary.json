@@ -1,0 +1,41 @@
+{
+  "run": 2510,
+  "reviewed_successes": [
+    {
+      "realm": 1,
+      "run": 2507
+    },
+    {
+      "realm": 3,
+      "run": 2502
+    },
+    {
+      "realm": 5,
+      "run": 2466
+    }
+  ],
+  "checkpoint_route_join": "1451 yd",
+  "affected_route_packs": [
+    200,
+    202,
+    204
+  ],
+  "checkpoint_group200_to202_ms": 10464,
+  "success_group200_to202_ms": [
+    56006,
+    77986,
+    79426
+  ],
+  "successful_original_entry_post_exit_damage_rows": 0,
+  "first_death_damage": 20993,
+  "forked_lightning_is_cone": true,
+  "product_changes": 0,
+  "builds": 0,
+  "new_runs": 0,
+  "limits": [
+    "First engagement victim is not proof of the first threat source.",
+    "NPC deaths are filtered; last positive damage is not a kill confirmation.",
+    "Checkpoint is a valid combat failure, not an original-entry denominator member.",
+    "No orientation or continuous threat/aura table supports exact safe-position selection."
+  ]
+}

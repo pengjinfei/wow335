@@ -1,0 +1,13 @@
+{
+  "query": "SELECT resettime,UNIX_TIMESTAMP(),FROM_UNIXTIME(resettime),NOW() FROM instance_reset WHERE mapid=599 AND difficulty=1",
+  "row": [
+    "1794628800",
+    "1794551346",
+    "2026-11-14 12:00:00",
+    "2026-11-13 14:29:06"
+  ],
+  "remaining_seconds": 77454,
+  "required_seconds": 5100,
+  "scenario_timeout_seconds": 4500,
+  "startup_margin_seconds": 600
+}

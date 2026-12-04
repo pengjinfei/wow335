@@ -1,0 +1,93 @@
+[
+  {
+    "type": "Trigger",
+    "name": "tribunal healer avoid smash",
+    "totalTime": 3090,
+    "count": 4809,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 29,
+    "avgTime": 0.643,
+    "percent": 0.135,
+    "timePerTick": 0.005,
+    "callsPerTick": 0.008
+  },
+  {
+    "type": "Trigger",
+    "name": "tribunal healer reach tank",
+    "totalTime": 1145,
+    "count": 4809,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 7,
+    "avgTime": 0.238,
+    "percent": 0.05,
+    "timePerTick": 0.002,
+    "callsPerTick": 0.008
+  },
+  {
+    "type": "Value",
+    "name": "tribunal healer smash exposure",
+    "totalTime": 688,
+    "count": 399,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 6,
+    "avgTime": 1.724,
+    "percent": 0.03,
+    "timePerTick": 0.001,
+    "callsPerTick": 0.001
+  },
+  {
+    "type": "Value",
+    "name": "main tank member [tribunal healer reach tank]",
+    "totalTime": 8,
+    "count": 5,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 3,
+    "avgTime": 1.6,
+    "percent": 0.0,
+    "timePerTick": 0.0,
+    "callsPerTick": 0.0
+  },
+  {
+    "type": "Action",
+    "name": "tribunal healer path selector",
+    "totalTime": 2419,
+    "count": 18,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 401,
+    "avgTime": 134.389,
+    "percent": 0.106,
+    "timePerTick": 0.004,
+    "callsPerTick": 0.0
+  },
+  {
+    "type": "Action",
+    "name": "tribunal healer navigation",
+    "totalTime": 916,
+    "count": 195,
+    "blocks": 0,
+    "minTime": 2,
+    "maxTime": 42,
+    "avgTime": 4.697,
+    "percent": 0.04,
+    "timePerTick": 0.001,
+    "callsPerTick": 0.0
+  },
+  {
+    "type": "Total",
+    "name": "PlayerbotAIBase::FullTick",
+    "totalTime": 905391779,
+    "count": 611949,
+    "blocks": 0,
+    "minTime": 1,
+    "maxTime": 63968,
+    "avgTime": 1479.522,
+    "percent": 39501.501,
+    "timePerTick": 1479.522,
+    "callsPerTick": 1.0
+  }
+]

@@ -1,0 +1,226 @@
+{
+  "run": 2503,
+  "attempt": 1788429726,
+  "result": "kill",
+  "duration_ms": 2470676,
+  "distinct_deaths": 3,
+  "notes": "boss state completion",
+  "death_events": 4,
+  "first_death": [
+    "374921",
+    "death",
+    "1141",
+    "29",
+    "0",
+    "0",
+    "0",
+    "death_snapshot:unit_pos=1036.86,669.39,202.58 unit_target=none unit_move=0 killer_pos=1013.66,659.21,202.04 killer_target=none"
+  ],
+  "app_ms_minus_rel_ms": {
+    "12897": 14,
+    "12895": 2,
+    "12898": 1
+  },
+  "selected_clock_offset": 12897,
+  "healer_outcomes": {
+    "flee:parent_no_hazard": 12,
+    "flee:previous_move_pending": 8,
+    "reach party member to heal:parent_no_hazard": 4,
+    "reach party member to heal:previous_move_pending": 8,
+    "tribunal flee searing gaze:started": 4,
+    "tribunal flee searing gaze:previous_move_pending": 4,
+    "flee:started": 2,
+    "flee:movement_blocked": 3,
+    "reach party member to heal:no_safe_intersection": 12,
+    "reach party member to heal:started": 6
+  },
+  "ordinary_started": 8,
+  "ordinary_arrivals_within_6s": 7,
+  "ordinary_arrival_followed_by_heal": 7,
+  "ordinary_arrival_followed_by_tank_heal": 7,
+  "ordinary_with_source_snapshots": 8,
+  "minimum_ordinary_endpoint_smash_distance": 16.413,
+  "gaze_choice_tiers": {
+    "0": 4
+  },
+  "gaze_arrivals_within_6s": 13,
+  "candidate_reasons_sampled": {
+    "gaze:height": 19,
+    "smash": 141,
+    "height": 175,
+    "collision": 1,
+    "valid": 29,
+    "heal_los": 75,
+    "heal_range": 88,
+    "gaze:collision": 2,
+    "gaze": 3
+  },
+  "healer_blocked_with_smash_aura": [
+    {
+      "app_ms": 1775246,
+      "action": "flee",
+      "map": "599",
+      "instance": "5",
+      "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+      "name": "Wxiwgdbnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+      "tank": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+      "heal_target": "none",
+      "pos": "942.118,400.791,205.994",
+      "can_move": "false",
+      "unit_state": "26",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "1397",
+      "cast": "0",
+      "channel": "0",
+      "spline": "1280269",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 8086,
+      "guid": 1142,
+      "sources": [
+        {
+          "app_ms": "1775246",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "source": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+          "pos": "944.583,398.567,205.994",
+          "distance2d": "3.321",
+          "spline_end_distance2d": "1025.228",
+          "line": 8088
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "1775246",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "anchor": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "pos": "943.445,401.342,205.994",
+          "distance3d": "1.437",
+          "spline_end_distance3d": "1045.752",
+          "current_los": "true",
+          "line": 8087
+        }
+      ]
+    },
+    {
+      "app_ms": 1775884,
+      "action": "flee",
+      "map": "599",
+      "instance": "5",
+      "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+      "name": "Wxiwgdbnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+      "tank": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+      "heal_target": "none",
+      "pos": "942.118,400.791,205.994",
+      "can_move": "false",
+      "unit_state": "26",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "760",
+      "cast": "0",
+      "channel": "0",
+      "spline": "1280269",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 8110,
+      "guid": 1142,
+      "sources": [
+        {
+          "app_ms": "1775884",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "source": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+          "pos": "944.583,398.567,205.994",
+          "distance2d": "3.321",
+          "spline_end_distance2d": "1025.228",
+          "line": 8112
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "1775884",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "anchor": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "pos": "943.445,401.342,205.994",
+          "distance3d": "1.437",
+          "spline_end_distance3d": "1045.752",
+          "current_los": "true",
+          "line": 8111
+        }
+      ]
+    },
+    {
+      "app_ms": 1776522,
+      "action": "flee",
+      "map": "599",
+      "instance": "5",
+      "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+      "name": "Wxiwgdbnfive",
+      "healer": "true",
+      "reason": "movement_blocked",
+      "moved": "false",
+      "current": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+      "tank": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+      "heal_target": "none",
+      "pos": "942.118,400.791,205.994",
+      "can_move": "false",
+      "unit_state": "26",
+      "move_flags": "2048",
+      "disable_move": "false",
+      "vehicle": "false",
+      "transport": "false",
+      "smash_aura": "true",
+      "smash_ms": "121",
+      "cast": "0",
+      "channel": "0",
+      "spline": "1280269",
+      "spline_finalized": "true",
+      "spline_end": "0.000,0.000,0.000",
+      "line": 8134,
+      "guid": 1142,
+      "sources": [
+        {
+          "app_ms": "1776522",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "source": "GUID Full: 0xf130006d51000148 Type: Creature Entry: 27985  Low: 328",
+          "pos": "944.583,398.567,205.994",
+          "distance2d": "3.321",
+          "spline_end_distance2d": "1025.228",
+          "line": 8136
+        }
+      ],
+      "anchors": [
+        {
+          "app_ms": "1776522",
+          "bot": "GUID Full: 0x0000000000000476 Type: Player Low: 1142",
+          "anchor": "GUID Full: 0x0000000000000475 Type: Player Low: 1141",
+          "pos": "943.445,401.342,205.994",
+          "distance3d": "1.437",
+          "spline_end_distance3d": "1045.752",
+          "current_los": "true",
+          "line": 8135
+        }
+      ]
+    }
+  ],
+  "max_native_event_gap_ms": 800,
+  "uncovered_or_limited": [
+    "Candidate TRACE is throttled; missing logs do not mean no candidate.",
+    "A missing living pose sample does not prove no arrival.",
+    "Post-arrival healing is temporal coverage, not proof of net survival benefit.",
+    "Initial safety does not cover a new gaze, chase or a later re-navigation."
+  ]
+}

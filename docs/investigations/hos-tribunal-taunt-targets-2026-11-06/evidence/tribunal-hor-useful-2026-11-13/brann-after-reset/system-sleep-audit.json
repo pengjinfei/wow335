@@ -1,0 +1,11 @@
+{
+  "start": "2026-11-13 14:29:20",
+  "end": "2026-11-13 14:37:02",
+  "rows": [],
+  "source": "pmset -g log",
+  "non_transition_keyword_rows": [
+    "2026-11-13 14:34:53 +0800 Assertions          \tPID 71500(Google Chrome) Created NoDisplaySleepAssertion \"Video Wake Lock\" 00:00:00  id:0x0x5000082f7 [System: PrevIdle PrevDisp PrevSleep DeclUser kCPU kDisp]          ",
+    "2026-11-13 14:36:59 +0800 Assertions          \tPID 71500(Google Chrome) Released NoDisplaySleepAssertion \"Video Wake Lock\" 00:02:06  id:0x0x5000082f7 [System: PrevIdle PrevSleep DeclUser IntPrevDisp kCPU kDisp]          "
+  ],
+  "classification": "Match pmset event category, excluding assertion text such as Video Wake Lock"
+}

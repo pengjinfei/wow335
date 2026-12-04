@@ -1,0 +1,73 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "server_build": false,
+  "game_run": false,
+  "limitations": [
+    "Actual production class declaration, isUseful and unchanged isPossible are compiled against minimal core service doubles; not a full-core or live-game integration test.",
+    "Engine USELESS alternative handling and pull call path are source-checked, not mocked as execution proof."
+  ],
+  "initial_default_sdk_failure": {
+    "hor-action-test": {
+      "source": "hor-action-test.cpp",
+      "source_sha256": "8982ec6e711026e60072f98964f3e063ad902e234720d9765eeff6aeeebfe72f",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic"
+      ],
+      "compile_returncode": 1,
+      "compiler_output": "ld: multiple errors: tapi error: malformed file\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libSystem.B.tbd:4:20: error: unknown architecture\n                   arm64e.x1-macos, arm64e.x1-maccatalyst ]\n                   ^~~~~~~~~~~~~~~\n in '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libSystem.tbd'; tapi error: malformed file\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libc++.1.tbd:4:54: error: unknown architecture\n                   arm64e-macos, arm64e-maccatalyst, arm64e.x1-macos, arm64e.x1-maccatalyst ]\n                                                     ^~~~~~~~~~~~~~~\n in '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libc++.tbd'\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n"
+    },
+    "hor-before-test": {
+      "source": "hor-before-test.cpp",
+      "source_sha256": "7618e4c0e23d34f9c136af0c331c15354dcb1d8d4c07f69832a531bea9b4ae21",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic"
+      ],
+      "compile_returncode": 1,
+      "compiler_output": "ld: multiple errors: tapi error: malformed file\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libSystem.B.tbd:4:20: error: unknown architecture\n                   arm64e.x1-macos, arm64e.x1-maccatalyst ]\n                   ^~~~~~~~~~~~~~~\n in '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libSystem.tbd'; tapi error: malformed file\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libc++.1.tbd:4:54: error: unknown architecture\n                   arm64e-macos, arm64e-maccatalyst, arm64e.x1-macos, arm64e.x1-maccatalyst ]\n                                                     ^~~~~~~~~~~~~~~\n in '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/libc++.tbd'\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n"
+    }
+  },
+  "hor-action-test": {
+    "source": "hor-action-test.cpp",
+    "source_sha256": "8982ec6e711026e60072f98964f3e063ad902e234720d9765eeff6aeeebfe72f",
+    "flags": [
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+    ],
+    "compile_returncode": 0,
+    "compiler_output": "",
+    "returncode": 0,
+    "stdout": "PASS: 14 actual-method boundary cases\n",
+    "stderr": ""
+  },
+  "hor-before-test": {
+    "source": "hor-before-test.cpp",
+    "source_sha256": "7618e4c0e23d34f9c136af0c331c15354dcb1d8d4c07f69832a531bea9b4ae21",
+    "flags": [
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+    ],
+    "compile_returncode": 0,
+    "compiler_output": "",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "FAIL after 0 cases: already held skips parent\n"
+  }
+}

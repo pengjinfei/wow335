@@ -1,0 +1,86 @@
+{
+  "static-checks": {
+    "returncode": 0,
+    "command": [
+      "python3",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/check.py"
+    ],
+    "cwd": ".",
+    "log": "static-checks-final.txt"
+  },
+  "python-ruff": {
+    "returncode": 0,
+    "command": [
+      "/Users/nowcoder/.cache/uv/archive-v0/BqOEDDJ60iQ51SDPxIB_q/ruff-0.17.4.data/scripts/ruff",
+      "check",
+      "--no-cache",
+      "--select",
+      "E,F,W,B",
+      "--line-length",
+      "120",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/check.py",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/run_checkpoint.py",
+      "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-healer-smash-2026-11-12/analyze_checkpoint.py"
+    ],
+    "cwd": ".",
+    "log": "python-ruff-final.txt"
+  },
+  "module-cpp-codestyle": {
+    "returncode": 0,
+    "command": [
+      "python3",
+      "apps/codestyle/codestyle-cpp.py"
+    ],
+    "cwd": "azerothcore-wotlk/modules/mod-playerbots",
+    "log": "module-cpp-codestyle-final.txt"
+  },
+  "core-cpp-codestyle": {
+    "returncode": 0,
+    "command": [
+      "python3",
+      "apps/codestyle/codestyle-cpp.py"
+    ],
+    "cwd": "azerothcore-wotlk",
+    "log": "core-cpp-codestyle-final.txt"
+  },
+  "management-diff-check": {
+    "returncode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": ".",
+    "log": "management-diff-check-final.txt"
+  },
+  "core-diff-check": {
+    "returncode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "azerothcore-wotlk",
+    "log": "core-diff-check-final.txt"
+  },
+  "playerbots-diff-check": {
+    "returncode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "azerothcore-wotlk/modules/mod-playerbots",
+    "log": "playerbots-diff-check-final.txt"
+  },
+  "raidtest-diff-check": {
+    "returncode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "azerothcore-wotlk/modules/mod-raidtest",
+    "log": "raidtest-diff-check-final.txt"
+  }
+}

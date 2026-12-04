@@ -1,0 +1,47 @@
+{
+  "candidate_sha256": "3513c2bbd010d8444a31d27e4e197ae93128f6f8e80e6bd9bf76448933ef40c7",
+  "changed_source_inputs": [
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp"
+  ],
+  "unrelated_functions_unchanged": [
+    "IsTribunalHandoffPointSafe",
+    "TribunalHandoffPathLength",
+    "GetPetrificationWindow",
+    "ReachableSpreadPoint",
+    "SpreadPeerPosition",
+    "ShatterSpreadAction::Execute",
+    "AvoidLightningRingAction::Execute",
+    "TribunalLosReacquireAction::Execute",
+    "TribunalRangedLosRegainAction::Execute",
+    "TribunalBringProtectorToTankAction::isUseful",
+    "TribunalBringProtectorToTankAction::Execute"
+  ],
+  "new_lines_format_pass": true,
+  "cpp_codestyle_pass": true,
+  "historical_boundary_pass": true,
+  "cpp_tests_emitted": true,
+  "cpp_tests_executed": true,
+  "build_performed": true,
+  "new_runs": 1,
+  "independent_review": "no confirmed new defect; native navigation/collision cost untested",
+  "links_verified": 5,
+  "before_compile_fix_sha256": "e353dc54d08f95fc26dd870ce90b2e6850586b7b4297fa69f00a982f9fb0e58d",
+  "compile_correction": "rename local MAX_PATH_LENGTH to MAX_GAZE_PATH_LENGTH to avoid core macro",
+  "build_threads": 4,
+  "build_exit": 0,
+  "binary_sha256": "5fff542200222d266ec787f53a117c7cc7e849c279845b23b1068cfbb59287cb",
+  "live_run": 2503,
+  "live_attempt": 1788429726,
+  "run_closed": true,
+  "terminal": {
+    "run": 2503,
+    "attempt": 1788429726,
+    "result": "wipe",
+    "duration_ms": 578462,
+    "distinct_deaths": 5,
+    "death_events": 5,
+    "first_death_rel_ms": 506194,
+    "first_dead_guid": 1149
+  },
+  "runtime_gate": "24/24 live arrivals; scored/spline endpoints match; same-gaze post-arrival damage=0"
+}

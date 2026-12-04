@@ -1,0 +1,97 @@
+rel_ms	event_type	source_guid	target_guid	spell_id	actor_entry	value	detail
+477222	state	1147	0	0	0	599	heal_actions:0:|A:power word: shield on party - IMPOSSIBLE|A:power word: shield on party - IMPOSSIBLE|A:penance on party - IMPOSSIBLE|A:flash heal on party - PREREQ|PUSH:remove shadowform - 20.002001 (prereq)|PUSH:flash heal on party -
+477222	state	1147	0	0	0	599	heal_actions:1: 20.000999 (again)|A:remove shadowform - USELESS|A:flash heal on party - OK
+477222	state	1147	0	0	0	599	pos:954.88,373.05,207.43
+477222	state	1147	0	0	0	599	resource:hp=12773/16110 power_type=0 power=13223/19588 in_combat=true alive=true casting=48071 left_ms=123 mt=1
+477228	state	1147	1148	0	0	4330	heal:receiver_hp=17721 receiver_max_hp=18524 healer_power=13224/19588 healer_power_type=0
+477349	state	1147	1146	0	0	3884	heal:receiver_hp=16501 receiver_max_hp=28894 healer_power=12823/19588 healer_power_type=0
+477349	spell	1147	1146	47930	0	0	cast:cast_ms=0 miss=0 reflect=0
+477349	spell	1147	1146	48071	0	0	cast:cast_ms=849 miss=0 reflect=0
+477714	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=489788 trigger_pos=955.83,377.46,205.99 target_dist=2.01 target_moving=false target_pos=954.88,373.05,207.43
+477714	spell	1146	1147	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+477714	spell	1146	1147	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+477714	state	1147	1146	0	0	2974	heal:receiver_hp=18266 receiver_max_hp=28894 healer_power=12872/19588 healer_power_type=0
+478216	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=490290 trigger_pos=955.83,377.46,205.99 target_dist=2.03 target_moving=false target_pos=954.85,373.04,207.43
+478216	spell	1147	1146	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+478216	spell	1147	1146	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+478216	state	1147	1147	0	0	2887	heal:receiver_hp=12868 receiver_max_hp=16110 healer_power=12938/19588 healer_power_type=0
+478216	spell	1147	0	33110	0	0	cast:cast_ms=0
+478225	state	1147	0	0	0	599	heal_actions:0:|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:tribunal flee searing gaze - PREREQ|A:tribunal flee searing gaze - OK
+478225	state	1147	0	0	0	599	pos:954.85,373.04,207.43
+478225	state	1147	0	0	0	599	resource:hp=12868/16110 power_type=0 power=12939/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+478236	state	1147	1146	0	0	2974	heal:receiver_hp=14789 receiver_max_hp=28894 healer_power=12940/19588 healer_power_type=0
+479213	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=491287 trigger_pos=955.83,377.46,205.99 target_dist=1.95 target_moving=true target_pos=951.88,375.39,206.91
+479225	state	1147	0	0	0	599	heal_actions:0:|A:tribunal flee searing gaze - PREREQ|A:tribunal flee searing gaze - OK
+479225	state	1147	0	0	0	599	pos:951.80,375.35,206.93
+479225	state	1147	0	0	0	599	resource:hp=11472/16110 power_type=0 power=13070/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+480225	state	1147	0	0	0	599	heal_actions:0:|PUSH:tribunal bring protector to tank - 89.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - PREREQ|A:avoid aoe - FAILED
+480225	state	1147	0	0	0	599	heal_actions:1:|A:tribunal bring protector to tank - USELESS|A:reach party member to heal - PREREQ|A:reach party member to heal - FAILED|A:set facing - PREREQ|A:set facing - OK
+480225	state	1147	0	0	0	599	pos:945.19,371.90,207.42
+480225	state	1147	0	0	0	599	resource:hp=11472/16110 power_type=0 power=13202/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+480996	spell	1147	1147	48068	0	0	cast:cast_ms=0 miss=0 reflect=0
+481227	state	1147	0	0	0	599	heal_actions:0:|PUSH:combat formation move - 10.000000 (default)|A:loot roll - PREREQ|A:loot roll - FAILED|A:drop target - PREREQ|A:drop target - OK
+481227	state	1147	0	0	0	599	pos:945.19,371.90,207.42
+481227	state	1147	0	0	0	599	resource:hp=11472/16110 power_type=0 power=12733/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+482227	state	1147	0	0	0	599	heal_actions:0:|A:dps assist - PREREQ|A:dps assist - FAILED|A:reach party member to heal - PREREQ|A:reach party member to heal - OK
+482227	state	1147	0	0	0	599	pos:948.45,373.35,207.42
+482227	state	1147	0	0	0	599	resource:hp=11472/16110 power_type=0 power=12821/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+482715	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=494789 trigger_pos=955.83,377.46,205.99 target_dist=2.28 target_moving=true target_pos=951.82,374.85,207.17
+483041	spell	1147	1146	53007	0	0	cast:cast_ms=0 miss=0 reflect=0
+483042	spell	1147	1146	52988	0	0	cast:cast_ms=0 miss=0 reflect=0
+483042	spell	1147	0	52985	0	0	cast:cast_ms=0
+483216	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=495290 trigger_pos=955.83,377.46,205.99 target_dist=0.29 target_moving=false target_pos=954.14,375.24,206.70
+483228	state	1147	0	0	0	599	heal_actions:0:|A:penance on party - OK
+483228	state	1147	0	0	0	599	pos:954.14,375.24,206.70
+483228	state	1147	0	0	0	599	resource:hp=8680/16110 power_type=0 power=12290/19588 in_combat=true alive=true casting=52988 left_ms=1513 mt=1
+483328	state	1147	1146	0	0	2971	heal:receiver_hp=9748 receiver_max_hp=28894 healer_power=12299/19588 healer_power_type=0
+483328	spell	1147	1146	47930	0	0	cast:cast_ms=0 miss=0 reflect=0
+483713	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=495787 trigger_pos=955.83,377.46,205.99 target_dist=0.29 target_moving=false target_pos=954.14,375.24,206.70
+483890	spell	1147	0	52985	0	0	cast:cast_ms=0
+483991	state	1147	1147	0	0	1241	heal:receiver_hp=8525 receiver_max_hp=16110 healer_power=12357/19588 healer_power_type=0
+484175	state	1147	1146	0	0	4710	heal:receiver_hp=14458 receiver_max_hp=28894 healer_power=12373/19588 healer_power_type=0
+484175	spell	1147	1146	15359	0	0	cast:cast_ms=0 miss=0 reflect=0
+484175	spell	1147	1146	47753	0	0	cast:cast_ms=0 miss=0 reflect=0
+484175	spell	1147	1146	47930	0	0	cast:cast_ms=0 miss=0 reflect=0
+484213	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=496287 trigger_pos=955.83,377.46,205.99 target_dist=0.29 target_moving=false target_pos=954.14,375.24,206.70
+484229	state	1147	0	0	0	599	heal_actions:0:|PUSH:tribunal bring protector to tank - 89.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:tribunal flee searing gaze - PREREQ|A:t
+484229	state	1147	0	0	0	599	heal_actions:1:ribunal flee searing gaze - OK
+484229	state	1147	0	0	0	599	pos:954.14,375.24,206.70
+484229	state	1147	0	0	0	599	resource:hp=7129/16110 power_type=0 power=12378/19588 in_combat=true alive=true casting=52988 left_ms=512 mt=1
+484714	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=496788 trigger_pos=955.83,377.46,205.99 target_dist=0.29 target_moving=false target_pos=954.14,375.24,206.70
+484739	spell	1147	0	52985	0	0	cast:cast_ms=0
+485028	state	1147	1146	0	0	4602	heal:receiver_hp=19060 receiver_max_hp=28894 healer_power=12448/19588 healer_power_type=0
+485214	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=497288 trigger_pos=955.83,377.46,205.99 target_dist=1.73 target_moving=false target_pos=953.75,373.77,207.41
+485232	state	1147	0	0	0	599	heal_actions:0:|A:tribunal flee searing gaze - PREREQ|A:tribunal flee searing gaze - OK
+485232	state	1147	0	0	0	599	pos:953.75,373.77,207.41
+485232	state	1147	0	0	0	599	resource:hp=4337/16110 power_type=0 power=12466/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+485713	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=497787 trigger_pos=955.83,377.46,205.99 target_dist=1.73 target_moving=false target_pos=953.75,373.77,207.41
+486214	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=498288 trigger_pos=955.83,377.46,205.99 target_dist=1.73 target_moving=false target_pos=953.75,373.77,207.41
+486229	state	1147	0	0	0	599	heal_actions:0:|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:tribunal flee searing gaze - PREREQ|A:tribunal flee searing gaze - FAILED|A:avoid aoe - PREREQ|A:av
+486229	state	1147	0	0	0	599	heal_actions:1:oid aoe - FAILED|A:tribunal bring protector to tank - USELESS|A:divine hymn - IMPOSSIBLE|A:set facing - PREREQ|A:set facing - OK
+486229	state	1147	0	0	0	599	pos:953.75,373.77,207.41
+486229	state	1147	0	0	0	599	resource:hp=1545/16110 power_type=0 power=12553/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+486255	spell	1147	1147	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+486255	spell	1147	1147	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+486255	spell	1147	1147	48113	0	0	cast:cast_ms=0 miss=0 reflect=0
+486712	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=498786 trigger_pos=955.83,377.46,205.99 target_dist=1.73 target_moving=false target_pos=953.75,373.77,207.41
+486712	spell	1147	1150	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+486712	spell	1147	1150	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+486712	state	1147	1147	0	0	2887	heal:receiver_hp=3036 receiver_max_hp=16110 healer_power=12074/19588 healer_power_type=0
+486712	spell	1147	0	33110	0	0	cast:cast_ms=0
+486992	state	1147	1147	0	0	1241	heal:receiver_hp=4277 receiver_max_hp=16110 healer_power=12099/19588 healer_power_type=0
+487216	damage	216	1147	59866	28265	1396	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=499290 trigger_pos=955.83,377.46,205.99 target_dist=1.73 target_moving=false target_pos=953.75,373.77,207.41
+487229	state	1147	0	0	0	599	heal_actions:0:|A:lesser heal on party - IMPOSSIBLE|A:desperate prayer - IMPOSSIBLE|A:fear ward on main tank - IMPOSSIBLE|A:healthstone - IMPOSSIBLE|PUSH:healing potion - 21.003000 (alt)|A:healing potion - IMPOSSIBLE|PUSH:food - 21.006
+487229	state	1147	0	0	0	599	heal_actions:1:001 (alt)|A:food - IMPOSSIBLE|A:power word: shield - IMPOSSIBLE|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - IMPOSSIBLE|no actions executed
+487229	state	1147	0	0	0	599	pos:953.75,373.77,207.41
+487229	state	1147	0	0	0	599	resource:hp=2881/16110 power_type=0 power=12120/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+487536	spell	1147	0	586	0	0	cast:cast_ms=0
+487770	spell	222	1147	22120	27983	0	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 cast:cast_ms=0 miss=0 reflect=0
+487840	spell	1150	1147	41637	0	0	cast:cast_ms=0 miss=0 reflect=0
+487840	spell	1150	1147	48111	0	0	cast:cast_ms=0 miss=0 reflect=0
+487840	state	1147	1150	0	0	2887	heal:receiver_hp=7344 receiver_max_hp=16289 healer_power=11826/19588 healer_power_type=0
+488231	state	1147	0	0	0	599	heal_actions:0:|A:combat formation move - FAILED|A:shoot - IMPOSSIBLE|A:apply oil - PREREQ|A:apply oil - FAILED|A:greater heal on party - IMPOSSIBLE|PUSH:heal on party - 0.006000 (alt)|A:heal on party - IMPOSSIBLE|PUSH:lesser heal on p
+488231	state	1147	0	0	0	599	heal_actions:1:arty - 0.009000 (alt)|A:lesser heal on party - IMPOSSIBLE|no actions executed
+488231	state	1147	0	0	0	599	pos:953.75,373.77,207.41
+488231	state	1147	0	0	0	599	resource:hp=2881/16110 power_type=0 power=11860/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1
+488435	damage	222	1147	22120	27983	4240	origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98
+488435	death	1147	222	0	0	0	death_snapshot:unit_pos=953.75,373.77,207.41 unit_target=none unit_move=0 killer_pos=953.33,375.18,206.92 killer_target=GUID Full: 0x000000000000047e Type: Player Low: 1150

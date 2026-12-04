@@ -1,0 +1,70 @@
+--- docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-original-full-2026-11-13/run.py
++++ docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/hos-pickup-original-full-2026-11-13/run.py
+@@ -17,15 +17,14 @@
+ OUT = Path(__file__).resolve().parent
+ ROOT = next(p for p in OUT.parents if (p / "docs/START-HERE.md").exists())
+ CORE = ROOT / "azerothcore-wotlk"
+-PRIOR = OUT.parent / "tribunal-healer-smash-2026-11-12/brann-checkpoint"
+-HELPERS = runpy.run_path(str(PRIOR.parent / "run_checkpoint.py"))
++PRIOR = OUT.parent / "tribunal-pickup-action-2026-11-13/brann-checkpoint"
++HELPERS = runpy.run_path(str(OUT.parent / "tribunal-healer-smash-2026-11-12/run_checkpoint.py"))
+ query, unfinished, sha = (HELPERS[name] for name in ("query", "unfinished", "sha"))
+ REALMS = range(1, 6)
+ SCENARIO = "heroic-hos-run-h5g"
+-BINARY = CORE / "var/bin/ws-hos-healer-smash-1112"
+-PRIVATE = Path("/private/tmp/hos-full-1113-private-path.txt").read_text().strip()
+-PRIVATE = Path(PRIVATE)
+-assert PRIVATE.parent == Path("/private/tmp") and PRIVATE.name.startswith("hos-full-1113-")
++BINARY = CORE / "var/bin/ws-hos-pickup-1113"
++PRIVATE = Path(json.loads((OUT / "before-state.json").read_text())["private_directory"])
++assert PRIVATE.parent == Path("/private/tmp") and PRIVATE.name.startswith("hos-pickup-full-")
+ os.environ["WOW335_MYSQL_RO_DEFAULTS"] = str(PRIVATE / "mysql-ro.cnf")
+ 
+ 
+@@ -70,14 +69,21 @@
+     return result
+ 
+ 
++def reset_budget(realm, minimum):
++    row = query("SELECT resettime,UNIX_TIMESTAMP(),FROM_UNIXTIME(resettime),NOW() "
++                "FROM instance_reset WHERE mapid=599 AND difficulty=1", realm).strip().split("\t")
++    assert len(row) == 4 and int(row[0])-int(row[1]) >= minimum, "Insufficient reset budget; no dispatch"
++    return dict(realm=realm, row=row, remaining_seconds=int(row[0])-int(row[1]), required_seconds=minimum)
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--run", action="store_true")
+     args = parser.parse_args()
+     old = json.loads((PRIOR / "frozen-inputs.json").read_text())
+     expected = old["sha256"] | old["baseline_config_sha256"]
+-    assert len(expected) == 72 and all(sha(ROOT / p) == h for p, h in expected.items())
+-    assert sha(BINARY) == "cf73371765ea32c954d0bcad165e613fb02242c4b14d4c71781b43c93993dd7f"
++    assert len(expected) == 73 and all(sha(ROOT / p) == h for p, h in expected.items())
++    assert sha(BINARY) == "b6df896f06aad9c88ab160ec6cb888dff6b607b6ea20c3cddd1ef3ac7e67ca89"
+     scenarios = {}
+     for n in REALMS:
+         scene = conf(n).parent / f"modules/mod-raidtest-scenario-{SCENARIO}.conf"
+@@ -95,11 +101,13 @@
+     assert len(counts) == 8 and not any(counts.values()), counts
+     account = query("SELECT CURRENT_USER()").strip()
+     assert account == "codex_ro@127.0.0.1"
++    reset_checks = {n: reset_budget(n, 6600) for n in REALMS}
++    save("initial-reset-checks.json", reset_checks)
+     repos = repository_state()
+     save("preflight.json", dict(at=now(), frozen_inputs=len(expected), unfinished=counts, listeners=[],
+                                 read_only_database_account=account, repositories=repos,
+                                 binary_sha256=sha(BINARY), scenario_sha256=scenarios))
+-    print("PREFLIGHT PASSED: 77 inputs, eight databases idle, five original-entry slots", flush=True)
++    print("PREFLIGHT PASSED: 73 inputs, eight databases idle, five original-entry slots", flush=True)
+     if not args.run:
+         return
+     assert not list(OUT.glob("realm*/request.json")), "This batch has already dispatched; do not repeat"
+@@ -172,6 +180,7 @@
+             else:
+                 raise RuntimeError(f"Realm {n} startup timeout")
+             assert int(query("SELECT COUNT(*) FROM raidtest_runs WHERE finished_at IS NULL", n)) == 0
++            save(f"realm{n}/dispatch-reset-check.json", reset_budget(n, 5100))
+             previous = int(query("SELECT COALESCE(MAX(id),0) FROM raidtest_runs", n))
+             send(n, "raidtest status")
+             send(n, "raidtest scenario show " + SCENARIO)

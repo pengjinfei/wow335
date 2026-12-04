@@ -1,0 +1,226 @@
+{
+  "realm": 3,
+  "run": 2503,
+  "cast_ms": 1607230,
+  "action": {
+    "line": 218587,
+    "raw": "Wxiwgdanfive A:tribunal pickup protector - OK",
+    "status": "OK",
+    "rel_ms_bracket": [
+      1606193,
+      1607664
+    ],
+    "candidate_native_62124": [
+      {
+        "line": 42876,
+        "ms": 1607230,
+        "kind": "spell",
+        "source": 1141,
+        "target": 280,
+        "spell": 62124,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      }
+    ],
+    "unique_native_alignment": true,
+    "guard_check": {
+      "guard": 280,
+      "hit": {
+        "line": 42876,
+        "ms": 1607230,
+        "kind": "spell",
+        "source": 1141,
+        "target": 280,
+        "spell": 62124,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0 miss=0 reflect=0"
+      },
+      "decision": {
+        "ms": 1607230,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 5875,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1620127",
+          "instance": "5",
+          "tank": "1141",
+          "spell": "62124",
+          "target": "280",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1620127 instance=5 tank=1141 spell=62124 target=280 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      "victim_frames": [
+        {
+          "ms": 1607230,
+          "file": "TribunalTaunt.txt.gz",
+          "line": 5872,
+          "tag": "tribunal-taunt-candidate",
+          "fields": {
+            "app_ms": "1620127",
+            "instance": "5",
+            "tank": "1141",
+            "guard": "280",
+            "victim": "1143",
+            "current": "280",
+            "listed": "true",
+            "gate": "current_target",
+            "pressure": "0",
+            "hp_pct": "86.0",
+            "chosen": "0",
+            "chosen_pressure": "0",
+            "chosen_hp_pct": "0.0",
+            "guard_dist": "1.62",
+            "guard_los": "true",
+            "victim_dist": "0.00",
+            "victim_los": "true",
+            "rd_aura": "false",
+            "hor_aura": "false",
+            "early": "false"
+          },
+          "raw": "tribunal-taunt-candidate app_ms=1620127 instance=5 tank=1141 guard=280 victim=1143 current=280 listed=true gate=current_target pressure=0 hp_pct=86.0 chosen=0 chosen_pressure=0 chosen_hp_pct=0.0 guard_dist=1.62 guard_los=true victim_dist=0.00 victim_los=true rd_aura=false hor_aura=false early=false"
+        }
+      ],
+      "classification": "observed_off_tank",
+      "direct_67485_damage": [
+        {
+          "line": 42874,
+          "ms": 1607230,
+          "kind": "damage",
+          "source": 1141,
+          "target": 280,
+          "spell": 67485,
+          "entry": 0,
+          "value": 1312,
+          "detail": ""
+        }
+      ],
+      "next_live_cooldown": {
+        "ms": 1607865,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 5879,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1620762",
+          "instance": "5",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "6727",
+          "gcd_ms": "0",
+          "hor_cd_ms": "7363",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1620762 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=6727 gcd_ms=0 hor_cd_ms=7363 hor_gcd_ms=0"
+      }
+    }
+  },
+  "frame_rows": [
+    {
+      "line": 218564,
+      "raw": "Wxiwgdanfive PUSH:loot roll - 100.000000 (trigger)"
+    },
+    {
+      "line": 218565,
+      "raw": "Wxiwgdanfive PUSH:avenger's shield - 25.000000 (trigger)"
+    },
+    {
+      "line": 218566,
+      "raw": "Wxiwgdanfive PUSH:consecration - 52.000000 (trigger)"
+    },
+    {
+      "line": 218567,
+      "raw": "Wxiwgdanfive PUSH:avenger's shield - 26.000000 (trigger)"
+    },
+    {
+      "line": 218568,
+      "raw": "Wxiwgdanfive PUSH:hand of reckoning - 27.000000 (trigger)"
+    },
+    {
+      "line": 218569,
+      "raw": "Wxiwgdanfive PUSH:consecration - 24.000000 (trigger)"
+    },
+    {
+      "line": 218570,
+      "raw": "Wxiwgdanfive PUSH:reach melee - 21.000000 (trigger)"
+    },
+    {
+      "line": 218571,
+      "raw": "Wxiwgdanfive PUSH:tribunal pickup protector - 54.000000 (trigger)"
+    },
+    {
+      "line": 218572,
+      "raw": "Wxiwgdanfive PUSH:tribunal bring protector to tank - 89.000000 (trigger)"
+    },
+    {
+      "line": 218573,
+      "raw": "Wxiwgdanfive PUSH:avoid aoe - 90.000000 (default)"
+    },
+    {
+      "line": 218574,
+      "raw": "Wxiwgdanfive PUSH:combat formation move - 10.000000 (default)"
+    },
+    {
+      "line": 218575,
+      "raw": "Wxiwgdanfive PUSH:shield of righteousness - 5.600000 (default)"
+    },
+    {
+      "line": 218576,
+      "raw": "Wxiwgdanfive PUSH:hammer of the righteous - 5.500000 (default)"
+    },
+    {
+      "line": 218577,
+      "raw": "Wxiwgdanfive PUSH:judgement of wisdom - 5.400000 (default)"
+    },
+    {
+      "line": 218578,
+      "raw": "Wxiwgdanfive PUSH:melee - 5.000000 (default)"
+    },
+    {
+      "line": 218579,
+      "raw": "Wxiwgdanfive PUSH:pull action - 105.000000 (default)"
+    },
+    {
+      "line": 218580,
+      "raw": "Wxiwgdanfive PUSH:tank face - 30.000000 (default)"
+    },
+    {
+      "line": 218581,
+      "raw": "Wxiwgdanfive A:pull action - USELESS"
+    },
+    {
+      "line": 218582,
+      "raw": "Wxiwgdanfive A:loot roll - PREREQ"
+    },
+    {
+      "line": 218583,
+      "raw": "Wxiwgdanfive A:loot roll - FAILED"
+    },
+    {
+      "line": 218584,
+      "raw": "Wxiwgdanfive A:avoid aoe - USELESS"
+    },
+    {
+      "line": 218585,
+      "raw": "Wxiwgdanfive A:tribunal bring protector to tank - USELESS"
+    },
+    {
+      "line": 218586,
+      "raw": "Wxiwgdanfive A:tribunal pickup protector - PREREQ"
+    },
+    {
+      "line": 218587,
+      "raw": "Wxiwgdanfive A:tribunal pickup protector - OK"
+    }
+  ],
+  "previous_consecration_ms": 1583627,
+  "next_consecration_ms": 1607865,
+  "limitation": "Previous cast 23.603 s earlier and next cast 635 ms later; no direct same-frame Consecration predicate trace, so readiness is inferred rather than fully observed."
+}

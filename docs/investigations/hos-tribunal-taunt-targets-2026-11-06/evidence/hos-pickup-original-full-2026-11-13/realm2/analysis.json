@@ -1,0 +1,180 @@
+{
+  "realm": 2,
+  "run": 2489,
+  "attempt": 1788429712,
+  "started_at": "2026-11-13 18:06:30",
+  "scenario": "heroic-hos-run-h5g",
+  "full_hos_denominator": true,
+  "closed": true,
+  "finished_at": "2026-11-13 18:13:10",
+  "terminal_row": "2489\t2026-11-13 18:13:10\t1788429712\twipe\t399722\t5\t",
+  "result": "wipe",
+  "duration_ms": 399722,
+  "distinct_deaths": 5,
+  "death_events": 6,
+  "notes": "",
+  "party": {
+    "1141": "paladin_prot",
+    "1142": "priest_disc",
+    "1143": "rogue_assassination",
+    "1144": "mage_fire",
+    "1145": "shaman_elemental"
+  },
+  "event_count": 11372,
+  "first_route": {
+    "line": 91,
+    "ms": 4998,
+    "kind": "state",
+    "source": 1141,
+    "target": 0,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "route_progress:along=0 pos=1153.2,806.2,195.9 alive=5/5 combat=false"
+  },
+  "final_route": {
+    "line": 11291,
+    "ms": 395020,
+    "kind": "state",
+    "source": 1141,
+    "target": 0,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "route_progress:along=2121 pos=1025.3,669.6,202.6 alive=1/5 combat=true"
+  },
+  "first_death": {
+    "death": {
+      "line": 10417,
+      "ms": 364248,
+      "kind": "death",
+      "source": 1143,
+      "target": 28,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1027.97,669.76,202.57 unit_target=none unit_move=0 killer_pos=1009.37,676.14,201.98 killer_target=GUID Full: 0x0000000000000475 Type: Player Low: 1141"
+    },
+    "role": "rogue_assassination",
+    "killer_entry": 27963,
+    "phase_by_killer": "trash_or_other",
+    "killer_party_role": null,
+    "recent_boss_activity": [],
+    "route_sample": {
+      "line": 10184,
+      "ms": 360020,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=1025.3,669.6,202.6 alive=5/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 10293,
+        "ms": 361763,
+        "kind": "damage",
+        "source": 25,
+        "target": 1143,
+        "spell": 42724,
+        "entry": 27960,
+        "value": 5507,
+        "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 10379,
+        "ms": 363823,
+        "kind": "damage",
+        "source": 29,
+        "target": 1143,
+        "spell": 59152,
+        "entry": 27963,
+        "value": 7810,
+        "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 10416,
+        "ms": 364248,
+        "kind": "damage",
+        "source": 28,
+        "target": 1143,
+        "spell": 59152,
+        "entry": 27963,
+        "value": 7045,
+        "detail": "origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      }
+    ],
+    "heal_before_10s": [],
+    "incoming_by_source": {
+      "25": 5507,
+      "29": 7810,
+      "28": 7045
+    },
+    "incoming_by_spell": {
+      "42724": 5507,
+      "59152": 14855
+    },
+    "actual_heal_total": 0,
+    "resource": {
+      "line": 10405,
+      "ms": 364126,
+      "kind": "state",
+      "source": 1143,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=5207/18524 power_type=3 power=46/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 10403,
+      "ms": 364126,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=14715/16110 power_type=0 power=17374/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 4228
+  },
+  "boss_damage": {
+    "Krystallus": {
+      "guids": [],
+      "damage_to_party": {},
+      "damage_to_party_by_spell": {},
+      "party_damage_to_boss": 0,
+      "first_party_damage_ms": null,
+      "last_party_damage_ms": null
+    },
+    "Maiden": {
+      "guids": [],
+      "damage_to_party": {},
+      "damage_to_party_by_spell": {},
+      "party_damage_to_boss": 0,
+      "first_party_damage_ms": null,
+      "last_party_damage_ms": null
+    },
+    "Sjonnir": {
+      "guids": [],
+      "damage_to_party": {},
+      "damage_to_party_by_spell": {},
+      "party_damage_to_boss": 0,
+      "first_party_damage_ms": null,
+      "last_party_damage_ms": null
+    }
+  },
+  "early_pack_events": 16,
+  "early_pack_damage_after_return": 0,
+  "forward_giant_damage_after_return": 0,
+  "conservative_post_exit_ms": null,
+  "exit_evidence": null,
+  "max_native_event_gap_ms": 819,
+  "clock_offsets": {},
+  "roster_match": true,
+  "effective_cheats": 0,
+  "full_tick_count": 304030
+}

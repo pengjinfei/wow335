@@ -1,0 +1,176 @@
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -571,6 +571,11 @@
+     uint32 rangeRejected = 0;
+     uint32 groundRejected = 0;
+     uint32 pathRejected = 0;
++    uint32 losRejected = 0;
++    // A healer who can see the tank keeps him in sight: spread points below the ledge cost the tank his heals (run 2523).
++    Unit* const healTank = PlayerbotAI::IsHeal(bot) ? AI_VALUE(Unit*, "main tank") : nullptr;
++    bool const keepTankInSight =
++        healTank && healTank != bot && healTank->IsAlive() && bot->IsInMap(healTank) && bot->IsWithinLOSInMap(healTank);
+     float bestScore = -1.0f;
+     float bestStep = 0.0f;
+     G3D::Vector3 bestReachable(0.0f, 0.0f, 0.0f);
+@@ -645,6 +650,15 @@
+             continue;
+         }
+         G3D::Vector3 const reachable = window >= 0 ? ReachableSpreadPoint(points, start, budget) : end;
++        if (keepTankInSight &&
++            !bot->GetMap()->isInLineOfSight(reachable.x, reachable.y, reachable.z + bot->GetCollisionHeight(),
++                                            healTank->GetPositionX(), healTank->GetPositionY(),
++                                            healTank->GetPositionZ() + healTank->GetCollisionHeight(),
++                                            bot->GetPhaseMask(), LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
++        {
++            ++losRejected;
++            continue;
++        }
+         float nearest = std::numeric_limits<float>::max();
+         float nearestCurrent = std::numeric_limits<float>::max();
+         for (auto const& [unit, position] : peers)
+@@ -694,16 +708,33 @@
+              "dest=({:.2f},{:.2f}) moved={} slammed={} speed={:.2f} can_move={} score_before={:.2f} "
+              "arc={} boss_pos=({:.2f},{:.2f},{:.2f}) path_rejected={} "
+              "request=({:.2f},{:.2f},{:.2f}) nav_z={:.2f} spline_end=({:.2f},{:.2f},{:.2f}) "
+-             "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f}",
++             "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f} los_rejected={}",
+              getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bossDistance,
+              currentNearest, rangeRejected, groundRejected, bestScore, bestEnd.x, bestEnd.y, moved, slammed,
+              bot->GetSpeed(MOVE_RUN), botAI->CanMove(), currentScore, bestArc, boss->GetPositionX(),
+              boss->GetPositionY(), boss->GetPositionZ(), pathRejected, bestRequest.x, bestRequest.y, bestRequest.z,
+              bestEnd.z, splineEnd.x, splineEnd.y, splineEnd.z, window, budget, bestReachable.x, bestReachable.y,
+-             bestReachable.z, bestStep);
++             bestReachable.z, bestStep, losRejected);
+     return moved;
+ }
+ 
++bool KrystallusHealerReachTankAction::Execute(Event /*event*/)
++{
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!tank || !tank->IsAlive())
++        return false;
++
++    // Far off, close to 20 yd (outside the spread radius ring of the tank); if still blind that near, hug him.
++    float const closeTo = bot->GetExactDist2d(tank) > 25.0f ? 20.0f : 8.0f;
++    bool const moved = ReachCombatTo(tank, closeTo);
++    LOG_INFO("playerbots",
++             "krystallus-healer-reach app_ms={} bot={} pos=({:.2f},{:.2f},{:.2f}) tank_dist={:.2f} los={} close_to={:.1f} "
++             "moved={}",
++             getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++             bot->GetExactDist(tank), bot->IsWithinLOSInMap(tank), closeTo, moved);
++    return moved;
++}
++
+ bool AvoidLightningRingAction::Execute(Event /*event*/)
+ {
+     Unit* boss = AI_VALUE2(Unit*, "find target", "sjonnir the ironshaper");
+--- a/src/Ai/Dungeon/HoS/HoSActions.h
++++ b/src/Ai/Dungeon/HoS/HoSActions.h
+@@ -52,6 +52,13 @@
+     bool Execute(Event event) override;
+ };
+ 
++class KrystallusHealerReachTankAction : public MovementAction
++{
++public:
++    KrystallusHealerReachTankAction(PlayerbotAI* botAI) : MovementAction(botAI, "krystallus healer reach tank") {}
++    bool Execute(Event event) override;
++};
++
+ class AvoidLightningRingAction : public MovementAction
+ {
+ public:
+--- a/src/Ai/Dungeon/HoS/HoSActionContext.h
++++ b/src/Ai/Dungeon/HoS/HoSActionContext.h
+@@ -18,6 +18,7 @@
+             creators["flee"] = &WotlkDungeonHoSActionContext::healer_flee;
+             creators["reach party member to heal"] = &WotlkDungeonHoSActionContext::healer_reach_to_heal;
+             creators["shatter spread"] = &WotlkDungeonHoSActionContext::shatter_spread;
++            creators["krystallus healer reach tank"] = &WotlkDungeonHoSActionContext::krystallus_healer_reach_tank;
+             creators["avoid lightning ring"] = &WotlkDungeonHoSActionContext::avoid_lightning_ring;
+             creators["tribunal los reacquire"] = &WotlkDungeonHoSActionContext::tribunal_los_reacquire;
+             creators["tribunal ranged los regain"] = &WotlkDungeonHoSActionContext::tribunal_ranged_los_regain;
+@@ -31,6 +32,10 @@
+         static Action* healer_reach_to_heal(PlayerbotAI* botAI) { return new TribunalHealerReachToHealAction(botAI); }
+ 
+         static Action* shatter_spread(PlayerbotAI* botAI) { return new ShatterSpreadAction(botAI); }
++        static Action* krystallus_healer_reach_tank(PlayerbotAI* botAI)
++        {
++            return new KrystallusHealerReachTankAction(botAI);
++        }
+         static Action* avoid_lightning_ring(PlayerbotAI* botAI) { return new AvoidLightningRingAction(botAI); }
+         static Action* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireAction(botAI); }
+         static Action* tribunal_ranged_los_regain(PlayerbotAI* botAI) { return new TribunalRangedLosRegainAction(botAI); }
+--- a/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -15,6 +15,10 @@
+     // Krystallus
+     // TODO: I think bots need to dismiss pets on this, or they nuke players they are standing close to
+     triggers.push_back(new TriggerNode("ground slam"));
++    // Ground Slam knocked the priest below the ledge, out of sight of the tank; spread never climbed back and the
++    // tank died unhealed while the priest stood at full mana (run 2523). Walk back into sight between slams.
++    triggers.push_back(new TriggerNode("krystallus healer reach tank",
++        { NextAction("krystallus healer reach tank", ACTION_RAID + 4) }));
+ 
+     // Tribunal of Ages
+     triggers.push_back(new TriggerNode("tribunal pickup protector", {NextAction("tribunal pickup protector", 54.0f)}));
+--- a/src/Ai/Dungeon/HoS/HoSTriggerContext.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+@@ -16,6 +16,7 @@
+         WotlkDungeonHoSTriggerContext()
+         {
+             creators["ground slam"] = &WotlkDungeonHoSTriggerContext::ground_slam;
++            creators["krystallus healer reach tank"] = &WotlkDungeonHoSTriggerContext::krystallus_healer_reach_tank;
+             creators["tribunal pickup protector"] = &WotlkDungeonHoSTriggerContext::tribunal_pickup_protector;
+             creators["lightning ring"] = &WotlkDungeonHoSTriggerContext::lightning_ring;
+             creators["tribunal los reacquire"] = &WotlkDungeonHoSTriggerContext::tribunal_los_reacquire;
+@@ -37,6 +38,10 @@
+         }
+ 
+         static Trigger* ground_slam(PlayerbotAI* botAI) { return new KrystallusGroundSlamTrigger(botAI); }
++        static Trigger* krystallus_healer_reach_tank(PlayerbotAI* botAI)
++        {
++            return new KrystallusHealerReachTankTrigger(botAI);
++        }
+         static Trigger* lightning_ring(PlayerbotAI* botAI) { return new SjonnirLightningRingTrigger(botAI); }
+         static Trigger* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireTrigger(botAI); }
+         static Trigger* tribunal_searing_gaze(PlayerbotAI* botAI) { return new TribunalSearingGazeTrigger(botAI); }
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -160,6 +160,20 @@
+         return {NextAction("shatter spread", ACTION_RAID - 4)};
+ 
+     return {NextAction("shatter spread", ACTION_NORMAL + 1)};
++}
++
++bool KrystallusHealerReachTankTrigger::IsActive()
++{
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || !bot->IsAlive() || !bot->IsInCombat() || !PlayerbotAI::IsHeal(bot) ||
++        bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM))
++        return false;
++
++    Unit* boss = AI_VALUE2(Unit*, "find target", "krystallus");
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!boss || !boss->IsInCombat() || !tank || tank == bot || !tank->IsAlive() || !bot->IsInMap(tank))
++        return false;
++
++    return !bot->IsWithinCombatRange(tank, botAI->GetRange("heal")) || !bot->IsWithinLOSInMap(tank);
+ }
+ 
+ bool SjonnirLightningRingTrigger::IsActive()
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -70,6 +70,13 @@
+     std::vector<NextAction> getHandlers() override;
+ };
+ 
++class KrystallusHealerReachTankTrigger : public Trigger
++{
++public:
++    KrystallusHealerReachTankTrigger(PlayerbotAI* botAI) : Trigger(botAI, "krystallus healer reach tank") {}
++    bool IsActive() override;
++};
++
+ class SjonnirLightningRingTrigger : public Trigger
+ {
+ public:

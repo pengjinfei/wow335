@@ -1,0 +1,66 @@
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -39,7 +39,14 @@
+ SPELL_ACTION(CastHolyShockAction, "holy shock");
+ 
+ // consecration
+-MELEE_ACTION(CastConsecrationAction, "consecration");
++// Keep the melee classification used by encounter multipliers, with caster-centered usefulness.
++class CastConsecrationAction : public CastMeleeSpellAction
++{
++public:
++    CastConsecrationAction(PlayerbotAI* botAI) : CastMeleeSpellAction(botAI, "consecration") {}
++    std::string const GetTargetName() override { return "self target"; }
++    bool isUseful() override;
++};
+ 
+ // repentance
+ SNARE_ACTION(CastRepentanceSnareAction, "repentance");
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -24,6 +24,45 @@
+ #include "Spell.h"
+ #include "SpellMgr.h"
+ #include "Timer.h"
++
++bool CastConsecrationAction::isUseful()
++{
++    if (!CastSpellAction::isUseful())
++        return false;
++
++    SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(AI_VALUE2(uint32, "spell id", spell));
++    if (!spellInfo)
++        return false;
++    float const radius = spellInfo->Effects[EFFECT_0].CalcRadius(bot);
++    if (radius <= 0.0f)
++        return false;
++
++    Unit* currentTarget = AI_VALUE(Unit*, "current target");
++    auto const canHit = [this, radius, currentTarget](Unit* enemy)
++    {
++        return enemy && enemy->IsAlive() && bot->IsInMap(enemy) && bot->InSamePhase(enemy) &&
++               (enemy == currentTarget || enemy->IsInCombat()) && bot->GetExactDist(enemy) <= radius &&
++               bot->IsValidAttackTarget(enemy) && bot->IsWithinLOSInMap(enemy) && CanStartAttack(enemy);
++    };
++    auto const finish = [this, radius, currentTarget](Unit const* enemy)
++    {
++        if (ai::paladin::IsTribunalTauntTraceEnabled(bot))
++            LOG_TRACE("playerbots.tribunaltaunt",
++                      "tribunal-consecration-range app_ms={} instance={} paladin={} useful={} radius={:.3f} "
++                      "enemy={} current={} target_value=\"{}\"",
++                      getMSTime(), bot->GetInstanceId(), bot->GetGUID().ToString(), enemy != nullptr, radius,
++                      enemy ? enemy->GetGUID().ToString() : "none",
++                      currentTarget ? currentTarget->GetGUID().ToString() : "none", GetTargetName());
++        return enemy != nullptr;
++    };
++
++    if (canHit(currentTarget))
++        return finish(currentTarget);
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++        if (Unit* enemy = botAI->GetUnit(guid); canHit(enemy))
++            return finish(enemy);
++    return finish(nullptr);
++}
+ 
+ static bool IsBlessingTargetCandidate(Player* bot, Player* player)
+ {

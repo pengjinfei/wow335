@@ -1,0 +1,578 @@
+<stdin>:76:76: error: code should be clang-formatted [-Wclang-format-violations]
+           bot->IsWithinLOS(player->GetPositionX(), player->GetPositionY(),
+                                                                           ^
+<stdin>:80:29: error: code should be clang-formatted [-Wclang-format-violations]
+static bool HasBlessingAura(
+                            ^
+<stdin>:92:47: error: code should be clang-formatted [-Wclang-format-violations]
+static bool IsGreaterBlessingMode(Player* bot)
+                                              ^
+<stdin>:93:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:94:73: error: code should be clang-formatted [-Wclang-format-violations]
+    return ai::gbless::IsEligibleGroupForAutoBlessings(bot->GetGroup());
+                                                                        ^
+<stdin>:98:33: error: code should be clang-formatted [-Wclang-format-violations]
+static Unit* FindBlessingTarget(
+                                ^
+<stdin>:132:56: error: code should be clang-formatted [-Wclang-format-violations]
+    std::vector<std::vector<Player*>*> orderedLists = {
+                                                       ^
+<stdin>:133:44: error: code should be clang-formatted [-Wclang-format-violations]
+        &masters, &healers, &tanks, &others };
+                                           ^
+<stdin>:156:66: error: code should be clang-formatted [-Wclang-format-violations]
+        if (otherAI->HasStrategy("prot", BOT_STATE_NON_COMBAT) ||
+                                                                 ^
+<stdin>:157:59: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("prot", BOT_STATE_COMBAT)     ||
+                                                          ^
+<stdin>:158:66: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank", BOT_STATE_NON_COMBAT) ||
+                                                                 ^
+<stdin>:159:59: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank", BOT_STATE_COMBAT)     ||
+                                                          ^
+<stdin>:161:64: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank face", BOT_STATE_COMBAT)     ||
+                                                               ^
+<stdin>:161:71: error: code should be clang-formatted [-Wclang-format-violations]
+            otherAI->HasStrategy("tank face", BOT_STATE_COMBAT)     ||
+                                                                      ^
+<stdin>:183:45: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!player || !player->IsInWorld()) continue;
+                                            ^
+<stdin>:184:49: error: code should be clang-formatted [-Wclang-format-violations]
+        if (player->getClass() == CLASS_PALADIN) ++paladins;
+                                                ^
+<stdin>:262:29: error: code should be clang-formatted [-Wclang-format-violations]
+        if (Unit* mainTank =
+                            ^
+<stdin>:281:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+<stdin>:281:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+<stdin>:282:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:283:47: error: code should be clang-formatted [-Wclang-format-violations]
+        return !HasBlessingAura(botAI, player,
+                                              ^
+<stdin>:284:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+             ^
+<stdin>:284:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+                                                               ^
+<stdin>:285:66: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of wisdom", "greater blessing of wisdom",
+                                                                 ^
+<stdin>:286:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+<stdin>:286:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+<stdin>:302:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+<stdin>:303:33: error: code should be clang-formatted [-Wclang-format-violations]
+    "party member without aura",
+                                ^
+<stdin>:304:70: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of might,greater blessing of might,blessing of wisdom,"
+                                                                     ^
+<stdin>:305:56: error: code should be clang-formatted [-Wclang-format-violations]
+    "greater blessing of wisdom,blessing of sanctuary,"
+                                                       ^
+<stdin>:306:36: error: code should be clang-formatted [-Wclang-format-violations]
+    "greater blessing of sanctuary"
+                                   ^
+<stdin>:338:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+<stdin>:338:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+<stdin>:339:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:340:87: error: code should be clang-formatted [-Wclang-format-violations]
+        if (botAI->HasStrategy("bwisdom", BOT_STATE_NON_COMBAT) && IsTankRole(player))
+                                                                                      ^
+<stdin>:341:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:343:47: error: code should be clang-formatted [-Wclang-format-violations]
+        return !HasBlessingAura(botAI, player,
+                                              ^
+<stdin>:344:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+             ^
+<stdin>:344:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of might", "greater blessing of might",
+                                                               ^
+<stdin>:345:66: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of wisdom", "greater blessing of wisdom",
+                                                                 ^
+<stdin>:346:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+<stdin>:346:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+<stdin>:352:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+<stdin>:353:33: error: code should be clang-formatted [-Wclang-format-violations]
+    "party member without aura",
+                                ^
+<stdin>:354:97: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of wisdom,greater blessing of wisdom,blessing of might,greater blessing of might,"
+                                                                                                ^
+<stdin>:355:58: error: code should be clang-formatted [-Wclang-format-violations]
+    "blessing of sanctuary,greater blessing of sanctuary"
+                                                         ^
+<stdin>:374:63: error: code should be clang-formatted [-Wclang-format-violations]
+    if (botAI->HasStrategy("bwisdom", BOT_STATE_NON_COMBAT) &&
+                                                              ^
+<stdin>:387:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+<stdin>:388:37: error: code should be clang-formatted [-Wclang-format-violations]
+        "party member without aura",
+                                    ^
+<stdin>:389:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of sanctuary,greater blessing of sanctuary"
+                                                             ^
+<stdin>:407:54: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto HasSanctAura = [&](Unit* unit) -> bool {
+                                                     ^
+<stdin>:407:56: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto HasSanctAura = [&](Unit* unit) -> bool {
+                                                       ^
+<stdin>:408:64: error: code should be clang-formatted [-Wclang-format-violations]
+        return botAI->HasAura("blessing of sanctuary", unit) ||
+                                                               ^
+<stdin>:409:70: error: code should be clang-formatted [-Wclang-format-violations]
+               botAI->HasAura("greater blessing of sanctuary", unit);
+                                                                     ^
+<stdin>:447:29: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!player) continue;
+                            ^
+<stdin>:448:64: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!player->IsInWorld() || !player->IsAlive()) continue;
+                                                               ^
+<stdin>:449:41: error: code should be clang-formatted [-Wclang-format-violations]
+                if (!IsTankRole(player)) continue;
+                                        ^
+<stdin>:487:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+<stdin>:487:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+<stdin>:488:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:489:37: error: code should be clang-formatted [-Wclang-format-violations]
+        return IsTankRole(player) &&
+                                    ^
+<stdin>:490:47: error: code should be clang-formatted [-Wclang-format-violations]
+               !HasBlessingAura(botAI, player,
+                                              ^
+<stdin>:491:21: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                    ^
+<stdin>:491:78: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                             ^
+<stdin>:491:82: error: code should be clang-formatted [-Wclang-format-violations]
+                   { "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                                 ^
+<stdin>:497:37: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>(
+                                    ^
+<stdin>:498:37: error: code should be clang-formatted [-Wclang-format-violations]
+        "party member without aura",
+                                    ^
+<stdin>:499:55: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of kings,greater blessing of kings,"
+                                                      ^
+<stdin>:500:62: error: code should be clang-formatted [-Wclang-format-violations]
+        "blessing of sanctuary,greater blessing of sanctuary"
+                                                             ^
+<stdin>:513:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                         ^
+<stdin>:513:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return FindBlessingTarget(bot, botAI, [&](Player* player)
+                                                             ^
+<stdin>:514:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:515:48: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool isTank = IsTankRole(player);
+                                               ^
+<stdin>:516:37: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasKingsOrSanct = HasBlessingAura(botAI, player,
+                                    ^
+<stdin>:516:68: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasKingsOrSanct = HasBlessingAura(botAI, player,
+                                                                   ^
+<stdin>:517:14: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of kings", "greater blessing of kings",
+             ^
+<stdin>:517:64: error: code should be clang-formatted [-Wclang-format-violations]
+            { "blessing of kings", "greater blessing of kings",
+                                                               ^
+<stdin>:518:71: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                      ^
+<stdin>:518:75: error: code should be clang-formatted [-Wclang-format-violations]
+              "blessing of sanctuary", "greater blessing of sanctuary" });
+                                                                          ^
+<stdin>:520:29: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasKingsOrSanct)
+                            ^
+<stdin>:521:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:523:24: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasBwisdom)
+                       ^
+<stdin>:524:27: error: code should be clang-formatted [-Wclang-format-violations]
+            return isTank;
+                          ^
+<stdin>:526:23: error: code should be clang-formatted [-Wclang-format-violations]
+        if (hasBkings)
+                      ^
+<stdin>:527:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:528:24: error: code should be clang-formatted [-Wclang-format-violations]
+            if (isTank)
+                       ^
+<stdin>:529:30: error: code should be clang-formatted [-Wclang-format-violations]
+                return false;
+                             ^
+<stdin>:531:53: error: code should be clang-formatted [-Wclang-format-violations]
+            if (onlyPaladinInGroup && player == bot)
+                                                    ^
+<stdin>:532:30: error: code should be clang-formatted [-Wclang-format-violations]
+                return false;
+                             ^
+<stdin>:533:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:535:21: error: code should be clang-formatted [-Wclang-format-violations]
+        return true;
+                    ^
+<stdin>:552:62: error: code should be clang-formatted [-Wclang-format-violations]
+    if (botAI->HasStrategy("bkings", BOT_STATE_NON_COMBAT) &&
+                                                             ^
+<stdin>:572:36: error: code should be clang-formatted [-Wclang-format-violations]
+        const bool hasSanctFromMe =
+                                   ^
+<stdin>:573:89: error: code should be clang-formatted [-Wclang-format-violations]
+            target->HasAura(ai::paladin::SPELL_BLESSING_OF_SANCTUARY, bot->GetGUID()) ||
+                                                                                        ^
+<stdin>:576:63: error: code should be clang-formatted [-Wclang-format-violations]
+            botAI->HasAura("blessing of sanctuary", target) ||
+                                                              ^
+<stdin>:589:37: error: code should be clang-formatted [-Wclang-format-violations]
+bool CastSealSpellAction::isUseful()
+                                    ^
+<stdin>:590:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:591:53: error: code should be clang-formatted [-Wclang-format-violations]
+    return AI_VALUE2(bool, "combat", "self target");
+                                                    ^
+<stdin>:594:53: error: code should be clang-formatted [-Wclang-format-violations]
+Value<Unit*>* CastTurnUndeadAction::GetTargetValue()
+                                                    ^
+<stdin>:595:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:596:61: error: code should be clang-formatted [-Wclang-format-violations]
+    return context->GetValue<Unit*>("cc target", getName());
+                                                            ^
+<stdin>:602:29: error: code should be clang-formatted [-Wclang-format-violations]
+    bool const hasSelfHand =
+                            ^
+<stdin>:630:46: error: code should be clang-formatted [-Wclang-format-violations]
+    return CastBuffSpellAction::isUseful() &&
+                                             ^
+<stdin>:644:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:645:42: error: code should be clang-formatted [-Wclang-format-violations]
+    // 正义防御 31789 的施法距离
+<stdin>:646:53: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr float RIGHTEOUS_DEFENSE_RANGE = 30.0f;
+                                                    ^
+<stdin>:647:53: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 NPC_TRIBUNAL_PROTECTOR = 27983;
+                                                    ^
+<stdin>:648:54: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_RIGHTEOUS_DEFENSE = 31789;
+                                                     ^
+<stdin>:649:61: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_RIGHTEOUS_DEFENSE_EFFECT = 31790;
+                                                            ^
+<stdin>:650:54: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 SPELL_HAND_OF_RECKONING = 62124;
+                                                     ^
+<stdin>:651:57: error: code should be clang-formatted [-Wclang-format-violations]
+    constexpr uint32 TRIBUNAL_PICKUP_LOOKAHEAD_MS = 500;
+                                                        ^
+<stdin>:653:76: error: code should be clang-formatted [-Wclang-format-violations]
+    std::optional<Position> PositionAfter(Unit const* unit, int32 windowMs)
+                                                                           ^
+<stdin>:654:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:655:64: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::MoveSpline const& spline = *unit->movespline;
+                                                               ^
+<stdin>:656:34: error: code should be clang-formatted [-Wclang-format-violations]
+        if (unit->GetTransGUID())
+                                 ^
+<stdin>:657:33: error: code should be clang-formatted [-Wclang-format-violations]
+            return std::nullopt;
+                                ^
+<stdin>:658:32: error: code should be clang-formatted [-Wclang-format-violations]
+        if (spline.Finalized())
+                               ^
+<stdin>:659:89: error: code should be clang-formatted [-Wclang-format-violations]
+            return unit->isMoving() ? std::nullopt : std::optional{unit->GetPosition()};
+                                                                                        ^
+<stdin>:660:102: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!spline.Initialized() || spline.onTransport || spline.isCyclic() || spline.isFalling() ||
+                                                                                                     ^
+<stdin>:661:53: error: code should be clang-formatted [-Wclang-format-violations]
+            unit->HasUnitState(UNIT_STATE_NOT_MOVE))
+                                                    ^
+<stdin>:662:33: error: code should be clang-formatted [-Wclang-format-violations]
+            return std::nullopt;
+                                ^
+<stdin>:664:49: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::MoveSpline projected = spline;
+                                                ^
+<stdin>:665:73: error: code should be clang-formatted [-Wclang-format-violations]
+        projected.updateState(std::min(windowMs, spline.timeElapsed()));
+                                                                        ^
+<stdin>:666:70: error: code should be clang-formatted [-Wclang-format-violations]
+        Movement::Location const point = projected.ComputePosition();
+                                                                     ^
+<stdin>:667:52: error: code should be clang-formatted [-Wclang-format-violations]
+        return Position(point.x, point.y, point.z);
+                                                   ^
+<stdin>:668:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:670:94: error: code should be clang-formatted [-Wclang-format-violations]
+    bool CanTauntApproachingProtector(Player* bot, Unit* guard, Unit* victim, int32 windowMs)
+                                                                                             ^
+<stdin>:671:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:672:86: error: code should be clang-formatted [-Wclang-format-violations]
+        if (guard->GetEntry() != NPC_TRIBUNAL_PROTECTOR || !guard->isAttackReady() ||
+                                                                                     ^
+<stdin>:673:93: error: code should be clang-formatted [-Wclang-format-violations]
+            !guard->HasUnitState(UNIT_STATE_CHASE_MOVE) || guard->movespline->Finalized() ||
+                                                                                            ^
+<stdin>:674:99: error: code should be clang-formatted [-Wclang-format-violations]
+            ServerFacade::instance().GetChaseTarget(guard) != victim || !guard->IsInMap(victim) ||
+                                                                                                  ^
+<stdin>:675:93: error: code should be clang-formatted [-Wclang-format-violations]
+            !guard->InSamePhase(victim) || guard->HasAura(SPELL_RIGHTEOUS_DEFENSE_EFFECT) ||
+                                                                                            ^
+<stdin>:676:53: error: code should be clang-formatted [-Wclang-format-violations]
+            guard->HasAura(SPELL_HAND_OF_RECKONING))
+                                                    ^
+<stdin>:677:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:679:63: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const guardNext = PositionAfter(guard, windowMs);
+                                                              ^
+<stdin>:680:65: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const victimNext = PositionAfter(victim, windowMs);
+                                                                ^
+<stdin>:681:39: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!guardNext || !victimNext)
+                                      ^
+<stdin>:682:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:684:110: error: code should be clang-formatted [-Wclang-format-violations]
+        // shortcut: project the active paths for one decision without predicting replans or movement leeway.
+                                                                                                             ^
+<stdin>:685:73: error: code should be clang-formatted [-Wclang-format-violations]
+        float const nextDistance = guardNext->GetExactDist(*victimNext);
+                                                                        ^
+<stdin>:686:105: error: code should be clang-formatted [-Wclang-format-violations]
+        if (nextDistance >= guard->GetMeleeRange(victim) || nextDistance >= guard->GetExactDist(victim))
+                                                                                                        ^
+<stdin>:687:26: error: code should be clang-formatted [-Wclang-format-violations]
+            return false;
+                         ^
+<stdin>:689:56: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const& attackers = victim->getAttackers();
+                                                       ^
+<stdin>:690:79: error: code should be clang-formatted [-Wclang-format-violations]
+        return attackers.contains(guard) && bot->IsValidAttackTarget(guard) &&
+                                                                              ^
+<stdin>:691:65: error: code should be clang-formatted [-Wclang-format-violations]
+               std::count_if(attackers.begin(), attackers.end(),
+                                                                ^
+<stdin>:692:111: error: code should be clang-formatted [-Wclang-format-violations]
+                             [bot](Unit const* attacker) { return bot->IsValidAttackTarget(attacker); }) <= 3;
+                                                                                                              ^
+<stdin>:693:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+<stdin>:695:47: error: code should be clang-formatted [-Wclang-format-violations]
+    class RighteousDefenseProbe : public Spell
+                                              ^
+<stdin>:696:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:697:12: error: code should be clang-formatted [-Wclang-format-violations]
+    public:
+           ^
+<stdin>:698:28: error: code should be clang-formatted [-Wclang-format-violations]
+        using Spell::Spell;
+                           ^
+<stdin>:700:44: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellCastResult Check(Unit* victim)
+                                           ^
+<stdin>:701:10: error: code should be clang-formatted [-Wclang-format-violations]
+        {
+         ^
+<stdin>:702:38: error: code should be clang-formatted [-Wclang-format-violations]
+            SpellCastTargets targets;
+                                     ^
+<stdin>:703:43: error: code should be clang-formatted [-Wclang-format-violations]
+            targets.SetUnitTarget(victim);
+                                          ^
+<stdin>:704:42: error: code should be clang-formatted [-Wclang-format-violations]
+            InitExplicitTargets(targets);
+                                         ^
+<stdin>:705:53: error: code should be clang-formatted [-Wclang-format-violations]
+            if (m_targets.GetUnitTarget() != victim)
+                                                    ^
+<stdin>:706:49: error: code should be clang-formatted [-Wclang-format-violations]
+                return SPELL_FAILED_BAD_TARGETS;
+                                                ^
+<stdin>:708:100: error: code should be clang-formatted [-Wclang-format-violations]
+            // Run the real validation without prepare(), which schedules and may execute the cast.
+                                                                                                   ^
+<stdin>:709:27: error: code should be clang-formatted [-Wclang-format-violations]
+            LoadScripts();
+                          ^
+<stdin>:710:98: error: code should be clang-formatted [-Wclang-format-violations]
+            m_powerCost = GetSpellInfo()->CalcPowerCost(GetCaster(), GetSpellSchoolMask(), this);
+                                                                                                 ^
+<stdin>:711:36: error: code should be clang-formatted [-Wclang-format-violations]
+            return CheckCast(true);
+                                   ^
+<stdin>:712:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }
+         ^
+<stdin>:713:7: error: code should be clang-formatted [-Wclang-format-violations]
+    };
+      ^
+<stdin>:715:99: error: code should be clang-formatted [-Wclang-format-violations]
+    void TraceRighteousDefensePrehit(Player* bot, Creature* guard, Unit* victim, uint32 traceTime)
+                                                                                                  ^
+<stdin>:716:6: error: code should be clang-formatted [-Wclang-format-violations]
+    {
+     ^
+<stdin>:717:87: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(SPELL_RIGHTEOUS_DEFENSE);
+                                                                                      ^
+<stdin>:718:54: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!spellInfo || bot->m_spellModTakingSpell)
+                                                     ^
+<stdin>:719:20: error: code should be clang-formatted [-Wclang-format-violations]
+            return;
+                   ^
+<stdin>:721:56: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const& attackers = victim->getAttackers();
+                                                       ^
+<stdin>:722:106: error: code should be clang-formatted [-Wclang-format-violations]
+        auto const canTaunt = [bot](Unit const* attacker) { return bot->IsValidAttackTarget(attacker); };
+                                                                                                         ^
+<stdin>:723:69: error: code should be clang-formatted [-Wclang-format-violations]
+        RighteousDefenseProbe probe(bot, spellInfo, TRIGGERED_NONE);
+                                                                    ^
+<stdin>:724:60: error: code should be clang-formatted [-Wclang-format-violations]
+        SpellCastResult const result = probe.Check(victim);
+                                                           ^
+<stdin>:725:46: error: code should be clang-formatted [-Wclang-format-violations]
+        LOG_TRACE("playerbots.tribunaltaunt",
+                                             ^
+<stdin>:726:89: error: code should be clang-formatted [-Wclang-format-violations]
+                  "tribunal-rd-prehit app_ms={} instance={} tank={} guard={} victim={} "
+                                                                                        ^
+<stdin>:727:97: error: code should be clang-formatted [-Wclang-format-violations]
+                  "center_dist={:.3f} melee_limit={:.3f} swing_ms={} strict_result={} known={} "
+                                                                                                ^
+<stdin>:728:105: error: code should be clang-formatted [-Wclang-format-violations]
+                  "lost_control={} channeling={} cd_ms={} gcd_ms={} effect_candidate={} effect_pool={}",
+                                                                                                        ^
+<stdin>:729:111: error: code should be clang-formatted [-Wclang-format-violations]
+                  traceTime, bot->GetInstanceId(), bot->GetGUID().GetCounter(), guard->GetGUID().GetCounter(),
+                                                                                                              ^
+<stdin>:730:79: error: code should be clang-formatted [-Wclang-format-violations]
+                  victim->GetGUID().GetCounter(), guard->GetExactDist(victim),
+                                                                              ^
+<stdin>:731:121: error: code should be clang-formatted [-Wclang-format-violations]
+                  guard->GetMeleeRange(victim) + guard->GetLeewayBonusRange(victim), guard->getAttackTimer(BASE_ATTACK),
+                                                                                                                        ^
+<stdin>:732:87: error: code should be clang-formatted [-Wclang-format-violations]
+                  static_cast<uint32>(result), bot->HasSpell(SPELL_RIGHTEOUS_DEFENSE),
+                                                                                      ^
+<stdin>:733:120: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->HasUnitState(UNIT_STATE_LOST_CONTROL), bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL) != nullptr,
+                                                                                                                       ^
+<stdin>:734:71: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetSpellCooldownDelay(SPELL_RIGHTEOUS_DEFENSE),
+                                                                      ^
+<stdin>:735:76: error: code should be clang-formatted [-Wclang-format-violations]
+                  bot->GetGlobalCooldownMgr().GetGlobalCooldown(spellInfo),
+                                                                           ^
+<stdin>:736:64: error: code should be clang-formatted [-Wclang-format-violations]
+                  attackers.contains(guard) && canTaunt(guard),
+                                                               ^
+<stdin>:737:80: error: code should be clang-formatted [-Wclang-format-violations]
+                  std::count_if(attackers.begin(), attackers.end(), canTaunt));
+                                                                               ^
+<stdin>:739:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+<stdin>:883:53: error: code should be clang-formatted [-Wclang-format-violations]
+Unit* CastRighteousDefenseOnPartyAction::GetTarget()
+                                                    ^
+<stdin>:884:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:885:62: error: code should be clang-formatted [-Wclang-format-violations]
+    return ai::paladin::SelectMeleeAggroedPartyMember(botAI);
+                                                             ^
+<stdin>:888:51: error: code should be clang-formatted [-Wclang-format-violations]
+bool CastRighteousDefenseOnPartyAction::isUseful()
+                                                  ^
+<stdin>:889:2: error: code should be clang-formatted [-Wclang-format-violations]
+{
+ ^
+<stdin>:890:55: error: code should be clang-formatted [-Wclang-format-violations]
+    return GetTarget() && CastSpellAction::isUseful();
+                                                      ^

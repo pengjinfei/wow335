@@ -1,0 +1,10 @@
+{
+  "prior": "realm1/run2501",
+  "matched_inputs": 61,
+  "changed_inputs": [
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/MovementActions.cpp",
+    "azerothcore-wotlk/modules/mod-raidtest/src/Observer/CombatEventBus.cpp"
+  ],
+  "allowed_changes": "three telemetry-only files; new logger and binary frozen separately"
+}

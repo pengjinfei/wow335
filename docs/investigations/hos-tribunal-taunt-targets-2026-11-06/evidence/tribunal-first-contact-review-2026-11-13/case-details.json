@@ -1,0 +1,827 @@
+[
+  {
+    "realm": 1,
+    "wave": 10,
+    "actor": 1145,
+    "role": "shaman_elemental",
+    "loss": {
+      "line": 52500,
+      "ms": 1980484,
+      "kind": "death",
+      "source": 1145,
+      "target": 364,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=951.49,384.87,205.99 unit_target=none unit_move=0 killer_pos=956.38,385.63,205.99 killer_target=none"
+    },
+    "first_melee": {
+      "line": 52116,
+      "ms": 1970529,
+      "kind": "damage",
+      "source": 363,
+      "target": 1145,
+      "spell": 0,
+      "entry": 27983,
+      "value": 1944,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "observed_damage_to_new_guards_before_first_melee": [
+      {
+        "line": 52096,
+        "ms": 1970084,
+        "kind": "damage",
+        "source": 1145,
+        "target": 364,
+        "spell": 0,
+        "entry": 0,
+        "value": 184,
+        "detail": ""
+      },
+      {
+        "line": 52097,
+        "ms": 1970084,
+        "kind": "damage",
+        "source": 1145,
+        "target": 364,
+        "spell": 10444,
+        "entry": 0,
+        "value": 396,
+        "detail": ""
+      }
+    ],
+    "wholly_bounded_handoff_OK": 13,
+    "handoff_OK_rows": [
+      {
+        "line": 259515,
+        "actor": 1145,
+        "bracket_ms": [
+          1970725,
+          1970815
+        ],
+        "width_ms": 90,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 259703,
+        "actor": 1145,
+        "bracket_ms": [
+          1970815,
+          1972004
+        ],
+        "width_ms": 1189,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 259895,
+        "actor": 1145,
+        "bracket_ms": [
+          1972004,
+          1973285
+        ],
+        "width_ms": 1281,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 259995,
+        "actor": 1145,
+        "bracket_ms": [
+          1972004,
+          1973285
+        ],
+        "width_ms": 1281,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260102,
+        "actor": 1145,
+        "bracket_ms": [
+          1973285,
+          1973372
+        ],
+        "width_ms": 87,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260251,
+        "actor": 1145,
+        "bracket_ms": [
+          1973372,
+          1974011
+        ],
+        "width_ms": 639,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260388,
+        "actor": 1145,
+        "bracket_ms": [
+          1974565,
+          1974650
+        ],
+        "width_ms": 85,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260542,
+        "actor": 1145,
+        "bracket_ms": [
+          1974650,
+          1975846
+        ],
+        "width_ms": 1196,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260715,
+        "actor": 1145,
+        "bracket_ms": [
+          1975846,
+          1975930
+        ],
+        "width_ms": 84,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 260928,
+        "actor": 1145,
+        "bracket_ms": [
+          1975930,
+          1977127
+        ],
+        "width_ms": 1197,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 261141,
+        "actor": 1145,
+        "bracket_ms": [
+          1977127,
+          1977207
+        ],
+        "width_ms": 80,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 261295,
+        "actor": 1145,
+        "bracket_ms": [
+          1977207,
+          1978407
+        ],
+        "width_ms": 1200,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 261645,
+        "actor": 1145,
+        "bracket_ms": [
+          1978486,
+          1979259
+        ],
+        "width_ms": 773,
+        "raw": "Wxiwgdenfive A:tribunal bring protector to tank - OK"
+      }
+    ],
+    "handoff_traces": [
+      {
+        "ms": 1970725,
+        "file": "Playerbots.txt.gz",
+        "line": 259512,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1983595",
+          "bot": "Wxiwgdenfive",
+          "protector": "365",
+          "state": "tracking"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1983595 bot=Wxiwgdenfive protector=365 state=tracking"
+      },
+      {
+        "ms": 1970725,
+        "file": "Playerbots.txt.gz",
+        "line": 259513,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1983595",
+          "bot": "Wxiwgdenfive",
+          "protector": "363",
+          "state": "tracking"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1983595 bot=Wxiwgdenfive protector=363 state=tracking"
+      },
+      {
+        "ms": 1970725,
+        "file": "Playerbots.txt.gz",
+        "line": 259514,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1983595",
+          "bot": "Wxiwgdenfive",
+          "protector": "364",
+          "state": "tracking"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1983595 bot=Wxiwgdenfive protector=364 state=tracking"
+      }
+    ],
+    "first_handoff_launch": null,
+    "launch_before_loss_ms": null,
+    "cooldown_frames": [
+      {
+        "ms": 1976357,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9307,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1989227",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1989227 instance=1 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1976994,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9311,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1989864",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1989864 instance=1 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1977633,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9324,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1990503",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1990503 instance=1 tank=1141 spell=31789 target=0 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1978267,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9338,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1991137",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "1143",
+          "possible": "true",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1991137 instance=1 tank=1141 spell=31789 target=1143 possible=true cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1978903,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9395,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1991773",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "1143",
+          "possible": "false",
+          "cd_ms": "7364",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1991773 instance=1 tank=1141 spell=31789 target=1143 possible=false cd_ms=7364 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1979539,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9413,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1992409",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "6728",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1992409 instance=1 tank=1141 spell=31789 target=0 possible=false cd_ms=6728 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1979539,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9423,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1992409",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "62124",
+          "target": "363",
+          "possible": "false",
+          "cd_ms": "0",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1992409 instance=1 tank=1141 spell=62124 target=363 possible=false cd_ms=0 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1980175,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 9479,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1993045",
+          "instance": "1",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "6092",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1993045 instance=1 tank=1141 spell=31789 target=0 possible=false cd_ms=6092 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      }
+    ]
+  },
+  {
+    "realm": 3,
+    "wave": 7,
+    "actor": 1144,
+    "role": "mage_fire",
+    "loss": {
+      "line": 46817,
+      "ms": 1723084,
+      "kind": "death",
+      "source": 1144,
+      "target": 314,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=945.52,390.37,205.99 unit_target=none unit_move=0 killer_pos=946.31,395.22,205.99 killer_target=none"
+    },
+    "first_melee": {
+      "line": 46808,
+      "ms": 1723083,
+      "kind": "damage",
+      "source": 316,
+      "target": 1144,
+      "spell": 0,
+      "entry": 27983,
+      "value": 5700,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "observed_damage_to_new_guards_before_first_melee": [],
+    "wholly_bounded_handoff_OK": 0,
+    "handoff_OK_rows": [],
+    "handoff_traces": [],
+    "first_handoff_launch": null,
+    "launch_before_loss_ms": null,
+    "cooldown_frames": [
+      {
+        "ms": 1722588,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7352,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1735485",
+          "instance": "5",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "2908",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1735485 instance=5 tank=1141 spell=31789 target=0 possible=false cd_ms=2908 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      }
+    ]
+  },
+  {
+    "realm": 5,
+    "wave": 8,
+    "actor": 1144,
+    "role": "mage_fire",
+    "loss": {
+      "line": 48811,
+      "ms": 1850970,
+      "kind": "death",
+      "source": 1144,
+      "target": 366,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=961.64,383.89,205.99 unit_target=none unit_move=0 killer_pos=960.74,384.75,205.99 killer_target=none"
+    },
+    "first_melee": {
+      "line": 48412,
+      "ms": 1840950,
+      "kind": "damage",
+      "source": 366,
+      "target": 1144,
+      "spell": 0,
+      "entry": 27983,
+      "value": 3820,
+      "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+    },
+    "observed_damage_to_new_guards_before_first_melee": [],
+    "wholly_bounded_handoff_OK": 14,
+    "handoff_OK_rows": [
+      {
+        "line": 236328,
+        "actor": 1144,
+        "bracket_ms": [
+          1841582,
+          1842224
+        ],
+        "width_ms": 642,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 236465,
+        "actor": 1144,
+        "bracket_ms": [
+          1842225,
+          1843499
+        ],
+        "width_ms": 1274,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 236579,
+        "actor": 1144,
+        "bracket_ms": [
+          1842225,
+          1843499
+        ],
+        "width_ms": 1274,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 236712,
+        "actor": 1144,
+        "bracket_ms": [
+          1843499,
+          1843506
+        ],
+        "width_ms": 7,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 236855,
+        "actor": 1144,
+        "bracket_ms": [
+          1843506,
+          1844778
+        ],
+        "width_ms": 1272,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237025,
+        "actor": 1144,
+        "bracket_ms": [
+          1844778,
+          1844787
+        ],
+        "width_ms": 9,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237308,
+        "actor": 1144,
+        "bracket_ms": [
+          1846056,
+          1846067
+        ],
+        "width_ms": 11,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237458,
+        "actor": 1144,
+        "bracket_ms": [
+          1846070,
+          1847334
+        ],
+        "width_ms": 1264,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237590,
+        "actor": 1144,
+        "bracket_ms": [
+          1847334,
+          1847347
+        ],
+        "width_ms": 13,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237736,
+        "actor": 1144,
+        "bracket_ms": [
+          1847347,
+          1847988
+        ],
+        "width_ms": 641,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 237875,
+        "actor": 1144,
+        "bracket_ms": [
+          1848614,
+          1848627
+        ],
+        "width_ms": 13,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 238034,
+        "actor": 1144,
+        "bracket_ms": [
+          1848627,
+          1849890
+        ],
+        "width_ms": 1263,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 238175,
+        "actor": 1144,
+        "bracket_ms": [
+          1849890,
+          1850529
+        ],
+        "width_ms": 639,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      },
+      {
+        "line": 238330,
+        "actor": 1144,
+        "bracket_ms": [
+          1850529,
+          1850549
+        ],
+        "width_ms": 20,
+        "raw": "Wxiwgddnfive A:tribunal bring protector to tank - OK"
+      }
+    ],
+    "handoff_traces": [
+      {
+        "ms": 1841582,
+        "file": "Playerbots.txt.gz",
+        "line": 236327,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1854482",
+          "bot": "Wxiwgddnfive",
+          "protector": "366",
+          "state": "tracking"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1854482 bot=Wxiwgddnfive protector=366 state=tracking"
+      },
+      {
+        "ms": 1842225,
+        "file": "Playerbots.txt.gz",
+        "line": 236464,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1855125",
+          "bot": "Wxiwgddnfive",
+          "protector": "366",
+          "state": "no_safe_path",
+          "pending": "1"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1855125 bot=Wxiwgddnfive protector=366 state=no_safe_path pending=1"
+      },
+      {
+        "ms": 1850529,
+        "file": "Playerbots.txt.gz",
+        "line": 238329,
+        "tag": "tribunal-protector-handoff",
+        "fields": {
+          "app_ms": "1863429",
+          "bot": "Wxiwgddnfive",
+          "protector": "366",
+          "tank": "1141",
+          "tank_dist": "19.73",
+          "path_length": "15.76",
+          "end": "(973.94,382.21,205.99)"
+        },
+        "raw": "tribunal-protector-handoff app_ms=1863429 bot=Wxiwgddnfive protector=366 tank=1141 tank_dist=19.73 path_length=15.76 end=(973.94,382.21,205.99)"
+      }
+    ],
+    "first_handoff_launch": {
+      "ms": 1850529,
+      "file": "Playerbots.txt.gz",
+      "line": 238329,
+      "tag": "tribunal-protector-handoff",
+      "fields": {
+        "app_ms": "1863429",
+        "bot": "Wxiwgddnfive",
+        "protector": "366",
+        "tank": "1141",
+        "tank_dist": "19.73",
+        "path_length": "15.76",
+        "end": "(973.94,382.21,205.99)"
+      },
+      "raw": "tribunal-protector-handoff app_ms=1863429 bot=Wxiwgddnfive protector=366 tank=1141 tank_dist=19.73 path_length=15.76 end=(973.94,382.21,205.99)"
+    },
+    "launch_before_loss_ms": 441,
+    "cooldown_frames": [
+      {
+        "ms": 1846648,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7736,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1859548",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "62124",
+          "target": "364",
+          "possible": "false",
+          "cd_ms": "1002",
+          "gcd_ms": "0",
+          "hor_cd_ms": "1002",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1859548 instance=2 tank=1141 spell=62124 target=364 possible=false cd_ms=1002 gcd_ms=0 hor_cd_ms=1002 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1847285,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7742,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1860185",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "1145",
+          "possible": "false",
+          "cd_ms": "3545",
+          "gcd_ms": "0",
+          "hor_cd_ms": "365",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1860185 instance=2 tank=1141 spell=31789 target=1145 possible=false cd_ms=3545 gcd_ms=0 hor_cd_ms=365 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1847285,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7756,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1860185",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "62124",
+          "target": "364",
+          "possible": "false",
+          "cd_ms": "365",
+          "gcd_ms": "0",
+          "hor_cd_ms": "365",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1860185 instance=2 tank=1141 spell=62124 target=364 possible=false cd_ms=365 gcd_ms=0 hor_cd_ms=365 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1847920,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7768,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1860820",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "1145",
+          "possible": "false",
+          "cd_ms": "2910",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1860820 instance=2 tank=1141 spell=31789 target=1145 possible=false cd_ms=2910 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1848556,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7793,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1861456",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "2274",
+          "gcd_ms": "0",
+          "hor_cd_ms": "0",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1861456 instance=2 tank=1141 spell=31789 target=0 possible=false cd_ms=2274 gcd_ms=0 hor_cd_ms=0 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1849193,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7812,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1862093",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "1637",
+          "gcd_ms": "0",
+          "hor_cd_ms": "7363",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1862093 instance=2 tank=1141 spell=31789 target=0 possible=false cd_ms=1637 gcd_ms=0 hor_cd_ms=7363 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1849830,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7833,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1862730",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "1000",
+          "gcd_ms": "0",
+          "hor_cd_ms": "6726",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1862730 instance=2 tank=1141 spell=31789 target=0 possible=false cd_ms=1000 gcd_ms=0 hor_cd_ms=6726 hor_gcd_ms=0"
+      },
+      {
+        "ms": 1850467,
+        "file": "TribunalTaunt.txt.gz",
+        "line": 7905,
+        "tag": "tribunal-taunt-cast",
+        "fields": {
+          "app_ms": "1863367",
+          "instance": "2",
+          "tank": "1141",
+          "spell": "31789",
+          "target": "0",
+          "possible": "false",
+          "cd_ms": "363",
+          "gcd_ms": "0",
+          "hor_cd_ms": "6089",
+          "hor_gcd_ms": "0"
+        },
+        "raw": "tribunal-taunt-cast app_ms=1863367 instance=2 tank=1141 spell=31789 target=0 possible=false cd_ms=363 gcd_ms=0 hor_cd_ms=6089 hor_gcd_ms=0"
+      }
+    ]
+  }
+]

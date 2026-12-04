@@ -1,0 +1,531 @@
+{
+  "clock_method": "Order-paired actual 36936 casts and passed recall-action traces; all pairs agree within 3 ms.",
+  "selected_offset_ms": 12915,
+  "pairs": [
+    {
+      "trace": {
+        "line": 12,
+        "app_ms": 54035,
+        "raw": "krystallus-recall-action app_ms=54035 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 41119,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12916
+    },
+    {
+      "trace": {
+        "line": 17,
+        "app_ms": 96771,
+        "raw": "krystallus-recall-action app_ms=96771 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 83856,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12915
+    },
+    {
+      "trace": {
+        "line": 34,
+        "app_ms": 174120,
+        "raw": "krystallus-recall-action app_ms=174120 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 161204,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12916
+    },
+    {
+      "trace": {
+        "line": 37,
+        "app_ms": 207164,
+        "raw": "krystallus-recall-action app_ms=207164 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 194249,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12915
+    },
+    {
+      "trace": {
+        "line": 43,
+        "app_ms": 252641,
+        "raw": "krystallus-recall-action app_ms=252641 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 239725,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12916
+    },
+    {
+      "trace": {
+        "line": 68,
+        "app_ms": 322017,
+        "raw": "krystallus-recall-action app_ms=322017 instance=1 shaman=1145 combat=false useful=true reason=passed target_value=\"self target\" target_guid=1145 target_entry=0"
+      },
+      "native": {
+        "ms": 309102,
+        "kind": "spell",
+        "source": 1145,
+        "target": 0,
+        "spell": 36936,
+        "entry": 0,
+        "value": 0,
+        "detail": "cast:cast_ms=0"
+      },
+      "offset_ms": 12915
+    }
+  ],
+  "pull_start_line": 51898,
+  "pull_end_line": 53185,
+  "pull_rows": [
+    {
+      "line": 51898,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "dungeon-run bot=Wxiwgdanfive pull item=8 along=200 target=Dark Rune Theurgist attempt=1 progress=2121"
+    },
+    {
+      "line": 51916,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 51917,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 51973,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 51976,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 51977,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52023,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52063,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52064,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52091,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52094,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52095,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52135,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52191,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52192,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52211,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52214,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52215,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52241,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52315,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52316,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52343,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52346,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52347,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52363,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52425,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52426,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52463,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52466,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52467,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52509,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52560,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52561,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52578,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52581,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52582,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52651,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52692,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52693,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52728,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52731,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52732,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 52758,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 52806,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - PREREQ"
+    },
+    {
+      "line": 52807,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull start - OK"
+    },
+    {
+      "line": 52904,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:pull action - PREREQ"
+    },
+    {
+      "line": 52907,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - PREREQ"
+    },
+    {
+      "line": 52908,
+      "rel_ms_bracket": [
+        304276,
+        349744
+      ],
+      "raw": "Wxiwgdanfive A:reach pull - OK"
+    },
+    {
+      "line": 53011,
+      "rel_ms_bracket": [
+        349744,
+        350304
+      ],
+      "raw": "Wxiwgdanfive A:pull action - FAILED"
+    },
+    {
+      "line": 53184,
+      "rel_ms_bracket": [
+        350304,
+        350944
+      ],
+      "raw": "Wxiwgdanfive A:pull end - PREREQ"
+    },
+    {
+      "line": 53185,
+      "rel_ms_bracket": [
+        350304,
+        350944
+      ],
+      "raw": "Wxiwgdanfive A:pull end - OK"
+    }
+  ],
+  "tank_native_spells_on_requested_target32": [],
+  "limits": [
+    "Log actions retain clock brackets, not exact milliseconds.",
+    "FAILED alone does not identify the rejected branch or the dynamic pull spell chosen."
+  ]
+}

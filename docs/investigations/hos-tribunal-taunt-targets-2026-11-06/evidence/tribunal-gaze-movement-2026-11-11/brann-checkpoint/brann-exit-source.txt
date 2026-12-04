@@ -1,0 +1,57 @@
+azerothcore-wotlk/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp:183
+183:     void sGossipSelect(Player* player, uint32 /*sender*/, uint32  /*action*/) override
+184:     {
+185:         uint32 const menuId = me->GetGossipMenuId();
+186:         CloseGossipMenuFor(player);
+187:         me->RemoveNpcFlag(UNIT_NPC_FLAG_GOSSIP | UNIT_NPC_FLAG_QUESTGIVER);
+188: 
+189:         switch (menuId)
+190:         {
+191:             case TRIBUNAL_BEFORE:
+192:                 DoAction(ACTION_START_ESCORT_EVENT);
+193:                 break;
+194:             case TRIBUNAL_START:
+195:                 DoAction(ACTION_START_TRIBUNAL);
+196:                 break;
+197:             case TRIBUNAL_END:
+198:                 DoAction(ACTION_GO_TO_SJONNIR);
+199:                 break;
+200:             case SJONNIR_DOOR:
+201:                 DoAction(ACTION_OPEN_DOOR);
+202:                 break;
+203:             default:
+204:                 break;
+205:         }
+
+azerothcore-wotlk/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp:311
+311:                     me->SetEmoteState(EMOTE_STATE_USE_STANDING);
+312:                     SetGameObjectState(GO_TRIBUNAL_CONSOLE, GO_STATE_ACTIVE);
+313:                     break;
+314:                 case POINT_TRIBUNAL_LORE:
+315:                     me->SetFacingTo(3.926990747451782226f);
+316:                     me->SetGossipMenuId(TRIBUNAL_END);
+317:                     me->SetNpcFlag(UNIT_NPC_FLAG_GOSSIP | UNIT_NPC_FLAG_QUESTGIVER);
+318:                     break;
+319:                 case POINT_TRIBUNAL_LEAVE:
+320:                     // Will respawn in front of Sjonnir's Door
+321:                     // Sniff reveals different GUID, same entry
+322:                     me->DespawnOrUnsummon(0s, 5s);
+323:                     break;
+
+azerothcore-wotlk/src/server/scripts/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp:724
+724:         }, 5s, TALK_GROUP_EVENT_END);
+725:         me->m_Events.AddEventAtOffset([this] {
+726:             Talk(SAY_BRANN_EVENT_D_3);
+727:         }, 11s, TALK_GROUP_EVENT_END);
+728: 
+729:         me->m_Events.AddEventAtOffset([this] {
+730:             // Fight complete - system online
+731:             if (Creature* abedneum = GetAbedneum())
+732:                 abedneum->AI()->Talk(SAY_ABEDNEUM_ONLINE);
+733: 
+734:             summons.DespawnAll();
+735:             me->GetMotionMaster()->MovePoint(POINT_TRIBUNAL_LORE, 917.253f, 351.925f, 203.69878f);
+736:             instance->SetBossState(BOSS_TRIBUNAL_OF_AGES, DONE);
+737:             me->CastSpell(me, SPELL_TRIBUNAL_CREDIT_MARKER, true);
+738: 
+739:             // Spawn chest

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "changed_sources": [
+    "src/Ai/Class/Paladin/Actions/PaladinActions.cpp",
+    "src/Ai/Class/Paladin/Actions/PaladinActions.h"
+  ],
+  "other_module_sources_unchanged": 1451,
+  "original_isPossible_unchanged": true,
+  "execute_inherited": true,
+  "useless_does_not_push_alternatives": true,
+  "action_factory_and_aliases_preserved": true,
+  "pull_sets_current_target_and_calls_same_action": true,
+  "isolated_actual_method_harness_prepared": true,
+  "input_sha256": {
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/before-state.json": "d6240c76aeb21cf87c072d51eef6a31f0cdfe899ad6671fcf82aa551b08f9483",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h": "0c8a83bb9fb425303d53e649d1db8a97fb9eda3e5fd6f7836b0e938a418ab006",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp": "1d5ff22fd1d3663d9725cd3966885fafe22c87b90e2afb6c3f5829fc17b12632",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/before-PaladinActions.h": "93382f7f20e1c4106e760073114309abffc34a80318f14e5eaa664427489f3fb",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/before-PaladinActions.cpp": "b205a4a6a5f7ed1a748a45a847ddfc91a655baa5e8bc3b945f7cd14011f716a4",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Bot/Engine/Engine.cpp": "b34ce80587e2908a82c548d2dd3cda16f3b020d7d10611c758d53cdda0d9d51a",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/PaladinAiObjectContext.cpp": "3dd001de33e569b546317bf958c3b28ab3fe9e00cdab923e801162caa902882b",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp": "516053ec12c04f47ff891c2c3e8ea3ee49e820b1df03510fe01354dc7e05c9e6",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Strategy/GenericPaladinStrategyActionNodeFactory.h": "5a8189097ecf42351bfce9b95bc79def6df9f6a6d449d0b6f98c9e51e20ec0a9",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Base/Actions/PullActions.cpp": "1a1b121a15e018c1ac503a89ff387ce52066b5b838e59cbdaa1e9ddf89a90e1f",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/check.py": "c469ced3c4dff7aa00836fa335a97f28ea9d73b5f1949436b3d9243d33dbbed0",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/action-test-template.cpp": "c0ab1265c783161bf32b40ae685fddd3a3c5ebc84bd16d7a8a753aef5885765d",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-hor-useful-2026-11-13/check.py": "303175e4633debb18283d57a60a290dd43044b4ee0045fe30154c2819defbb47"
+  }
+}

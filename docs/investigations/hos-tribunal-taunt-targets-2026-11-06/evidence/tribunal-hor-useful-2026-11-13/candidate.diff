@@ -1,0 +1,25 @@
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -271,6 +271,7 @@
+ {
+ public:
+     CastHandOfReckoningAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "hand of reckoning") {}
++    bool isUseful() override;
+     bool isPossible() override;
+ };
+ 
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -756,6 +756,12 @@
+               bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(SPELL_HAND_OF_RECKONING)));
+ }
+ 
++bool CastHandOfReckoningAction::isUseful()
++{
++    Unit* target = GetTarget();
++    return target && target->GetVictim() != bot && CastSpellAction::isUseful();
++}
++
+ bool CastHandOfReckoningAction::isPossible()
+ {
+     bool const possible = CastSpellAction::isPossible();

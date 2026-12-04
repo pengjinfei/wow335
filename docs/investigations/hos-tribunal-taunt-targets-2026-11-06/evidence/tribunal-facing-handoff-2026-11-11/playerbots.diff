@@ -1,0 +1,390 @@
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -28,6 +28,47 @@
+ {
+ constexpr uint32 SPELL_PETRIFYING_GRIP = 50836;
+ constexpr int32 STONED_STACKS = 5;
++
++bool IsTribunalHandoffPointSafe(std::vector<Creature*> const& protectors, G3D::Vector3 const& point)
++{
++    // shortcut: screen current facing snapshots; live traces must verify turns during travel.
++    constexpr float CLEAVE_REACH = 20.0f;
++    Position const position(point.x, point.y, point.z);
++    for (Creature const* protector : protectors)
++        if (protector->GetExactDist2d(point.x, point.y) <= CLEAVE_REACH && protector->HasInArc(float(M_PI), &position))
++            return false;
++    return true;
++}
++
++float TribunalHandoffPathLength(Movement::PointsArray const& points, std::list<Creature*> const& gazes, float tankZ)
++{
++    constexpr float MAX_HANDOFF_PATH_LENGTH = 30.0f;
++    constexpr float GAZE_CLEARANCE = 6.0f;
++    constexpr float FLOOR_TOLERANCE = 4.0f;
++    float length = 0.0f;
++    for (size_t i = 1; i < points.size(); ++i)
++    {
++        G3D::Vector3 const& from = points[i - 1];
++        G3D::Vector3 const& to = points[i];
++        length += (to - from).length();
++        if (length > MAX_HANDOFF_PATH_LENGTH || std::fabs(to.z - tankZ) > FLOOR_TOLERANCE)
++            return std::numeric_limits<float>::infinity();
++        G3D::Vector3 const start2d(from.x, from.y, 0.0f);
++        G3D::Vector3 const end2d(to.x, to.y, 0.0f);
++        auto const segment = G3D::LineSegment::fromTwoPoints(start2d, end2d);
++        for (Creature const* gaze : gazes)
++        {
++            if (!gaze || !gaze->IsAlive())
++                continue;
++            G3D::Vector3 const center(gaze->GetPositionX(), gaze->GetPositionY(), 0.0f);
++            double const distanceSquared =
++                start2d == end2d ? (center - start2d).squaredMagnitude() : segment.distanceSquared(center);
++            if (distanceSquared < GAZE_CLEARANCE * GAZE_CLEARANCE)
++                return std::numeric_limits<float>::infinity();
++        }
++    }
++    return length;
++}
+ 
+ struct PetrificationWindow
+ {
+@@ -400,48 +441,78 @@
+ 
+ bool TribunalBringProtectorToTankAction::isUseful()
+ {
+-    if (bot->GetMapId() != MAP_HALLS_OF_STONE || !bot->IsAlive() || !bot->IsInCombat() ||
+-        !PlayerbotAI::IsRangedDps(bot) || PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsTank(bot))
+-        return false;
+-
+-    // This is the encounter index used by Brann's Tribunal event.
+     constexpr uint32 TRIBUNAL_BOSS_INDEX = 2;
+     InstanceScript const* instance = bot->GetInstanceScript();
+-    return instance && instance->GetBossState(TRIBUNAL_BOSS_INDEX) == IN_PROGRESS;
++    bool const active = bot->GetMapId() == MAP_HALLS_OF_STONE && bot->IsAlive() && bot->IsInCombat() &&
++                        PlayerbotAI::IsRangedDps(bot) && !PlayerbotAI::IsHeal(bot) && !PlayerbotAI::IsTank(bot) &&
++                        instance && instance->GetBossState(TRIBUNAL_BOSS_INDEX) == IN_PROGRESS;
++    if (!active || _instanceId != bot->GetInstanceId())
++    {
++        _pendingProtectors.clear();
++        _instanceId = bot->GetInstanceId();
++    }
++    return active && (!_pendingProtectors.empty() || AI_VALUE(uint8, "my attacker count") > 0);
+ }
+ 
+ bool TribunalBringProtectorToTankAction::Execute(Event /*event*/)
+ {
+     constexpr uint32 NPC_DARK_RUNE_PROTECTOR = 27983;
+     constexpr float PROTECTOR_RANGE = 15.0f;
+-    Unit const* protector = nullptr;
++    Unit const* tank = AI_VALUE(Unit*, "main tank");
++    if (!tank || tank == bot || !tank->IsAlive() || !bot->IsInMap(tank))
++    {
++        _pendingProtectors.clear();
++        return false;
++    }
++
++    std::erase_if(_pendingProtectors,
++                  [this](ObjectGuid guid)
++                  {
++                      Unit* protector = botAI->GetUnit(guid);
++                      bool const unavailable = !protector || !protector->IsAlive() || !bot->IsInMap(protector);
++                      if (unavailable)
++                          LOG_DEBUG("playerbots",
++                                    "tribunal-protector-handoff app_ms={} bot={} protector={} "
++                                    "state=released reason=dead_or_missing",
++                                    getMSTime(), bot->GetName(), guid.GetCounter());
++                      return unavailable;
++                  });
+     for (Unit const* attacker : bot->getAttackers())
+     {
+         if (attacker && attacker->GetEntry() == NPC_DARK_RUNE_PROTECTOR && attacker->IsAlive() &&
+             attacker->GetVictim() == bot && bot->IsInMap(attacker) && bot->GetExactDist(attacker) <= PROTECTOR_RANGE &&
+             bot->IsWithinLOSInMap(attacker))
+         {
+-            protector = attacker;
+-            break;
+-        }
+-    }
+-    if (!protector)
+-        return false;
+-
+-    Spell const* channel = bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
+-    if (channel && channel->GetSpellInfo()->IsPositive())
+-        return false;
+-
+-    bool const cancelled = channel != nullptr;
+-    if (cancelled)
+-    {
+-        uint32 const spell = channel->GetSpellInfo()->Id;
+-        bot->InterruptSpell(CURRENT_CHANNELED_SPELL);
+-        if (bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL))
+-            return false;
+-
++            if (std::find(_pendingProtectors.begin(), _pendingProtectors.end(), attacker->GetGUID()) ==
++                _pendingProtectors.end())
++            {
++                _pendingProtectors.push_back(attacker->GetGUID());
++                LOG_DEBUG("playerbots", "tribunal-protector-handoff app_ms={} bot={} protector={} state=tracking",
++                          getMSTime(), bot->GetName(), attacker->GetGUID().GetCounter());
++            }
++        }
++    }
++    if (_pendingProtectors.empty())
++        return false;
++
++    ObjectGuid const protectorGuid = _pendingProtectors.front();
++    SetDuration(sPlayerbotAIConfig.ReactDelay);
++    bot->AttackStop();
++    bool cancelled = false;
++    for (CurrentSpellTypes type : {CURRENT_GENERIC_SPELL, CURRENT_CHANNELED_SPELL, CURRENT_AUTOREPEAT_SPELL})
++    {
++        Spell const* cast = bot->GetCurrentSpell(type);
++        if (!cast)
++            continue;
++        if (cast->GetSpellInfo()->IsPositive())
++            return true;
++        uint32 const spell = cast->GetSpellInfo()->Id;
++        bot->InterruptSpell(type);
++        if (bot->GetCurrentSpell(type))
++            return true;
++        cancelled = true;
+         LOG_DEBUG("playerbots", "tribunal-protector-handoff app_ms={} bot={} protector={} cancelled_spell={}",
+-                  getMSTime(), bot->GetName(), protector->GetGUID().GetCounter(), spell);
++                  getMSTime(), bot->GetName(), protectorGuid.GetCounter(), spell);
+     }
+ 
+     constexpr float FLANK_OFFSET = 4.0f;
+@@ -449,58 +520,92 @@
+     constexpr float GAZE_CLEARANCE = 6.0f;
+     constexpr float FLOOR_TOLERANCE = 4.0f;
+     auto const priority = MovementPriority::MOVEMENT_COMBAT;
+-    Unit const* tank = AI_VALUE(Unit*, "main tank");
+-    if (!tank || tank == bot || !tank->IsAlive() || !bot->IsInMap(tank) || !bot->IsWithinLOSInMap(tank) ||
+-        bot->GetExactDist2d(tank) <= FLANK_OFFSET + 1.0f || bot->GetExactDist2d(tank) > MAX_HANDOFF_PATH_LENGTH ||
++    if (!bot->IsWithinLOSInMap(tank) || bot->GetExactDist2d(tank) > MAX_HANDOFF_PATH_LENGTH ||
+         std::fabs(bot->GetPositionZ() - tank->GetPositionZ()) > FLOOR_TOLERANCE || bot->GetVehicle() ||
+         bot->GetDirectTransport() || bot->IsMovementPreventedByCasting() || !IsMovingAllowed() ||
+         bot->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE) || IsWaitingForLastMove(priority) ||
+         (cancelled && bot->GetHealthPct() < sPlayerbotAIConfig.CriticalHealth))
+-        return cancelled;
+-
+-    // shortcut: use the tank's facing for the flank, check individual cleave arcs if the trace shows overlap.
+-    float const side = tank->GetRelativeAngle(bot) < float(M_PI) ? 1.0f : -1.0f;
+-    float const angle = tank->GetOrientation() + side * float(M_PI_2);
+-    float const x = tank->GetPositionX() + FLANK_OFFSET * std::cos(angle);
+-    float const y = tank->GetPositionY() + FLANK_OFFSET * std::sin(angle);
+-    float const z = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, tank->GetPositionZ() + 2.0f, true, 6.0f);
+-    if (z <= INVALID_HEIGHT || std::fabs(z - tank->GetPositionZ()) > FLOOR_TOLERANCE || IsDuplicateMove(x, y, z))
+-        return cancelled;
+-
+-    PathGenerator path(bot);
+-    if (!path.CalculatePath(x, y, z) || path.GetPathType() != PATHFIND_NORMAL || path.GetPath().size() < 2)
+-        return cancelled;
+-
+-    Movement::PointsArray points = path.GetPath();
+-    G3D::Vector3 const end = points.back();
+-    if (tank->GetExactDist2d(end.x, end.y) > FLANK_OFFSET + 1.0f || std::hypot(end.x - x, end.y - y) > 1.0f ||
+-        !tank->IsWithinLOS(end.x, end.y, end.z))
+-        return cancelled;
++        return true;
++
++    std::list<Creature*> nearby;
++    tank->GetCreatureListWithEntryInGrid(nearby, NPC_DARK_RUNE_PROTECTOR, MAX_HANDOFF_PATH_LENGTH + 20.0f);
++    std::vector<Creature*> protectors;
++    for (Creature* protector : nearby)
++        if (protector->IsAlive() && protector->IsInCombat() && bot->IsInMap(protector) &&
++            std::fabs(protector->GetPositionZ() - tank->GetPositionZ()) <= FLOOR_TOLERANCE)
++            protectors.push_back(protector);
++
++    G3D::Vector3 const current(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ());
++    if (bot->GetExactDist2d(tank) <= FLANK_OFFSET + 1.0f && IsTribunalHandoffPointSafe(protectors, current))
++    {
++        bool const allOnTank = std::all_of(_pendingProtectors.begin(), _pendingProtectors.end(),
++                                           [this, tank](ObjectGuid guid)
++                                           {
++                                               Unit* protector = botAI->GetUnit(guid);
++                                               return protector && protector->GetVictim() == tank;
++                                           });
++        if (allOnTank && !bot->isMoving())
++        {
++            for (ObjectGuid guid : _pendingProtectors)
++                LOG_DEBUG("playerbots",
++                          "tribunal-protector-handoff app_ms={} bot={} protector={} "
++                          "state=confirmed victim={} tank={}",
++                          getMSTime(), bot->GetName(), guid.GetCounter(), tank->GetGUID().GetCounter(),
++                          tank->GetGUID().GetCounter());
++            _pendingProtectors.clear();
++            return false;
++        }
++        LOG_DEBUG("playerbots",
++                  "tribunal-protector-handoff app_ms={} bot={} protector={} "
++                  "state=waiting pending={} all_on_tank={}",
++                  getMSTime(), bot->GetName(), protectorGuid.GetCounter(), _pendingProtectors.size(), allOnTank);
++        return true;
++    }
+ 
+     std::list<Creature*> gazes;
+     bot->GetCreatureListWithEntryInGrid(gazes, NPC_SEARING_GAZE_TRIGGER, MAX_HANDOFF_PATH_LENGTH + GAZE_CLEARANCE);
+-    float length = 0.0f;
+-    for (size_t i = 1; i < points.size(); ++i)
+-    {
+-        G3D::Vector3 const& from = points[i - 1];
+-        G3D::Vector3 const& to = points[i];
+-        length += (to - from).length();
+-        if (length > MAX_HANDOFF_PATH_LENGTH || std::fabs(to.z - tank->GetPositionZ()) > FLOOR_TOLERANCE)
+-            return cancelled;
+-        G3D::Vector3 const start2d(from.x, from.y, 0.0f);
+-        G3D::Vector3 const end2d(to.x, to.y, 0.0f);
+-        auto const segment = G3D::LineSegment::fromTwoPoints(start2d, end2d);
+-        for (Creature const* gaze : gazes)
+-        {
+-            if (!gaze || !gaze->IsAlive())
+-                continue;
+-            G3D::Vector3 const center(gaze->GetPositionX(), gaze->GetPositionY(), 0.0f);
+-            double const distanceSquared =
+-                start2d == end2d ? (center - start2d).squaredMagnitude() : segment.distanceSquared(center);
+-            if (distanceSquared < GAZE_CLEARANCE * GAZE_CLEARANCE)
+-                return cancelled;
+-        }
+-    }
++    Movement::PointsArray points;
++    float length = std::numeric_limits<float>::infinity();
++    constexpr uint32 CANDIDATE_COUNT = 8;
++    float const startAngle = tank->GetAngle(bot);
++    for (uint32 i = 0; i < CANDIDATE_COUNT; ++i)
++    {
++        float const angle = startAngle + i * 2.0f * float(M_PI) / CANDIDATE_COUNT;
++        float const x = tank->GetPositionX() + FLANK_OFFSET * std::cos(angle);
++        float const y = tank->GetPositionY() + FLANK_OFFSET * std::sin(angle);
++        float const z = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, tank->GetPositionZ() + 2.0f, true, 6.0f);
++        G3D::Vector3 const requested(x, y, z);
++        if (z <= INVALID_HEIGHT || std::fabs(z - tank->GetPositionZ()) > FLOOR_TOLERANCE ||
++            !IsTribunalHandoffPointSafe(protectors, requested))
++            continue;
++
++        PathGenerator path(bot);
++        if (!path.CalculatePath(x, y, z) || path.GetPathType() != PATHFIND_NORMAL || path.GetPath().size() < 2)
++            continue;
++        auto const& candidate = path.GetPath();
++        G3D::Vector3 const& end = candidate.back();
++        if (tank->GetExactDist2d(end.x, end.y) > FLANK_OFFSET + 1.0f || std::hypot(end.x - x, end.y - y) > 1.0f ||
++            !tank->IsWithinLOS(end.x, end.y, end.z) || !IsTribunalHandoffPointSafe(protectors, end))
++            continue;
++
++        float const candidateLength = TribunalHandoffPathLength(candidate, gazes, tank->GetPositionZ());
++        if (candidateLength < length)
++        {
++            length = candidateLength;
++            points = candidate;
++        }
++    }
++    if (points.empty())
++    {
++        LOG_DEBUG("playerbots",
++                  "tribunal-protector-handoff app_ms={} bot={} protector={} state=no_safe_path pending={}", getMSTime(),
++                  bot->GetName(), protectorGuid.GetCounter(), _pendingProtectors.size());
++        return true;
++    }
++
++    G3D::Vector3 const end = points.back();
++    if (IsDuplicateMove(end.x, end.y, end.z))
++        return true;
+ 
+     // MoveSplinePath recalculates two-point paths.
+     if (points.size() == 2)
+@@ -511,7 +616,7 @@
+     bot->GetMotionMaster()->Clear();
+     bot->GetMotionMaster()->MoveSplinePath(&points);
+     if (bot->movespline->GetId() == previousSpline || bot->movespline->Finalized())
+-        return cancelled;
++        return true;
+ 
+     float const delay =
+         std::clamp(IN_MILLISECONDS * MoveDelay(length), 0.0f, static_cast<float>(sPlayerbotAIConfig.MaxWaitForMove));
+@@ -519,7 +624,7 @@
+     LOG_DEBUG("playerbots",
+               "tribunal-protector-handoff app_ms={} bot={} protector={} tank={} tank_dist={:.2f} "
+               "path_length={:.2f} end=({:.2f},{:.2f},{:.2f})",
+-              getMSTime(), bot->GetName(), protector->GetGUID().GetCounter(), tank->GetGUID().GetCounter(),
++              getMSTime(), bot->GetName(), protectorGuid.GetCounter(), tank->GetGUID().GetCounter(),
+               bot->GetExactDist2d(tank), length, end.x, end.y, end.z);
+     return true;
+ }
+--- a/src/Ai/Dungeon/HoS/HoSActions.h
++++ b/src/Ai/Dungeon/HoS/HoSActions.h
+@@ -54,6 +54,10 @@
+     TribunalBringProtectorToTankAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal bring protector to tank") {}
+     bool isUseful() override;
+     bool Execute(Event event) override;
++
++private:
++    GuidVector _pendingProtectors;
++    uint32 _instanceId = 0;
+ };
+ 
+ #endif
+--- a/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -35,8 +35,8 @@
+     triggers.push_back(new TriggerNode("tribunal searing gaze",
+         { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+ 
+-    triggers.push_back(
+-        new TriggerNode("being attacked", {NextAction("tribunal bring protector to tank", ACTION_EMERGENCY - 1)}));
++    triggers.push_back(new TriggerNode("tribunal protector handoff",
++                                       {NextAction("tribunal bring protector to tank", ACTION_EMERGENCY - 1)}));
+ 
+     // Sjonnir The Ironshaper
+     // Possibly tank in place in the middle of the room, assign a dps to adds?
+--- a/src/Ai/Dungeon/HoS/HoSTriggerContext.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+@@ -16,6 +16,7 @@
+         WotlkDungeonHoSTriggerContext()
+         {
+             creators["ground slam"] = &WotlkDungeonHoSTriggerContext::ground_slam;
++            creators["tribunal protector handoff"] = &WotlkDungeonHoSTriggerContext::tribunal_protector_handoff;
+             creators["lightning ring"] = &WotlkDungeonHoSTriggerContext::lightning_ring;
+             creators["tribunal los reacquire"] = &WotlkDungeonHoSTriggerContext::tribunal_los_reacquire;
+             creators["tribunal searing gaze"] = &WotlkDungeonHoSTriggerContext::tribunal_searing_gaze;
+@@ -24,6 +25,11 @@
+             creators["tribunal healer reach tank"] = &WotlkDungeonHoSTriggerContext::tribunal_healer_reach_tank;
+         }
+     private:
++        static Trigger* tribunal_protector_handoff(PlayerbotAI* botAI)
++        {
++            return new TribunalProtectorHandoffTrigger(botAI);
++        }
++
+         static Trigger* ground_slam(PlayerbotAI* botAI) { return new KrystallusGroundSlamTrigger(botAI); }
+         static Trigger* lightning_ring(PlayerbotAI* botAI) { return new SjonnirLightningRingTrigger(botAI); }
+         static Trigger* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireTrigger(botAI); }
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -76,6 +76,11 @@
+     return active;
+ }
+ 
++bool TribunalProtectorHandoffTrigger::IsActive()
++{
++    return bot->GetMapId() == MAP_HALLS_OF_STONE && bot->IsInCombat();
++}
++
+ std::vector<NextAction> KrystallusGroundSlamTrigger::getHandlers()
+ {
+     bool const slammed = bot->HasAura(SPELL_GROUND_SLAM) || bot->HasAura(DEBUFF_GROUND_SLAM);
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -31,6 +31,13 @@
+ 
+ Unit* FindTribunalLosReacquireTarget(PlayerbotAI* botAI);
+ Unit* FindTribunalRangedLosRegainTarget(PlayerbotAI* botAI);
++
++class TribunalProtectorHandoffTrigger : public Trigger
++{
++public:
++    TribunalProtectorHandoffTrigger(PlayerbotAI* ai) : Trigger(ai, "tribunal protector handoff") {}
++    bool IsActive() override;
++};
+ 
+ class KrystallusGroundSlamTrigger : public Trigger
+ {

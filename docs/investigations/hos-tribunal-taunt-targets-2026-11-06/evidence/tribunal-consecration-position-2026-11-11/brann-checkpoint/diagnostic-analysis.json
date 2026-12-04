@@ -1,0 +1,172 @@
+{
+  "runs": [
+    {
+      "phase": "n1",
+      "realm": 1,
+      "run": 2504,
+      "attempt": 1788429727,
+      "started_at": "2026-11-11 20:17:19",
+      "scenario": "heroic-hos-run-from-brann-h5g",
+      "full_hos_denominator": false,
+      "closed": true,
+      "finished_at": "2026-11-11 20:26:12",
+      "terminal_row": "2504\t2026-11-11 20:26:12\t1788429727\twipe\t532102\t5\tall members died within a short window"
+    }
+  ],
+  "offset_histogram": {
+    "11700": 9,
+    "11699": 11,
+    "11697": 1
+  },
+  "total_consecration_frames": 423,
+  "consecration_outcomes": [
+    {
+      "phase": "useful",
+      "reason": "passed",
+      "result": "true",
+      "count": 190
+    },
+    {
+      "phase": "possible",
+      "reason": "cast_check",
+      "result": "false",
+      "count": 165
+    },
+    {
+      "phase": "possible",
+      "reason": "passed",
+      "result": "true",
+      "count": 25
+    },
+    {
+      "phase": "useful",
+      "reason": "target_outside_melee",
+      "result": "false",
+      "count": 42
+    },
+    {
+      "phase": "useful",
+      "reason": "no_target",
+      "result": "false",
+      "count": 1
+    }
+  ],
+  "outside_melee_frames": 42,
+  "outside_with_adds_hitting_others_within8": 10,
+  "outside_with_ready_cd_and_gcd": 3,
+  "position_frames": 123,
+  "selected_frames": 31,
+  "position_bots": {
+    "1150": 80,
+    "1149": 43
+  },
+  "deaths": [
+    {
+      "ms": 526361,
+      "source": 1150,
+      "target": 254,
+      "spell": 0,
+      "detail": "death_snapshot:unit_pos=985.49,387.66,205.99 unit_target=none unit_move=0 killer_pos=967.00,376.83,206.16 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    },
+    {
+      "ms": 527838,
+      "source": 1146,
+      "target": 256,
+      "spell": 0,
+      "detail": "death_snapshot:unit_pos=988.55,387.74,205.99 unit_target=none unit_move=0 killer_pos=987.01,387.42,205.99 killer_target=none"
+    },
+    {
+      "ms": 528012,
+      "source": 1148,
+      "target": 254,
+      "spell": 0,
+      "detail": "death_snapshot:unit_pos=981.20,383.75,205.99 unit_target=none unit_move=0 killer_pos=967.00,376.83,206.16 killer_target=GUID Full: 0x000000000000047b Type: Player Low: 1147"
+    },
+    {
+      "ms": 530406,
+      "source": 1147,
+      "target": 248,
+      "spell": 0,
+      "detail": "death_snapshot:unit_pos=981.20,380.97,205.99 unit_target=none unit_move=0 killer_pos=976.34,381.94,205.99 killer_target=none"
+    },
+    {
+      "ms": 532098,
+      "source": 1149,
+      "target": 249,
+      "spell": 0,
+      "detail": "death_snapshot:unit_pos=958.24,379.00,205.99 unit_target=none unit_move=0 killer_pos=960.17,379.53,205.99 killer_target=none"
+    }
+  ],
+  "environment": {
+    "classification": "environment_invalid_for_strategy_outcome",
+    "sleep_at": "2026-11-11 20:25:26 +0800",
+    "wake_at": "2026-11-11 20:26:00 +0800",
+    "reason": "Clamshell Sleep",
+    "caffeinate_pid": 80507,
+    "caffeinate_assertions_held_until": "2026-11-11 20:26:17 +0800",
+    "natural_database_result": "wipe",
+    "valid_pre_interruption_diagnostics": true,
+    "automatic_replacement_run": false
+  },
+  "long_event_gaps": [
+    {
+      "start_ms": 487621,
+      "end_ms": 519910,
+      "gap_ms": 32289
+    }
+  ],
+  "valid_diagnostic_until_rel_ms": 487621,
+  "pre_interruption_consecration_frames": 408,
+  "pre_interruption_position_frames": 123,
+  "pre_interruption_nearby_add_refusals": 6,
+  "pre_interruption_ready_refusals": 3,
+  "pre_interruption_near_endpoint_front_flips": 15,
+  "actual_consecration_casts": 25,
+  "pmon": [
+    {
+      "type": "Action",
+      "name": "tribunal bring protector to tank",
+      "totalTime": 8176,
+      "count": 213,
+      "blocks": 0,
+      "minTime": 1,
+      "maxTime": 242,
+      "avgTime": 38.385,
+      "percent": 0.552,
+      "timePerTick": 0.027,
+      "callsPerTick": 0.001
+    },
+    {
+      "type": "Action",
+      "name": "consecration",
+      "totalTime": 3009,
+      "count": 25,
+      "blocks": 0,
+      "minTime": 53,
+      "maxTime": 211,
+      "avgTime": 120.36,
+      "percent": 0.203,
+      "timePerTick": 0.01,
+      "callsPerTick": 0.0
+    },
+    {
+      "type": "Action",
+      "name": "tribunal flee searing gaze",
+      "totalTime": 2946,
+      "count": 43,
+      "blocks": 0,
+      "minTime": 9,
+      "maxTime": 351,
+      "avgTime": 68.512,
+      "percent": 0.199,
+      "timePerTick": 0.01,
+      "callsPerTick": 0.0
+    }
+  ],
+  "limits": [
+    "center_within8 is geometry, not a strict cast or actual hit predicate.",
+    "Ready CD/GCD does not prove mana, assist, movement or spell cast checks would pass.",
+    "Death events can include repeated deaths; do not substitute event count for distinct characters.",
+    "Single diagnostic checkpoint does not change the fixed full-entry 4/5 result."
+  ]
+}

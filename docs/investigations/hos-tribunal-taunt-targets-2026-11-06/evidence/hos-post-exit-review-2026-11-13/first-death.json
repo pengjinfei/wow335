@@ -1,0 +1,3353 @@
+{
+  "death": {
+    "line": 21324,
+    "ms": 782219,
+    "kind": "death",
+    "source": 1147,
+    "target": 29,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "death_snapshot:unit_pos=1029.13,661.01,202.57 unit_target=none unit_move=0 killer_pos=1022.50,662.05,202.57 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+  },
+  "hits": [
+    {
+      "line": 21279,
+      "ms": 780961,
+      "kind": "damage",
+      "source": 25,
+      "target": 1147,
+      "spell": 42724,
+      "entry": 27960,
+      "value": 7172,
+      "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21322,
+      "ms": 782170,
+      "kind": "damage",
+      "source": 32,
+      "target": 1147,
+      "spell": 59152,
+      "entry": 27963,
+      "value": 7252,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21323,
+      "ms": 782219,
+      "kind": "damage",
+      "source": 29,
+      "target": 1147,
+      "spell": 59152,
+      "entry": 27963,
+      "value": 6569,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    }
+  ],
+  "damage": 20993,
+  "burst_ms": 1258,
+  "geometry": [
+    {
+      "ms": 770260,
+      "tank": [
+        1039.83,
+        662.66,
+        201.68
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 23.047127803698178
+    },
+    {
+      "ms": 771260,
+      "tank": [
+        1039.83,
+        662.66,
+        201.68
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 23.047127803698178
+    },
+    {
+      "ms": 772260,
+      "tank": [
+        1039.83,
+        662.66,
+        201.68
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 23.047127803698178
+    },
+    {
+      "ms": 773263,
+      "tank": [
+        1039.83,
+        662.66,
+        201.68
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 23.047127803698178
+    },
+    {
+      "ms": 774265,
+      "tank": [
+        1039.83,
+        662.66,
+        201.68
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 23.047127803698178
+    },
+    {
+      "ms": 775265,
+      "tank": [
+        1034.11,
+        661.45,
+        202.15
+      ],
+      "priest": [
+        1037.47,
+        640.24,
+        206.47
+      ],
+      "distance3d": 21.904704974046155
+    },
+    {
+      "ms": 776265,
+      "tank": [
+        1034.11,
+        661.45,
+        202.15
+      ],
+      "priest": [
+        1037.41,
+        647.07,
+        204.19
+      ],
+      "distance3d": 14.894159929314611
+    },
+    {
+      "ms": 777266,
+      "tank": [
+        1034.11,
+        661.45,
+        202.15
+      ],
+      "priest": [
+        1037.33,
+        654.37,
+        202.34
+      ],
+      "distance3d": 7.780160666721527
+    },
+    {
+      "ms": 778265,
+      "tank": [
+        1034.11,
+        661.45,
+        202.15
+      ],
+      "priest": [
+        1034.34,
+        661.09,
+        202.15
+      ],
+      "distance3d": 0.42720018726589787
+    },
+    {
+      "ms": 779266,
+      "tank": [
+        1035.64,
+        662.03,
+        202.14
+      ],
+      "priest": [
+        1030.82,
+        661.16,
+        202.49
+      ],
+      "distance3d": 4.910376767621972
+    },
+    {
+      "ms": 780266,
+      "tank": [
+        1035.64,
+        662.03,
+        202.14
+      ],
+      "priest": [
+        1029.13,
+        661.01,
+        202.57
+      ],
+      "distance3d": 6.6034384982371
+    },
+    {
+      "ms": 781267,
+      "tank": [
+        1035.64,
+        662.03,
+        202.14
+      ],
+      "priest": [
+        1029.13,
+        661.01,
+        202.57
+      ],
+      "distance3d": 6.6034384982371
+    }
+  ],
+  "movement": [
+    {
+      "line": 5650,
+      "ms": 775314,
+      "raw": "tribunal-move app_ms=786815 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=begin map=599 destination=1034.114,661.450,202.152 pos=1037.474,640.244,206.470 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=663047 spline_initialized=true spline_finalized=true spline_end=1037.474,640.244,206.470 spline_left_ms=0 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=756828 last_wait_ms=1172 wait_remaining_ms=0 last_destination=1037.474,640.244,206.470"
+    },
+    {
+      "line": 5651,
+      "ms": 775314,
+      "raw": "tribunal-move app_ms=786815 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=accepted_path map=599 destination=1034.114,661.450,202.152 pos=1037.474,640.244,206.470 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=false spline_end=1034.114,661.450,202.152 spline_left_ms=3007 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=2397 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5652,
+      "ms": 775314,
+      "raw": "tribunal-heal-reach app_ms=786815 bot=Jeisdebnfive target=Jeisdeanfive stage=move_to moved=true moving=true dist=21.90 range=11.00 los=false path_type=1"
+    },
+    {
+      "line": 5654,
+      "ms": 775957,
+      "raw": "tribunal-move app_ms=787458 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=begin map=599 destination=1034.114,661.450,202.152 pos=1037.428,644.854,204.928 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=false spline_end=1034.114,661.450,202.152 spline_left_ms=2364 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=1754 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5655,
+      "ms": 775957,
+      "raw": "tribunal-move app_ms=787458 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=duplicate_destination map=599 destination=1034.114,661.450,202.152 pos=1037.428,644.854,204.928 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=false spline_end=1034.114,661.450,202.152 spline_left_ms=2364 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=1754 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5656,
+      "ms": 775957,
+      "raw": "tribunal-heal-move app_ms=787458 bot=Jeisdebnfive reason=duplicate_destination moving=true request=1034.114,661.450,202.152 previous=1034.114,661.450,202.152 last_ms=786815 wait_ms=2397 priority=3 previous_priority=3 issuer='reach party member to heal'"
+    },
+    {
+      "line": 5657,
+      "ms": 775957,
+      "raw": "tribunal-heal-reach app_ms=787458 bot=Jeisdebnfive target=Jeisdeanfive stage=move_to moved=false moving=true dist=17.15 range=11.00 los=false path_type=1"
+    },
+    {
+      "line": 5662,
+      "ms": 776600,
+      "raw": "tribunal-move app_ms=788101 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=begin map=599 destination=1034.114,661.450,202.152 pos=1037.382,649.473,203.414 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=false spline_end=1034.114,661.450,202.152 spline_left_ms=1722 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=1111 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5663,
+      "ms": 776600,
+      "raw": "tribunal-move app_ms=788101 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='reach party member to heal' result=duplicate_destination map=599 destination=1034.114,661.450,202.152 pos=1037.382,649.473,203.414 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=false spline_end=1034.114,661.450,202.152 spline_left_ms=1722 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=1111 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5664,
+      "ms": 776600,
+      "raw": "tribunal-heal-move app_ms=788101 bot=Jeisdebnfive reason=duplicate_destination moving=true request=1034.114,661.450,202.152 previous=1034.114,661.450,202.152 last_ms=786815 wait_ms=2397 priority=3 previous_priority=3 issuer='reach party member to heal'"
+    },
+    {
+      "line": 5665,
+      "ms": 776600,
+      "raw": "tribunal-heal-reach app_ms=788101 bot=Jeisdebnfive target=Jeisdeanfive stage=move_to moved=false moving=true dist=12.48 range=11.00 los=false path_type=1"
+    },
+    {
+      "line": 5678,
+      "ms": 778532,
+      "raw": "tribunal-move-away app_ms=790033 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='flee' candidate=0 target=GUID Full: 0xf130006d38000019 Type: Creature Entry: 27960  Low: 25 target_pos=1037.003,661.705,202.008 distance=5.000 raw=1029.133,661.010,202.152 corrected=1029.133,661.010,202.565 collision_valid=true exact=true"
+    },
+    {
+      "line": 5679,
+      "ms": 778532,
+      "raw": "tribunal-move app_ms=790033 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='flee' result=begin map=599 destination=1029.133,661.010,202.565 pos=1034.114,661.450,202.152 moving=false generator=0 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=679503 spline_initialized=true spline_finalized=true spline_end=1034.114,661.450,202.152 spline_left_ms=0 priority=3 last_priority=3 last_issuer='reach party member to heal' last_intent=1 last_ms=786815 last_wait_ms=2397 wait_remaining_ms=0 last_destination=1034.114,661.450,202.152"
+    },
+    {
+      "line": 5680,
+      "ms": 778532,
+      "raw": "tribunal-move app_ms=790033 bot=Jeisdebnfive guid=GUID Full: 0x000000000000047b Type: Player Low: 1147 action='flee' result=accepted_direct map=599 destination=1029.133,661.010,202.565 pos=1034.114,661.450,202.152 moving=true generator=8 cast=0 cast_left_ms=0 channel=0 channel_left_ms=0 cast_blocks_move=false spline=681235 spline_initialized=true spline_finalized=false spline_end=1029.133,661.010,202.565 spline_left_ms=1116 priority=3 last_priority=3 last_issuer='flee' last_intent=0 last_ms=790033 last_wait_ms=1115 wait_remaining_ms=1115 last_destination=1029.133,661.010,202.565"
+    }
+  ],
+  "cast_failure_rows": [
+    {
+      "line": 109401,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdeanfive, spellid: 53007, bot name: Jeisdebnfive, result: 67"
+    },
+    {
+      "line": 109405,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdeanfive, spellid: 48071, bot name: Jeisdebnfive, result: 67"
+    },
+    {
+      "line": 109408,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdeanfive, spellid: 48063, bot name: Jeisdebnfive, result: 67"
+    },
+    {
+      "line": 109411,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdeanfive, spellid: 6064, bot name: Jeisdebnfive, result: 67"
+    },
+    {
+      "line": 109414,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdeanfive, spellid: 2053, bot name: Jeisdebnfive, result: 67"
+    },
+    {
+      "line": 109416,
+      "rel_ms_bracket": [
+        780471,
+        781503
+      ],
+      "raw": "CanCastSpell Check Failed. - target name: Jeisdebnfive, spellid: 48066, bot name: Jeisdebnfive, result: 67"
+    }
+  ],
+  "history": [
+    {
+      "ms": 770260,
+      "raw": "|A:shoot - USELESS|no actions executed"
+    },
+    {
+      "ms": 771260,
+      "raw": "|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - USELESS|no actions executed"
+    },
+    {
+      "ms": 772260,
+      "raw": "|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:prayer of mending on party - IMPOSSIBLE|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - USELESS|no actions executed"
+    },
+    {
+      "ms": 773263,
+      "raw": "|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:dps assist - PREREQ|A:dps assist - OK"
+    },
+    {
+      "ms": 774265,
+      "raw": "|PUSH:renew on party - 11.000000 (trigger)|PUSH:tribunal bring protector to tank - 89.000000 (trigger)|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:fade - PREREQ|A:fade - OK"
+    },
+    {
+      "ms": 775265,
+      "raw": "|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:power word: shield - USELESS|A:prayer of mending on party - IMPOSSIBLE|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - IMPOSSIBLE|no actions executed"
+    },
+    {
+      "ms": 776265,
+      "raw": "|A:reach party member to heal - PREREQ|A:reach party member to heal - FAILED|A:prayer of mending on party - IMPOSSIBLE|A:renew on party - PREREQ|PUSH:remove shadowform - 11.002000 (prereq)|PUSH:renew on party - 11.001000 (again)|A:remove shadowform - USELESS|A:renew on party - OK"
+    },
+    {
+      "ms": 777266,
+      "raw": "|A:prayer of mending on party - OK"
+    },
+    {
+      "ms": 778265,
+      "raw": "|A:power infusion - PREREQ|A:power infusion - OK"
+    },
+    {
+      "ms": 779266,
+      "raw": "|A:loot roll - PREREQ|A:loot roll - FAILED|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:set facing - PREREQ|A:set facing - OK"
+    },
+    {
+      "ms": 780266,
+      "raw": "|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:set facing - PREREQ|A:set facing - OK"
+    },
+    {
+      "ms": 781267,
+      "raw": "|A:power word: shield on party - USELESS|A:penance on party - IMPOSSIBLE|A:prayer of mending on party - IMPOSSIBLE|A:flash heal on party - IMPOSSIBLE|PUSH:greater heal on party - 32.002998 (alt)|A:greater heal on party - IMPOSSIBLE|PUSH:heal on party - 32.005997 (alt)|A:heal on party - IMPOSSIBLE|PUSH:lesser heal on party - 32.008995 (alt)|A:lesser heal on party - IMPOSSIBLE|A:power word: shield - IMPOSSIBLE|A:use trinket - PREREQ|A:use trinket - OK"
+    }
+  ],
+  "native_window": [
+    {
+      "line": 21056,
+      "ms": 775016,
+      "kind": "damage",
+      "source": 1146,
+      "target": 31,
+      "spell": 31803,
+      "entry": 0,
+      "value": 178,
+      "detail": ""
+    },
+    {
+      "line": 21057,
+      "ms": 775069,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2030 pos=1034.9,661.6,202.1 alive=5/5 combat=true"
+    },
+    {
+      "line": 21058,
+      "ms": 775072,
+      "kind": "state",
+      "source": 1146,
+      "target": 30,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=21720 victim=30 melee=true select=30 moving=true tank=true mt=true explicit=false entry=27963"
+    },
+    {
+      "line": 21059,
+      "ms": 775072,
+      "kind": "state",
+      "source": 1146,
+      "target": 30,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:consecration - IMPOSSIBLE|A:tank face - PREREQ|A:tank face - FAILED|A:hand of reckoning - IMPOSSIBLE|PUSH:righteous defense - 27.003000 (alt)|A:righteous defense - IMPOSSIBLE|PUSH:avenger's shield - 27.006001 (alt)|A:"
+    },
+    {
+      "line": 21060,
+      "ms": 775072,
+      "kind": "state",
+      "source": 1146,
+      "target": 30,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:avenger's shield - IMPOSSIBLE|PUSH:judgement of wisdom - 27.009001 (alt)|A:judgement of wisdom - IMPOSSIBLE|PUSH:judgement of light - 27.012001 (alt)|A:judgement of light - IMPOSSIBLE|A:reach melee - PREREQ|A:reach melee"
+    },
+    {
+      "line": 21061,
+      "ms": 775072,
+      "kind": "state",
+      "source": 1146,
+      "target": 30,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:2: - OK"
+    },
+    {
+      "line": 21062,
+      "ms": 775107,
+      "kind": "state",
+      "source": 1147,
+      "target": 1146,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=23101 receiver_max_hp=28894 healer_power=16559/19588 healer_power_type=0"
+    },
+    {
+      "line": 21063,
+      "ms": 775107,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 31786,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21064,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|PUSH:avoid aoe - 90.000000 (default)|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:power word: shield - USELESS|A:p"
+    },
+    {
+      "line": 21065,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:1:rayer of mending on party - IMPOSSIBLE|A:renew on party - USELESS|A:combat formation move - PREREQ|A:combat formation move - FAILED|A:shoot - IMPOSSIBLE|no actions executed"
+    },
+    {
+      "line": 21066,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21067,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1034.11,661.45,202.15"
+    },
+    {
+      "line": 21068,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=23101/28894 power_type=0 power=5358/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21069,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.47,640.24,206.47"
+    },
+    {
+      "line": 21070,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=16580/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21071,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21072,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15140/18524 power_type=3 power=22/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21073,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21074,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9619/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21075,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21076,
+      "ms": 775265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=12025/17436 in_combat=true alive=true casting=49238 left_ms=27 mt=1"
+    },
+    {
+      "line": 21077,
+      "ms": 775292,
+      "kind": "spell",
+      "source": 1150,
+      "target": 25,
+      "spell": 49238,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=1533 miss=0 reflect=0"
+    },
+    {
+      "line": 21078,
+      "ms": 775322,
+      "kind": "damage",
+      "source": 1148,
+      "target": 31,
+      "spell": 57970,
+      "entry": 0,
+      "value": 1280,
+      "detail": ""
+    },
+    {
+      "line": 21079,
+      "ms": 775764,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 435,
+      "detail": ""
+    },
+    {
+      "line": 21080,
+      "ms": 775764,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 35,
+      "detail": ""
+    },
+    {
+      "line": 21081,
+      "ms": 775764,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21082,
+      "ms": 775764,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21083,
+      "ms": 775764,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 63521,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21084,
+      "ms": 775836,
+      "kind": "spell",
+      "source": 30,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21085,
+      "ms": 775868,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 186,
+      "detail": ""
+    },
+    {
+      "line": 21086,
+      "ms": 775908,
+      "kind": "spell",
+      "source": 29,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21087,
+      "ms": 775950,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21088,
+      "ms": 775958,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1148,
+      "spell": 48068,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21089,
+      "ms": 776072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=23101 victim=25 melee=true select=25 moving=false tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21090,
+      "ms": 776072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:reset botAI - PREREQ|A:reset botAI - FAILED|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:set facing - PREREQ|A:set facing - OK"
+    },
+    {
+      "line": 21091,
+      "ms": 776152,
+      "kind": "damage",
+      "source": 25,
+      "target": 1146,
+      "spell": 59035,
+      "entry": 27960,
+      "value": 2228,
+      "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21092,
+      "ms": 776152,
+      "kind": "spell",
+      "source": 25,
+      "target": 1146,
+      "spell": 59035,
+      "entry": 27960,
+      "value": 0,
+      "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21093,
+      "ms": 776172,
+      "kind": "spell",
+      "source": 32,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21094,
+      "ms": 776182,
+      "kind": "damage",
+      "source": 30,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 4484,
+      "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21095,
+      "ms": 776205,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 984,
+      "detail": ""
+    },
+    {
+      "line": 21096,
+      "ms": 776205,
+      "kind": "spell",
+      "source": 1148,
+      "target": 0,
+      "spell": 51637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21097,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|A:reach party member to heal - PREREQ|A:reach party member to heal - FAILED|A:prayer of mending on party - IMPOSSIBLE|A:renew on party - PREREQ|PUSH:remove shadowform - 11.002000 (prereq)|PUSH:renew on party - 11.001000"
+    },
+    {
+      "line": 21098,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:1: (again)|A:remove shadowform - USELESS|A:renew on party - OK"
+    },
+    {
+      "line": 21099,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21100,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1034.11,661.45,202.15"
+    },
+    {
+      "line": 21101,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16389/28894 power_type=0 power=5681/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21102,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.41,647.07,204.19"
+    },
+    {
+      "line": 21103,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=16122/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21104,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21105,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15140/18524 power_type=3 power=37/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21106,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21107,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9661/16503 in_combat=true alive=true casting=42859 left_ms=997 mt=1"
+    },
+    {
+      "line": 21108,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21109,
+      "ms": 776265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11866/17436 in_combat=true alive=true casting=49238 left_ms=963 mt=1"
+    },
+    {
+      "line": 21110,
+      "ms": 776334,
+      "kind": "damage",
+      "source": 29,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 4126,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21111,
+      "ms": 776366,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 48952,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21112,
+      "ms": 776491,
+      "kind": "damage",
+      "source": 32,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 4471,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21113,
+      "ms": 776786,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 49238,
+      "entry": 0,
+      "value": 6663,
+      "detail": ""
+    },
+    {
+      "line": 21114,
+      "ms": 776786,
+      "kind": "spell",
+      "source": 1150,
+      "target": 0,
+      "spell": 16246,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21115,
+      "ms": 776786,
+      "kind": "spell",
+      "source": 1150,
+      "target": 25,
+      "spell": 45284,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21116,
+      "ms": 776786,
+      "kind": "spell",
+      "source": 1150,
+      "target": 1149,
+      "spell": 54648,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21117,
+      "ms": 776786,
+      "kind": "spell",
+      "source": 1150,
+      "target": 0,
+      "spell": 20268,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21118,
+      "ms": 776830,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 265,
+      "detail": ""
+    },
+    {
+      "line": 21119,
+      "ms": 776830,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 45176,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21120,
+      "ms": 776830,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21121,
+      "ms": 776948,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21122,
+      "ms": 777010,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 60215,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21123,
+      "ms": 777019,
+      "kind": "damage",
+      "source": 1149,
+      "target": 25,
+      "spell": 55360,
+      "entry": 0,
+      "value": 782,
+      "detail": ""
+    },
+    {
+      "line": 21124,
+      "ms": 777071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=7792 victim=25 melee=true select=25 moving=false tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21125,
+      "ms": 777071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:shield of righteousness - 5.600000 (default)|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|P"
+    },
+    {
+      "line": 21126,
+      "ms": 777071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:USH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:tank face - PREREQ|A:tank face - FAILED|A:holy shield - USELESS|A:consecration - IMPOSSIBLE"
+    },
+    {
+      "line": 21127,
+      "ms": 777071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:2:|A:reach melee - USELESS|A:use trinket - PREREQ|A:use trinket - OK"
+    },
+    {
+      "line": 21128,
+      "ms": 777228,
+      "kind": "spell",
+      "source": 1150,
+      "target": 25,
+      "spell": 49238,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=1533 miss=0 reflect=0"
+    },
+    {
+      "line": 21129,
+      "ms": 777244,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 48111,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21130,
+      "ms": 777244,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 41637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21131,
+      "ms": 777244,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 48113,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21132,
+      "ms": 777264,
+      "kind": "damage",
+      "source": 1149,
+      "target": 25,
+      "spell": 42859,
+      "entry": 0,
+      "value": 1371,
+      "detail": ""
+    },
+    {
+      "line": 21133,
+      "ms": 777264,
+      "kind": "spell",
+      "source": 1149,
+      "target": 0,
+      "spell": 12536,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21134,
+      "ms": 777264,
+      "kind": "spell",
+      "source": 1149,
+      "target": 25,
+      "spell": 22959,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21135,
+      "ms": 777264,
+      "kind": "spell",
+      "source": 1149,
+      "target": 25,
+      "spell": 42859,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=1303 miss=0 reflect=0"
+    },
+    {
+      "line": 21136,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|A:prayer of mending on party - OK"
+    },
+    {
+      "line": 21137,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21138,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1034.11,661.45,202.15"
+    },
+    {
+      "line": 21139,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=7792/28894 power_type=0 power=5242/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21140,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.33,654.37,202.34"
+    },
+    {
+      "line": 21141,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=15732/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21142,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21143,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15140/18524 power_type=3 power=50/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21144,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21145,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9442/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21146,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21147,
+      "ms": 777266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11618/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21148,
+      "ms": 777363,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 734,
+      "detail": ""
+    },
+    {
+      "line": 21149,
+      "ms": 777363,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 91,
+      "detail": ""
+    },
+    {
+      "line": 21150,
+      "ms": 777363,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21151,
+      "ms": 777363,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21152,
+      "ms": 777363,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 63521,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21153,
+      "ms": 777458,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 487,
+      "detail": ""
+    },
+    {
+      "line": 21154,
+      "ms": 777633,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 49233,
+      "entry": 0,
+      "value": 1092,
+      "detail": ""
+    },
+    {
+      "line": 21155,
+      "ms": 777633,
+      "kind": "spell",
+      "source": 1150,
+      "target": 25,
+      "spell": 49233,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21156,
+      "ms": 777735,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 263,
+      "detail": ""
+    },
+    {
+      "line": 21157,
+      "ms": 777735,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 45176,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21158,
+      "ms": 777735,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21159,
+      "ms": 777886,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1147,
+      "spell": 10060,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21160,
+      "ms": 777944,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21161,
+      "ms": 778071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=7792 victim=25 melee=true select=25 moving=false tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21162,
+      "ms": 778071,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:judgement of light - IMPOSSIBLE|A:melee - PREREQ|A:melee - FAILED|A:reset - UNKNOWN|no actions executed"
+    },
+    {
+      "line": 21163,
+      "ms": 778109,
+      "kind": "state",
+      "source": 1147,
+      "target": 1146,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=9173 receiver_max_hp=28894 healer_power=15281/19588 healer_power_type=0"
+    },
+    {
+      "line": 21164,
+      "ms": 778109,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 31786,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21165,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|A:power infusion - PREREQ|A:power infusion - OK"
+    },
+    {
+      "line": 21166,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21167,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1034.11,661.45,202.15"
+    },
+    {
+      "line": 21168,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=9173/28894 power_type=0 power=5311/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21169,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1034.34,661.09,202.15"
+    },
+    {
+      "line": 21170,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=15300/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21171,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21172,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15140/18524 power_type=3 power=63/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21173,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21174,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9484/16503 in_combat=true alive=true casting=42833 left_ms=2105 mt=1"
+    },
+    {
+      "line": 21175,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21176,
+      "ms": 778265,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11299/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21177,
+      "ms": 778283,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 45284,
+      "entry": 0,
+      "value": 2016,
+      "detail": ""
+    },
+    {
+      "line": 21178,
+      "ms": 778292,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 48819,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 dst=1034.11,661.45,202.15"
+    },
+    {
+      "line": 21179,
+      "ms": 778414,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 48665,
+      "entry": 0,
+      "value": 943,
+      "detail": ""
+    },
+    {
+      "line": 21180,
+      "ms": 778415,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 48665,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21181,
+      "ms": 778415,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 48664,
+      "entry": 0,
+      "value": 1575,
+      "detail": ""
+    },
+    {
+      "line": 21182,
+      "ms": 778415,
+      "kind": "spell",
+      "source": 1148,
+      "target": 0,
+      "spell": 51637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21183,
+      "ms": 778415,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 48664,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21184,
+      "ms": 778415,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 48666,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21185,
+      "ms": 778558,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 57319,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21186,
+      "ms": 778639,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 257,
+      "detail": ""
+    },
+    {
+      "line": 21187,
+      "ms": 778639,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 45176,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21188,
+      "ms": 778639,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21189,
+      "ms": 778709,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 1023,
+      "detail": ""
+    },
+    {
+      "line": 21190,
+      "ms": 778709,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 57965,
+      "entry": 0,
+      "value": 1062,
+      "detail": ""
+    },
+    {
+      "line": 21191,
+      "ms": 778709,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57965,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21192,
+      "ms": 778709,
+      "kind": "spell",
+      "source": 1148,
+      "target": 0,
+      "spell": 51637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21193,
+      "ms": 778722,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 49238,
+      "entry": 0,
+      "value": 3208,
+      "detail": ""
+    },
+    {
+      "line": 21194,
+      "ms": 778877,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 381,
+      "detail": ""
+    },
+    {
+      "line": 21195,
+      "ms": 778877,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 142,
+      "detail": ""
+    },
+    {
+      "line": 21196,
+      "ms": 778877,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21197,
+      "ms": 778877,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21198,
+      "ms": 778877,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 63521,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21199,
+      "ms": 778879,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 372,
+      "detail": ""
+    },
+    {
+      "line": 21200,
+      "ms": 778958,
+      "kind": "state",
+      "source": 1147,
+      "target": 1148,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=16521 receiver_max_hp=18524 healer_power=15378/19588 healer_power_type=0"
+    },
+    {
+      "line": 21201,
+      "ms": 779049,
+      "kind": "state",
+      "source": 28,
+      "target": 1147,
+      "spell": 0,
+      "entry": 27963,
+      "value": 0,
+      "detail": "creature_engage:victim=Jeisdebnfive victim_entry=0 victim_member=true victim_dist=15.97 pos=1016.93,673.04,202.14 nearest_member=15.97 origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21202,
+      "ms": 779072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=9173 victim=25 melee=true select=25 moving=true tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21203,
+      "ms": 779072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|A:tank face - PREREQ|A:tank face - OK"
+    },
+    {
+      "line": 21204,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|A:loot roll - PREREQ|A:loot roll - FAILED|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:set facing - PREREQ|A:set facing - OK"
+    },
+    {
+      "line": 21205,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21206,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1035.64,662.03,202.14"
+    },
+    {
+      "line": 21207,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=9173/28894 power_type=0 power=4797/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21208,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1030.82,661.16,202.49"
+    },
+    {
+      "line": 21209,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=15413/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21210,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21211,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16521/18524 power_type=3 power=25/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21212,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21213,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9526/16503 in_combat=true alive=true casting=42833 left_ms=1105 mt=1"
+    },
+    {
+      "line": 21214,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21215,
+      "ms": 779266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11367/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21216,
+      "ms": 779290,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21217,
+      "ms": 779290,
+      "kind": "damage",
+      "source": 1146,
+      "target": 32,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21218,
+      "ms": 779768,
+      "kind": "spell",
+      "source": 30,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21219,
+      "ms": 779829,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 768,
+      "detail": ""
+    },
+    {
+      "line": 21220,
+      "ms": 779959,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 480,
+      "detail": ""
+    },
+    {
+      "line": 21221,
+      "ms": 779959,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 57965,
+      "entry": 0,
+      "value": 1535,
+      "detail": ""
+    },
+    {
+      "line": 21222,
+      "ms": 779959,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57965,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21223,
+      "ms": 780021,
+      "kind": "damage",
+      "source": 1149,
+      "target": 25,
+      "spell": 55360,
+      "entry": 0,
+      "value": 782,
+      "detail": ""
+    },
+    {
+      "line": 21224,
+      "ms": 780021,
+      "kind": "spell",
+      "source": 32,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21225,
+      "ms": 780050,
+      "kind": "spell",
+      "source": 29,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21226,
+      "ms": 780072,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2030 pos=1035.6,662.0,202.1 alive=5/5 combat=true"
+    },
+    {
+      "line": 21227,
+      "ms": 780072,
+      "kind": "state",
+      "source": 1146,
+      "target": 28,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=9173 victim=28 melee=true select=28 moving=false tank=true mt=true explicit=false entry=27963"
+    },
+    {
+      "line": 21228,
+      "ms": 780072,
+      "kind": "state",
+      "source": 1146,
+      "target": 28,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:avoid aoe - USELESS|A:tribunal bring p"
+    },
+    {
+      "line": 21229,
+      "ms": 780072,
+      "kind": "state",
+      "source": 1146,
+      "target": 28,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:rotector to tank - USELESS|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "line": 21230,
+      "ms": 780173,
+      "kind": "damage",
+      "source": 30,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 3540,
+      "detail": "origin:spawn_id=126712 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21231,
+      "ms": 780173,
+      "kind": "spell",
+      "source": 1146,
+      "target": 1148,
+      "spell": 41637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21232,
+      "ms": 780173,
+      "kind": "spell",
+      "source": 1146,
+      "target": 1148,
+      "spell": 48111,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21233,
+      "ms": 780173,
+      "kind": "state",
+      "source": 1147,
+      "target": 1146,
+      "spell": 0,
+      "entry": 0,
+      "value": 3148,
+      "detail": "heal:receiver_hp=8781 receiver_max_hp=28894 healer_power=15516/19588 healer_power_type=0"
+    },
+    {
+      "line": 21234,
+      "ms": 780173,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 31786,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21235,
+      "ms": 780173,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 33110,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21236,
+      "ms": 780217,
+      "kind": "damage",
+      "source": 1146,
+      "target": 28,
+      "spell": 67485,
+      "entry": 0,
+      "value": 1575,
+      "detail": ""
+    },
+    {
+      "line": 21237,
+      "ms": 780217,
+      "kind": "spell",
+      "source": 1146,
+      "target": 28,
+      "spell": 67485,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21238,
+      "ms": 780217,
+      "kind": "spell",
+      "source": 1146,
+      "target": 28,
+      "spell": 62124,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21239,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|PUSH:shoot - 5.000000 (default)|PUSH:combat formation move - 10.000000 (default)|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:set facing - PREREQ|A:set facing - OK"
+    },
+    {
+      "line": 21240,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21241,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1035.64,662.03,202.14"
+    },
+    {
+      "line": 21242,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=8781/28894 power_type=0 power=4823/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21243,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1029.13,661.01,202.57"
+    },
+    {
+      "line": 21244,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=15526/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21245,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21246,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16521/18524 power_type=3 power=36/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21247,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21248,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9568/16503 in_combat=true alive=true casting=42833 left_ms=104 mt=1"
+    },
+    {
+      "line": 21249,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21250,
+      "ms": 780266,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11436/17436 in_combat=true alive=true casting=60043 left_ms=624 mt=1"
+    },
+    {
+      "line": 21251,
+      "ms": 780276,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 49233,
+      "entry": 0,
+      "value": 641,
+      "detail": ""
+    },
+    {
+      "line": 21252,
+      "ms": 780287,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21253,
+      "ms": 780287,
+      "kind": "damage",
+      "source": 1146,
+      "target": 32,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21254,
+      "ms": 780370,
+      "kind": "spell",
+      "source": 1149,
+      "target": 25,
+      "spell": 42833,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=2475 miss=0 reflect=0"
+    },
+    {
+      "line": 21255,
+      "ms": 780409,
+      "kind": "damage",
+      "source": 32,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 3860,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21256,
+      "ms": 780448,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 260,
+      "detail": ""
+    },
+    {
+      "line": 21257,
+      "ms": 780449,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 45176,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21258,
+      "ms": 780449,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21259,
+      "ms": 780459,
+      "kind": "state",
+      "source": 1147,
+      "target": 1146,
+      "spell": 0,
+      "entry": 0,
+      "value": 1935,
+      "detail": "heal:receiver_hp=6856 receiver_max_hp=28894 healer_power=15016/19588 healer_power_type=0"
+    },
+    {
+      "line": 21260,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 47753,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21261,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 31786,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21262,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 56160,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21263,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 0,
+      "spell": 59891,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21264,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1150,
+      "target": 0,
+      "spell": 68066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21265,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 0,
+      "spell": 68066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21266,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1148,
+      "target": 0,
+      "spell": 68066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21267,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1149,
+      "target": 0,
+      "spell": 68066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21268,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 68066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21269,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 0,
+      "spell": 63944,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21270,
+      "ms": 780459,
+      "kind": "spell",
+      "source": 1147,
+      "target": 1146,
+      "spell": 48066,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21271,
+      "ms": 780539,
+      "kind": "damage",
+      "source": 29,
+      "target": 1146,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21272,
+      "ms": 780879,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 380,
+      "detail": ""
+    },
+    {
+      "line": 21273,
+      "ms": 780879,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 158,
+      "detail": ""
+    },
+    {
+      "line": 21274,
+      "ms": 780879,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 42463,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21275,
+      "ms": 780879,
+      "kind": "spell",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21276,
+      "ms": 780879,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 63521,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21277,
+      "ms": 780891,
+      "kind": "spell",
+      "source": 1150,
+      "target": 25,
+      "spell": 60043,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=1322 miss=0 reflect=0"
+    },
+    {
+      "line": 21278,
+      "ms": 780961,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 57319,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21279,
+      "ms": 780961,
+      "kind": "damage",
+      "source": 25,
+      "target": 1147,
+      "spell": 42724,
+      "entry": 27960,
+      "value": 7172,
+      "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21280,
+      "ms": 780961,
+      "kind": "spell",
+      "source": 25,
+      "target": 1146,
+      "spell": 42724,
+      "entry": 27960,
+      "value": 0,
+      "detail": "origin:spawn_id=126694 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=0 miss=3 reflect=0"
+    },
+    {
+      "line": 21281,
+      "ms": 781051,
+      "kind": "state",
+      "source": 23,
+      "target": 1147,
+      "spell": 0,
+      "entry": 27960,
+      "value": 0,
+      "detail": "creature_engage:victim=Jeisdebnfive victim_entry=0 victim_member=true victim_dist=17.62 pos=1016.21,677.06,202.04 nearest_member=17.62 origin:spawn_id=126688 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21282,
+      "ms": 781055,
+      "kind": "damage",
+      "source": 1149,
+      "target": 25,
+      "spell": 42833,
+      "entry": 0,
+      "value": 3976,
+      "detail": ""
+    },
+    {
+      "line": 21283,
+      "ms": 781055,
+      "kind": "spell",
+      "source": 1149,
+      "target": 0,
+      "spell": 20268,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21284,
+      "ms": 781072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6856 victim=25 melee=true select=25 moving=false tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21285,
+      "ms": 781072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:tank face - 30.000000 (default)|A:pull action - USELESS|A:lay on hands on party - IMPOSSIBLE|A:lay on hands - IMPOSSIBLE|A:divine shield - IMPOSSIBLE|PUSH:divine protection - 90.002998 (alt)|A:divine protection - I"
+    },
+    {
+      "line": 21286,
+      "ms": 781072,
+      "kind": "state",
+      "source": 1146,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:MPOSSIBLE|A:avoid aoe - USELESS|A:tribunal bring protector to tank - USELESS|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "line": 21287,
+      "ms": 781097,
+      "kind": "spell",
+      "source": 1147,
+      "target": 0,
+      "spell": 60517,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21288,
+      "ms": 781211,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 495,
+      "detail": ""
+    },
+    {
+      "line": 21289,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:0:|A:power word: shield on party - USELESS|A:penance on party - IMPOSSIBLE|A:prayer of mending on party - IMPOSSIBLE|A:flash heal on party - IMPOSSIBLE|PUSH:greater heal on party - 32.002998 (alt)|A:greater heal on party -"
+    },
+    {
+      "line": 21290,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:1: IMPOSSIBLE|PUSH:heal on party - 32.005997 (alt)|A:heal on party - IMPOSSIBLE|PUSH:lesser heal on party - 32.008995 (alt)|A:lesser heal on party - IMPOSSIBLE|A:power word: shield - IMPOSSIBLE|A:use trinket - PREREQ|A:use"
+    },
+    {
+      "line": 21291,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "heal_actions:2: trinket - OK"
+    },
+    {
+      "line": 21292,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 5,
+      "detail": "team_stage:fighting alive=5/5 in_combat=5"
+    },
+    {
+      "line": 21293,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1035.64,662.03,202.14"
+    },
+    {
+      "line": 21294,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=6856/28894 power_type=0 power=5048/6469 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21295,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1029.13,661.01,202.57"
+    },
+    {
+      "line": 21296,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=8938/16110 power_type=0 power=15108/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21297,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1039.45,658.49,202.15"
+    },
+    {
+      "line": 21298,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16521/18524 power_type=3 power=46/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21299,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1037.96,644.08,205.19"
+    },
+    {
+      "line": 21300,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=9676/16503 in_combat=true alive=true casting=42833 left_ms=1680 mt=1"
+    },
+    {
+      "line": 21301,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "pos:1044.73,631.81,207.72"
+    },
+    {
+      "line": 21302,
+      "ms": 781267,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=11276/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 21303,
+      "ms": 781286,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21304,
+      "ms": 781286,
+      "kind": "damage",
+      "source": 1146,
+      "target": 32,
+      "spell": 48819,
+      "entry": 0,
+      "value": 331,
+      "detail": ""
+    },
+    {
+      "line": 21305,
+      "ms": 781354,
+      "kind": "damage",
+      "source": 1148,
+      "target": 25,
+      "spell": 0,
+      "entry": 0,
+      "value": 593,
+      "detail": ""
+    },
+    {
+      "line": 21306,
+      "ms": 781354,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 45176,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21307,
+      "ms": 781354,
+      "kind": "spell",
+      "source": 1148,
+      "target": 25,
+      "spell": 57970,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21308,
+      "ms": 781354,
+      "kind": "spell",
+      "source": 1148,
+      "target": 0,
+      "spell": 51637,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21309,
+      "ms": 781871,
+      "kind": "damage",
+      "source": 1146,
+      "target": 25,
+      "spell": 31803,
+      "entry": 0,
+      "value": 465,
+      "detail": ""
+    },
+    {
+      "line": 21310,
+      "ms": 781957,
+      "kind": "state",
+      "source": 1147,
+      "target": 1148,
+      "spell": 0,
+      "entry": 0,
+      "value": 1381,
+      "detail": "heal:receiver_hp=17902 receiver_max_hp=18524 healer_power=15186/19588 healer_power_type=0"
+    },
+    {
+      "line": 21311,
+      "ms": 782056,
+      "kind": "spell",
+      "source": 28,
+      "target": 1147,
+      "spell": 35010,
+      "entry": 27963,
+      "value": 0,
+      "detail": "origin:spawn_id=126706 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0 cast:cast_ms=3000 miss=0 reflect=0"
+    },
+    {
+      "line": 21312,
+      "ms": 782075,
+      "kind": "state",
+      "source": 1146,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_state:engine=0 combat=true alive=true hp=6856 victim=23 melee=true select=23 moving=false tank=true mt=true explicit=false entry=27960"
+    },
+    {
+      "line": 21313,
+      "ms": 782075,
+      "kind": "state",
+      "source": 1146,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:0:|PUSH:hammer of the righteous - 5.500000 (default)|PUSH:judgement of wisdom - 5.400000 (default)|PUSH:melee - 5.000000 (default)|PUSH:pull action - 105.000000 (default)|PUSH:tank face - 30.000000 (default)|A:pull action "
+    },
+    {
+      "line": 21314,
+      "ms": 782075,
+      "kind": "state",
+      "source": 1146,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:1:- USELESS|A:lay on hands on party - IMPOSSIBLE|A:lay on hands - IMPOSSIBLE|A:divine shield - IMPOSSIBLE|PUSH:divine protection - 90.002998 (alt)|A:divine protection - IMPOSSIBLE|A:avoid aoe - USELESS|A:tribunal bring pro"
+    },
+    {
+      "line": 21315,
+      "ms": 782075,
+      "kind": "state",
+      "source": 1146,
+      "target": 23,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "tank_actions:2:tector to tank - USELESS|A:tank assist - PREREQ|A:tank assist - OK"
+    },
+    {
+      "line": 21316,
+      "ms": 782128,
+      "kind": "damage",
+      "source": 1150,
+      "target": 25,
+      "spell": 60043,
+      "entry": 0,
+      "value": 8500,
+      "detail": ""
+    },
+    {
+      "line": 21317,
+      "ms": 782128,
+      "kind": "spell",
+      "source": 1150,
+      "target": 0,
+      "spell": 16246,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21318,
+      "ms": 782128,
+      "kind": "spell",
+      "source": 1150,
+      "target": 1149,
+      "spell": 54648,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21319,
+      "ms": 782142,
+      "kind": "spell",
+      "source": 1146,
+      "target": 0,
+      "spell": 31980,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    },
+    {
+      "line": 21320,
+      "ms": 782142,
+      "kind": "spell",
+      "source": 1146,
+      "target": 23,
+      "spell": 31790,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21321,
+      "ms": 782142,
+      "kind": "spell",
+      "source": 1146,
+      "target": 1147,
+      "spell": 31789,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0 miss=0 reflect=0"
+    },
+    {
+      "line": 21322,
+      "ms": 782170,
+      "kind": "damage",
+      "source": 32,
+      "target": 1147,
+      "spell": 59152,
+      "entry": 27963,
+      "value": 7252,
+      "detail": "origin:spawn_id=126716 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21323,
+      "ms": 782219,
+      "kind": "damage",
+      "source": 29,
+      "target": 1147,
+      "spell": 59152,
+      "entry": 27963,
+      "value": 6569,
+      "detail": "origin:spawn_id=126711 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 21324,
+      "ms": 782219,
+      "kind": "death",
+      "source": 1147,
+      "target": 29,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1029.13,661.01,202.57 unit_target=none unit_move=0 killer_pos=1022.50,662.05,202.57 killer_target=GUID Full: 0x000000000000047a Type: Player Low: 1146"
+    }
+  ]
+}

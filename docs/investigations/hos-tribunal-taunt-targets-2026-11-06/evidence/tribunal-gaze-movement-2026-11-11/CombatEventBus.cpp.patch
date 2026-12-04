@@ -1,0 +1,32 @@
+--- mod-raidtest/src/Observer/CombatEventBus.cpp.before
++++ mod-raidtest/src/Observer/CombatEventBus.cpp
+@@ -710,6 +710,29 @@
+             "target_moving={} target_pos={:.2f},{:.2f},{:.2f}", getMSTime(), attacker->GetPositionX(),
+             attacker->GetPositionY(), attacker->GetPositionZ(), attacker->GetDistance2d(victim), victim->isMoving(),
+             victim->GetPositionX(), victim->GetPositionY(), victim->GetPositionZ());
++        if (victim->GetMapId() == MAP_HALLS_OF_STONE && bus.IsMember(victim->GetGUID()) &&
++            sLog->ShouldLog("raidtest.tribunalgaze", LOG_LEVEL_TRACE))
++        {
++            Spell* cast = victim->GetCurrentSpell(CURRENT_GENERIC_SPELL);
++            Spell* channel = victim->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
++            auto const* spline = victim->movespline;
++            auto const end = spline ? spline->FinalDestination() : G3D::Vector3();
++            LOG_TRACE("raidtest.tribunalgaze",
++                      "tribunal-gaze-tick app_ms={} attempt={} gaze={} target={} damage={} "
++                      "target_pos={:.3f},{:.3f},{:.3f} distance2d={:.3f} moving={} generator={} "
++                      "cast={} cast_left_ms={} channel={} channel_left_ms={} cast_blocks_move={} "
++                      "spline={} spline_initialized={} spline_finalized={} spline_end={:.3f},{:.3f},{:.3f} "
++                      "spline_left_ms={}",
++                      getMSTime(), bus.AttemptId(), attacker->GetGUID().ToString(), victim->GetGUID().ToString(),
++                      recorded, victim->GetPositionX(), victim->GetPositionY(), victim->GetPositionZ(),
++                      attacker->GetExactDist2d(victim), victim->isMoving(),
++                      uint32(victim->GetMotionMaster()->GetCurrentMovementGeneratorType()),
++                      cast ? cast->m_spellInfo->Id : 0, cast ? cast->GetCastTimeRemaining() : 0,
++                      channel ? channel->m_spellInfo->Id : 0, channel ? channel->GetCastTimeRemaining() : 0,
++                      victim->IsMovementPreventedByCasting(), spline ? spline->GetId() : 0,
++                      spline && spline->Initialized(), !spline || spline->Finalized(), end.x, end.y, end.z,
++                      spline && spline->Initialized() ? spline->timeElapsed() : 0);
++        }
+     }
+     bus.Push(e);
+ 

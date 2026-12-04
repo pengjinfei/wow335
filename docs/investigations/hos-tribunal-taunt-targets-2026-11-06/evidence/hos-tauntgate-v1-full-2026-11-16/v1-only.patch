@@ -1,0 +1,47 @@
+--- /private/tmp/claude-501/-Users-nowcoder-IdeaProjects-github-wow335/0c6b57f9-48cb-4762-96f4-921e08d57c3f/scratchpad/v1-before/PaladinActions.cpp	2026-11-16 16:20:04
++++ azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.cpp	2026-11-16 16:20:14
+@@ -754,12 +754,21 @@
+               bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(spellId)),
+               bot->GetSpellCooldownDelay(SPELL_HAND_OF_RECKONING),
+               bot->GetGlobalCooldownMgr().GetGlobalCooldown(sSpellMgr->GetSpellInfo(SPELL_HAND_OF_RECKONING)));
++}
++
++bool ai::paladin::TauntGainsThreat(Player* bot, Unit* attacker, Unit* victim)
++{
++    // Tribunal protector waves open at zero threat on everyone: the tank spent both taunts on the first victim there
++    // (RD in 913 of 1127 waves), gained nothing, and had them on cooldown when the mage's AoE pulled the wave (2026-11-16).
++    return attacker->GetThreatMgr().GetThreat(victim) > attacker->GetThreatMgr().GetThreat(bot);
+ }
+ 
+ bool CastHandOfReckoningAction::isUseful()
+ {
+     Unit* target = GetTarget();
+-    return target && target->GetVictim() != bot && CastSpellAction::isUseful();
++    Unit* victim = target ? target->GetVictim() : nullptr;
++    return target && victim != bot && (!victim || ai::paladin::TauntGainsThreat(bot, target, victim)) &&
++           CastSpellAction::isUseful();
+ }
+ 
+ bool CastHandOfReckoningAction::isPossible()
+@@ -809,6 +818,9 @@
+         if (PlayerbotAI::IsTank(member))
+             return "other_tank";
+ 
++        if (!ai::paladin::TauntGainsThreat(bot, attacker, victim))
++            return "no_threat_gain";
++
+         if (!attacker->IsWithinMeleeRange(victim) &&
+             (!earlyWindowMs || !CanTauntApproachingProtector(bot, attacker, victim, earlyWindowMs)))
+             return "outside_melee";
+--- /private/tmp/claude-501/-Users-nowcoder-IdeaProjects-github-wow335/0c6b57f9-48cb-4762-96f4-921e08d57c3f/scratchpad/v1-before/PaladinActions.h	2026-11-16 16:20:04
++++ azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h	2026-11-16 16:20:14
+@@ -461,6 +461,9 @@
+ // 多个候选时取身上小怪最多的（正义防御一次能拉 3 只），再取血量低的。没有则 nullptr。
+ // 只认近战怪：远程施法者（毒疗者的毒箭齐射一类）被嘲讽 3 秒后照样转回去，伤害又是 AOE，嘲讽接不走。
+ Unit* SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 traceTime = 0);
++// A taunt only raises the tank to the highest threat on the attacker; when the victim holds no more than the tank, it
++// adds nothing but a forced few seconds and burns the cooldown.
++bool TauntGainsThreat(Player* bot, Unit* attacker, Unit* victim);
+ bool IsTribunalTauntTraceEnabled(Player* bot);
+ void TraceTribunalTauntCast(Player* bot, Unit* target, uint32 spellId, bool possible, uint32 traceTime);
+ }

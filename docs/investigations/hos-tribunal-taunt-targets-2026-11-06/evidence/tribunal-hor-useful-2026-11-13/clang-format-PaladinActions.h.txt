@@ -1,0 +1,39 @@
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:138:45: error: code should be clang-formatted [-Wclang-format-violations]
+    Value<Unit*>* GetTargetValue() override; // added for Sanctuary priority
+                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:139:40: error: code should be clang-formatted [-Wclang-format-violations]
+    bool Execute(Event event) override;      // added for 2 paladins logic
+                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:169:88: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy shock", 25.0f, HealingManaEfficiency::LOW) {}
+                                                                                       ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:169:90: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy shock", 25.0f, HealingManaEfficiency::LOW) {}
+                                                                                         ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:176:91: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy light", 50.0f, HealingManaEfficiency::MEDIUM) {}
+                                                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:176:93: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "holy light", 50.0f, HealingManaEfficiency::MEDIUM) {}
+                                                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:189:93: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "flash of light", 15.0f, HealingManaEfficiency::HIGH) {}
+                                                                                            ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:189:95: error: code should be clang-formatted [-Wclang-format-violations]
+        : HealPartyMemberAction(botAI, "flash of light", 15.0f, HealingManaEfficiency::HIGH) {}
+                                                                                              ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:361:67: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastSpellOnEnemyHealerAction(botAI, "hammer of justice") {}
+                                                                  ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:361:69: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastSpellOnEnemyHealerAction(botAI, "hammer of justice") {}
+                                                                    ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:388:105: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastBuffSpellAction(botAI, "hand of freedom"), PartyMemberActionNameSupport("hand of freedom") {}
+                                                                                                        ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:388:107: error: code should be clang-formatted [-Wclang-format-violations]
+        : CastBuffSpellAction(botAI, "hand of freedom"), PartyMemberActionNameSupport("hand of freedom") {}
+                                                                                                          ^
+/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/modules/mod-playerbots/src/Ai/Class/Paladin/Actions/PaladinActions.h:466:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^

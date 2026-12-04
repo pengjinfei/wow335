@@ -1,0 +1,18 @@
+{
+  "threads": 4,
+  "environment": {
+    "MTHREADS": "4",
+    "CCACHE_DISABLE": "1",
+    "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk"
+  },
+  "success": true,
+  "binary": "azerothcore-wotlk/var/bin/ws-hos-consecration-position-1111",
+  "sha256": "d5bde03efdd3c856a3d6043f378ab982c9190256ead58709eb4be22578d3426d",
+  "prior_inputs": 66,
+  "new_expected_inputs": 67,
+  "source_changed_vs_run2503": [
+    "GenericSpellActions.cpp",
+    "HoSActions.cpp"
+  ],
+  "old_pmon_archived": true
+}

@@ -1,0 +1,96 @@
+{
+  "by_guid": {
+    "1146": {
+      "actions": 10,
+      "outcomes": {
+        "started": 4,
+        "previous_move_pending": 2,
+        "movement_blocked": 4
+      },
+      "started": 4,
+      "non_radial": 2,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1147": {
+      "actions": 6,
+      "outcomes": {
+        "started": 3,
+        "previous_move_pending": 3
+      },
+      "started": 3,
+      "non_radial": 0,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1148": {
+      "actions": 11,
+      "outcomes": {
+        "started": 10,
+        "previous_move_pending": 1
+      },
+      "started": 10,
+      "non_radial": 4,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1149": {
+      "actions": 11,
+      "outcomes": {
+        "started": 3,
+        "movement_blocked": 7,
+        "previous_move_pending": 1
+      },
+      "started": 3,
+      "non_radial": 3,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    },
+    "1150": {
+      "actions": 5,
+      "outcomes": {
+        "started": 3,
+        "previous_move_pending": 2
+      },
+      "started": 3,
+      "non_radial": 2,
+      "lateral": 0,
+      "beyond_90_degrees": 0
+    }
+  },
+  "app_ms_minus_rel_ms": {
+    "11700": 9,
+    "11699": 11,
+    "11697": 1
+  },
+  "started": 23,
+  "arrival_within_6s": 22,
+  "arrival_max_delay_ms": 3422,
+  "selected_candidates": {
+    "1": 6,
+    "2": 3,
+    "0": 12,
+    "5": 1,
+    "4": 1
+  },
+  "actual_endpoint_min_clearance": 11.928436821310699,
+  "spawn_window_endpoint_min_clearance": 11.131527163871118,
+  "gaze_damage_by_guid": {
+    "1147": 4089,
+    "1150": 2822,
+    "1149": 6076,
+    "1146": 2418,
+    "1148": 1342
+  },
+  "same_gaze_damage_after_arrival": 0,
+  "terminal": {
+    "run": 2504,
+    "attempt": 1788429727,
+    "result": "wipe",
+    "duration_ms": 532102,
+    "distinct_deaths": 5,
+    "death_events": 5,
+    "first_death_rel_ms": 526361,
+    "first_dead_guid": 1150
+  }
+}

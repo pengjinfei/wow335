@@ -1,0 +1,899 @@
+[
+  {
+    "death": {
+      "line": 21583,
+      "ms": 763574,
+      "kind": "death",
+      "source": 1144,
+      "target": 1145,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=984.36,786.98,200.23 unit_target=none unit_move=0 killer_pos=967.96,765.50,200.87 killer_target=GUID Full: 0xf130006d4500004f Type: Creature Entry: 27973  Low: 79"
+    },
+    "role": "mage_fire",
+    "killer_entry": null,
+    "phase_by_killer": "trash_or_other",
+    "killer_party_role": "shaman_elemental",
+    "recent_boss_activity": [
+      "Krystallus"
+    ],
+    "route_sample": {
+      "line": 21469,
+      "ms": 760051,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=993.1,752.9,207.6 alive=5/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 21574,
+        "ms": 763574,
+        "kind": "damage",
+        "source": 1143,
+        "target": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 4535,
+        "detail": ""
+      },
+      {
+        "line": 21576,
+        "ms": 763574,
+        "kind": "damage",
+        "source": 1142,
+        "target": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 10013,
+        "detail": ""
+      },
+      {
+        "line": 21582,
+        "ms": 763574,
+        "kind": "damage",
+        "source": 1145,
+        "target": 1144,
+        "spell": 61547,
+        "entry": 0,
+        "value": 3620,
+        "detail": ""
+      }
+    ],
+    "heal_before_10s": [
+      {
+        "line": 21287,
+        "ms": 753807,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 1381,
+        "detail": "heal:receiver_hp=13215 receiver_max_hp=15593 healer_power=18617/19588 healer_power_type=0"
+      },
+      {
+        "line": 21374,
+        "ms": 756807,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 1381,
+        "detail": "heal:receiver_hp=14596 receiver_max_hp=15593 healer_power=19003/19588 healer_power_type=0"
+      },
+      {
+        "line": 21468,
+        "ms": 759807,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 997,
+        "detail": "heal:receiver_hp=15593 receiver_max_hp=15593 healer_power=19352/19588 healer_power_type=0"
+      }
+    ],
+    "incoming_by_source": {
+      "1143": 4535,
+      "1142": 10013,
+      "1145": 3620
+    },
+    "incoming_by_spell": {
+      "61547": 18168
+    },
+    "actual_heal_total": 3759,
+    "resource": {
+      "line": 21568,
+      "ms": 763225,
+      "kind": "state",
+      "source": 1144,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=11582/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 21564,
+      "ms": 763225,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=19059/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 3523
+  },
+  {
+    "death": {
+      "line": 23768,
+      "ms": 827618,
+      "kind": "death",
+      "source": 1143,
+      "target": 1141,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=947.62,755.27,202.10 unit_target=none unit_move=0 killer_pos=942.99,753.40,202.27 killer_target=GUID Full: 0xf130006d45000051 Type: Creature Entry: 27973  Low: 81"
+    },
+    "role": "rogue_assassination",
+    "killer_entry": null,
+    "phase_by_killer": "trash_or_other",
+    "killer_party_role": "paladin_prot",
+    "recent_boss_activity": [
+      "Krystallus"
+    ],
+    "route_sample": {
+      "line": 23683,
+      "ms": 825053,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=943.0,753.4,202.3 alive=4/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 23512,
+        "ms": 820101,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 48819,
+        "entry": 0,
+        "value": 255,
+        "detail": ""
+      },
+      {
+        "line": 23603,
+        "ms": 822649,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 48819,
+        "entry": 0,
+        "value": 255,
+        "detail": ""
+      },
+      {
+        "line": 23634,
+        "ms": 823648,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 48819,
+        "entry": 0,
+        "value": 255,
+        "detail": ""
+      },
+      {
+        "line": 23676,
+        "ms": 824649,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 48819,
+        "entry": 0,
+        "value": 255,
+        "detail": ""
+      },
+      {
+        "line": 23722,
+        "ms": 825644,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 48819,
+        "entry": 0,
+        "value": 255,
+        "detail": ""
+      },
+      {
+        "line": 23767,
+        "ms": 827618,
+        "kind": "damage",
+        "source": 1141,
+        "target": 1143,
+        "spell": 61547,
+        "entry": 0,
+        "value": 15846,
+        "detail": ""
+      }
+    ],
+    "heal_before_10s": [],
+    "incoming_by_source": {
+      "1141": 17121
+    },
+    "incoming_by_spell": {
+      "48819": 1275,
+      "61547": 15846
+    },
+    "actual_heal_total": 0,
+    "resource": {
+      "line": 23757,
+      "ms": 827252,
+      "kind": "state",
+      "source": 1143,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=13122/18524 power_type=3 power=66/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 23755,
+      "ms": 827252,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=18120/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 2565
+  },
+  {
+    "death": {
+      "line": 32890,
+      "ms": 1224600,
+      "kind": "death",
+      "source": 1143,
+      "target": 91,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=852.59,669.80,190.03 unit_target=none unit_move=0 killer_pos=858.93,671.30,190.10 killer_target=none"
+    },
+    "role": "rogue_assassination",
+    "killer_entry": 27975,
+    "phase_by_killer": "Maiden",
+    "killer_party_role": null,
+    "recent_boss_activity": [
+      "Maiden"
+    ],
+    "route_sample": {
+      "line": 32766,
+      "ms": 1220064,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=863.0,682.4,190.3 alive=5/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 32612,
+        "ms": 1215003,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 59726,
+        "entry": 27975,
+        "value": 0,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32697,
+        "ms": 1217560,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27975,
+        "value": 789,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32764,
+        "ms": 1219968,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27975,
+        "value": 5092,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32810,
+        "ms": 1221591,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 59772,
+        "entry": 27975,
+        "value": 3328,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32815,
+        "ms": 1222369,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27975,
+        "value": 5250,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32863,
+        "ms": 1223597,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 59772,
+        "entry": 27975,
+        "value": 1373,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      },
+      {
+        "line": 32889,
+        "ms": 1224600,
+        "kind": "damage",
+        "source": 91,
+        "target": 1143,
+        "spell": 59772,
+        "entry": 27975,
+        "value": 1545,
+        "detail": "origin:spawn_id=126789 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+      }
+    ],
+    "heal_before_10s": [
+      {
+        "line": 32615,
+        "ms": 1215003,
+        "kind": "state",
+        "source": 1142,
+        "target": 1143,
+        "spell": 0,
+        "entry": 0,
+        "value": 3148,
+        "detail": "heal:receiver_hp=17023 receiver_max_hp=18524 healer_power=18594/19588 healer_power_type=0"
+      }
+    ],
+    "incoming_by_source": {
+      "91": 17377
+    },
+    "incoming_by_spell": {
+      "59726": 0,
+      "0": 11131,
+      "59772": 6246
+    },
+    "actual_heal_total": 3148,
+    "resource": {
+      "line": 32884,
+      "ms": 1224401,
+      "kind": "state",
+      "source": 1143,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=1191/18524 power_type=3 power=87/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 32882,
+      "ms": 1224401,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=13315/16110 power_type=0 power=19588/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 4536
+  },
+  {
+    "death": {
+      "line": 51549,
+      "ms": 1946027,
+      "kind": "death",
+      "source": 1144,
+      "target": 343,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=960.75,384.10,205.99 unit_target=none unit_move=0 killer_pos=962.92,382.86,205.99 killer_target=GUID Full: 0x0000000000000479 Type: Player Low: 1145"
+    },
+    "role": "mage_fire",
+    "killer_entry": 27983,
+    "phase_by_killer": "Tribunal/adds",
+    "killer_party_role": null,
+    "recent_boss_activity": [],
+    "route_sample": {
+      "line": 51499,
+      "ms": 1945108,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=962.5,380.2,206.0 alive=5/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 51406,
+        "ms": 1943479,
+        "kind": "damage",
+        "source": 345,
+        "target": 1144,
+        "spell": 0,
+        "entry": 27983,
+        "value": 2693,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 51511,
+        "ms": 1945425,
+        "kind": "damage",
+        "source": 279,
+        "target": 1144,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 0,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 51514,
+        "ms": 1945485,
+        "kind": "damage",
+        "source": 345,
+        "target": 1144,
+        "spell": 42724,
+        "entry": 27983,
+        "value": 7894,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 51548,
+        "ms": 1946027,
+        "kind": "damage",
+        "source": 343,
+        "target": 1144,
+        "spell": 42724,
+        "entry": 27983,
+        "value": 7977,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    ],
+    "heal_before_10s": [
+      {
+        "line": 51411,
+        "ms": 1943479,
+        "kind": "state",
+        "source": 1142,
+        "target": 1144,
+        "spell": 0,
+        "entry": 0,
+        "value": 2693,
+        "detail": "heal:receiver_hp=15593 receiver_max_hp=15593 healer_power=10890/19588 healer_power_type=0"
+      }
+    ],
+    "incoming_by_source": {
+      "345": 10587,
+      "279": 0,
+      "343": 7977
+    },
+    "incoming_by_spell": {
+      "0": 2693,
+      "59870": 0,
+      "42724": 15871
+    },
+    "actual_heal_total": 2693,
+    "resource": {
+      "line": 51535,
+      "ms": 1945677,
+      "kind": "state",
+      "source": 1144,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=7699/15593 power_type=0 power=6509/16503 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 51531,
+      "ms": 1945677,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=14326/16110 power_type=0 power=10549/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 919
+  },
+  {
+    "death": {
+      "line": 53296,
+      "ms": 1991855,
+      "kind": "death",
+      "source": 1145,
+      "target": 369,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=963.65,383.82,205.99 unit_target=none unit_move=0 killer_pos=968.92,383.56,205.99 killer_target=none"
+    },
+    "role": "shaman_elemental",
+    "killer_entry": 27985,
+    "phase_by_killer": "Tribunal/adds",
+    "killer_party_role": null,
+    "recent_boss_activity": [],
+    "route_sample": {
+      "line": 53229,
+      "ms": 1990110,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=981.8,383.8,206.0 alive=4/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 52973,
+        "ms": 1982597,
+        "kind": "damage",
+        "source": 279,
+        "target": 1145,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 593,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53069,
+        "ms": 1985600,
+        "kind": "damage",
+        "source": 279,
+        "target": 1145,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 439,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53095,
+        "ms": 1986137,
+        "kind": "damage",
+        "source": 370,
+        "target": 1145,
+        "spell": 59866,
+        "entry": 28265,
+        "value": 1164,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=1999044 trigger_pos=952.06,384.25,205.99 target_dist=0.00 target_moving=true target_pos=952.40,384.24,205.99"
+      },
+      {
+        "line": 53103,
+        "ms": 1986228,
+        "kind": "damage",
+        "source": 369,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27985,
+        "value": 2381,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53109,
+        "ms": 1986633,
+        "kind": "damage",
+        "source": 370,
+        "target": 1145,
+        "spell": 59866,
+        "entry": 28265,
+        "value": 1164,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98 gaze_tick:ms=1999540 trigger_pos=952.06,384.25,205.99 target_dist=1.59 target_moving=true target_pos=956.14,384.12,205.99"
+      },
+      {
+        "line": 53275,
+        "ms": 1991684,
+        "kind": "damage",
+        "source": 279,
+        "target": 1145,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 571,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53294,
+        "ms": 1991855,
+        "kind": "damage",
+        "source": 366,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27983,
+        "value": 2599,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53295,
+        "ms": 1991855,
+        "kind": "damage",
+        "source": 369,
+        "target": 1145,
+        "spell": 0,
+        "entry": 27985,
+        "value": 3448,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    ],
+    "heal_before_10s": [],
+    "incoming_by_source": {
+      "279": 1603,
+      "370": 2328,
+      "369": 5829,
+      "366": 2599
+    },
+    "incoming_by_spell": {
+      "59870": 1603,
+      "59866": 2328,
+      "0": 8428
+    },
+    "actual_heal_total": 0,
+    "resource": {
+      "line": 53293,
+      "ms": 1991684,
+      "kind": "state",
+      "source": 1145,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=3956/16289 power_type=0 power=15839/17436 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 53287,
+      "ms": 1991684,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=386/16110 power_type=0 power=7952/19588 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "route_sample_age_ms": 1745
+  },
+  {
+    "death": {
+      "line": 53432,
+      "ms": 1994798,
+      "kind": "death",
+      "source": 1143,
+      "target": 367,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=967.41,376.75,205.99 unit_target=none unit_move=0 killer_pos=968.54,378.11,205.99 killer_target=none"
+    },
+    "role": "rogue_assassination",
+    "killer_entry": 27983,
+    "phase_by_killer": "Tribunal/adds",
+    "killer_party_role": null,
+    "recent_boss_activity": [],
+    "route_sample": {
+      "line": 53229,
+      "ms": 1990110,
+      "kind": "state",
+      "source": 1141,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "route_progress:along=2121 pos=981.8,383.8,206.0 alive=4/5 combat=true"
+    },
+    "damage_before_10s": [
+      {
+        "line": 53130,
+        "ms": 1987293,
+        "kind": "damage",
+        "source": 279,
+        "target": 1143,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 0,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53321,
+        "ms": 1992343,
+        "kind": "damage",
+        "source": 368,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 3760,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53340,
+        "ms": 1992788,
+        "kind": "damage",
+        "source": 367,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 4011,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53352,
+        "ms": 1993227,
+        "kind": "damage",
+        "source": 279,
+        "target": 1143,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 578,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53377,
+        "ms": 1993856,
+        "kind": "damage",
+        "source": 369,
+        "target": 1143,
+        "spell": 59865,
+        "entry": 27985,
+        "value": 3981,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53378,
+        "ms": 1993856,
+        "kind": "damage",
+        "source": 366,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 3522,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53405,
+        "ms": 1994635,
+        "kind": "damage",
+        "source": 279,
+        "target": 1143,
+        "spell": 59870,
+        "entry": 30898,
+        "value": 561,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      },
+      {
+        "line": 53431,
+        "ms": 1994798,
+        "kind": "damage",
+        "source": 367,
+        "target": 1143,
+        "spell": 0,
+        "entry": 27983,
+        "value": 4421,
+        "detail": "origin:spawn_id=0 summoner=GUID Full: 0xf130006da6000062 Type: Creature Entry: 28070  Low: 98"
+      }
+    ],
+    "heal_before_10s": [
+      {
+        "line": 53062,
+        "ms": 1984952,
+        "kind": "state",
+        "source": 1142,
+        "target": 1143,
+        "spell": 0,
+        "entry": 0,
+        "value": 1241,
+        "detail": "heal:receiver_hp=15352 receiver_max_hp=18524 healer_power=8283/19588 healer_power_type=0"
+      },
+      {
+        "line": 53154,
+        "ms": 1987952,
+        "kind": "state",
+        "source": 1142,
+        "target": 1143,
+        "spell": 0,
+        "entry": 0,
+        "value": 1241,
+        "detail": "heal:receiver_hp=16593 receiver_max_hp=18524 healer_power=8492/19588 healer_power_type=0"
+      },
+      {
+        "line": 53260,
+        "ms": 1990952,
+        "kind": "state",
+        "source": 1142,
+        "target": 1143,
+        "spell": 0,
+        "entry": 0,
+        "value": 1241,
+        "detail": "heal:receiver_hp=17834 receiver_max_hp=18524 healer_power=8422/19588 healer_power_type=0"
+      },
+      {
+        "line": 53386,
+        "ms": 1993952,
+        "kind": "state",
+        "source": 1142,
+        "target": 1143,
+        "spell": 0,
+        "entry": 0,
+        "value": 1241,
+        "detail": "heal:receiver_hp=3223 receiver_max_hp=18524 healer_power=7443/19588 healer_power_type=0"
+      }
+    ],
+    "incoming_by_source": {
+      "279": 1139,
+      "368": 3760,
+      "367": 8432,
+      "369": 3981,
+      "366": 3522
+    },
+    "incoming_by_spell": {
+      "59870": 1139,
+      "0": 15714,
+      "59865": 3981
+    },
+    "actual_heal_total": 4964,
+    "resource": {
+      "line": 53426,
+      "ms": 1994684,
+      "kind": "state",
+      "source": 1143,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=2662/18524 power_type=3 power=21/100 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+    },
+    "healer_resource": {
+      "line": 53424,
+      "ms": 1994684,
+      "kind": "state",
+      "source": 1142,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=2180/16110 power_type=0 power=7494/19588 in_combat=true alive=true casting=48072 left_ms=1705 mt=1"
+    },
+    "route_sample_age_ms": 4688
+  }
+]

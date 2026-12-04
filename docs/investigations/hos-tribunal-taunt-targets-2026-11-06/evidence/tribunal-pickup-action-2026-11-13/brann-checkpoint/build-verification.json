@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-13T16:10:23.228573+08:00",
+  "command": [
+    "cmake",
+    "--build",
+    "/Users/nowcoder/IdeaProjects/github/wow335/azerothcore-wotlk/var/build/obj",
+    "--target",
+    "worldserver",
+    "--parallel",
+    "4"
+  ],
+  "threads": 4,
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+  "controller_sha256": "3bf2ee04121f9270deff0a135ea845b6439993762df40853ec309d9ea4017f26",
+  "plan_sha256": "efa1be0556f4cea55429ade4810d5f63e1a3ac5d0a2dbc04adbc1e3b2a37d28d",
+  "finished_at": "2026-11-13T16:10:37.138658+08:00",
+  "returncode": 0,
+  "built_target": true,
+  "error_lines": 0,
+  "cpp_tests_passed": true,
+  "cpp_boundary_test_record_sha256": "f22cb7aed532411a773fbdc500a629cb7349832d682bc76ad0119b91c42aeab4",
+  "binary": "azerothcore-wotlk/var/bin/ws-hos-pickup-1113",
+  "binary_sha256": "b6df896f06aad9c88ab160ec6cb888dff6b607b6ea20c3cddd1ef3ac7e67ca89",
+  "method_symbols": [
+    "00000001004559c0 T HoSTribunal::FindPickupProtectorTarget(PlayerbotAI*)",
+    "0000000100443c88 T TribunalPickupProtectorAction::Execute(Event)",
+    "0000000100443c80 T TribunalPickupProtectorAction::GetTarget()",
+    "0000000100455cf4 T TribunalPickupProtectorTrigger::IsActive()"
+  ],
+  "configs_unchanged": true,
+  "source_sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActionContext.h": "2e6b21b07992b74cb15a71b160f7c2a4b4ebb7fbef52221fb4e2487aecfd4654",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.cpp": "fa67cbd8c61d22f91f2dfb1f4744cc84e623d39c4cc6200bb6e42df2df920964",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSActions.h": "e1810cbd9d90f3c1a8f5b0bae11a34247c23a3ba55a56533942cb89b13715752",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSStrategy.cpp": "7ea057ea420e92abf2f1b7a0d43c094aa221e06870424b454efb3d48e9b17ffc",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggerContext.h": "3c612d769273fbcf80b936cd0cb44cd2bf34060813a2c845399bfa4ebab6e04f",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.cpp": "5c947e93afeb7bbe0bae120898a57b88ca47d2d69af8099228a0c846a146094a",
+    "azerothcore-wotlk/modules/mod-playerbots/src/Ai/Dungeon/HoS/HoSTriggers.h": "779d7a297d59ad41de4ee54d9b2863c75018829f8a180224f4d2b40200cead9d"
+  }
+}

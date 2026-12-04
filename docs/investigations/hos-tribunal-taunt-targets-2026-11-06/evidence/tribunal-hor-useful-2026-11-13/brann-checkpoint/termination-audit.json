@@ -1,0 +1,308 @@
+{
+  "raw_terminal": [
+    "2508",
+    "2026-11-13 12:00:01",
+    "1788429731",
+    "wipe",
+    "900422",
+    "1",
+    "all members dead or left the instance"
+  ],
+  "audit_classification": "environment_interrupted_all_alive_teleport; exclude whole-checkpoint combat win/loss",
+  "last_team": {
+    "line": 25051,
+    "ms": 900383,
+    "kind": "state",
+    "source": 1146,
+    "target": 0,
+    "spell": 0,
+    "entry": 0,
+    "value": 0,
+    "detail": "team_stage:out_of_combat alive=5/5 in_combat=0"
+  },
+  "last_resources": [
+    {
+      "line": 25053,
+      "ms": 900383,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=28894/28894 power_type=0 power=6413/6469 in_combat=false alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 25055,
+      "ms": 900383,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16110/16110 power_type=0 power=14318/19588 in_combat=false alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 25057,
+      "ms": 900383,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=18524/18524 power_type=3 power=100/100 in_combat=false alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 25059,
+      "ms": 900383,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=15593/15593 power_type=0 power=8766/16503 in_combat=false alive=true casting=0 left_ms=0 mt=1"
+    },
+    {
+      "line": 25061,
+      "ms": 900383,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 599,
+      "detail": "resource:hp=16289/16289 power_type=0 power=12855/17436 in_combat=false alive=true casting=0 left_ms=0 mt=1"
+    }
+  ],
+  "terminal_teleports": [
+    {
+      "line": 25062,
+      "ms": 900413,
+      "kind": "state",
+      "source": 1150,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 571,
+      "detail": "teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1024.7,657.3,202.6) options=0 target=none alive=true"
+    },
+    {
+      "line": 25063,
+      "ms": 900414,
+      "kind": "state",
+      "source": 1149,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 571,
+      "detail": "teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1019.5,657.6,202.5) options=0 target=none alive=true"
+    },
+    {
+      "line": 25064,
+      "ms": 900414,
+      "kind": "state",
+      "source": 1148,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 571,
+      "detail": "teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1022.0,662.2,202.6) options=0 target=none alive=true"
+    },
+    {
+      "line": 25065,
+      "ms": 900414,
+      "kind": "state",
+      "source": 1147,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 571,
+      "detail": "teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1032.0,658.1,202.6) options=0 target=none alive=true"
+    },
+    {
+      "line": 25066,
+      "ms": 900414,
+      "kind": "state",
+      "source": 1146,
+      "target": 0,
+      "spell": 0,
+      "entry": 0,
+      "value": 571,
+      "detail": "teleport:to_map=571 to=(9021.6,-1166.6,1058.8) from_map=599 from=(1065.3,671.1,202.6) options=0 target=none alive=true"
+    }
+  ],
+  "all_deaths": [
+    {
+      "line": 18849,
+      "ms": 696020,
+      "kind": "death",
+      "source": 1150,
+      "target": 47,
+      "spell": 0,
+      "entry": 0,
+      "value": 0,
+      "detail": "death_snapshot:unit_pos=1048.20,554.88,207.41 unit_target=none unit_move=0 killer_pos=1044.81,558.95,207.40 killer_target=none"
+    }
+  ],
+  "scenario_timeout_ms": 4500000,
+  "scheduled_reset_evidence": {
+    "at": "2026-11-13T12:02:27.231408+08:00",
+    "controller_TZ": "unset",
+    "mysql_clock": "2026-11-13 12:02:27\t2026-11-13 04:02:27\t1794542547\tSYSTEM\tSYSTEM",
+    "reset_rows": "599\t1\t1794628800\t2026-11-14 12:00:00",
+    "bound_instances": ""
+  },
+  "reset_cause_confidence": "Strong inference from simultaneous living graveyard transfer at local noon, next reset advanced to next noon, reset core path and wipeGone predicate; no reset-call stack was recorded.",
+  "raw_database_result_preserved": true,
+  "source_evidence": [
+    {
+      "path": "azerothcore-wotlk/src/server/game/Instances/InstanceSaveMgr.cpp",
+      "sha256": "c09b4d08346276f9d320aeb62bca8d889e6103edca6bc766f778251f5e14a431",
+      "start_line": 718,
+      "text": "void InstanceSaveMgr::_ResetOrWarnAll(uint32 mapid, Difficulty difficulty, bool warn, time_t resetTime)\n{\n    // global reset for all instances of the given map\n    MapEntry const* mapEntry = sMapStore.LookupEntry(mapid);\n    if (!mapEntry->Instanceable())\n        return;\n\n    time_t now = GameTime::GetGameTime().count();\n\n    if (!warn)\n    {\n        MapDifficulty const* mapDiff = GetMapDifficultyData(mapid, difficulty);\n        if (!mapDiff || !mapDiff->resetTime)\n        {\n            LOG_ERROR(\"instance.save\", \"InstanceSaveMgr::ResetOrWarnAll: not valid difficulty or no reset delay for map {}\", mapid);\n            return;\n        }\n\n        // calculate the next reset time\n        uint32 diff = sWorld->getIntConfig(CONFIG_INSTANCE_RESET_TIME_HOUR) * HOUR;\n\n        uint32 period = uint32(((mapDiff->resetTime * sWorld->getRate(RATE_INSTANCE_RESET_TIME)) / DAY) * DAY);\n        if (period < DAY)\n            period = DAY;\n\n        uint32 next_reset = uint32(((resetTime + MINUTE) / DAY * DAY) + period + diff);\n        SetResetTimeFor(mapid, difficulty, next_reset);\n        SetExtendedResetTimeFor(mapid, difficulty, next_reset + period);\n        ScheduleReset(time_t(next_reset - 3600), InstResetEvent(1, mapid, difficulty));\n\n        // update it in the DB\n        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_UPD_GLOBAL_INSTANCE_RESETTIME);\n        stmt->SetData(0, next_reset);\n        stmt->SetData(1, uint16(mapid));\n        stmt->SetData(2, uint8(difficulty));\n        CharacterDatabase.Execute(stmt);\n\n        // remove all binds to instances of the given map and delete from db (delete per instance id, no mass deletion!)\n        // do this after new reset time is calculated\n        for (InstanceSaveHashMap::iterator itr = m_instanceSaveById.begin(), itr2; itr != m_instanceSaveById.end(); )\n        {\n            itr2 = itr++;\n            if (itr2->second->GetMapId() == mapid && itr2->second->GetDifficulty() == difficulty)\n                _ResetSave(itr2);\n        }\n    }\n\n    // now loop all existing maps to warn / reset\n    Map const* map = sMapMgr->CreateBaseMap(mapid);\n    MapInstanced::InstancedMaps& instMaps = ((MapInstanced*)map)->GetInstancedMaps();\n    MapInstanced::InstancedMaps::iterator mitr;\n    uint32 timeLeft;\n\n    for (mitr = instMaps.begin(); mitr != instMaps.end(); ++mitr)\n    {\n        Map* map2 = mitr->second;\n        if (!map2->IsDungeon() || map2->GetDifficulty() != difficulty)\n            continue;\n\n        if (warn)\n        {\n            if (now >= resetTime)\n                timeLeft = 0;\n            else\n                timeLeft = uint32(resetTime - now);\n\n            map2->ToInstanceMap()->SendResetWarnings(timeLeft);\n        }\n        else\n        {\n            InstanceSave* save = GetInstanceSave(map2->GetInstanceId());\n            map2->ToInstanceMap()->Reset(INSTANCE_RESET_GLOBAL, (save ? & (save->m_playerList) : nullptr));\n        }\n    }\n}\n\nInstancePlayerBind* InstanceSaveMgr::PlayerBindToInstance(ObjectGuid guid, InstanceSave* save, bool permanent, Player* player /*= nullptr*/)\n{\n    bool const persistBinding = !sToCloud9Sidecar->ClusterModeEnabled() || sToCloud9Sidecar->IsMapAssigned(save->GetMapId());\n    InstancePlayerBind& bind = playerBindStorage[guid]->m[save->GetDifficulty()][save->GetMapId()];\n    ASSERT(!bind.perm || permanent); // ensure there's no changing permanent to temporary, this can be done only by unbinding\n\n    if (bind.save)\n    {\n        if (save != bind.save || permanent != bind.perm)"
+    },
+    {
+      "path": "azerothcore-wotlk/src/server/game/Maps/Map.cpp",
+      "sha256": "98e3adc6176b05aaae938bf0226ab36bf1cb7a303fdc7e0039dce98cf3132437",
+      "start_line": 2233,
+      "text": "bool InstanceMap::Reset(uint8 method, GuidList* globalResetSkipList)\n{\n    if (method == INSTANCE_RESET_GLOBAL)\n    {\n        // pussywizard: teleport out immediately\n        for (MapRefMgr::iterator itr = m_mapRefMgr.begin(); itr != m_mapRefMgr.end(); ++itr)\n        {\n            // teleport players that are no longer bound (can be still bound if extended id)\n            if (!globalResetSkipList || std::find(globalResetSkipList->begin(), globalResetSkipList->end(), itr->GetSource()->GetGUID()) == globalResetSkipList->end())\n                itr->GetSource()->RepopAtGraveyard();\n        }\n\n        // reset map only if noone is bound\n        if (!globalResetSkipList || globalResetSkipList->empty())\n        {\n            // pussywizard: setting both m_unloadWhenEmpty and m_unloadTimer intended, in case RepopAtGraveyard failed\n            if (HavePlayers())\n                m_unloadWhenEmpty = true;\n            m_unloadTimer = MIN_UNLOAD_DELAY;\n            m_resetAfterUnload = true;\n        }\n\n        return m_mapRefMgr.IsEmpty();\n    }\n\n    if (HavePlayers())\n    {\n        if (method == INSTANCE_RESET_ALL || method == INSTANCE_RESET_CHANGE_DIFFICULTY)\n        {\n            for (MapRefMgr::iterator itr = m_mapRefMgr.begin(); itr != m_mapRefMgr.end(); ++itr)\n                itr->GetSource()->SendResetFailedNotify(GetId());\n        }"
+    },
+    {
+      "path": "azerothcore-wotlk/src/server/game/Entities/Player/Player.cpp",
+      "sha256": "467dce95919bafa7188e380c21af7269b9fa001c8ced74c95daf5c87555968d0",
+      "start_line": 5016,
+      "text": "void Player::RepopAtGraveyard()\n{\n    // note: this can be called also when the player is alive\n    // for example from WorldSession::HandleMovementOpcodes\n\n    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(GetAreaId());\n\n    if (!sScriptMgr->OnPlayerCanRepopAtGraveyard(this))\n        return;\n\n    // Such zones are considered unreachable as a ghost and the player must be automatically revived\n    // Xinef: Get Transport Check is not needed\n    if ((!IsAlive() && zone && zone->flags & AREA_FLAG_NEED_FLY) /*|| GetTransport()*/ || GetPositionZ() < GetMap()->GetMinHeight(GetPositionX(), GetPositionY()))\n    {\n        ResurrectPlayer(0.5f);\n        SpawnCorpseBones();\n    }\n\n    GraveyardStruct const* ClosestGrave = nullptr;\n\n    // Special handle for battleground maps\n    if (Battleground* bg = GetBattleground())\n        ClosestGrave = bg->GetClosestGraveyard(this);\n    else\n    {\n        if (sBattlefieldMgr->GetBattlefieldToZoneId(GetZoneId()))\n            ClosestGrave = sBattlefieldMgr->GetBattlefieldToZoneId(GetZoneId())->GetClosestGraveyard(this);\n        else\n            ClosestGrave = sGraveyard->GetClosestGraveyard(this, GetTeamId());\n    }\n\n    // stop countdown until repop\n    m_deathTimer = 0;\n\n    // if no grave found, stay at the current location\n    // and don't show spirit healer location\n    if (ClosestGrave)\n    {\n        TeleportTo(ClosestGrave->Map, ClosestGrave->x, ClosestGrave->y, ClosestGrave->z, GetOrientation());\n        if (isDead())                                        // not send if alive, because it used in TeleportTo()\n        {\n            WorldPacket data(SMSG_DEATH_RELEASE_LOC, 4 * 4); // show spirit healer position on minimap\n            data << ClosestGrave->Map;\n            data << ClosestGrave->x;\n            data << ClosestGrave->y;\n            data << ClosestGrave->z;\n            SendDirectMessage(&data);\n        }\n    }\n    else if (GetPositionZ() < GetMap()->GetMinHeight(GetPositionX(), GetPositionY()))\n        TeleportTo(m_homebindMapId, m_homebindX, m_homebindY, m_homebindZ, GetOrientation());\n\n    RemovePlayerFlag(PLAYER_FLAGS_IS_OUT_OF_BOUNDS);\n}\n\nbool Player::CanJoinConstantChannelInZone(ChatChannelsEntry const* channel, AreaTableEntry const* zone)\n{\n    // Player can join LFG anywhere"
+    },
+    {
+      "path": "azerothcore-wotlk/modules/mod-raidtest/src/Observer/AttemptObserver.cpp",
+      "sha256": "337150fd63cd629bb403d2f133222725b1d278d9d6c78fd7e3633d700fc04b57",
+      "start_line": 1008,
+      "text": "    bool const allDeadOrGone = scenarioMap && std::all_of(ctx.bots.begin(), ctx.bots.end(),\n        [scenarioMap](Player* bot)\n        {\n            return !bot || bot->isDead() || !bot->IsInWorld() || bot->GetMapId() != scenarioMap;\n        });\n    bool const memberDeathSeen = std::any_of(ctx.bots.begin(), ctx.bots.end(), [](Player* bot)\n    {\n        return bot && CombatEventBus::instance().DeathSeen(bot->GetGUID());\n    });\n    if (!allDead && allDeadOrGone && memberDeathSeen)\n    {\n        if (++_wipeGoneSamples >= kSampleConfirmTicks)\n        {\n            LOG_INFO(\"raidtest\", \"AttemptObserver: wipe confirmed (every member dead or no longer on map {})\",\n                scenarioMap);\n            ctx.notes = \"all members dead or left the instance\";\n            return AttemptResult::Wipe;\n        }\n    }\n    else\n        _wipeGoneSamples = 0;\n\n    // 团灭窗口判据（用户口径：「5 人都死了就该判团灭，不是跑尸体」）。\n    // playerbots 的 bot 死后约 2 秒就在墓地复活 ——「同一 tick 全员 isDead()」只存在"
+    }
+  ],
+  "normal_brann_exit": {
+    "log_line": 96821,
+    "time_bracket_ms": [
+      611677,
+      640419
+    ]
+  },
+  "tribunal_zero_deaths_through_normal_exit": true,
+  "shaman_death_last10s_damage": [
+    {
+      "line": 18685,
+      "ms": 692007,
+      "kind": "damage",
+      "source": 47,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27969,
+      "value": 3274,
+      "detail": "origin:spawn_id=126733 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18733,
+      "ms": 692789,
+      "kind": "damage",
+      "source": 49,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27970,
+      "value": 3966,
+      "detail": "origin:spawn_id=126737 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18759,
+      "ms": 693056,
+      "kind": "damage",
+      "source": 47,
+      "target": 1150,
+      "spell": 59026,
+      "entry": 27969,
+      "value": 3035,
+      "detail": "origin:spawn_id=126733 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18766,
+      "ms": 693220,
+      "kind": "damage",
+      "source": 49,
+      "target": 1150,
+      "spell": 28168,
+      "entry": 27970,
+      "value": 5050,
+      "detail": "origin:spawn_id=126737 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18795,
+      "ms": 694011,
+      "kind": "damage",
+      "source": 47,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27969,
+      "value": 0,
+      "detail": "origin:spawn_id=126733 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18809,
+      "ms": 694389,
+      "kind": "damage",
+      "source": 49,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27970,
+      "value": 3845,
+      "detail": "origin:spawn_id=126737 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18845,
+      "ms": 695989,
+      "kind": "damage",
+      "source": 49,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27970,
+      "value": 2233,
+      "detail": "origin:spawn_id=126737 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    },
+    {
+      "line": 18847,
+      "ms": 696020,
+      "kind": "damage",
+      "source": 47,
+      "target": 1150,
+      "spell": 0,
+      "entry": 27969,
+      "value": 2160,
+      "detail": "origin:spawn_id=126733 summoner=GUID Full: 0x0000000000000000 Type: None Low: 0"
+    }
+  ],
+  "shaman_first_living_resource_after_death": {
+    "line": 18963,
+    "ms": 699299,
+    "kind": "state",
+    "source": 1150,
+    "target": 0,
+    "spell": 0,
+    "entry": 0,
+    "value": 599,
+    "detail": "resource:hp=4025/14149 power_type=0 power=3331/16446 in_combat=true alive=true casting=0 left_ms=0 mt=1"
+  },
+  "shaman_recovery_spells": [
+    {
+      "line": 18922,
+      "ms": 698467,
+      "kind": "spell",
+      "source": 1150,
+      "target": 0,
+      "spell": 21169,
+      "entry": 0,
+      "value": 0,
+      "detail": "cast:cast_ms=0"
+    }
+  ]
+}

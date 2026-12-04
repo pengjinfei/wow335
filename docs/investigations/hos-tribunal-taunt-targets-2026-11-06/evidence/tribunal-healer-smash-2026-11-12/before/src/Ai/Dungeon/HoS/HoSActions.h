@@ -1,0 +1,63 @@
+/*
+ * This file is part of the mod-playerbots module for AzerothCore. See AUTHORS file for Copyright
+ * information; released under GNU GPL v2 license, redistribute/modify under version 2 of the License,
+ * or (at your option) any later version.
+ */
+
+#ifndef PLAYERBOTS_HOSACTIONS_H
+#define PLAYERBOTS_HOSACTIONS_H
+
+#include "Action.h"
+#include "AttackAction.h"
+#include "HoSTriggers.h"
+#include "PlayerbotAI.h"
+#include "Playerbots.h"
+
+class ShatterSpreadAction : public MovementAction
+{
+public:
+    ShatterSpreadAction(PlayerbotAI* botAI) : MovementAction(botAI, "shatter spread") {}
+    bool Execute(Event event) override;
+};
+
+class AvoidLightningRingAction : public MovementAction
+{
+public:
+    AvoidLightningRingAction(PlayerbotAI* botAI) : MovementAction(botAI, "avoid lightning ring") {}
+    bool Execute(Event event) override;
+};
+
+class TribunalLosReacquireAction : public MovementAction
+{
+public:
+    TribunalLosReacquireAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal los reacquire") {}
+    bool Execute(Event event) override;
+};
+
+class TribunalRangedLosRegainAction : public MovementAction
+{
+public:
+    TribunalRangedLosRegainAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal ranged los regain") {}
+    bool Execute(Event event) override;
+};
+
+class TribunalFleeSearingGazeAction : public MovementAction
+{
+public:
+    TribunalFleeSearingGazeAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal flee searing gaze") {}
+    bool Execute(Event event) override;
+};
+
+class TribunalBringProtectorToTankAction : public MovementAction
+{
+public:
+    TribunalBringProtectorToTankAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal bring protector to tank") {}
+    bool isUseful() override;
+    bool Execute(Event event) override;
+
+private:
+    GuidVector _pendingProtectors;
+    uint32 _instanceId = 0;
+};
+
+#endif

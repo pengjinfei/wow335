@@ -1,0 +1,457 @@
+{
+  "tribunal_slots": 3,
+  "total_guards": 99,
+  "proposals": 14,
+  "statuses": {
+    "OK": 12,
+    "USELESS": 2
+  },
+  "uniquely_aligned_OK": 12,
+  "aligned_off_tank": 12,
+  "with_positive_67485": 12,
+  "with_later_tank_observation": 12,
+  "all_previous_consecration_gaps_below_8000": false,
+  "rows": [
+    {
+      "realm": 1,
+      "run": 2511,
+      "guards": 33,
+      "proposals": 5,
+      "statuses": {
+        "OK": 5
+      },
+      "aligned": 5,
+      "windows": [
+        {
+          "guard": 296,
+          "ms": 1807598,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 46071,
+              "ms": 1807598,
+              "kind": "damage",
+              "source": 1141,
+              "target": 296,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1807641,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 5838
+          },
+          "previous_consecration_gap_ms": 1909,
+          "next_consecration_gap_ms": 21057
+        },
+        {
+          "guard": 311,
+          "ms": 1855816,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 47666,
+              "ms": 1855816,
+              "kind": "damage",
+              "source": 1141,
+              "target": 311,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1855879,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 6463
+          },
+          "previous_consecration_gap_ms": 635,
+          "next_consecration_gap_ms": 8907
+        },
+        {
+          "guard": 317,
+          "ms": 1878604,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 48498,
+              "ms": 1878604,
+              "kind": "damage",
+              "source": 1141,
+              "target": 317,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1879041,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 6828
+          },
+          "previous_consecration_gap_ms": 1273,
+          "next_consecration_gap_ms": 7001
+        },
+        {
+          "guard": 326,
+          "ms": 1905944,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 49538,
+              "ms": 1905944,
+              "kind": "damage",
+              "source": 1141,
+              "target": 326,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1906580,
+            "victim": 1141,
+            "kind": "tribunal-taunt-candidate",
+            "trace_line": 7230
+          },
+          "previous_consecration_gap_ms": 3816,
+          "next_consecration_gap_ms": 20152
+        },
+        {
+          "guard": 365,
+          "ms": 1983357,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 52619,
+              "ms": 1983357,
+              "kind": "damage",
+              "source": 1141,
+              "target": 365,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1983882,
+            "victim": 1141,
+            "kind": "positive_melee",
+            "native_line": 52649
+          },
+          "previous_consecration_gap_ms": 2545,
+          "next_consecration_gap_ms": 5728
+        }
+      ],
+      "pmon": [
+        {
+          "type": "Trigger",
+          "name": "tribunal pickup protector",
+          "totalTime": 3444,
+          "count": 9820,
+          "blocks": 0,
+          "minTime": 1,
+          "maxTime": 45,
+          "avgTime": 0.351,
+          "percent": 0.087,
+          "timePerTick": 0.002,
+          "callsPerTick": 0.006
+        },
+        {
+          "type": "Action",
+          "name": "tribunal pickup protector",
+          "totalTime": 831,
+          "count": 5,
+          "blocks": 0,
+          "minTime": 79,
+          "maxTime": 415,
+          "avgTime": 166.2,
+          "percent": 0.021,
+          "timePerTick": 0.001,
+          "callsPerTick": 0.0
+        }
+      ]
+    },
+    {
+      "realm": 3,
+      "run": 2503,
+      "guards": 33,
+      "proposals": 4,
+      "statuses": {
+        "OK": 3,
+        "USELESS": 1
+      },
+      "aligned": 3,
+      "windows": [
+        {
+          "guard": 272,
+          "ms": 1584899,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 42210,
+              "ms": 1584899,
+              "kind": "damage",
+              "source": 1141,
+              "target": 272,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1509,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1584920,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 5634
+          },
+          "previous_consecration_gap_ms": 1272,
+          "next_consecration_gap_ms": 22966
+        },
+        {
+          "guard": 280,
+          "ms": 1607230,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 42874,
+              "ms": 1607230,
+              "kind": "damage",
+              "source": 1141,
+              "target": 280,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1607865,
+            "victim": 1141,
+            "kind": "tribunal-taunt-candidate",
+            "trace_line": 5877
+          },
+          "previous_consecration_gap_ms": 23603,
+          "next_consecration_gap_ms": 635
+        },
+        {
+          "guard": 308,
+          "ms": 1703254,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 46127,
+              "ms": 1703254,
+              "kind": "damage",
+              "source": 1141,
+              "target": 308,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1312,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1703821,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 7127
+          },
+          "previous_consecration_gap_ms": 1272,
+          "next_consecration_gap_ms": 21243
+        }
+      ],
+      "pmon": [
+        {
+          "type": "Trigger",
+          "name": "tribunal pickup protector",
+          "totalTime": 4877,
+          "count": 12266,
+          "blocks": 0,
+          "minTime": 1,
+          "maxTime": 109,
+          "avgTime": 0.398,
+          "percent": 0.095,
+          "timePerTick": 0.003,
+          "callsPerTick": 0.007
+        },
+        {
+          "type": "Action",
+          "name": "tribunal pickup protector",
+          "totalTime": 316,
+          "count": 3,
+          "blocks": 0,
+          "minTime": 89,
+          "maxTime": 135,
+          "avgTime": 105.333,
+          "percent": 0.006,
+          "timePerTick": 0.0,
+          "callsPerTick": 0.0
+        }
+      ]
+    },
+    {
+      "realm": 5,
+      "run": 2467,
+      "guards": 33,
+      "proposals": 5,
+      "statuses": {
+        "USELESS": 1,
+        "OK": 4
+      },
+      "aligned": 4,
+      "windows": [
+        {
+          "guard": 309,
+          "ms": 1677990,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 43060,
+              "ms": 1677990,
+              "kind": "damage",
+              "source": 1141,
+              "target": 309,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1509,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1678626,
+            "victim": 1141,
+            "kind": "tribunal-taunt-candidate",
+            "trace_line": 5552
+          },
+          "previous_consecration_gap_ms": 2544,
+          "next_consecration_gap_ms": 20998
+        },
+        {
+          "guard": 319,
+          "ms": 1701535,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 43802,
+              "ms": 1701535,
+              "kind": "damage",
+              "source": 1141,
+              "target": 319,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1968,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1701635,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 5766
+          },
+          "previous_consecration_gap_ms": 2547,
+          "next_consecration_gap_ms": 20590
+        },
+        {
+          "guard": 336,
+          "ms": 1771375,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 45937,
+              "ms": 1771375,
+              "kind": "damage",
+              "source": 1141,
+              "target": 336,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1968,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1771934,
+            "victim": 1141,
+            "kind": "tribunal-handoff-guard",
+            "trace_line": 6447
+          },
+          "previous_consecration_gap_ms": 637,
+          "next_consecration_gap_ms": 9545
+        },
+        {
+          "guard": 395,
+          "ms": 1898818,
+          "classification": "observed_off_tank",
+          "direct_67485_damage": [
+            {
+              "line": 50708,
+              "ms": 1898818,
+              "kind": "damage",
+              "source": 1141,
+              "target": 395,
+              "spell": 67485,
+              "entry": 0,
+              "value": 1575,
+              "detail": ""
+            }
+          ],
+          "next_tank_observation": {
+            "ms": 1899455,
+            "victim": 1141,
+            "kind": "tribunal-taunt-candidate",
+            "trace_line": 9210
+          },
+          "previous_consecration_gap_ms": 5089,
+          "next_consecration_gap_ms": 3183
+        }
+      ],
+      "pmon": [
+        {
+          "type": "Trigger",
+          "name": "tribunal pickup protector",
+          "totalTime": 3407,
+          "count": 9376,
+          "blocks": 0,
+          "minTime": 1,
+          "maxTime": 32,
+          "avgTime": 0.363,
+          "percent": 0.092,
+          "timePerTick": 0.002,
+          "callsPerTick": 0.006
+        },
+        {
+          "type": "Action",
+          "name": "tribunal pickup protector",
+          "totalTime": 346,
+          "count": 4,
+          "blocks": 0,
+          "minTime": 78,
+          "maxTime": 104,
+          "avgTime": 86.5,
+          "percent": 0.009,
+          "timePerTick": 0.0,
+          "callsPerTick": 0.0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Victim snapshots and actual damage establish coverage, not sustained threat or net survival benefit.",
+    "Action pmon excludes some predicate checks; no paired performance equivalence claim.",
+    "One frame has a 23.603 s previous-cast gap and Consecration 635 ms later; no direct same-frame predicate or paired survival counterfactual."
+  ],
+  "previous_consecration_gap_ge8000_windows": 1,
+  "strict_same_frame_consecration_predicate_coverage": false
+}
