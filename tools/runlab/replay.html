@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>run replay</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.4 -apple-system, "PingFang SC", sans-serif; background: #15171c; color: #d8dbe2; display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: #1d2027; border-bottom: 1px solid #2c303a; flex-wrap: wrap; }
+  header .title { color: #8a90a0; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40vw; }
+  button, select { background: #2a2e38; color: #d8dbe2; border: 1px solid #3a3f4c; border-radius: 4px; padding: 3px 8px; font: inherit; cursor: pointer; }
+  button:hover { background: #343947; }
+  #clock { font-variant-numeric: tabular-nums; font-size: 14px; min-width: 120px; text-align: center; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #mapWrap { flex: 1; position: relative; min-width: 0; }
+  #map { width: 100%; height: 100%; display: block; cursor: grab; }
+  #legend { position: absolute; left: 8px; bottom: 8px; background: #1d2027cc; padding: 4px 8px; border-radius: 4px; color: #9aa0ae; }
+  aside { width: 430px; border-left: 1px solid #2c303a; display: flex; flex-direction: column; min-height: 0; }
+  #cards { padding: 6px; border-bottom: 1px solid #2c303a; }
+  .card { display: grid; grid-template-columns: 14px 1fr; gap: 0 6px; padding: 3px 0; border-bottom: 1px dashed #2a2e38; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; margin-top: 2px; }
+  .bar { height: 6px; background: #2a2e38; border-radius: 2px; overflow: hidden; margin: 2px 0; }
+  .bar > i { display: block; height: 100%; }
+  .muted { color: #7d8392; }
+  .act { color: #9aa0ae; font-size: 11px; word-break: break-all; max-height: 3.2em; overflow: hidden; }
+  .act b { color: #8fd18f; font-weight: normal; }
+  #filters { padding: 4px 6px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #2c303a; }
+  #log { flex: 1; overflow-y: auto; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  #log div { padding: 1px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  #log div:hover { background: #262a33; white-space: normal; }
+  #log .future { opacity: .45; }
+  .k-damage-in { color: #ff8a80; } .k-damage-out { color: #e6d38a; } .k-heal { color: #8fd18f; }
+  .k-cast { color: #8fb8ff; } .k-death { color: #fff; background: #5a1f24; } .k-engage, .k-holder { color: #ffab66; }
+  .k-action { color: #9aa0ae; } .k-stage { color: #c9a0ff; } .k-misc { color: #a0c8c8; }
+  #tl { height: 74px; width: 100%; display: block; border-top: 1px solid #2c303a; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <span class="title" id="title"></span>
+  <button id="prevDeath" title="上一次死亡">⏮ 死亡</button>
+  <button id="back" title="← 后退 5 秒（Shift 1 秒）">−5s</button>
+  <button id="play" title="空格">▶</button>
+  <button id="fwd" title="→ 前进 5 秒（Shift 1 秒）">+5s</button>
+  <button id="nextDeath" title="下一次死亡">死亡 ⏭</button>
+  <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select>
+  <span id="clock"></span>
+  <select id="wipes"></select>
+  <button id="follow" title="镜头跟随队伍（拖动地图会关闭）">跟随 ✓</button>
+</header>
+<main>
+  <div id="mapWrap"><canvas id="map"></canvas><div id="legend"></div></div>
+  <aside>
+    <div id="cards"></div>
+    <div id="filters"></div>
+    <div id="log"></div>
+  </aside>
+</main>
+<canvas id="tl"></canvas>
+<script>
+const D = /*DATA*/null;
+
+const CLASS = { warrior: "#C79C6E", paladin: "#F58CBA", hunter: "#ABD473", rogue: "#FFF569", priest: "#F0F0F0",
+  death: "#C41F3B", dk: "#C41F3B", shaman: "#0070DE", mage: "#69CCF0", warlock: "#9482C9", druid: "#FF7D0A" };
+const TRAIL_MS = 10000, ENEMY_TTL_MS = 20000, HIT_MS = 1200, LOG_BEFORE_MS = 12000, LOG_AFTER_MS = 2000;
+const members = D.members.map(m => m.guid), isMember = new Set(members);
+const tanks = new Set(D.events.filter(e => e[1] === "tstate").map(e => e[2]));
+const healers = new Set(D.events.filter(e => e[1] === "action" && !tanks.has(e[2])).map(e => e[2]));
+const info = {};
+D.members.forEach((m, i) => {
+  const cls = Object.keys(CLASS).find(k => m.spec.startsWith(k));
+  info[m.guid] = { color: cls ? CLASS[cls] : ["#e57373", "#64b5f6", "#81c784", "#ffd54f", "#ba68c8"][i % 5],
+    role: tanks.has(m.guid) ? "T" : healers.has(m.guid) ? "H" : "D", spec: m.spec || "slot" + i };
+});
+const guidEntry = {};
+D.events.forEach(e => { if (e[1] === "damage" && e[6] && e[6] !== "0") guidEntry[e[2]] = e[6]; });
+D.enemies.forEach(e => { if (e[4]) guidEntry[e[2]] = String(e[4]); });
+const marksBy = {};
+D.enemies.forEach(e => (marksBy[e[2]] ||= []).push(e));
+const byT = (arr, t) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][0] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+
+function who(g) {
+  if (!g || g === "0") return "—";
+  if (isMember.has(g)) return info[g].role + ":" + info[g].spec;
+  const e = guidEntry[g];
+  return (e && D.names[e] ? D.names[e] : e ? "entry " + e : "unit") + "#" + g;
+}
+const spell = id => id ? (D.spells[id] || "spell " + id) : "";
+const fmt = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
+
+function posAt(g, t) {
+  const a = D.pos[g], i = byT(a, t);
+  if (i < 0) return a.length ? a[0].slice(1) : null;
+  if (i === a.length - 1 || t - a[i][0] > 3000) return a[i].slice(1);
+  const p = a[i], q = a[i + 1], f = (t - p[0]) / (q[0] - p[0]);
+  return [p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f, p[3] + (q[3] - p[3]) * f];
+}
+const resAt = (g, t) => { const a = D.res[g], i = byT(a, t); return i < 0 ? null : a[i]; };
+function enemyAt(g, t) { const a = marksBy[g]; if (!a) return null; const i = byT(a, t); return i < 0 || t - a[i][0] > ENEMY_TTL_MS ? null : a[i]; }
+
+// ---- state
+let now = 0, playing = false, speed = 1, follow = true;
+const cam = { u: 0, v: 0, scale: 6 };
+const map = document.getElementById("map"), ctx = map.getContext("2d");
+const tl = document.getElementById("tl"), tctx = tl.getContext("2d");
+document.getElementById("title").textContent = D.title;
+document.getElementById("legend").innerHTML =
+  "● 队员（T 坦 H 治 D 输出，圈=读条）· <span style='color:#ff5252'>●</span> 开怪点 · <span style='color:#ffab40'>◆</span> 卡战斗的怪 · <span style='color:#ff1744'>✕</span> 击杀者 · 红线=挨打 黄线=输出 · 怪只在有记录的时刻有位置";
+
+// world (x north, y west) -> screen with north up
+const toScreen = (x, y) => [(-y - cam.u) * cam.scale + map.width / 2, (-x - cam.v) * cam.scale + map.height / 2];
+
+function partyCenter(t) {
+  let su = 0, sv = 0, sz = 0, n = 0;
+  members.forEach(g => { const p = posAt(g, t), r = resAt(g, t); if (p && (!r || r[6])) { su += -p[1]; sv += -p[0]; sz += p[2]; n++; } });
+  if (!n) members.forEach(g => { const p = posAt(g, t); if (p) { su += -p[1]; sv += -p[0]; sz += p[2]; n++; } });
+  return n ? [su / n, sv / n, sz / n] : null;
+}
+
+function drawMap() {
+  const W = map.width = map.clientWidth * devicePixelRatio, H = map.height = map.clientHeight * devicePixelRatio;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#15171c"; ctx.fillRect(0, 0, W, H);
+  const c = partyCenter(now);
+  if (follow && c) { cam.u = c[0]; cam.v = c[1]; }
+  const zRef = c ? c[2] : 0, zAlpha = z => Math.abs(z - zRef) < 12 ? 1 : 0.15;
+  const dpr = devicePixelRatio, s = cam.scale;
+  // grid every 10 yd
+  ctx.strokeStyle = "#1f2229"; ctx.lineWidth = 1;
+  const step = 10 * s, ox = ((-cam.u * s + W / 2) % step + step) % step, oy = ((-cam.v * s + H / 2) % step + step) % step;
+  for (let x = ox; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = oy; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // route
+  const r = D.route;
+  ctx.lineWidth = 2 * dpr;
+  for (let i = 1; i < r.nodes.length; i++) {
+    const a = r.nodes[i - 1], b = r.nodes[i], [x1, y1] = toScreen(a[0], a[1]), [x2, y2] = toScreen(b[0], b[1]);
+    ctx.strokeStyle = `rgba(90,100,120,${zAlpha((a[2] + b[2]) / 2)})`; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  ctx.font = `${10 * dpr}px sans-serif`;
+  r.items.forEach(([kind, along, x, y, z, radius, comment]) => {
+    const [sx, sy] = toScreen(x, y), a = zAlpha(z);
+    ctx.strokeStyle = kind === "boss" ? `rgba(255,82,82,${a})` : `rgba(180,140,90,${a})`;
+    ctx.lineWidth = (kind === "boss" ? 2 : 1) * dpr;
+    ctx.beginPath(); ctx.arc(sx, sy, Math.max(radius, kind === "boss" ? 4 : 2.5) * s, 0, 7); ctx.stroke();
+    ctx.fillStyle = `rgba(180,160,130,${a * 0.9})`;
+    ctx.fillText(`${kind} ${along}${kind === "boss" || s > 8 ? " " + comment.slice(0, 40) : ""}`, sx + 4 * dpr, sy - 4 * dpr);
+  });
+  // enemy marks recorded in the last ENEMY_TTL_MS
+  const enemyPos = {};
+  D.enemies.forEach(e => {
+    const age = now - e[0];
+    if (age < 0 || age > ENEMY_TTL_MS) return;
+    enemyPos[e[2]] = e;
+    const [sx, sy] = toScreen(e[5], e[6]), a = (1 - age / ENEMY_TTL_MS) * zAlpha(e[7]);
+    if (age < 6000 && isMember.has(e[3])) {
+      const v = posAt(e[3], now);
+      if (v) { const [vx, vy] = toScreen(v[0], v[1]); ctx.strokeStyle = `rgba(255,82,82,${a * 0.5})`; ctx.lineWidth = dpr; ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(vx, vy); ctx.stroke(); ctx.setLineDash([]); }
+    }
+    ctx.fillStyle = e[1] === "killer" ? `rgba(255,23,68,${a})` : e[1] === "combat_holder" ? `rgba(255,171,64,${a})` : `rgba(255,82,82,${a})`;
+    if (e[1] === "killer") { ctx.font = `bold ${14 * dpr}px sans-serif`; ctx.fillText("✕", sx - 5 * dpr, sy + 5 * dpr); }
+    else if (e[1] === "combat_holder") { ctx.beginPath(); ctx.moveTo(sx, sy - 5 * dpr); ctx.lineTo(sx + 5 * dpr, sy); ctx.lineTo(sx, sy + 5 * dpr); ctx.lineTo(sx - 5 * dpr, sy); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(sx, sy, 3.5 * dpr, 0, 7); ctx.fill(); }
+    ctx.font = `${10 * dpr}px sans-serif`; ctx.fillStyle = `rgba(255,170,150,${a})`;
+    ctx.fillText(who(e[2]).replace(/#\d+$/, ""), sx + 5 * dpr, sy + 12 * dpr);
+  });
+  // hits in the last HIT_MS: member <-> unit with a known position
+  D.events.slice(Math.max(0, evIndex(now - HIT_MS)), evIndex(now) + 1).forEach(e => {
+    if (e[1] !== "damage" || now - e[0] > HIT_MS) return;
+    const inbound = isMember.has(e[3]) && !isMember.has(e[2]);
+    const memberG = inbound ? e[3] : e[2], otherG = inbound ? e[2] : e[3];
+    if (!isMember.has(memberG)) return;
+    const p = posAt(memberG, now), o = enemyPos[otherG] || enemyAt(otherG, now);
+    if (!p || !o) return;
+    const [x1, y1] = toScreen(p[0], p[1]), [x2, y2] = toScreen(o[5], o[6]);
+    ctx.strokeStyle = inbound ? "rgba(255,82,82,.7)" : "rgba(230,211,138,.45)"; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  });
+  // members: trail, body, bars, cast
+  members.forEach(g => {
+    const col = info[g].color, a = D.pos[g];
+    ctx.strokeStyle = col + "66"; ctx.lineWidth = 1.5 * dpr; ctx.beginPath();
+    let started = false;
+    for (let i = Math.max(0, byT(a, now - TRAIL_MS)); i < a.length && a[i][0] <= now; i++) {
+      const [sx, sy] = toScreen(a[i][1], a[i][2]); started ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); started = true;
+    }
+    const p = posAt(g, now); if (!p) return;
+    const [sx, sy] = toScreen(p[0], p[1]); if (started) ctx.lineTo(sx, sy); ctx.stroke();
+    const rs = resAt(g, now), alive = !rs || rs[6], al = zAlpha(p[2]) < 1 ? 0.5 : 1;
+    ctx.globalAlpha = al;
+    if (!alive) { ctx.strokeStyle = "#888"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.moveTo(sx - 6 * dpr, sy - 6 * dpr); ctx.lineTo(sx + 6 * dpr, sy + 6 * dpr); ctx.moveTo(sx + 6 * dpr, sy - 6 * dpr); ctx.lineTo(sx - 6 * dpr, sy + 6 * dpr); ctx.stroke(); ctx.globalAlpha = 1; return; }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, 7 * dpr, 0, 7); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.font = `bold ${10 * dpr}px sans-serif`; ctx.fillText(info[g].role, sx - 3.5 * dpr, sy + 3.5 * dpr);
+    if (rs) {
+      const w = 26 * dpr, bx = sx - w / 2, by = sy - 15 * dpr, hp = rs[1] / Math.max(1, rs[2]);
+      ctx.fillStyle = "#000a"; ctx.fillRect(bx, by, w, 4 * dpr);
+      ctx.fillStyle = hp > .5 ? "#4caf50" : hp > .25 ? "#ffb300" : "#f44336"; ctx.fillRect(bx, by, w * hp, 4 * dpr);
+      if (rs[3] === 0) { ctx.fillStyle = "#000a"; ctx.fillRect(bx, by + 4 * dpr, w, 2 * dpr); ctx.fillStyle = "#42a5f5"; ctx.fillRect(bx, by + 4 * dpr, w * rs[4] / Math.max(1, rs[5]), 2 * dpr); }
+      if (rs[7] && now - rs[0] < rs[8] + 200) {
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.arc(sx, sy, 10 * dpr, 0, 7); ctx.stroke();
+        ctx.fillStyle = "#cfe0ff"; ctx.font = `${10 * dpr}px sans-serif`; ctx.fillText(spell(rs[7]), sx + 12 * dpr, sy - 8 * dpr);
+      }
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+
+// ---- events index
+const evT = D.events.map(e => e[0]);
+const evIndex = t => { let lo = 0, hi = evT.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (evT[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+const KINDS = [["damage-in", "挨打", true], ["damage-out", "输出", false], ["heal", "治疗", true], ["cast", "施法", false],
+  ["action", "AI 动作", false], ["engage", "怪", true], ["death", "死亡", true], ["stage", "阶段", true], ["misc", "其他", true]];
+const show = {};
+const filters = document.getElementById("filters");
+KINDS.forEach(([k, label, on]) => {
+  show[k] = on;
+  const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" ${on ? "checked" : ""}> <span class="k-${k}">${label}</span>`;
+  l.querySelector("input").onchange = ev => { show[k] = ev.target.checked; lastLog = -1; };
+  filters.appendChild(l);
+});
+function kindOf(e) {
+  if (e[1] === "damage") return isMember.has(e[3]) ? "damage-in" : "damage-out";
+  if (e[1] === "holder") return "engage";
+  return e[1];
+}
+function line(e) {
+  const k = e[1];
+  if (k === "damage") return `${who(e[2])} → ${who(e[3])} ${e[5]} ${spell(e[4])}`;
+  if (k === "heal") return `${who(e[2])} 治疗 ${who(e[3])} +${e[5]}`;
+  if (k === "cast") return `${who(e[2])} 施放 ${spell(e[4])}${e[3] !== "0" ? " → " + who(e[3]) : ""}`;
+  if (k === "death") return `☠ ${who(e[2])} 死亡，击杀者 ${who(e[3])}  ${e[6]}`;
+  if (k === "action") return `${who(e[2])} ${e[6]}`;
+  if (k === "engage" || k === "holder") return `${who(e[2])} ${e[6]}`;
+  return `${who(e[2])} ${e[6]}`;
+}
+let lastLog = -1;
+const log = document.getElementById("log");
+function drawLog() {
+  const key = Math.floor(now / 100);
+  if (key === lastLog) return; lastLog = key;
+  const lo = Math.max(0, evIndex(now - LOG_BEFORE_MS)), hi = evIndex(now + LOG_AFTER_MS), rows = [];
+  for (let i = hi; i >= lo && rows.length < 300; i--) {
+    const e = D.events[i];
+    if (e[1] === "tstate") continue;
+    const k = kindOf(e); if (!show[k]) continue;
+    rows.push(`<div class="k-${k}${e[0] > now ? " future" : ""}" data-t="${e[0]}">${fmt(e[0])} ${esc(line(e))}</div>`);
+  }
+  log.innerHTML = rows.join("");
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+log.onclick = ev => { const t = ev.target.closest("div")?.dataset.t; if (t) seek(+t); };
+
+const cards = document.getElementById("cards");
+function lastEvent(kind, g, t) { for (let i = evIndex(t); i >= 0 && t - evT[i] < 5000; i--) { const e = D.events[i]; if (e[1] === kind && e[2] === g) return e; } return null; }
+function drawCards() {
+  cards.innerHTML = members.map(g => {
+    const r = resAt(g, now), i = info[g], hp = r ? r[1] / Math.max(1, r[2]) : 0, pw = r ? r[4] / Math.max(1, r[5]) : 0;
+    const act = lastEvent("action", g, now), st = lastEvent("tstate", g, now);
+    const ok = act ? (act[6].match(/A:[^|]* - OK/g) || []).map(s => s.slice(2, -5)).join(", ") : "";
+    const cast = r && r[7] && now - r[0] < r[8] + 200 ? ` · 读条 ${esc(spell(r[7]))}` : "";
+    const tgt = st ? ` · 目标 ${esc(who(st[3]))}` : "";
+    return `<div class="card"><div class="sw" style="background:${i.color}"></div><div>
+      <b>${i.role}</b> ${esc(i.spec)} <span class="muted">#${g}</span> ${r && !r[6] ? "☠" : ""}
+      <span class="muted">${r ? `${r[1]}/${r[2]}` : ""}${cast}${tgt}</span>
+      <div class="bar"><i style="width:${hp * 100}%;background:${hp > .5 ? "#4caf50" : hp > .25 ? "#ffb300" : "#f44336"}"></i></div>
+      ${r && r[3] === 0 ? `<div class="bar"><i style="width:${pw * 100}%;background:#42a5f5"></i></div>` : ""}
+      ${act ? `<div class="act">${ok ? "执行 <b>" + esc(ok) + "</b>" : esc(act[6].slice(0, 200))}</div>` : ""}
+    </div></div>`;
+  }).join("");
+}
+
+// ---- timeline: fighting bands, party hp, deaths, wipes
+const END = Math.max(D.end, 1);
+const partyHp = [];
+for (let t = 0; t <= END; t += 1000) {
+  let h = 0, m = 0; members.forEach(g => { const r = resAt(g, t); if (r) { h += r[6] ? r[1] : 0; m += r[2]; } });
+  partyHp.push(m ? h / m : 0);
+}
+function drawTimeline() {
+  const W = tl.width = tl.clientWidth * devicePixelRatio, H = tl.height = tl.clientHeight * devicePixelRatio, X = t => t / END * W;
+  tctx.fillStyle = "#1a1c22"; tctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < D.stages.length; i++) {
+    if (D.stages[i][1] !== "fighting") continue;
+    const a = D.stages[i][0], b = i + 1 < D.stages.length ? D.stages[i + 1][0] : END;
+    tctx.fillStyle = "#3a2328"; tctx.fillRect(X(a), 0, Math.max(1, X(b) - X(a)), H);
+  }
+  D.wipes.forEach(([c, l]) => { tctx.fillStyle = "#8b1d2c"; tctx.fillRect(X(c), 0, Math.max(2, X(l) - X(c)), H); });
+  tctx.strokeStyle = "#4caf50"; tctx.lineWidth = devicePixelRatio; tctx.beginPath();
+  partyHp.forEach((v, i) => { const x = X(i * 1000), y = H - 6 - v * (H - 18); i ? tctx.lineTo(x, y) : tctx.moveTo(x, y); }); tctx.stroke();
+  D.deaths.forEach(([t, g]) => { tctx.fillStyle = info[g].color; tctx.fillRect(X(t) - devicePixelRatio, 0, 2 * devicePixelRatio, 12 * devicePixelRatio); });
+  tctx.fillStyle = "#fff"; tctx.fillRect(X(now) - devicePixelRatio, 0, 2 * devicePixelRatio, H);
+  tctx.fillStyle = "#7d8392"; tctx.font = `${10 * devicePixelRatio}px sans-serif`;
+  for (let t = 0; t <= END; t += 300000) tctx.fillText(fmt(t).replace(/\.\d$/, ""), X(t) + 2, H - 2);
+}
+
+// ---- controls
+function seek(t) { now = Math.min(END, Math.max(0, t)); lastLog = -1; history.replaceState(null, "", "#t=" + (now / 1000).toFixed(1)); }
+const $ = id => document.getElementById(id);
+$("play").onclick = () => { playing = !playing; if (now >= END) now = 0; };
+$("speed").onchange = e => speed = +e.target.value;
+$("back").onclick = () => seek(now - 5000);
+$("fwd").onclick = () => seek(now + 5000);
+$("prevDeath").onclick = () => { const d = D.deaths.filter(([t]) => t < now - 500).pop(); if (d) seek(d[0] - 3000); };
+$("nextDeath").onclick = () => { const d = D.deaths.find(([t]) => t > now + 3500); if (d) seek(d[0] - 3000); };
+$("follow").onclick = () => { follow = !follow; };
+const ws = $("wipes");
+ws.innerHTML = `<option value="">团灭 ${D.wipes.length} 次 · 跳到崩盘点前 10 秒</option>` +
+  D.wipes.map(([c, l], i) => `<option value="${c}">#${i + 1} 崩盘 ${fmt(c)} → 全灭 ${fmt(l)}</option>`).join("");
+ws.onchange = e => { if (e.target.value) seek(+e.target.value - 10000); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); $("play").click(); }
+  if (e.code === "ArrowLeft") seek(now - (e.shiftKey ? 1000 : 5000));
+  if (e.code === "ArrowRight") seek(now + (e.shiftKey ? 1000 : 5000));
+});
+let tlDrag = false;
+const tlSeek = e => { const r = tl.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * END); };
+tl.onmousedown = e => { tlDrag = true; tlSeek(e); };
+addEventListener("mousemove", e => { if (tlDrag) tlSeek(e); });
+addEventListener("mouseup", () => { tlDrag = false; mapDrag = null; });
+let mapDrag = null;
+map.onmousedown = e => { mapDrag = [e.clientX, e.clientY, cam.u, cam.v]; follow = false; };
+map.addEventListener("mousemove", e => { if (mapDrag) { cam.u = mapDrag[2] - (e.clientX - mapDrag[0]) * devicePixelRatio / cam.scale; cam.v = mapDrag[3] - (e.clientY - mapDrag[1]) * devicePixelRatio / cam.scale; } });
+map.addEventListener("wheel", e => { e.preventDefault(); cam.scale = Math.min(60, Math.max(0.3, cam.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); }, { passive: false });
+
+const h = location.hash.match(/t=([\d.]+)/);
+seek(h ? +h[1] * 1000 : D.wipes.length ? D.wipes[0][0] - 10000 : 0);
+let prev = performance.now(), lastSide = 0;
+function frame(ts) {
+  if (playing) { now += (ts - prev) * speed; if (now >= END) { now = END; playing = false; } }
+  prev = ts;
+  $("play").textContent = playing ? "⏸" : "▶";
+  $("follow").textContent = follow ? "跟随 ✓" : "跟随";
+  $("clock").textContent = `${fmt(now)} / ${fmt(END)}`;
+  drawMap(); drawTimeline();
+  if (ts - lastSide > 100) { drawLog(); drawCards(); lastSide = ts; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
