@@ -6,7 +6,7 @@
 
 | 工作面 | 当前结果 | 状态与动作 |
 |---|---|---|
-| [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | A4历史4/5、B3 3/5、C1 1/5；旧A4复测原始4/5、Tribunal4/4但有电源转换限制；分母独立 | **稳定目标未达到，单项根因未定；用户要求整理交接，不继续执行测试。** |
+| [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | 11-14–16 共 17 批 2/5–5/5（F1 5/5）；当前代码=T1 4/5，已提交 playerbots `49df5c76` | **进行中**；2026-12-04 起主线转魔枢/HoL 整本，见 START-HERE |
 
 [11-14主交接](HANDOVER-2026-11-14-HOS.md) · [代码清单/补丁/四库状态](handover/2026-11-14-hos/CODE-STATE.md)。当前源码仍C1，留存旧exe不等于工作树回退；旧运行/构建授权已用完，后续恢复须按用户新指令。
 
@@ -22,7 +22,7 @@
 | 同上 | [斯卡瓦尔德&达隆](bosses/heroic-uk-skarvald-dalronn/README.md) | 完整遭遇战（10 前置 + 双 boss），run323 5/5、零死亡。 | **完成** |
 | 同上 | [因格瓦尔](bosses/heroic-uk-ingvar/README.md) | 隔离 boss 战当前构建累计 22/30 kill（73%，CI 56–86%）；不能等同完整副本。 **ilvl 200 档：10/10 kill**（上游同步前 5/5、后 5/5）。 | **完成（ilvl 200 档口径，2026-09-25 用户确认）；normal5 73%** |
 | 同上 | [整本通关](bosses/heroic-uk-run/README.md) | **整本通关 8/11**（复活修正后 1811–1813 连续 3 击杀，约 32 分钟；此前 1798 团灭、1806/1810 卡住均已修）：全 bot 队伍由坦克的 `dungeon run` 沿路线自行推进、开怪。 | **进行中（阶段 2）** |
-| 英雄魔枢 | [整本通关](bosses/heroic-nexus-run/README.md) | **整本通关**：2026-10-02 按真人打法稳定后 1935、1938、1941、1945–1947 击杀（46–53 分钟），v14 后 4 场 3 击杀；早期 4/6（1831、1832、1834、1855）：同一套领队逻辑换到第二个 5 人本；路线由生成器 + overrides（封印球体、裂隙组、去掉磨损者）。 | **进行中（阶段 2）** |
+| 英雄魔枢 | [整本通关](bosses/heroic-nexus-run/README.md) | **2026-11-20 本机整本 4/5、0 团灭**（nexus644-1120；11-17 回归 0/5 后四处拉怪/路线修复，见记录）。历史：**整本通关**：2026-10-02 按真人打法稳定后 1935、1938、1941、1945–1947 击杀（46–53 分钟），v14 后 4 场 3 击杀；早期 4/6（1831、1832、1834、1855）：同一套领队逻辑换到第二个 5 人本；路线由生成器 + overrides（封印球体、裂隙组、去掉磨损者）。 | **进行中（阶段 2）** |
 | 英雄艾卓-尼鲁布 | [整本通关](bosses/heroic-an-run/README.md) | **整本通关 v17 4/4**（run 1885–1888，19–22 分钟）；2026-10-02 修复后 4/5（1961 团灭在阿努巴拉克）：克里克希尔守望者拉回入口斜坡拐角逐组打、哈多诺克斯在上层平台等、从坑底网洞跳进水池（`sent`/`summoned`/`hold`/`drop` 路线条目）。 | **进行中（阶段 2）** |
 | 英雄灵魂洪炉 | [整本通关](bosses/heroic-fos-run/README.md) | **整本通关**（2026-10-06）：从入口 3 次击杀（2212、2240 0 死、2242），25–34 分钟；遗留 2241 Devourer 中途停手一次。 | **进行中（阶段 2）** |
 | 英雄古达克 | [整本通关](bosses/heroic-gd-run/README.md) | **整本通关**（2026-10-05，已合并）：从入口到迦尔达拉 7 次击杀（含合并前回归 2204）（2164、2173、2175、2178、2182、2183、2204），33–37 分钟，前 6 次 0 死亡；检查点 3/3。 | **进行中（阶段 2）** |
@@ -69,7 +69,7 @@
 | 同上 | [凶残的艾克](bosses/heroic-gd-eck/README.md) | 正常规则原生召唤链累计有效 10/10 kill、零死；无 DB spawn 的框架问题已另行记录。 | **完成（boss 机制口径）** |
 | [安卡赫特：古代王国](bosses/heroic-ak/README.md)（my-mac） | 纳多克斯 / 塔达拉姆 / 耶戈达 / 阿曼尼塔 / 沃拉兹 | **仅 ilvl 200 档**（用户指定）：纳多克斯 **10/10、0 死**；沃拉兹 **10/10、0 死**；阿曼尼塔 boss 阶段 6/6 kill（含坦克修复前 4 场），但清怪不稳，已定位并修复坦克被被动蘑菇勾走（共享层，待回归）；塔达拉姆场景未打通（清怪路线/连通性）；耶戈达未建（开场信徒是召唤物，需框架支持）。 | **my-mac 逐 boss 线收尾（2026-10-02）**；整本通关由本机 `heroic-ak-run-h5g` 推进 |
 | [闪电大厅](bosses/heroic-hol/README.md) | Bjarngrim / Volkhan / Ionar / Loken | **仅 ilvl 200 档**：Bjarngrim **5/5**（0 死，核心脚本副官重召死循环已修 `4048589b3`）、Volkhan **5/5**（0 死）、Ionar **5/5**（0 死）、Loken **5/5**（1 死），均隔离 boss 战、机制已核对触发。 | **完成（ilvl 200 档）** |
-| 同上（my-mac） | [整本通关](bosses/heroic-hol-run/README.md) | **整本通关 4/5**（2026-10-08，100264–100268，已合并；此前约六成，2026-10-06）：加穿行段后 30 场 18 击杀（31–45 分钟）。熔渣坑穿行（`pass`）、守望者大厅逐条触发线等待（`wait`）、比亚格里姆等巡逻走远（`clear=`）、走廊两对先锋只在离固定组最远处拉、沃尔坎前先清西环、艾欧纳 28 码开打。已合并（playerbots `main` = `9e3f00c0`、raidtest `dev` = `e22c46a`）。 | **进行中（阶段 2）** |
+| 同上（my-mac） | [整本通关](bosses/heroic-hol-run/README.md) | **2026-11/12 本机四批 3/5、3/5、3/5、2/5**（hol1230-1204）：579 已修，剩 627 拉怪点无视线、1230 先锋击退。历史：**整本通关 4/5**（2026-10-08，100264–100268，已合并；此前约六成，2026-10-06）：加穿行段后 30 场 18 击杀（31–45 分钟）。熔渣坑穿行（`pass`）、守望者大厅逐条触发线等待（`wait`）、比亚格里姆等巡逻走远（`clear=`）、走廊两对先锋只在离固定组最远处拉、沃尔坎前先清西环、艾欧纳 28 码开打。已合并（playerbots `main` = `9e3f00c0`、raidtest `dev` = `e22c46a`）。 | **进行中（阶段 2）** |
 | [乌特加德之巅](bosses/heroic-up/README.md) | Svala / Gortok / Skadi / Ymiron | **仅 ilvl 200 档**：Svala **5/5**（1 死，AT 开战+走到开怪点；2026-09-27 核心 Ritual Strike 按 TC 对齐后 run1447–1451 5/5 2 死）、Gortok **5/5**（0 死，宝珠开战）、Ymiron **4/5**（Bane 修复后，隔离）；Skadi **3/6**（鱼叉链已实现 `21fcad00`，完整遭遇；2026-09-27 坦克逐只拉怪 `e925b1b3` + 躲冰霜吐息 `6c69e81e` 后 2/5，一场 1%，BACKLOG 14）。 | **3/4 完成（ilvl 200 档）** |
 | 同上（my-mac） | [整本通关](bosses/heroic-up-run/README.md) | **整本通关 5/5**（2026-10-07，100246–100250，26–30 分钟，1–2 死；已合并 playerbots `main` = `f4c90970`）：斯卡迪落地坦克远程嘲讽接住、坦克不躲旋风斩；伊米隆灾祸期间一切打到他的伤害停手；领队去处理暗处缠住队员的怪（共享层）。斯卡迪站位留在触发点：挪到发射器在整本里更差（3/5、推进 0/3），检查点因开局英勇可用而偏乐观。 | **进行中（阶段 2）** |
 | [灵魂洪炉](bosses/heroic-fos/README.md) | Bronjahm / Devourer of Souls | **仅 ilvl 200 档**：Bronjahm **4/5**（Corrupt Soul 目标离 boss 25 码 + DPS 直接打碎片）、Devourer **3/5**（哀嚎之魂期间非坦克站 boss 背后），playerbots `fdd4ff99`。 | **基本稳定（ilvl 200 档）** |
@@ -81,7 +81,7 @@
 | [冠军的试炼](bosses/heroic-toc5/README.md) | Grand Champions / Eadric / Paletress / Black Knight | **仅 ilvl 200 档，隔离**：Eadric **5/5**；Paletress **5/5**（反射护盾修复 `647c9c66` 后，修前 0/3）；Black Knight **5/5**（副本事件开战，正常规则）；Grand Champions 地面阶段 **6/6**（隔离，跳过骑乘，`KillOnInstanceData`）；**完整遭遇（骑乘 + 地面，正常规则）2/5**（2026-09-27：bot 自拿枪上马、拼枪破盾、践踏，`heroic-toc5-champions-h5g`）。 | **4/4（ilvl 200 档；Grand Champions 完整遭遇不稳定）** |
 | [映像大厅](bosses/heroic-hor/README.md) | Falric / Marwyn / Frostsworn General / 巫妖王逃亡 | **仅 ilvl 200 档**：Frostsworn General **5/5**（隔离；核心反射体免疫修复 `12c3ed4b7`）；Falric **3/18**（波次 + Hopelessness 总吞吐，BACKLOG 23）；巫妖王逃亡 **0/5**（2026-09-27 首建，隔离前三战与对峙剧情；过 3 面冰墙 3 次、倒在第 4 面，BACKLOG 23）；Marwyn 未建（链式）。 | **1/4；其余待确认** |
 | [岩石大厅](bosses/heroic-hos/README.md) | Krystallus / [Maiden](bosses/heroic-hos-maiden/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) / [Sjonnir](bosses/heroic-hos-sjonnir/README.md) | 历史机制样本：Krystallus 5/5（总2 death，证据边界）；Maiden 隔离 5/5（1 death）；Tribunal r32 1/5 DONE、未完成；Sjonnir **隔离 boss 战 5/5**（fixture 预置 Tribunal DONE+开门；正常规则续链仍框架阻断）；Tribunal ilvl 200 档 5/10。 | **历史隔离/装备口径，不外推当前整本；当前候选未验收** |
-| 同上（本机） | [整本通关](bosses/heroic-hos-run/README.md) | 历史A4 4/5、B3 3/5、当前C1 1/5独立；旧A4复测原始4/5有电源转换，严格干净对照未接受。10月整本结果保留在历史记录。 | **候选未验收，当前只交接** |
+| 同上（本机） | [整本通关](bosses/heroic-hos-run/README.md) | 11-14–16 共 17 批 2/5–5/5（D5 4/5、F1 5/5、S1 2/5、T1 4/5，分母独立）；当前代码=T1，已提交 playerbots `49df5c76`。剩余 Tribunal 护卫先杀法师。 | **进行中（阶段 2）** |
 
 ## 团队副本 / 非当前队列
 
