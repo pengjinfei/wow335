@@ -13,6 +13,8 @@
 | 查跨 boss 缺陷/方法 | [`LESSONS.md`](LESSONS.md)、[`SOURCE-COVERAGE.md`](SOURCE-COVERAGE.md) |
 | 查已识别、未排期的后续优化项 | [`BACKLOG.md`](BACKLOG.md) |
 
+当前HoS接手使用[11-14交接](HANDOVER-2026-11-14-HOS.md)和[代码状态清单](handover/2026-11-14-hos/CODE-STATE.md)。稳定目标未达到：当前C1原入口1/5，旧A4复测原始4/5受电源转换限制，各批分开。当前仅收尾交接，不自动继续编译/开场；旧运行授权已用完。
+
 ## 信息分层
 
 1. **START-HERE**：当前唯一工作面、运行状态、下一步和硬约束；保持短小。

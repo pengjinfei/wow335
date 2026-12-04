@@ -800,3 +800,11 @@ CombatEventBus会批量写入事件；运行中数据库的最新位置可能落
 ## 2026-11-05：NORMAL是位标志，不足以证明路径使用导航网格
 
 HoS旧逃跑终点没有碰撞地板，地形在z≈0，PathGenerator返回NORMAL|NOT_USING_PATH（0x11）并保留请求的z207。只检查NORMAL位，会把不使用navmesh的直线当作完整导航，在深层地板回退中误放行。先用只读路径/碰撞和地形数据区分“真实navmesh高度被覆盖”与“原本无支撑快捷路”，再限定修复；正常地面快捷路仍可用，不能全局禁0x11或给空中保留虚构地板。代码条件断言与实战无落层是不同证据层，后者不能替代原调用链复现。见[本轮调查](../investigations/hos-knockback-floor-2026-11-05/README.md)。
+
+## 2026-11-12：伤害、控制和动作拒绝要分开证明
+
+0伤害不等于控制免疫；技能附带控制可与伤害分别结算。先核对本地技能效果/范围/基础持续时间，再对齐命中和动作拒绝分支；实际aura或UnitState未采时，将结论写为时序吻合，不补写成逐帧控制证明。施法门禁之前的控制拒绝也不支持先调引导或权重。见[HoS牧师复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/brann-checkpoint/priest-movement-review/README.md)。
+
+## 2026-11-12：移动被接受、实际到点和达成避险是三个验收层
+
+碰撞裁短的移动即使启动，也可能仍在危险范围内；用导航实际路径/末点、派发后的spline和最终采样分别验收，并同时检查其他危险源与职责距离/LOS。判定抢占需对齐前一次到点/完成时间，不能把到点后的下一次移动写成抢占；候选无路径须有早退原因，不能由空日志推断世界中无路。见[同一复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/tribunal-consecration-self-2026-11-12/brann-checkpoint/priest-movement-review/README.md)。

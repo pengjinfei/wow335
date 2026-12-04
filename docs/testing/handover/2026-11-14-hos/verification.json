@@ -1,0 +1,81 @@
+{
+  "scope": "documentation and code preservation handover only",
+  "four_repository_states": {
+    "management": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "88388713ae24380265325f49fe0f72344688df8f"
+    },
+    "core": {
+      "branch": "main",
+      "head": "162f697b64e4cd17097218a99d9157072407809e"
+    },
+    "playerbots": {
+      "branch": "codex/post-merge-stalls-1105",
+      "head": "33d334a0dd15410c238d8df993d1e9bdc091d3ab"
+    },
+    "raidtest": {
+      "branch": "codex/hos-knockback-floor-1105",
+      "head": "cfc87ac1c3560877b6826d67fb2aca4a6c3315ef"
+    }
+  },
+  "preserved_original_entry_counts": {
+    "management": 1439,
+    "core": 5,
+    "playerbots": 19,
+    "raidtest": 2
+  },
+  "old_evidence_artifact_counts_unchanged": {
+    "hos-pickup-original-full-2026-11-13": 198,
+    "tribunal-first-contact-review-2026-11-13": 23,
+    "hos-version-regression-audit-2026-11-13": 88,
+    "hos-a4-control-full-2026-11-13": 132
+  },
+  "frozen_inputs_unchanged": 74,
+  "old_binary_hashes_unchanged": 3,
+  "three_product_patches_unchanged": true,
+  "untracked_header_preserved": true,
+  "four_diff_check_passed": true,
+  "reader_local_links_checked": 734,
+  "legacy_anchors_preserved": 31,
+  "history_original_bytes_preserved": 3,
+  "inherited_broken_campaign_link_repaired": true,
+  "start_here_lines": 18,
+  "database_access": false,
+  "live_pid_recheck": "not available: sandbox denies ps; prior closure retained",
+  "build": false,
+  "product_source_changes": false,
+  "new_attempts": 0,
+  "new_commits": 0,
+  "sha256": {
+    "docs/testing/handover/2026-11-14-hos/CODE-STATE.md": "bd6146ef54ff7efb5b7da6ee900062f3b1bf19c27a35958f686b2eb48dbf4e23",
+    "docs/testing/handover/2026-11-14-hos/before-state.json": "b694043d377df5a99f7f328f4922b140df75d62cc2f3f77b3bad0fca91ae3b6b",
+    "docs/testing/handover/2026-11-14-hos/binaries.json": "b4738a2da91b7f25820e067886d54d3f97475103cc60908429c5149f22a7b895",
+    "docs/testing/handover/2026-11-14-hos/checks.json": "71ab0161304c2640e7922f46ac21b2dff900e438e7df93696093180c5a7ec3a9",
+    "docs/testing/handover/2026-11-14-hos/core-working-tree.diff": "1c3a08fd8526c4d946e2e251b71a321e140c62297c0d04cf18eb96282a8ef23c",
+    "docs/testing/handover/2026-11-14-hos/docs__START-HERE.md.before.md": "873ef40cb861c9ffed19b2584d13f5519291fd826222a57fff63a485007fcb25",
+    "docs/testing/handover/2026-11-14-hos/docs__investigations__hos-tribunal-taunt-targets-2026-11-06__README.md.before.md": "f0273aa7b30d6607d80eb36376b4130fe1fcca325b9022e03de90330cb8ec606",
+    "docs/testing/handover/2026-11-14-hos/docs__testing__BOSS-LEDGER.md.before.md": "cc72214afad32586ade6e6fbe6f6c3b685cdd9839aeff85aa2158195c89c44ce",
+    "docs/testing/handover/2026-11-14-hos/docs__testing__bosses__heroic-hos-run__README.md.before.md": "340ac9c07c0009000ba9721c3b7feb7c139ac6d84039b96cd8d02ee2a749abc3",
+    "docs/testing/handover/2026-11-14-hos/docs__testing__bosses__heroic-hos-tribunal__README.md.before.md": "c4e12e4747be50784b1fdeb7c8415e92c171e5b77c8312e85e9bb3a7de7d0992",
+    "docs/testing/handover/2026-11-14-hos/local-runtime-check.json": "9e4ff1ccae36f86754129e4722fd0726cee2af2ba0b265ac4f06343013314d32",
+    "docs/testing/handover/2026-11-14-hos/playerbots-working-tree.diff": "d041332901add301e4c938abda038b2c10612ef558e5f711a5197fddb1c9c6ff",
+    "docs/testing/handover/2026-11-14-hos/raidtest-working-tree.diff": "ed7db435898fd081a531f3ba2dd47812b15072f8fa6284b18d93f21f3c7a7cb4",
+    "docs/testing/handover/2026-11-14-hos/untracked/playerbots/src/Ai/Dungeon/HoS/HoSValueContext.h": "68267f1b2f5c8a598f481adfdfa55f3d781ac58180f2783f719425c014af602d"
+  },
+  "document_sha256": {
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/README.md": "3116306bc23b22039bf9c66a5f21fd1ccbc4e1c37a16b0c9666f5269c59648e8",
+    "docs/testing/BOSS-LEDGER.md": "b0a22a8620d1527c70350cea10794a4f803a4e6a36c423ba2942ae0fa826beca",
+    "docs/testing/bosses/heroic-hos-tribunal/README.md": "01864ff5f1158ef295c292675b74127bdf04eefd60c508bc9e3fa01a2eb1a9da",
+    "docs/START-HERE.md": "8073ac86e51d10ad5c9fc32696a8c58ebc3f087bfa90cd8ef406f04aa91f7ec1",
+    "docs/testing/README.md": "a18e7e7978dc23f84b1883d7ae7e2dbc1011609bdfd064f93308daffdd8aef6a",
+    "docs/testing/bosses/heroic-hos-run/README.md": "cbac6bfddbf846708b291d56352f9c9f499c7e08c4150538f1da49dd365c17a1",
+    "docs/testing/HANDOVER-2026-11-14-HOS.md": "dd820769fcca8379f30a1e1b1bdeca70d91b9f85740cd8d8a28b9487382d34c8",
+    "docs/testing/handover/2026-11-14-hos/CODE-STATE.md": "bd6146ef54ff7efb5b7da6ee900062f3b1bf19c27a35958f686b2eb48dbf4e23",
+    "docs/testing/archive/START-HERE-2026-11-14-before-handover.md": "eb555cbbe3ee53c01a01e4ad4ab0f91c1f184b06eadcee3d322cf3574c18be36",
+    "docs/testing/archive/BOSS-LEDGER-2026-11-14-before-handover.md": "791a53adb16b2e0570651cb44155adb49df395d3d4b76c00b91196e57f80d5bc",
+    "docs/testing/bosses/heroic-hos-run/HISTORY-through-2026-11-13.md": "340ac9c07c0009000ba9721c3b7feb7c139ac6d84039b96cd8d02ee2a749abc3",
+    "docs/testing/bosses/heroic-hos-tribunal/HISTORY-through-2026-11-13.md": "c4e12e4747be50784b1fdeb7c8415e92c171e5b77c8312e85e9bb3a7de7d0992",
+    "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/HISTORY-through-2026-11-13.md": "f0273aa7b30d6607d80eb36376b4130fe1fcca325b9022e03de90330cb8ec606"
+  },
+  "outcome": "Handover ready. Stable kill goal remains unmet. C1 current source preserved; A4/B3/C1/raw A4 control kept separate. No further execution authorized by this handover request."
+}

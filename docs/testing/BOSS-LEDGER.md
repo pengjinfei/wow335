@@ -1,94 +1,16 @@
-# Boss 验证台账（当前索引）
+# Boss验证台账（当前索引）
 
-**2026-11-10 HoS Tribunal 离场门禁检查点**。realm1/run2498 实测离场门禁 12 条受节流的暂停日志。原团灭对应波次五人存活，后续法师在距坦克 16.86 码时被护卫击杀，两项嘲讽仍冷却。539.623 秒自然团灭，完成后离场未覆盖，八库已收尾。固定五场仍为 4/5。[检查点证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#布莱恩检查点-realm1run24982026-11-10)。
-
-**2026-11-10 HoS Tribunal 首次减员复盘**。realm1/run2497 坦克与牧师在路线推进、躲凝视期间分开。三只护卫转打牧师，正义防御在 41.73 码报超距。牧师满血进入受击窗口，首笔伤害后约 2.9 秒阵亡，坦克当时仍满血。下一项对照 realm4 在路线 2121 码的自然恢复，核对躲凝视和下一波刷怪时的坦克与治疗间距。[Tribunal 复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1run2497-tribunal-首次减员复盘2026-11-10)。
-
-**2026-11-10 HoS 首轮近距探针原入口实测**。realm1/run2497 五次近距 Boss 查找失败，距队友 1.93–3.98 码，散开均未入队。查找恢复后赶上首轮，权重 56 击退前六次入队、两次派发 5 码，1.25 码为零。牧师首轮有效碎裂伤害为 0。本场在 Tribunal 自然团灭，1,999.538 秒，八库已收尾，固定整本仍为 4/5。[原入口证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#同-tick-原入口实测-realm1run24972026-11-10)。
-
-**2026-11-10 HoS 首轮散开已对齐**。run2495 萨满击退前空目标、距法师 5.02 码，散开以 11 入队。run2496 击退时仍为空目标，最近队友 30.51 码。选中 Boss 后自身威胁列表仍为空，首轮碎裂后才第一次入队。保留当前触发条件。[首轮对齐](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#realm1-两场首轮对齐2026-11-10)。
-
-**2026-11-10 HoS 准备短步候选原入口诊断已收尾**。realm1/run2496 使用冻结候选版从原入口自然通关，2,321.757 秒，前置死亡 1 人。牧师首轮碎裂承伤 8,673 并存活。萨满权重 56 共入队 67 次，均在首轮碎裂后，9 次成功派发均为 5 码。1.25 码派发与到位均为 0。八库已收尾，固定五场仍为 4/5。[原入口证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#原入口诊断-realm1run24962026-11-10)。
-
-**2026-11-10 HoS 准备短步候选检查点已收尾**。realm7/run2502 候选版 182.506 秒零死亡击杀。牧师首轮碎裂承伤 8,356 并存活。权重 56 与 1.25 码派发均为 0，准备短步仍待原入口实测。八库已收尾。[检查点记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#候选检查点-run25022026-11-10)。
-
-**2026-11-10 HoS 召回修复版整本回归**。固定五场原入口 **4/5 通关**。唯一团灭在 Krystallus，四场到达 Tribunal 均通过。普通图腾实测 123 次施放并清空火槽。两次 E1 提前嘲讽实际命中，护卫首击在光环期间打坦克。八库已收尾。[逐场记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回修复后五场原入口回归2026-11-10)。
-
-**2026-11-09 HoS 交接**。最新 H2 整本 **3/5**，瓶颈为 Krystallus。普通图腾召回自身目标及实际清槽已现场验证，活跃火元素保护在同版仍生效。测试已收尾，源码基点、工作树补丁、冻结版本及下一步见 [交接文档](HANDOVER-2026-11-09-HOS.md)。
-
-**2026-11-09 HoS 普通图腾召回自身目标已验证**。run2499 两次脱战召回均读取 `self target`（萨满 1155），实际施放 36936，随后火槽 GUID 均归零。同版 run2498 的三次活跃 2894 仍被触发器保护。两场检查点独立于整本统计。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回自身目标实测2026-11-09)。
-
-**2026-11-09 HoS 普通图腾召回空目标已实测**。realm7/run2497 原检查点 159.291 秒零死亡击杀。恢复期 10 次天怒图腾召回均入队，实际 `current target` GUID 为 0，`isUseful()` 全部因 `no_target` 返回 false。36936 无施法事件。下一项验证自身目标与实际清槽。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#普通图腾脱战召回空目标实测2026-11-09)。
-
-**2026-11-09 HoS Tribunal 治疗断档 H1 待实测**。E1 牧师战斗中落在非战斗策略，靠近治疗直到战斗策略恢复后才执行。坦克最后一次有效治疗后 14.408 秒阵亡。H1 复用原靠近治疗动作补非战斗策略触发，静态检查通过，待授权编译。[复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#tribunal-治疗断档复盘2026-11-09)。
-
-**2026-11-09 HoS 活跃火元素保护已实测**。realm7/run2496 189.665 秒零死亡击杀。恢复期活跃 2894 火图腾 15.41 码，两次明确因保护拒绝召回。召回动作零入队，空目标分支未直接采到。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回保护实测2026-11-09)。
-
-**HoS 图腾召回动作目标已回放**。四次召回均在清除当前目标后报 `USELESS`，静态对应无目标分支。直接动作日志和活跃火元素保护待编译补采。[召回复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#图腾召回动作目标回放)。
-
-**2026-11-09 HoS Krystallus 原检查点探针已收尾**。realm7/run2495 零死亡击杀，197.270 秒。前置有一例牧师首接战，四次召回触发通过但动作均 `USELESS`。Boss 阶段无同型小怪重叠，无火元素图腾保护样本。八库已收尾。[探针实测](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-原检查点探针实测2026-11-09)。
-
-**2026-11-09 HoS Krystallus 两场首轮复盘**。realm2 小怪先压 11,609，碎裂再打 4,008，控制者普攻致死。realm5 首轮前牧师满血，接战前召出的火元素参与正常碎裂，牧师同次承伤 16,658。下次检查点分采小怪接手与脱战召回门禁。[首轮复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#krystallus-两场团灭首轮复盘2026-11-09)。
-
-**2026-11-09 HoS H2 五场整本已收尾**。原入口 3/5，两场 Krystallus 团灭，Tribunal 3/3。E1 九条提前入选全在技能冷却中，实际提前命中未复现。接战前已有火元素单次对萨满打出 12,660，对治疗额外打出 6,286。八库已收尾。[五场回归](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-五场入口整本回归2026-11-09)。
-
-**2026-11-09 HoS Tribunal H2 检查点与 E1 首击**。realm7/run2494 在 485.353 秒零死亡通关。H1 同类移动重试七次均因目的地重复被拒，原路径继续。E1 提前嘲讽实际命中护卫 253，目标改为坦克，首次普攻在光环结束后命中坦克。八库已收尾，整本仍为 3/5。[实测记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h2-移动拒绝与提前嘲讽实测2026-11-09)。
-
-**2026-11-09 HoS Tribunal H1 重试与 E1 施法复盘**。两次 H1 重试返回失败后位置继续靠近，实际拒绝分支待采。E1 五次提前选中未施法均已归因，三次冷却、两次昏迷。只读移动诊断已准备，待编译，整本仍为 3/5。[复盘](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h1-重试与-e1-施法门禁复盘2026-11-09)。
-
-**2026-11-09 HoS Tribunal 治疗断档 H1 检查点已验证**。四线程构建通过。realm7/run2493 零死亡通关，462.154 秒。非战斗策略新增触发三次，一次靠近成功，牧师随后对坦克有效治疗 2,671。八库已收尾，整本仍为 3/5。[检查点结果](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#h1-检查点结果2026-11-09)。
-
-**2026-11-09 HoS Tribunal 提前接手 E1 检查点未覆盖**。四线程增量构建通过。realm7/run2492 检查点 435.107 秒团灭，511 条护卫候选中提前入选 0。新分支的 31790 和首击转向待验。八库收尾，整本仍为 3/5。[检查点结果](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#e1-检查点结果2026-11-09)。
-
-**2026-11-09 HoS Tribunal 首击漏接 D4**。run2491 检查点 472.541 秒通关，1 人死亡。两只护卫距萨满 6.408 码时严格通过，效果池仅两只，当前目标已接住，备选未入队。198/199ms 后首击萨满共 5,975。唯一死亡另归因顺劈。下一项定向试验近战前接手。八库已收尾，整本仍为 3/5。[实战记录](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#d4-备选未触发时的首击漏接2026-11-09)。
-
-**2026-11-09 HoS Tribunal 首击前探针 D3**。run2490 检查点 472.415 秒零死亡。护卫距法师 17.771 码时 31789 严格通过，现有备选同 tick 接住三只，首次普攻都打坦克。另一次 219 在四候选中未被已施放的正义防御覆盖。下一项寻找没有备选覆盖的可施法首击窗口。八库已收尾，整本仍为 3/5。[实战结果](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#d3-实战结果2026-11-09)。
-
-**2026-11-09 HoS Tribunal 可施法漏接窗口 D2**。run2489 检查点零死亡通关，473.636 秒。17 次非坦克普攻中 16 次匹配受击者，9 次采样时尚未贴身，7 次嘲讽仍冷却。未验证到可施法漏接。两次清算之手预判通过但实际超距，备选正义防御同 tick 接手。下一项补首击前近战距离和严格施法判定。八库已收尾，整本仍为 3/5。[证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#d2-可施法漏接窗口复核2026-11-09)。
-
-**2026-11-09 HoS Tribunal 正义防御零冷却复核**。D1 三次失控门禁在 `Spell::CheckCast` 前返回，时序吻合 Ground Smash 的 2 秒昏迷。恢复后一次正义防御同时命中 226 和 227。更早的 47 是独立视线失败。保留可行动时的漏接窗口待验。[复核](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#正义防御零冷却拒绝复核2026-11-09)。
-
-**2026-11-06 HoS Tribunal 候选诊断 D1**。run2488 原检查点自然通关零死，502.056 秒，诊断样本单列。三次可对齐的非坦克普攻前，护卫已进候选且为当前目标，清算之手均冷却。30 条未进候选的采样未与这三次重合。下一步取正义防御实际失败返回码。原配置与八库收尾已核验。[诊断数据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#逐次候选诊断-d1)。
-
-**2026-11-06 HoS Tribunal 护卫 242 漏接复核**。首击两嘲讽按基础计时均冷却，改打法师时距 34.90 码且静态视线断。最终坦克已选中 242，清算之手仍冷却，29ms 后阵亡。451.944 秒打萨满时静态几何和基础冷却均满足，仍缺逐次候选和实时施法判定。17:10:40 静态探针收尾，下一项补候选、距离/LOS 与冷却观测。[证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md#242-的候选冷却距离和视线复核)。
-
-**2026-11-06 HoS Tribunal 护卫嘲讽目标核对**。同冻结版 realm7/run2487 自然团灭，473.880 秒，未计整本。32 次嘲讽命中，首个可见普攻 21 次坦克、4 次非坦克、7 次无采样。两只护卫先打坦克，4.265/5.641 秒后转打盗贼。四次护卫击杀三次发生在对应护卫首次嘲讽前。还有一次嘲讽命中记录后 235ms 击杀萨满，光环和目标切换未证实。16:09:19 收尾，下一项排查漏接候选及嘲讽门禁。[证据](../investigations/hos-tribunal-taunt-targets-2026-11-06/README.md)。
-
-**2026-11-06 HoS 石化前可达点评分**。playerbots 1051c16d 按减速与剩余窗口评分，保留有效的部分路径。P1 自然击杀零死亡，固定整本 **3/5 通关**，前置和 Krystallus 各团灭一次，三场 Tribunal 均通过。38 次按途中可达点评分，13 次可比采样均在预测 1 码内。唯一直接碎裂死亡为治疗，同次 9,806，末步预测与实测相差约 0.01 码。安全散开未验收。15:38:21 自然闭合，下一轮 Tribunal 检查点核对护卫接手后目标。[证据与边界](../investigations/hos-shatter-reachable-2026-11-06/README.md)。
-
-**2026-11-06 HoS 法师石化窗口回放**。realm1/run2492 法师最后一步距石化仅 1.107 秒，末点至少 5.23 码，减速后预计只能走 1.83 码，与采样一致。死亡时距萨满 23.35 码，碎裂前最后采样 788 血，最终被 7,563 碎裂击杀。安全散开仍未验收，下一项按石化前可达位置比较候选。[时序和复算](../investigations/hos-shatter-short-step-2026-11-06/README.md#run2492-首轮法师死亡回放)。
-
-**2026-11-06 HoS 首轮碎裂短步**。playerbots a5dd4a4c 在原 5 码候选无改善时尝试 2.5 码，P1 自然击杀零死亡。固定入口整本 **2/5 通关**，另三场在 Tribunal 和 Krystallus 前团灭。三场 Krystallus 均击杀，治疗直接碎裂死亡 0/3，最高同次 13,054，法师一次直接碎裂死亡。短步准备 11 次、击退后 38 次，41/49 在两秒内观测到终点 1 码内。11:52:56 自然全闭合，八库未闭合 0。安全散开未验收，下一项核对实际路径长度和石化前可用时间。[完整证据](../investigations/hos-shatter-short-step-2026-11-06/README.md)。
-
-**2026-11-06 HoS 实际寻路终点评分**。playerbots 5b2d05e 评分 NORMAL 路径末点并派发所选路径。14 项检查、四线程构建和规范检查通过。P1 自然击杀，法师碎裂死亡一次。固定入口整本 **3 通关、2 次 Tribunal 团灭**，五场 Krystallus 击杀。478 次派发初始终点一致，379 次两秒内观测到终点 1 码内。治疗、法师和萨满各一次直接碎裂死亡，治疗最高同次 20,380。10:30:57 自然闭合，八库未闭合 0，测试服务与 helper 停止。下一项核对 realm1 首轮准备、击退和石化间的实际距离。[完整证据](../investigations/hos-shatter-endpoint-2026-11-06/README.md)。
-
-**2026-11-06 HoS边界侧移候选已修、整本未验收**：playerbots bba8a50f，仅在原直线候选全无改善时尝试同范围内侧弧向候选，580函数体检查/-j4/规范通过。P1正常规则单boss0死；最终N1固定入口整本 **1/5（前置1、Krystallus1、Tribunal2 wipe）**，唯一通关零死亡，不替换失败、不混算。四场Krystallus暴露、三场完成，法师直接碎裂死亡0/4，治疗仍1/4、最大同次14,105，安全散开未验收。110条arc接受、85条后续2秒执行观测距请求≤1码，坦克散开接受0。下一项导航实际终点参与间距评分：现场及NORMAL路径探针仍偏离请求约3.4码；首轮准备不足与冰箱边界另列。00:14:59自然全闭合，八库未闭合0、测试服务/helper停、30份快照匹配基线、冻结输入不变，无睡眠中断，未推送。[逐场结果与剩余证据](../investigations/hos-shatter-arc-2026-11-05/README.md)。
-
-**2026-11-05 HoS实际散开最终五场已闭合**：playerbots f5822ae5，提前11/65+角色坦克保持+一致评分，469检查/-j4/规范通过。最终N3入口整本 **3/5（前置/Tribunal各1wipe）**，四场完成Krystallus、治疗碎裂死亡0/4，但最高同次14,809，两场法师仍死于坦克碎裂；安全散开未全面验收，下一项法师实际移动/石化窗口。117条准备移动接受、306条victim为空的坦克保持、坦克散开接受0、新评分准入9。N1为旧阶段独立2/5；N2睡眠整批失效、5条原记录全留且有效验收0；P1/P2检查点不入整本，不混算、不替换失败。23:04:44自然全收尾，八库未闭合0、测试服务/helper停、85份快照匹配基线、冻结输入不变，未推送。[逐场结果、失败与证据](../investigations/hos-spread-window-2026-11-05/README.md)。
-
-**2026-11-05 HoS火元素召唤门禁已修**：playerbots 8c8d5e27，D0证实本人无威胁/combat=false但选中boss时旧门禁放行；新分支识别当前活Krystallus。39个函数体断言/-j4/CPP linter/改动行格式通过。固定F1正常规则单boss **5/5 kill**，26次旧缺口全部阻断、交战后2894与火元素碎裂均0，前置正常召唤3次保留；不与D0/旧S1/整本混算、不推断胜率改善。治疗仍三场死于队友叠加碎裂，安全间距未验收；下一项实际散开/运动窗口。30份快照有效匹配基线，18:51:15自然全闭合、八库未闭合0、服务/helper停，指纹不变，未推送。[逐场证据与覆盖边界](../investigations/hos-summon-gate-2026-11-05/README.md)。
-
-**2026-11-05 HoS碎裂散开两处阻塞已修、安全间距未验收**：playerbots e72ee064，18个函数体断言/-j4/linter/改动行格式通过。S0执行观测独立排除效果分母，固定S1正常规则单boss **4/5（1wipe）**，不与整本混算；圈外全候选范围拒绝与同时同终点未再记录，但五场均碎裂减员、治疗两场死亡。实际13–18码仍可叠加致死，唯一wipe治疗还被火元素额外15,400击中，同次28,567；下一步先处理召唤门禁漏过，再验证安全间距/整本。30份快照有效匹配基线，18:19:42自然全闭合，八库未闭合0、服务/helper停，指纹不变，未推送。[逐场结果与边界](../investigations/hos-shatter-spread-2026-11-05/README.md)。
-
-**2026-11-05 HoS地板外快捷路径判据已修**：playerbots ddca2ff6排除深层地板fallback中误认完整导航的0x11快捷路；raidtest cfc87ac仅只读probe，core未改。13个实际函数体断言、-j4构建/改动行检查通过。固定完整N1 **3/5（2wipe均为Krystallus碎裂起始，含一次恢复冻结）**，C2旧e7f8a2c0独立 **0/1**，自然闭合、不混算、不量化收益；六场map599未记录旧z≈0形态，原整条击退链未现场重演。17:49:17八库未闭合0、全部测试服务/helper停；下一项Shatter实际散开与既有召唤物额外碎裂，#29保留历史场景边界。[结果与证据](../investigations/hos-knockback-floor-2026-11-05/README.md)。
-
-**2026-11-05 HoS持有者准入修复已收尾**：两处门禁/缓存等价检查及-j4构建通过，最终playerbots e7f8a2c0（本地两提交）。H1固定c1be01d8完整五场 **2/5（3wipe）**，旧46c6c853独立C1一场 **0/1**，自然闭合、不混算、不推断胜率收益。原Shaper异常几何未验收；最终版D1设置失败已精确恢复，D2十二分钟未获合格快照、未改策略或移动、15:43:02软停止，均永久排除完整分母。15:45:09八库未闭合0、全部测试服务/helper已停；#28留异常形成/合法视线恢复覆盖，Krystallus/Tribunal另行处理。[固定版本、结果与恢复证据](../investigations/hos-combat-holder-2026-11-05/README.md)。
-
-**H1三场死因补查**：realm1/run2483治疗被同次Shatter18,626瞬杀；realm3/run2489治疗落到z≈0、四名成员死亡后恢复冻结（非五人全死）；realm2/run2475护卫持续压非坦克、末120秒占NPC伤害58.1%。后续优先查技能效果落点、散开实际间距与护卫接手后转目标；直接死因已确认，内部取点/威胁决策根因仍有缺口。[逐场证据与限制](../investigations/hos-combat-holder-2026-11-05/WIPE-ANALYSIS.md)。
-
-**2026-11-05 共享停滞修复已收尾**：playerbots新分支 `codex/post-merge-stalls-1105` / `46c6c853`，五项修复分开本地提交，未推送。聊天工作量、饮食判据和UP近邻步行恢复机制检查通过；原175.6秒未直接复现。独立完整批次：HoS B1控制、B2饮食修正版均 **1/5（各3wipe/1aborted）**；最终UP U1 **2/5（3wipe，无入口卡死中止）**。全部自然终态、不补胜率，未验收稳定；八库未闭合0、测试服务/helper已停。[固定版本、逐场失败与下一步](../investigations/post-merge-stalls-2026-11-05/README.md)。
-
-更新：2026-09-21。这里是跨副本的**当前结果索引**，不是 run 日志。证据、失败时间线和假说只写在链接的 campaign/encounter README；冻结的旧逐 run 台账见 [`archive/BOSS-LEDGER-2026-09-21.md`](archive/BOSS-LEDGER-2026-09-21.md)。状态定义见 [`README.md`](README.md)。
-
-默认基线为 Heroic / normal5-v1 / 5 人 / `BotCheats=""` / `GearProfile=none`；凡范围、fixture、预算或二进制不同，均在行内注明，不能混算。
+更新：2026-11-14，仅整理HoS当前索引；其他campaign条目按其原日期/口径保留，本轮未重验。详情不再重复追加到总台账。[原逐轮台账完整归档](archive/BOSS-LEDGER-2026-11-14-before-handover.md)
 
 ## 当前工作面
 
-| campaign | encounter | 当前证据 | 状态 | 下一步 |
-|---|---|---|---|---|
-| [英雄岩石大厅](bosses/heroic-hos/README.md) | [Tribunal of Ages](bosses/heroic-hos-tribunal/README.md) | r32 lifecycle **1/5 DONE**（run745）；run746/748/750/751 为有效动态 wipe。Dark Matter fixed cohort **0/4**、retry R1 **0/5**均已关闭；Gaze smoke只闭合执行/时序观测，未验收效果。Holy Shield uptime（2026-09-23）执行门槛通过但效果 cohort **0/5**，已关闭。r35 远程补视线（含 survivor-retry）中间量达标但 cohort **0/5**，已关闭。**装备档 heroic5gear-n5talents-v1（ilvl 200，天赋/雕纹同 normal5）+ r35 + 框架跟随修正：5/10 DONE**（cohort1 2/5 含框架回归 run802；cohort2 3/5），独立记账。上游同步后 cohort3 0/5、cohort4 5/7，**四 cohort 合计 10/22（45%）**；承伤 52% 来自 Protector，其中过半打非坦克（单坦克拿不住多精英仇恨）。Sjonnir 隔离 boss 战 5/5（正常规则续链仍框架阻断）。 | **ilvl 200 档 5/10；normal5 不稳定** | h5g 档继续积累样本，或推广 ilvl 200 档到其他英雄本。 |
+| 工作面 | 当前结果 | 状态与动作 |
+|---|---|---|
+| [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | A4历史4/5、B3 3/5、C1 1/5；旧A4复测原始4/5、Tribunal4/4但有电源转换限制；分母独立 | **稳定目标未达到，单项根因未定；用户要求整理交接，不继续执行测试。** |
 
-run761 是隔离 Dark Matter observation/execution smoke：bot action 与 28237 非零命中均已验到，但其 wipe 永久排除 lifecycle，未推断效果；cohort run762 是合格的首场动态 wipe；run763 是前置超时诊断，未入 cohort 分母；run764 是合格的第2场动态 wipe；其28237伤害为0，未从n=2推断效果；run765 是第二个前置超时诊断，未入 cohort 分母；run766 为合格第3场动态wipe（5 deaths；action 11=8 true/3 false；28237 damage 6,994），n=3不推断效果；run767为第三个preclear timeout diagnostic（1 death/action=0），未入cohort；已定位死亡bot使共同接近预检提前return的前置框架候选；已build survivor-only retry；diagnostic server启动中，run768 smoke在1 death后五次survivor retry并完成前置（171.392秒），终态因roster casualty aborted；执行通过，仍不入Dark Matter cohort；恢复固定原binary后run769为0ms teleport-stage diagnostic，未入cohort；run770重复0ms teleport-stage diagnostic；已定位为`CANNOT_ENTER_TOO_MANY_INSTANCES`；已清五个测试账号instance times；run771为合格动态wipe（12 action，28237伤害5,038），effect cohort为0/4；run772为preclear casualty diagnostic，固定cohort候选预算耗尽且效果未验收；若继续须从clean modules重建单变量版本化binary后，再以零开始的新cohort；clean retry binary曾因ENOSPC失败；空间恢复后两次继续隔离构建，均于链接 `modules/libmodules.a` 因 `No space left on device` 失败；最近一次从约11 GiB可用空间开始、失败后约5.5 GiB，故11 GiB仍不足。其后用户明确授权删除未使用的26 GiB diagnostic build及14 GiB非live debug build（live server仍来自`var/build/obj`），可用空间约45 GiB；clean retry binary已成功构建、marker/provenance及ready/IDLE启动门已通过；排除样本run773（451.525秒/5 deaths wipe）以8 action（7 true/1 false）及28237→roster非零4,628闭合新binary action+hit gate。已预声明Dark Matter+survivor-retry R1 effect cohort；R1已关闭：run774–778均为合格动态5-death wipe（action=8/10/10/13/4；28237 roster damage=9,510/0/0/558/0）；仅run777 boss_hp_min=76%，故R1为**0/5 DONE**且效果未验收，不混入旧fixed cohort或smoke。Tribunal 的当前增量与诊断边界见 [`HANDOVER-2026-09-21-HOS-TRIBUNAL.md`](HANDOVER-2026-09-21-HOS-TRIBUNAL.md)。
+[11-14主交接](HANDOVER-2026-11-14-HOS.md) · [代码清单/补丁/四库状态](handover/2026-11-14-hos/CODE-STATE.md)。当前源码仍C1，留存旧exe不等于工作树回退；旧运行/构建授权已用完，后续恢复须按用户新指令。
+
+以下矩阵默认Heroic / normal5-v1 / 5人 / BotCheats为空 / GearProfile=none；HoS当前为heroic5gear-n5talents-v2、cheat0原入口，不能混算档位。旧9月当前工作面和逐run叙事均已归档，非当前执行指令。
 
 ## 5 人 campaign 矩阵
 
@@ -104,12 +26,38 @@ run761 是隔离 Dark Matter observation/execution smoke：bot action 与 28237 
 | 英雄艾卓-尼鲁布 | [整本通关](bosses/heroic-an-run/README.md) | **整本通关 v17 4/4**（run 1885–1888，19–22 分钟）；2026-10-02 修复后 4/5（1961 团灭在阿努巴拉克）：克里克希尔守望者拉回入口斜坡拐角逐组打、哈多诺克斯在上层平台等、从坑底网洞跳进水池（`sent`/`summoned`/`hold`/`drop` 路线条目）。 | **进行中（阶段 2）** |
 | 英雄灵魂洪炉 | [整本通关](bosses/heroic-fos-run/README.md) | **整本通关**（2026-10-06）：从入口 3 次击杀（2212、2240 0 死、2242），25–34 分钟；遗留 2241 Devourer 中途停手一次。 | **进行中（阶段 2）** |
 | 英雄古达克 | [整本通关](bosses/heroic-gd-run/README.md) | **整本通关**（2026-10-05，已合并）：从入口到迦尔达拉 7 次击杀（含合并前回归 2204）（2164、2173、2175、2178、2182、2183、2204），33–37 分钟，前 6 次 0 死亡；检查点 3/3。 | **进行中（阶段 2）** |
-| 英雄安卡赫特 | [整本通关](bosses/heroic-ak-run/README.md) | **整本通关**（2026-10-05 第二次合并 `0004a68f`/`91291ac`）：从入口到沃拉兹 10 次击杀（2091–2134）；暮光信徒区多组已修；遗留塔达拉姆偶发火球波（2130）。 | **进行中（阶段 2）** |
+| 英雄安卡赫特 | [整本通关](bosses/heroic-ak-run/README.md) | **整本通关**（2026-10-05 第二次合并 `0004a68f`/`91291ac`）：从入口到沃拉兹 10 次击杀（2091–2134）；暮光信徒区多组已修。近段 20 场 14 杀 / 5 灭 / 1 超时，**5 灭全不在耶戈达**：塔达拉姆火焰球 3（三球叠烧 ~10.5k/s、满血 2.6 s 死，队伍被拉长躲不及）、暮光区 1、入口 trash 1；原「耶戈达志愿者」假设已证伪（2026-10-08）；塔达拉姆火焰球躲避（`exp/ak-taldaram-spheres`）**五路整本判定无收益**（燃烧中位 25,295 vs 改动前 27,503，改动前散布 1,482–55,600，死亡 2/5 vs 3/11）→ 封存不合并；而且"上一版径向候选点导致整本 3/3 卡死"的归因**是错的**（842/947 码卡死在 10-08 之前就有）。真正的主项是**卡死**：整本历史 **16 杀 / 23 灭 / 33 中止 / 1 超时（73 场，22%）**，中止是最大单一桶（45%，其中 15 个还没记原因）；形态已归三类（平台乘降后的空中节点、掉出地图 z≈-123、暮光区分层/拉怪后空转），共同根因是"路线层发一次动作、失败就等"，而真人靠 WASD + 每帧重规划；修法在 `exp/ak-route-stall`（`339b8447` + `f4b68214`：同层最近节点兜底、hold 路径兜底、无守卫直走，均带日志）。观察层缺口：卡死判据只看位移，抓不到"一直动但无进展"（realm2 空转 84 分钟靠手工 stop 收尾）。**2026-10-10**：①**暮光 hold 冻死根因坐实**——坦克下到下层 hold，2 名队员滞留在上层（节点 826/842，距 hold 43/44 码 > `GROUP_RANGE` 35）→ 到齐判据永不满足 → `DungeonRunActions.cpp:213` 静默 `return false`；而卡住看门狗在 **L510**，**顺序上够不到** → 历次"移动兜底"全白改。②**修法（ws-L）验证有效**：在 L213 前先问一次 `StuckWithoutProgress`，单变量 A/B（ws-M 纯 HEAD vs ws-L）中 M 精确冻死 @1138 `(497.3,-806.1,-24.2)`，L 则卡 ~130 s 后推进到 **1818**（Jedoga 区）→ **机制层坐实** ✓。③**比率层无结论**：A/K 批次跑满 30 场**打平（8/15 vs 8/15）**，中途的"45% vs 87%"是假信号；M/L 同理不下结论。④**减员大头更正**：全程承伤 top 是 **Deep Crawler 308k / Eye of Taldaram 233k / 火焰球**，暮光信徒只排 3/6/8，811 s+1228 s 两次早死都在**塔达拉姆区** → **下一轮该做塔达拉姆/火焰球**。 **2026-10-12（`heroic-ak-run-h5g-cc`）**：当日基线 **1 kill / 14 场**，均时 767–1300 s（比原版 `heroic-ak-run-h5g` 的 2474 s 短得多 = **更早崩，不是打得更久**）。本轮量的是「全员脱战站着」的两个来源，不是 boss 机制。①**换包循环修好（ws-V，单变量隔离：build-U 只重编观察器，build-V 只重编 `DungeonRunActions.cpp`，U→V 就这一处）** ✓：`NextItem` 的 `!nearest` 分支原来直接 `continue` 换包，怪一 evade 就换、回来再拉，循环往复 —— **U 批次 realm2 run2426 在 along=245 停 680 s、realm3 run2441 停 540 s**，双双 `route stalled` 中止；改成「守在集合点等它回来」后 **V 的 realm2 run2429 同处只停 135 s 即通过**，一路推到 along=826（1575 s）。**680/540 s → 135 s，本轮最大单笔收益** ✓。②**该补丁有洞（ws-X 补）**：把「没有可打的怪」一律当成「等它回来」是错的 —— **包清掉后 route item 不会自动退休**（只有 `_pullAttempts` 攒到 `MAX_PULL_ATTEMPTS` 才关）；且 `NextItem` 返回 `target=nullptr` 时 `Execute` 的 hold 分支守卫 `if (item && item->hold && target && ...)` **要求 target 非空** → 整段跳过、落进末尾 `!target && ...` 早返回 = **不走去集合点、不 hold、无看门狗、不换包，纯站着**。实测 **realm1 run2430 在 (466.4,-1027.0,30.3) 冻 455 s**（同批 realm2/3/4 同处只停 85–140 s）。修法：`AnySpawnAlive(item)` 区分「怪还在等它回来」与「已清往前走」，并让无 target 的等待也进 hold 分支复用 `StuckWithoutProgress`（90 s 上限）。③**团灭判定改按死亡时间窗（ws-W，回放已验证、实跑待验）**：原判据 `all_of(isDead())` 需连续 3 tick 成立，但 **playerbots 的 bot 死后约 2 秒就在墓地复活**，`route_progress` 的 `alive=N/5` **从不落到 0**（realm1 run2320：310–313 s 五人相继阵亡，**315 s 已 alive=1/5**）→ 真团灭被记成 `aborted: route stalled at 84 yd`，跑尸回来又磨 450 s。**累计口径「5 人都死过」也不对**：315 场里 76 场 kill 中有 2 场全员都死过（run2408 死亡摊在 29 分钟、run2423 摊在 18 分钟）→ 会误判 2 场胜仗。改用**窗口**：全员本次 attempt 内都死过、且首末死亡间隔 ≤ 60 s。阈值依据：wipe 场 97 次全员死亡**中位 31 s / p25 22 s**，kill 场仅 2 次全员死过**最小 735 / 1723 s**，误记成 aborted 的 3 场真团灭窗口 **3/11/17 s** → 60 s 落在 **[17, 735] 的空档**；回放 72 场 wipe 不变、3 场 aborted→wipe、**0 场 kill/timeout 受影响**。**下一步**：装 ws-X（V+X 补洞+W 三合一）跑同口径批次。 **（10-12 后半段）** ④**ws-V 批次终值**：中位最远 along **697 → 1818**，realm1 run2431 **通关**（3148 s，1 死，最远 2481＝沃拉兹门口）→ 卡死修掉后队伍第一次稳定走到 4 号 boss。⑤**新头号卡点＝耶戈达集合点**：realm2 run2429 / realm3 run2442 **独立复现同一坐标** `route stalled at 1818 yd (tank at 366.2,-729.8,-16.2)`，`var/realmN/Playerbots.log` 各 45 次 `waiting for boss item=49 to be attackable`（**trace 只在 Playerbots.log，不进 stdout**；item 索引按 **along 排序**不是文件行序）。机制：item 49=耶戈达、item 48=她的入会者，同一集合点，**集合点离入会者中心 24.8 码而入会者要 26 码内才起身** → 跪着的入会者不可攻击 → item 48 被 `_summonedDone` 永久标记 → boss 不可打 → `return false` 无限等。修法 ws-Y（45 s 超时后走上去）**这批未触发**（竞态没往坏处走）。⑥**第三种形态 → ws-Z**：4/5 阵亡后被 `teleport:to_map=571`（达拉然）复活、活着的 1 人留在副本内 → 领队已死进度冻结 → 8 分钟后记成 `aborted: route stalled`。被传出去的 bot **510 秒零位移**（坐标逐位不变）＝不会自己走回来，恢复不可能。**用户拍板「领队已死直接标识为团灭」**：卡住中止分支先判 `!tank->IsAlive() \|\| tank->GetMapId() != scenarioMap`，成立记 Wipe。**回放 93 场历史卡死：13 场翻成 wipe**（12 场领队已死 + 1 场领队活着但在达拉然——纯按「已死」会漏，必须带上「不在场景地图上」），对击杀场零风险。⑦**`-cc` 是否净负面**：十月整月 12.5%(6/48) vs 原版 31.5%(45/143)，z≈2.6/p≈0.01 但日期构建混杂；同日 10-11 23.1%(3/13) vs 34.5%(10/29) 方向一致但 n 太小。**定论靠 ws-Z 批次的同小时 A/B（4 lane 原版 + 4 lane `-cc`）**。 **（10-12 晚段，头号失败桶定位）** ⑧**A/B 第一轮 8/8 全灭**（原版中位 along 998、`-cc` 632），n=4 判不出——按此复算，要「证明」12.5% vs 31.5% 需 **71 场/臂（共 142 场，8 lane 连续跑约 11 小时）**；**改为按用户决定走原版**（两口径同向且原版更简单），A/B 问题挂起。⑨**第一大厅三组 Deep Crawler 一起开打 = 头号失败桶**（四场独立复现）：item1(1只,485.2,-995.7) 与 item3(4只,493.4,-972.8) **相距 24.3 码**，`pull=30` 让领队为够着 item1 从集合点往前走了 **18 码**，停在离 item3 最近那只 **24.8 码**处 → 1+4 只同时上场 → 5 人 40 秒被打光（当天 47%）。**逐秒时间线（realm6 run2437）**：55–75 s 走到 hold，80–135 s 停在 (475.5,-1010.5)，85 s 起 combat=true，5→4→3→2 递减。**判据（前 300 秒同时 Deep Crawler 峰值）**：**kill 场从未超过 3**（这条是整套诊断的基石，多次复核成立）；FIX 前 wipe/aborted 场 **≥4 的比例：原版 55%（6/11）、`-cc` 75%（9/12）**。
+「3 只同时」是普遍现象（95–105 s 几乎每场都有，通关场也吃），**第 4 只加入才是分水岭**。
+⚠️ **口径警告**：第一版工具带 `duration_ms > 0` 过滤，只统计已结束的场次，而**早灭的先结束** → 存活者偏差，曾算出「43% → 14%」的假改善；
+去掉过滤后（含在飞场次的前 300 秒）**原版 55% → 43%（n=7）等于没测出**。另外三组 Deep Crawler 是 **1+3+4=8 只**，有些场次三组全拉，峰值能到 8——「1 只 + 4 只」只是其中一种形态。⑩**修法 ws-pullback（拉完回撤到集合点再打）**：只让领队回撤（`item->hold && target && !item->boss && GroupFighting() && !AtHold && dist<=15` → MoveTo(hold)），**不动队伍扣留逻辑**（run 2124 前科：战斗中扣住队伍 → 被扣在看不见裂隙处七分钟打不掉）。**分支确认在执行**——临时诊断 `PULLBACK CHECK` 打出 `hold=true boss=false target=Deep Crawler fighting=true atHold=false dist=11.4`，六项判定全真；同场景对照领队到集合点平均距离 **20.9 → 10.8 码**。**批次终值（20 场，ws-pullback 全原版，含在飞场次前 300 秒）**：
+第一大厅 Deep Crawler 峰值 **≥4 的比例 6/19 = 32%**，对照 **FIX 前原版 6/11 = 55%**（`-cc` 75%）——**方向一致但 Fisher p≈0.22，n=20 仍未显著**；
+最远 along 中位 577（FIX 前混合口径 349），0-499 占比 45%（前 52%）。批次 19:36 起跑，20 场后因机器休眠收尾（用户要求 20:30 前停）。
+**结论：行为层已验证，结果层方向一致但未达显著，需要更多样本或更强的改动。** **⑬补的一刀（路线数据）：集合点本身的位置。** 回撤只把领队带回集合点，而**集合点本身就在仇恨边缘**——旧 `hold=466.4,-1027.0,30.3` 到三组只有 **36.5 / 35.2 / 52.5 码**。把三条共用该 hold 的条目（`pack 199`×2、`pack 221`）改成路线真实节点 **`node 139 (442.0,-1044.7,29.0)`**，到三组 **65.3 / 58.6 / 80.3 码**。**重载不用重启**：`playerbots routes reload`（`Console::Yes`，从 FIFO 发，8 个 realm 各一次；约束是「没有 bot 在跑路线时」）。实测生效：批次跑起来后 60–180 s，realm1/3/8 领队坐标**正好是 442.0,-1044.7** 且 `combat=true`。 **⑭本批（回撤 + 新集合点）终值（16 场）**：**kill 4/16 = 25%**（四场最远 along 2481/2481/2481/2497）……
+
+> ⚠️⚠️ **2026-10-13 02:45 重大更正 —— 上面 ⑨ 的「判据」与 ⑩⑭ 的「改善」都不成立** ⚠️⚠️
+>
+> 我自己的分析脚本用 **`r.id` 单独做 key、没带 realm**，而**不同 realm 的 run id 会重复** → 不同 realm 的同号 run 被合并、峰值被抬高。
+> 用正确口径（realm+run 唯一 key）重算 **10-09 起 206 场原版**：
+>
+> | 结果 | 第一大厅 Deep Crawler 峰值 |
+> |---|---|
+> | **kill（38 场）** | 2只:2、3只:34、**4只:1、5只:1 → 最大 5** |
+> | wipe（97 场） | 2只:4、3只:68、**4只:23、5只:2** |
+> | aborted（71 场） | 2只:4、3只:58、**4只:7、5只:2** |
+>
+> **①「通关场次峰值从不超过 3」是错的**（38 场 kill 里 2 场到 4–5）。关联方向仍成立（≥4 占 wipe 的 26%、kill 的 5%，5 倍），**但不是干净分界**。
+> **②基线是 22%，不是 55%。** 同日内：**22:19 之前 15/69 = 22% → 新集合点批次 3/16 = 19% → 加量批次 6/32 = 19%** —— **改动对判据的影响等于零。**
+> **③因此 ⑩（回撤）与 ⑬（新集合点）的「有效性」在本数据上不成立。** 唯一还站得住的是 ⑩ 的行为层证据
+> （领队到集合点距离 20.9 → 10.8 码，同场景对照）和 ⑬ 的「改动确实生效了」（领队坐标落在新集合点）。
+> **④通关率**：同一天内 22:19 之前 **0/55 = 0%** → 新集合点批次 **4/16 = 25%** → 加量 **2/24 = 8.3%**，合计 **6/95 = 6.3%**。
+> 而**按天看原版通关率是 10 倍级波动**（10-10 **53.6%** / 10-11 34.5% / 10-12 **5.6%** / 10-13 9.4%），今天整天都低，
+> 所以拿今天的数据判任何改动的通关率收益都不成立。
+> **重新做这条线的正确姿势**：先固定一个「同一天、同二进制、交替 A/B」的对照，再做单变量改动 —— 不要跨天比、不要用带 bug 的聚合脚本。⑪**两个观察层坑**：**`TraceDue()` 的 10 秒窗口是全 action 共享的，会把分支的 trace 完全饿死**（该分支跑了数十秒一行没打出来，差点被我判成「没执行」）→ 判「是否执行」必须用独立计时器或打印判定项取值；**重启 worldserver 必然留下 `finished_at IS NULL` 的孤儿行，而批次轮询靠这一列判忙闲，一行就能卡死整批（当天三次）** → 已把「闭合孤儿行」加进 `restart_realm.sh` / `restart_world.sh`。⑫**验证进展**：**团灭时间窗（ws-W）已验证** ✓ —— realm4 run2444 五人死在 **382/392/410/417/418 s（36 秒窗口）**，老 `allDead` 没抓到、新窗口抓到；ws-Z 与 ws-Y 仍未被触发（93 场回放支持 ws-Z）。 | **进行中（阶段 2）** |
 | [魔枢](bosses/heroic-nexus/FIXTURE-SURVEY.md) | [泰蕾斯特拉](bosses/heroic-nexus-telestra/README.md) | 完整链路已有击杀；run409 控制链 3 kill、2 作废。 **ilvl 200 档：5/5 kill、0 死**。 | **当前配置击杀** |
 | 同上 | [阿诺姆鲁斯](bosses/heroic-nexus-anomalus/README.md) | 正常规则；300s 档 9/10，420s 档 4/5（不同预算 cohort）。 | **完成** |
 | 同上 | [奥莫洛克](bosses/heroic-nexus-ormorok/README.md) | 完整链路 6/8，0 boss-stage wipe；2 场清怪减员。 **ilvl 200 档：5/5 kill、1 死**。 | **当前配置击杀** |
 | 同上 | [凯利丝塔萨](bosses/heroic-nexus-keristrasza/README.md) | 隔离形态（三球体 DONE fixture）run422 5/5、零死亡；端到端链式未验。 | **稳定击杀（隔离）** |
-| [艾卓-尼鲁布](bosses/heroic-an/README.md) | [阿努巴拉克](bosses/heroic-an-anubarak/README.md) | 完整遭遇战有 kill；历史优化与共享层证据见 README。 **ilvl 200 档：53 kill / 61 启动（87%）**；失败为 7 次潜地期间全员脱战致 boss 复位（`SelectVictim` 无目标 evade，战斗引用断开原因未找到，最近 20 场未复现）+ 1 次超时；躲 AoE 无收益。 | **调查中** |
+| [艾卓-尼鲁布](bosses/heroic-an-run/README.md) | [阿努巴拉克](bosses/heroic-an-anubarak/README.md) | 完整遭遇战有 kill；历史优化与共享层证据见 README。 **ilvl 200 档：53 kill / 61 启动（87%）**；失败为 7 次潜地期间全员脱战致 boss 复位（`SelectVictim` 无目标 evade，战斗引用断开原因未找到，最近 20 场未复现）+ 1 次超时；躲 AoE 无收益。 | **调查中** |
 | 同上 | [哈多诺克斯](bosses/heroic-an-hadronox/README.md) | 完整遭遇（召唤物开怪 + 实例状态确认），ilvl 200 档 + MasterlessAvoidAoe + 坦克离云 + 克里克希尔节点作用域修正：**5/5、0 死，144–189 秒**（run915–919）。此前各 cohort 在 DPS 被克里克希尔节点劫持下测得，已作废。 | **稳定击杀（ilvl 200 档）** |
 | 同上 | [克里克希尔](bosses/heroic-an-krikthir/README.md) | 完整遭遇（含 9 只前置守望者）。ilvl 200 档 + 开怪门禁 `PrerequisiteRepullDelaySeconds=20`（raidtest `4790175`）：**17/20 启动 kill**（run950–982，原 15/30）；进入 boss 战后全部击杀。剩余中止为全员脱战时 boss 自身 evade。 | **基本稳定（ilvl 200 档）** |
 | [达克萨隆要塞](bosses/heroic-dtk-trollgore/README.md) | Trollgore / [Novos](bosses/heroic-dtk-novos/README.md) / [Tharon'ja](bosses/heroic-dtk-tharonja/README.md) / [King Dred](bosses/heroic-dtk-dred/README.md) | 四 boss 均已有正常规则隔离 boss 战通过；Dred 经共享 LOS 修复后 15/16。 | **完成（boss 机制口径）** |
@@ -132,8 +80,8 @@ run761 是隔离 Dark Matter observation/execution smoke：bot action 与 28237 
 | [魔环](bosses/heroic-oculus/README.md) | Drakos / Varos / Urom / Eregos | **仅 ilvl 200 档**：Drakos **5/5**（完整）；Varos **5/5**（地面隔离，非龙战）；Urom **5/5**（内环本体战隔离）；Eregos **2/5**（龙战完整遭遇；骑龙躲 Planar Anomaly `d1181635`，改前 0/14，剩余团灭在 20–30%）。 | **4/4 有击杀（ilvl 200 档；Eregos 不稳定）** |
 | [冠军的试炼](bosses/heroic-toc5/README.md) | Grand Champions / Eadric / Paletress / Black Knight | **仅 ilvl 200 档，隔离**：Eadric **5/5**；Paletress **5/5**（反射护盾修复 `647c9c66` 后，修前 0/3）；Black Knight **5/5**（副本事件开战，正常规则）；Grand Champions 地面阶段 **6/6**（隔离，跳过骑乘，`KillOnInstanceData`）；**完整遭遇（骑乘 + 地面，正常规则）2/5**（2026-09-27：bot 自拿枪上马、拼枪破盾、践踏，`heroic-toc5-champions-h5g`）。 | **4/4（ilvl 200 档；Grand Champions 完整遭遇不稳定）** |
 | [映像大厅](bosses/heroic-hor/README.md) | Falric / Marwyn / Frostsworn General / 巫妖王逃亡 | **仅 ilvl 200 档**：Frostsworn General **5/5**（隔离；核心反射体免疫修复 `12c3ed4b7`）；Falric **3/18**（波次 + Hopelessness 总吞吐，BACKLOG 23）；巫妖王逃亡 **0/5**（2026-09-27 首建，隔离前三战与对峙剧情；过 3 面冰墙 3 次、倒在第 4 面，BACKLOG 23）；Marwyn 未建（链式）。 | **1/4；其余待确认** |
-| [岩石大厅](bosses/heroic-hos/README.md) | Krystallus / [Maiden](bosses/heroic-hos-maiden/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) / [Sjonnir](bosses/heroic-hos-sjonnir/README.md) | Krystallus 5/5（总2 death，证据边界）；Maiden 隔离 5/5（1 death）；Tribunal r32 1/5 DONE、未完成；Sjonnir **隔离 boss 战 5/5**（fixture 预置 Tribunal DONE+开门；正常规则续链仍框架阻断）；Tribunal ilvl 200 档 5/10。 | **完成（boss 机制口径；Maiden/Sjonnir 隔离，Tribunal 需 ilvl 200 档）** |
-| 同上（本机） | [整本通关](bosses/heroic-hos-run/README.md) | **整本 7 次通关**（2339/2345/2363/2364/2365/2369/2370，2026-10-08；最近 11 次 5 通；未合并 `backlog/vh`）  |  |
+| [岩石大厅](bosses/heroic-hos/README.md) | Krystallus / [Maiden](bosses/heroic-hos-maiden/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) / [Sjonnir](bosses/heroic-hos-sjonnir/README.md) | 历史机制样本：Krystallus 5/5（总2 death，证据边界）；Maiden 隔离 5/5（1 death）；Tribunal r32 1/5 DONE、未完成；Sjonnir **隔离 boss 战 5/5**（fixture 预置 Tribunal DONE+开门；正常规则续链仍框架阻断）；Tribunal ilvl 200 档 5/10。 | **历史隔离/装备口径，不外推当前整本；当前候选未验收** |
+| 同上（本机） | [整本通关](bosses/heroic-hos-run/README.md) | 历史A4 4/5、B3 3/5、当前C1 1/5独立；旧A4复测原始4/5有电源转换，严格干净对照未接受。10月整本结果保留在历史记录。 | **候选未验收，当前只交接** |
 
 ## 团队副本 / 非当前队列
 
