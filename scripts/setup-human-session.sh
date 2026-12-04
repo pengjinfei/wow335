@@ -48,13 +48,13 @@ if [ -z "$ROGUE_NAME" ]; then echo "guid $ROGUE_GUID 不在账号 $ROGUE_ACCOUNT
 echo "==== 将要做的改动 ===="
 echo "1. realmlist.address / localAddress -> $LAN_IP"
 echo "   （认证后服务器告诉客户端连哪里；现在是 127.0.0.1，局域网客户端必然失败）"
-echo "   注意：本机应用防火墙已关闭，改完后局域网内任何设备都能连 3724/8085。"
+echo "   注意：本机应用防火墙已关闭，改完后局域网内任何设备都能连 3724/45000。"
 echo "   不要在路由器上把这两个端口转发到公网。"
 echo "2. playerbots_account_links: 账号 $ROGUE_ACCOUNT 与 ${BOT_ACCOUNTS[*]} 双向互链"
 echo "   （让你能用 .playerbots bot add 控制另外四个账号上的角色）"
 echo "3. account set password $ACCOUNT_NAME <你指定的密码>（经 worldserver 控制台）"
 echo
-echo "你登录后使用：账号 $ACCOUNT_NAME / 角色 $ROGUE_NAME（人类盗贼，rogue_combat，ilvl 200）"
+echo "你登录后使用：账号 $ACCOUNT_NAME / 角色 ${ROGUE_NAME}（人类盗贼，rogue_combat，ilvl 200）"
 
 if [ "$APPLY" -eq 0 ]; then
   echo
@@ -100,7 +100,7 @@ cat <<INFO
 1. 客户端 realmlist.wtf 改为：  set realmlist $LAN_IP
    （端口 3724 是默认，不用写；客户端必须是 3.3.5a build 12340）
 2. 两台机器需在同一网段。
-3. 登录：账号 $ACCOUNT_NAME，密码为你刚指定的那个；选角色 $ROGUE_NAME。
+3. 登录：账号 ${ACCOUNT_NAME}，密码为你刚指定的那个；选角色 ${ROGUE_NAME}。
 4. 进游戏后逐个加 bot（它们必须处于离线状态）：
      .playerbots bot add raidteahfivc      # 圣骑士坦克（已验证）
      .playerbots bot add raidtebhfivc      # 戒律牧治疗（已验证）

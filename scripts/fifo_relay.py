@@ -18,7 +18,10 @@ import os
 import sys
 import time
 
-FIFO = os.environ.get("AC_WORLD_FIFO", "/tmp/ac_world_fifo")
+# usage: fifo_relay.py [<fifo path>]   - the path may also come from AC_WORLD_FIFO.
+# Given on the command line it shows up in the process list, so each realm's relay can be found
+# and replaced by its own FIFO (restart_realm.sh does that for realms beyond the first).
+FIFO = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("AC_WORLD_FIFO", "/tmp/ac_world_fifo")
 
 
 def main() -> int:
