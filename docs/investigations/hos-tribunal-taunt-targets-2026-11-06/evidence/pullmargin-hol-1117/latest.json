@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-17T23:03:44.596976+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2543,
+      "attempt": 1788429766,
+      "started_at": "2026-11-17 22:01:45",
+      "scenario": "heroic-hol-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-17 22:22:43",
+      "terminal_row": "2543\t2026-11-17 22:22:43\t1788429766\taborted\t1257013\t0\troute stalled at 68 yd (tank at 1327.2,191.8,53.1)"
+    },
+    {
+      "realm": 2,
+      "run": 2521,
+      "attempt": 1788429744,
+      "started_at": "2026-11-17 22:22:44",
+      "scenario": "heroic-hol-run-h5g",
+      "full_hos_denominator": true,
+      "closed": false
+    },
+    {
+      "realm": 3,
+      "run": 2535,
+      "attempt": 1788429758,
+      "started_at": "2026-11-17 22:23:00",
+      "scenario": "heroic-hol-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-17 22:28:06",
+      "terminal_row": "2535\t2026-11-17 22:28:06\t1788429758\taborted\t0\t0\tattempt row not visible (db queue stalled)"
+    },
+    {
+      "realm": 4,
+      "run": 2537,
+      "attempt": 1788429761,
+      "started_at": "2026-11-17 22:30:54",
+      "scenario": "heroic-hol-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-17 22:53:04",
+      "terminal_row": "2537\t2026-11-17 22:53:04\t1788429761\taborted\t1329795\t0\troute stalled at 138 yd (tank at 1325.5,111.0,40.2)"
+    },
+    {
+      "realm": 5,
+      "run": 2499,
+      "attempt": 1788429722,
+      "started_at": "2026-11-17 22:37:15",
+      "scenario": "heroic-hol-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-11-17 22:53:04",
+      "terminal_row": "2499\t2026-11-17 22:53:04\t1788429722\taborted\t948249\t0\troute stalled at 68 yd (tank at 1325.6,179.0,53.7)"
+    }
+  ],
+  "progress": [
+    {
+      "realm": 2,
+      "latest": "2449757\troute_progress:along=171 pos=1273.9,106.2,33.5 alive=5/5 combat=false"
+    }
+  ]
+}
