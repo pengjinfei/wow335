@@ -68,7 +68,7 @@ WHERE a.run_id = <run_id> ORDER BY e.rel_ms, e.id;
 
 先分层：框架/角色/数据/底层策略。最小复现成立后，只在所属仓库修复。mod-playerbots 的 master 和核心 Playerbot 为上游基线，不直接提交；开发主干（2026-09-26 起）：core `main`、playerbots `main`、raidtest `dev`，直接在主干提交；短期实验可建 `exp/<主题>` 分支，合入或放弃后删除。已有 dev 含补丁时不得随意重置。共享同一构建目录时，切分支后必须确认源码与二进制对应，不与其他测试同时操作。
 
-**分支状态（2026-12-04）**：四库工作分支已合入主干（管理库 `main` 含 `codex/post-merge-stalls-1105` 与 `feat/run-replay`；playerbots `main` 含 `codex/post-merge-stalls-1105`；raidtest `dev` 含 `codex/hos-knockback-floor-1105`），均未推送。未合入的只剩 playerbots 9–10 月实验分支：`exp/ak-taldaram-spheres`（判定无收益封存）、`exp/hor-escape-heroism`、`exp/maexxna-cure-webwrap`（WIP）、`exp/skadi-behind-tank`、`exp/skadi-whirlwind-axis`、`exp/svala-channeler`、`exp/svala-channeler-ranged`，以及 `backup/vh-before-rebase`（VH 路线 rebase 前备份，内容已以新提交进主干）。`backlog/2026-09-27`、`backlog/pos`（两库）提交内容已按 patch 进主干。
+**分支状态（2026-12-04）**：四库工作分支已合入主干并删除；9–10 月实验分支（exp/*、backup/vh-before-rebase、backlog/*、mymac/*）本地与 fork 均已删除（删前 SHA 见当日会话，可经 reflog 找回）。core/playerbots/raidtest 主干已推 fork。fork 上保留：上游基线（master、Playerbot、Playerbot_v16、master_v16），本项目之外的旧分支（playerbots TravelSystem-pr、feature/new_rpg_and_nav_*、fixGuildArena），raidtest `mymac/dev`（my-mac 线，3 个提交未进 dev）。
 
 远端 fork 已配置（2026-09-07）：`pengjinfei/mod-playerbots`，remote `mine`（`git remote add mine https://github.com/pengjinfei/mod-playerbots.git`），`origin` 保留上游地址。主干是 fork 的 `main`（`mine/dev` 已停用）。提交到本地 `main` 后 `git push git@github.com:pengjinfei/mod-playerbots.git main`（HTTPS token 缺 workflow 权限，含 workflow 改动时会被拒）；同步上游：`git fetch origin master && git merge origin/master` 后回归再推。记录 fork URL、base SHA、补丁 SHA、PR 和同步状态。不要因准备修复自动同步上游，先保留稳定复现基线；同步单独形成变更和回归。
 
