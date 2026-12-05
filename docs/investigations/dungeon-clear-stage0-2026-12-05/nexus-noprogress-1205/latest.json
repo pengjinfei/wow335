@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-05T22:41:47.141059+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2556,
+      "attempt": 1788429779,
+      "started_at": "2026-12-05 21:50:05",
+      "scenario": "heroic-nexus-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-12-05 22:35:51",
+      "terminal_row": "2556\t2026-12-05 22:35:51\t1788429779\tkill\t2745370\t5\tboss state completion"
+    },
+    {
+      "realm": 2,
+      "run": 2534,
+      "attempt": 1788429757,
+      "started_at": "2026-12-05 21:50:19",
+      "scenario": "heroic-nexus-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-12-05 22:02:57",
+      "terminal_row": "2534\t2026-12-05 22:02:57\t1788429757\twipe\t757919\t5\tall members died within a short window"
+    },
+    {
+      "realm": 3,
+      "run": 2552,
+      "attempt": 1788429775,
+      "started_at": "2026-12-05 21:50:33",
+      "scenario": "heroic-nexus-run-h5g",
+      "full_hos_denominator": true,
+      "closed": false
+    },
+    {
+      "realm": 4,
+      "run": 2550,
+      "attempt": 1788429774,
+      "started_at": "2026-12-05 21:50:46",
+      "scenario": "heroic-nexus-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-12-05 22:40:01",
+      "terminal_row": "2550\t2026-12-05 22:40:01\t1788429774\taborted\t2954451\t2\tno progress for 300 s at 2514 yd (tank at 301.5,-5.5,-15.6)"
+    },
+    {
+      "realm": 5,
+      "run": 2512,
+      "attempt": 1788429735,
+      "started_at": "2026-12-05 21:51:00",
+      "scenario": "heroic-nexus-run-h5g",
+      "full_hos_denominator": true,
+      "closed": true,
+      "finished_at": "2026-12-05 22:33:58",
+      "terminal_row": "2512\t2026-12-05 22:33:58\t1788429735\tkill\t2577446\t0\tboss state completion"
+    }
+  ],
+  "progress": [
+    {
+      "realm": 3,
+      "latest": "3065424\troute_progress:along=2514 pos=300.9,-24.9,-16.5 alive=5/5 combat=true"
+    }
+  ]
+}

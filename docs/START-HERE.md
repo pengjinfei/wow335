@@ -26,6 +26,11 @@
 
 证据目录：`docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/<批次>/`（FINDINGS.md、run.py、realmN/events.tsv.gz；逐动作日志 `*.txt.gz` 只在本机）。五本回归与拉怪射程：[regress-1117](investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/regress-1117-FINDINGS.md)。
 
+## 2026-12-05 借鉴 mod-dungeon-clear
+
+- 阶段 0 已完成：`tools/runlab/oracles.py`、`routecheck.py --estimate`。结论见 [stage0 FINDINGS](investigations/dungeon-clear-stage0-2026-12-05/FINDINGS.md)：P1"输出等坦克"否决；Tribunal 慢接手主因是坦克还在打上一波。
+- 阶段 3：raidtest 无进展判据（300 s，内容信号）已提交 raidtest dev `770185a`（未推送）。魔枢 5 场 3/5，零误报，抓到 1 次 Keristrasza 卡住，比位移判据早约 4.5 分钟。见 [nexus-noprogress-1205](investigations/dungeon-clear-stage0-2026-12-05/nexus-noprogress-1205/FINDINGS.md)。
+
 ## 下一步（待用户定）
 
 1. HoL pack 627：拉怪点 (1349.2,-210) 在坡下看不见怪，需开服用 `.raidtest los` 在坡上找有视线、离 627 >20 码的点。
