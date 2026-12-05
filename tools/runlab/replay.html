@@ -2,338 +2,852 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>run replay</title>
+<title>打本回放</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font: 12px/1.4 -apple-system, "PingFang SC", sans-serif; background: #15171c; color: #d8dbe2; display: flex; flex-direction: column; height: 100vh; }
-  header { display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: #1d2027; border-bottom: 1px solid #2c303a; flex-wrap: wrap; }
-  header .title { color: #8a90a0; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40vw; }
-  button, select { background: #2a2e38; color: #d8dbe2; border: 1px solid #3a3f4c; border-radius: 4px; padding: 3px 8px; font: inherit; cursor: pointer; }
-  button:hover { background: #343947; }
-  #clock { font-variant-numeric: tabular-nums; font-size: 14px; min-width: 120px; text-align: center; }
+  body { margin: 0; font: 13px/1.45 -apple-system, "PingFang SC", sans-serif; background: #101217; color: #dde1e8; display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; gap: 6px; align-items: center; padding: 6px 10px; background: #181b22; border-bottom: 1px solid #2a2e38; flex-wrap: wrap; }
+  header .title { color: #7f8696; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; font-size: 12px; }
+  button, select { background: #262a34; color: #dde1e8; border: 1px solid #3a3f4c; border-radius: 4px; padding: 3px 9px; font: inherit; cursor: pointer; }
+  button:hover { background: #313644; }
+  button.on { background: #36507a; border-color: #4d6ea3; }
+  #clock { font-variant-numeric: tabular-nums; font-size: 15px; min-width: 130px; text-align: center; }
   main { flex: 1; display: flex; min-height: 0; }
   #mapWrap { flex: 1; position: relative; min-width: 0; }
-  #map { width: 100%; height: 100%; display: block; cursor: grab; }
-  #legend { position: absolute; left: 8px; bottom: 8px; background: #1d2027cc; padding: 4px 8px; border-radius: 4px; color: #9aa0ae; }
-  aside { width: 430px; border-left: 1px solid #2c303a; display: flex; flex-direction: column; min-height: 0; }
-  #cards { padding: 6px; border-bottom: 1px solid #2c303a; }
-  .card { display: grid; grid-template-columns: 14px 1fr; gap: 0 6px; padding: 3px 0; border-bottom: 1px dashed #2a2e38; }
-  .sw { width: 12px; height: 12px; border-radius: 3px; margin-top: 2px; }
-  .bar { height: 6px; background: #2a2e38; border-radius: 2px; overflow: hidden; margin: 2px 0; }
+  #map, #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #map { cursor: grab; }
+  #status { position: absolute; left: 10px; top: 10px; background: #181b22e6; padding: 6px 10px; border-radius: 6px; font-size: 14px; }
+  #status .big { font-size: 16px; font-weight: 600; }
+  #legend { position: absolute; left: 10px; bottom: 10px; background: #181b22e6; padding: 6px 10px; border-radius: 6px; color: #aab0bd; font-size: 12px; line-height: 1.7; }
+  #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 3px; }
+  #toggles { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+  aside { width: 440px; border-left: 1px solid #2a2e38; display: flex; flex-direction: column; min-height: 0; }
+  h3 { margin: 0; padding: 6px 10px 2px; font-size: 12px; color: #7f8696; font-weight: 600; }
+  #cards { padding: 0 10px 6px; }
+  .card { display: grid; grid-template-columns: 12px 1fr; gap: 0 8px; padding: 4px 0; border-bottom: 1px dashed #262a33; }
+  .sw { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; }
+  .bar { height: 6px; background: #262a34; border-radius: 3px; overflow: hidden; margin: 3px 0 1px; }
   .bar > i { display: block; height: 100%; }
-  .muted { color: #7d8392; }
-  .act { color: #9aa0ae; font-size: 11px; word-break: break-all; max-height: 3.2em; overflow: hidden; }
+  .muted { color: #7f8696; }
+  .act { color: #9aa1ae; font-size: 12px; }
   .act b { color: #8fd18f; font-weight: normal; }
-  #filters { padding: 4px 6px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #2c303a; }
-  #log { flex: 1; overflow-y: auto; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
-  #log div { padding: 1px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-  #log div:hover { background: #262a33; white-space: normal; }
-  #log .future { opacity: .45; }
-  .k-damage-in { color: #ff8a80; } .k-damage-out { color: #e6d38a; } .k-heal { color: #8fd18f; }
-  .k-cast { color: #8fb8ff; } .k-death { color: #fff; background: #5a1f24; } .k-engage, .k-holder { color: #ffab66; }
-  .k-action { color: #9aa0ae; } .k-stage { color: #c9a0ff; } .k-misc { color: #a0c8c8; }
-  #tl { height: 74px; width: 100%; display: block; border-top: 1px solid #2c303a; cursor: pointer; }
+  #wipeCard { margin: 4px 10px 6px; padding: 8px 10px; background: #2a1719; border: 1px solid #8b1d2c; border-radius: 6px; display: none; font-size: 12px; line-height: 1.6; }
+  #wipeCard .head { font-weight: 600; color: #ff8a8a; font-size: 13px; }
+  #wipeCard b { color: #ffd0d0; font-weight: 600; }
+  .deb { color: #d7a6ff; } .tnt { color: #ffcc80; }
+  #recap { margin: 4px 10px 6px; padding: 8px 10px; background: #2a1719; border: 1px solid #5a2a30; border-radius: 6px; display: none; }
+  #recap .head { font-weight: 600; color: #ffb4b4; }
+  #recap table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12px; }
+  #recap td { padding: 1px 4px; } #recap td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  #filters { padding: 4px 10px; display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid #2a2e38; border-bottom: 1px solid #2a2e38; font-size: 12px; }
+  #focusBar { padding: 4px 10px; background: #2b2a1a; border-bottom: 1px solid #5a5530; color: #ffe08a; font-size: 12px; display: none; }
+  .card { cursor: pointer; } .card.sel { background: #2b2a1a; }
+  #log { flex: 1; overflow-y: auto; font-size: 12px; }
+  #log div { padding: 1px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  #log div:hover { background: #20242c; white-space: normal; }
+  #log .future { opacity: .4; }
+  #log .t { color: #6c7383; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .k-damage-in { color: #ff9a90; } .k-damage-out { color: #e6d38a; } .k-heal { color: #8fd18f; }
+  .k-cast { color: #8fb8ff; } .k-death { color: #fff; background: #5a1f24; } .k-engage { color: #ffab66; }
+  .k-action { color: #9aa1ae; } .k-aura { color: #d7a6ff; } .k-stage { color: #c9a0ff; } .k-misc { color: #a0c8c8; }
+  #tlWrap { position: relative; border-top: 1px solid #2a2e38; padding-top: 15px; background: #15171d; }
+  #tl { height: 120px; width: 100%; display: block; cursor: pointer; }
+  #tlLegend { position: absolute; left: 8px; top: 1px; font-size: 11px; color: #7f8696; pointer-events: none; }
 </style>
 </head>
 <body>
 <header>
   <span class="title" id="title"></span>
-  <button id="prevDeath" title="上一次死亡">⏮ 死亡</button>
-  <button id="back" title="← 后退 5 秒（Shift 1 秒）">−5s</button>
-  <button id="play" title="空格">▶</button>
-  <button id="fwd" title="→ 前进 5 秒（Shift 1 秒）">+5s</button>
-  <button id="nextDeath" title="下一次死亡">死亡 ⏭</button>
-  <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select>
+  <button id="prevDeath" title="跳到上一次死亡前 3 秒">⏮ 上次死亡</button>
+  <button id="back" title="← 后退 5 秒（Shift 1 秒）">−5 秒</button>
+  <button id="play" title="空格">▶ 播放</button>
+  <button id="fwd" title="→ 前进 5 秒（Shift 1 秒）">+5 秒</button>
+  <button id="nextDeath" title="跳到下一次死亡前 3 秒">下次死亡 ⏭</button>
+  <select id="speed" title="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
   <span id="clock"></span>
   <select id="wipes"></select>
-  <button id="follow" title="镜头跟随队伍（拖动地图会关闭）">跟随 ✓</button>
 </header>
 <main>
-  <div id="mapWrap"><canvas id="map"></canvas><div id="legend"></div></div>
+  <div id="mapWrap">
+    <canvas id="gl"></canvas>
+    <canvas id="map"></canvas>
+    <div id="status"></div>
+    <div id="toggles">
+      <button id="follow" class="on" title="镜头跟着队伍走；拖动地图会关掉">跟随队伍</button>
+      <button id="tRoute" title="预设的行进路线和怪组位置">路线</button>
+      <button id="tNames" class="on" title="怪的名字">怪名</button>
+      <button id="t3d" class="on" title="斜着看，能看出高低、台阶和楼层；右键拖动（或 Shift+拖动）转视角，Q/E 旋转">2.5D</button>
+      <button id="north" title="把视角转回北朝上">北↑</button>
+    </div>
+    <div id="legend"></div>
+  </div>
   <aside>
+    <div id="wipeCard"></div>
+    <div id="recap"></div>
+    <h3>队伍此刻</h3>
     <div id="cards"></div>
     <div id="filters"></div>
+    <div id="focusBar"></div>
     <div id="log"></div>
   </aside>
 </main>
-<canvas id="tl"></canvas>
+<div id="tlWrap"><canvas id="tl"></canvas><div id="tlLegend">每行一人：底色=血量 · 顶部红=挨打 · 底部灰=AI 空转 · 底部橙=离治疗 &gt;40 码 · ▲开怪（红=叠怪）· 橙柱=怪在打非坦克 · 暗红=战斗中 · 深红=团灭 · 点名字选中，点别处跳转</div></div>
 <script>
 const D = /*DATA*/null;
 
-const CLASS = { warrior: "#C79C6E", paladin: "#F58CBA", hunter: "#ABD473", rogue: "#FFF569", priest: "#F0F0F0",
-  death: "#C41F3B", dk: "#C41F3B", shaman: "#0070DE", mage: "#69CCF0", warlock: "#9482C9", druid: "#FF7D0A" };
-const TRAIL_MS = 10000, ENEMY_TTL_MS = 20000, HIT_MS = 1200, LOG_BEFORE_MS = 12000, LOG_AFTER_MS = 2000;
+// ---------- names
+const CLASS = [["warrior", "#C79C6E", "战士"], ["paladin", "#F58CBA", "圣骑"], ["hunter", "#ABD473", "猎人"], ["rogue", "#FFF569", "盗贼"],
+  ["priest", "#F0F0F0", "牧师"], ["death", "#C41F3B", "死骑"], ["dk", "#C41F3B", "死骑"], ["shaman", "#2a8cff", "萨满"],
+  ["mage", "#69CCF0", "法师"], ["warlock", "#9482C9", "术士"], ["druid", "#FF7D0A", "德鲁伊"]];
+const SPEC = { prot: "防", protection: "防", holy: "神", ret: "惩戒", retribution: "惩戒", disc: "戒律", discipline: "戒律", shadow: "暗影",
+  assassination: "刺杀", combat: "战斗", subtlety: "敏锐", fire: "火", frost: "冰", arcane: "奥", elemental: "元素", enhancement: "增强",
+  restoration: "恢复", resto: "恢复", arms: "武器", fury: "狂暴", balance: "平衡", feral: "野性", bear: "熊", blood: "血", unholy: "邪恶",
+  affliction: "痛苦", demonology: "恶魔", destruction: "毁灭", bm: "兽王", beastmastery: "兽王", marksmanship: "射击", survival: "生存" };
 const members = D.members.map(m => m.guid), isMember = new Set(members);
 const tanks = new Set(D.events.filter(e => e[1] === "tstate").map(e => e[2]));
 const healers = new Set(D.events.filter(e => e[1] === "action" && !tanks.has(e[2])).map(e => e[2]));
 const info = {};
 D.members.forEach((m, i) => {
-  const cls = Object.keys(CLASS).find(k => m.spec.startsWith(k));
-  info[m.guid] = { color: cls ? CLASS[cls] : ["#e57373", "#64b5f6", "#81c784", "#ffd54f", "#ba68c8"][i % 5],
-    role: tanks.has(m.guid) ? "T" : healers.has(m.guid) ? "H" : "D", spec: m.spec || "slot" + i };
+  const c = CLASS.find(([k]) => m.spec.startsWith(k));
+  const spec = m.spec.split("_").slice(c && c[0] === "death" ? 2 : 1).join("");
+  const role = tanks.has(m.guid) ? "坦克" : healers.has(m.guid) ? "治疗" : "输出";
+  info[m.guid] = { color: c ? c[1] : ["#e57373", "#64b5f6", "#81c784", "#ffd54f", "#ba68c8"][i % 5],
+    name: c ? (SPEC[spec] || "") + c[2] : "队员" + (i + 1), role };
 });
+const units = D.units || {}, hasUnits = Object.keys(units).length > 0;
 const guidEntry = {};
 D.events.forEach(e => { if (e[1] === "damage" && e[6] && e[6] !== "0") guidEntry[e[2]] = e[6]; });
 D.enemies.forEach(e => { if (e[4]) guidEntry[e[2]] = String(e[4]); });
-const marksBy = {};
-D.enemies.forEach(e => (marksBy[e[2]] ||= []).push(e));
+Object.entries(units).forEach(([g, u]) => guidEntry[g] = u.entry);
+const unitName = g => { const e = guidEntry[g]; return e && D.names[e] ? D.names[e] : e ? "怪 " + e : "未知单位"; };
+const triggers = new Set(D.triggers || []); // invisible helper NPCs: a small grey dot, no name
+const who = g => !g || g === "0" ? "—" : isMember.has(g) ? info[g].name : unitName(g);
+const spell = id => id ? (D.spells[id] || "法术 " + id) : "";
+const fmt = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
+const num = n => n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const byT = (arr, t) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][0] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
 
-function who(g) {
-  if (!g || g === "0") return "—";
-  if (isMember.has(g)) return info[g].role + ":" + info[g].spec;
-  const e = guidEntry[g];
-  return (e && D.names[e] ? D.names[e] : e ? "entry " + e : "unit") + "#" + g;
-}
-const spell = id => id ? (D.spells[id] || "spell " + id) : "";
-const fmt = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
-
+// ---------- sampling
+// before the archive's first position sample (raidtest does not sample while a checkpoint scenario clears its
+// prerequisite packs) a member is nowhere: drawing them at their first position stacked everyone on one spot
+const SAMPLED_FROM = Math.min(...members.map(g => D.pos[g].length ? D.pos[g][0][0] : Infinity));
+const unsampled = t => t < SAMPLED_FROM - 2000;
 function posAt(g, t) {
   const a = D.pos[g], i = byT(a, t);
-  if (i < 0) return a.length ? a[0].slice(1) : null;
+  if (i < 0) return null;
   if (i === a.length - 1 || t - a[i][0] > 3000) return a[i].slice(1);
   const p = a[i], q = a[i + 1], f = (t - p[0]) / (q[0] - p[0]);
   return [p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f, p[3] + (q[3] - p[3]) * f];
 }
 const resAt = (g, t) => { const a = D.res[g], i = byT(a, t); return i < 0 ? null : a[i]; };
-function enemyAt(g, t) { const a = marksBy[g]; if (!a) return null; const i = byT(a, t); return i < 0 || t - a[i][0] > ENEMY_TTL_MS ? null : a[i]; }
+// a unit is on the map while sampled (gap < 2.5 s); its corpse stays 15 s
+function unitAt(u, t) {
+  const s = u.s, i = byT(s, t);
+  if (i < 0) return null;
+  const p = s[i];
+  if (!p[7]) return t - p[0] < 15000 ? { p, dead: true, age: t - p[0] } : null;
+  if (t - p[0] > 2500) return null;
+  const q = s[i + 1];
+  if (q && q[7] && q[0] - p[0] < 1600) {
+    const f = (t - p[0]) / (q[0] - p[0]);
+    return { p, x: p[1] + (q[1] - p[1]) * f, y: p[2] + (q[2] - p[2]) * f, z: p[3] + (q[3] - p[3]) * f };
+  }
+  return { p, x: p[1], y: p[2], z: p[3] };
+}
 
-// ---- state
-let now = 0, playing = false, speed = 1, follow = true;
-const cam = { u: 0, v: 0, scale: 6 };
+// ---------- auras, cooldowns, ground effects, pulls (archives from before 2026-12-05 have none of them)
+const PULLS = D.pulls || [], AOE = D.aoe || {}, auraBy = {}, cdBy = {};
+(D.auras || []).forEach(a => (auraBy[a[1]] ||= []).push(a));
+(D.cds || []).forEach(c => (cdBy[c[1]] ||= []).push(c));
+// rows are changes only: replay them up to t
+function aurasAt(g, t) {
+  const on = {};
+  for (const a of auraBy[g] || []) { if (a[0] > t) break; if (a[3]) on[a[2]] = a; else delete on[a[2]]; }
+  return Object.values(on).map(a => ({ spell: a[2], stacks: a[3], left: a[4] < 0 ? -1 : a[4] - (t - a[0]), harmful: a[6], caster: a[7] }))
+    .filter(a => a.left === -1 || a.left > 0);
+}
+// harmful and put on by someone outside the group: Weakened Soul, Exhaustion, Forbearance are the group's own markers
+const enemyDebuff = a => a.harmful && !isMember.has(a.caster);
+function cdLeft(g, spellId, t) { let end = 0; for (const c of cdBy[g] || []) { if (c[0] > t) break; if (c[2] === spellId) end = c[0] + c[3]; } return Math.max(0, end - t); }
+// every rank of the class taunts (and single-target "make it attack me" spells)
+const TAUNTS = new Set([355, 62124, 31789, 6795, 56222, 49576, 1161, 5209, 694, 7400, 7402, 20559, 20560, 25266]);
+const hasCds = (D.cds || []).length > 0, hasAuras = (D.auras || []).length > 0;
+const tauntsOf = {};
+members.forEach(g => tauntsOf[g] = new Set());
+(D.cds || []).forEach(c => { if (TAUNTS.has(c[2])) tauntsOf[c[1]].add(c[2]); });
+D.events.forEach(e => { if (hasCds && e[1] === "cast" && TAUNTS.has(e[4]) && tauntsOf[e[2]]) tauntsOf[e[2]].add(e[4]); }); // no cooldown rows: "ready" would be a guess
+const offTankTarget = p => p[7] && p[8] && isMember.has(p[11]) && !tanks.has(p[11]); // a live mob hitting a non-tank
+const k10 = n => n >= 10000 ? (n / 10000).toFixed(1) + " 万" : num(Math.round(n));
+
+// ---------- events index
+const evT = D.events.map(e => e[0]);
+const evIndex = t => { let lo = 0, hi = evT.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (evT[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+
+// ---------- state
+let now = 0, playing = false, speed = 1, follow = true, showRoute = false, showNames = true;
+const TILT = 0.95, PLAN_TILT = 0.3; // pitch from straight down; the plan view keeps a little, or walls vanish
+const cam = { u: 0, v: 0, scale: 7, yaw: 0, tilt: TILT, zc: 0 };
 const map = document.getElementById("map"), ctx = map.getContext("2d");
 const tl = document.getElementById("tl"), tctx = tl.getContext("2d");
-document.getElementById("title").textContent = D.title;
-document.getElementById("legend").innerHTML =
-  "● 队员（T 坦 H 治 D 输出，圈=读条）· <span style='color:#ff5252'>●</span> 开怪点 · <span style='color:#ffab40'>◆</span> 卡战斗的怪 · <span style='color:#ff1744'>✕</span> 击杀者 · 红线=挨打 黄线=输出 · 怪只在有记录的时刻有位置";
+const $ = id => document.getElementById(id);
+$("title").textContent = D.title;
+$("legend").innerHTML = (hasUnits ? "" : "<span style='color:#ffab66'>这份归档没有怪的逐秒位置，只在开怪/击杀时刻画出</span><br>") +
+  "<i style='background:#F58CBA;border:2px solid #fff'></i>队员（职业色，头上是血条）" +
+  "　<i style='background:#e53935'></i>敌人（外圈=血量，红线=它正在打谁，<b style='color:#ff9800'>粗橙线=在打非坦克</b>）<br>" +
+  "<i style='background:#ef6c00'></i>开怪编号（红=叠怪）　<i style='background:rgba(255,40,40,.5)'></i>敌方地面技能　<i style='background:rgba(80,160,255,.4)'></i>己方地面技能<br>" +
+  "<i style='background:#7a2a2a'></i>附近还没进战斗的怪　<i style='background:#43a047'></i>友方 NPC　✕ 尸体" +
+  "<br>建筑=副本本身的模型和贴图（缺客户端文件时用服务端碰撞模型，灰色），深灰（无模型时蓝灰）=可走地面；队伍头顶 6 码以上已切掉，下层变暗" +
+  "<br><span style='color:#ffe08a'>点一下队员或怪（或右侧卡片）只看它的事件，再点一下取消</span>";
 
-// world (x north, y west) -> screen with north up
-const toScreen = (x, y) => [(-y - cam.u) * cam.scale + map.width / 2, (-x - cam.v) * cam.scale + map.height / 2];
+// world (x north, y west) -> ground (u east, v south) -> turned by yaw -> tilted: screen y also carries height.
+// tilt 0 is the plain top-down map. Returns [px, py, depth] in yards; larger depth is nearer the viewer.
+function proj(x, y, z) {
+  const u = -y, v = -x, c = Math.cos(cam.yaw), sn = Math.sin(cam.yaw), ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt);
+  const ur = u * c - v * sn, vr = u * sn + v * c;
+  return [ur, vr * ct - z * st, vr * st + z * ct];
+}
+let camP = [0, 0];
+const toScreen = (x, y, z = cam.zc) => { const p = proj(x, y, z); return [(p[0] - camP[0]) * cam.scale + map.width / 2, (p[1] - camP[1]) * cam.scale + map.height / 2]; };
+const LIFT = 2; // units float this many yards above their feet so the marker sits on the floor, not in it
 
 function partyCenter(t) {
   let su = 0, sv = 0, sz = 0, n = 0;
-  members.forEach(g => { const p = posAt(g, t), r = resAt(g, t); if (p && (!r || r[6])) { su += -p[1]; sv += -p[0]; sz += p[2]; n++; } });
-  if (!n) members.forEach(g => { const p = posAt(g, t); if (p) { su += -p[1]; sv += -p[0]; sz += p[2]; n++; } });
+  const add = (p) => { su += -p[1]; sv += -p[0]; sz += p[2]; n++; };
+  members.forEach(g => { const p = posAt(g, t), r = resAt(g, t); if (p && (!r || r[6])) add(p); });
+  if (!n) members.forEach(g => { const p = posAt(g, t) || (D.pos[g].length ? D.pos[g][0].slice(1) : null); if (p) add(p); });
   return n ? [su / n, sv / n, sz / n] : null;
 }
 
+// ---------- 3-D scene, drawn by WebGL under the 2-D overlay: the dungeon's own textured meshes with their baked lighting
+// where the client's files were extracted, else the server's collision models in grey, and the navmesh (walkable
+// ground). Everything above the group's head is cut away, so rooms read like a model with its roof off.
+const FLOOR_DZ = 9, CUT = 6, DEPTH = 3000;
+const gl = $("gl").getContext("webgl2", { antialias: true });
+const scene = { ok: false, parts: [] };
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
+    uniform mat4 uM; uniform float uDrop; in vec3 aPos; in vec2 aUV; in vec4 aCol; out vec3 vPos; out vec2 vUV; out vec4 vCol;
+    void main() { vPos = aPos; vUV = aUV; vCol = aCol; gl_Position = uM * vec4(aPos.xy, aPos.z - uDrop, 1.0); }`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
+    precision highp float;
+    in vec3 vPos; in vec2 vUV; in vec4 vCol;
+    uniform sampler2D uTex; uniform vec3 uEye, uLight; uniform float uCut, uRef, uTextured, uMode; out vec4 o;
+    void main() {
+      if (vPos.z > uCut) discard;
+      vec4 t = uTextured > 0.5 ? texture(uTex, vUV) : vec4(1.0);
+      if (uMode > 0.5 && uMode < 1.5 && t.a < 0.5) discard; // alpha-tested: leaves, grilles, glyphs
+      float below = clamp((uRef - ${FLOOR_DZ}.0 - vPos.z) / 20.0, 0.0, 0.75); // floors under the group fade out
+      if (uMode > 2.5) { o = vec4(t.rgb * t.a * (1.0 - below), 1.0); return; }  // additive glow, unlit
+      vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
+      if (dot(n, uEye) < 0.0) n = -n;
+      float diff = max(dot(n, uLight), 0.0);
+      vec3 base = uTextured > 0.5
+        ? t.rgb * (0.55 + 1.1 * vCol.rgb) * (0.62 + 0.5 * diff)                 // texture x baked lighting x a little shape
+        : vCol.rgb * mix(vec3(0.8, 0.78, 0.74), vec3(1.0), smoothstep(0.75, 0.35, n.z)) * (0.32 + 0.6 * diff + 0.12 * n.z);
+      float rim = smoothstep(uCut - 0.6, uCut, vPos.z) * 0.25;                  // a light line where walls are cut
+      o = vec4((base + rim) * (1.0 - below), uMode > 1.5 ? t.a : 1.0);
+    }`));
+  gl.linkProgram(prog);
+  const loc = n => gl.getUniformLocation(prog, n);
+  scene.u = { M: loc("uM"), drop: loc("uDrop"), eye: loc("uEye"), cut: loc("uCut"), ref: loc("uRef"), light: loc("uLight"),
+              tex: loc("uTex"), textured: loc("uTextured"), mode: loc("uMode") };
+  scene.a = { pos: gl.getAttribLocation(prog, "aPos"), uv: gl.getAttribLocation(prog, "aUV"), col: gl.getAttribLocation(prog, "aCol") };
+  scene.prog = prog;
+  const buf = (target, data) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
+  const attr = (a, data, size, type, norm) => { buf(gl.ARRAY_BUFFER, data); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, size, type, norm, 0, 0); };
+  const bin = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+  const S = D.scene;
+  if (S && S.tris) {
+    const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+    const texs = S.tex.map(url => {
+      const t = gl.createTexture(), img = new Image();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+      img.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      };
+      img.src = url;
+      return t;
+    });
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    attr(scene.a.pos, bin(S.pos), 3, gl.FLOAT, false);
+    attr(scene.a.uv, bin(S.uv), 2, gl.FLOAT, false);
+    attr(scene.a.col, bin(S.col), 4, gl.UNSIGNED_BYTE, true);
+    buf(gl.ELEMENT_ARRAY_BUFFER, bin(S.idx));
+    scene.parts.push({ vao, drop: 0, draws: S.draws.map(([ti, first, n, mode]) => [ti < 0 ? null : texs[ti], first, n, mode]) });
+  }
+  // navmesh: walkable ground, sunk under model floors so they win where both exist; it shows where a floor is see-through
+// or there is only terrain
+  const NAV = D.nav || { polys: [] }, np = [], ni = [];
+  for (let i = 0; i < NAV.polys.length;) {
+    const n = NAV.polys[i], b = np.length / 3;
+    for (let k = 0; k < n; k++) np.push(NAV.polys[i + 1 + k * 3] / 10, NAV.polys[i + 2 + k * 3] / 10, NAV.polys[i + 3 + k * 3] / 10);
+    for (let k = 1; k < n - 1; k++) ni.push(b, b + k, b + k + 1);
+    i += 1 + n * 3;
+  }
+  if (ni.length) {
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    attr(scene.a.pos, new Float32Array(np), 3, gl.FLOAT, false);
+    buf(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ni));
+    // first: blended floors (glowing tiles over see-through grilles) are drawn over it
+    scene.parts.unshift({ vao, drop: S && S.tris ? 2 : 0, col: S && S.tris ? [0.3, 0.29, 0.28] : [0.4, 0.47, 0.6], draws: [[null, 0, ni.length, 0]] });
+  }
+  scene.ok = scene.parts.length > 0;
+}
+function drawScene(zRef, W, H) {
+  const cv = $("gl");
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  gl.viewport(0, 0, W, H); gl.clearColor(0.047, 0.055, 0.07, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.useProgram(scene.prog);
+  // the same projection as proj()/toScreen(), as a matrix: rows give screen x, screen y and depth (nearer = larger)
+  const c = Math.cos(cam.yaw), sn = Math.sin(cam.yaw), ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt);
+  const kx = cam.scale * 2 / W, ky = cam.scale * 2 / H;
+  const R = [[sn, -c, 0], [-c * ct, -sn * ct, -st], [-c * st, -sn * st, ct]];
+  const rows = [[...R[0].map(v => v * kx), -camP[0] * kx], [...R[1].map(v => -v * ky), camP[1] * ky],
+                [...R[2].map(v => -v / DEPTH), camP[2] / DEPTH], [0, 0, 0, 1]];
+  const m = new Float32Array(16); for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) m[k * 4 + r] = rows[r][k];
+  gl.uniformMatrix4fv(scene.u.M, false, m); gl.uniform3fv(scene.u.eye, R[2]);
+  // light from the viewer's upper left, so the walls facing the camera are lit whichever way it turns
+  const L = [-0.5 * sn - 0.6 * c, 0.5 * c - 0.6 * sn, 0.9], ln = Math.hypot(...L);
+  gl.uniform3fv(scene.u.light, L.map(v => v / ln));
+  gl.uniform1f(scene.u.cut, zRef + CUT); gl.uniform1f(scene.u.ref, zRef);
+  gl.uniform1i(scene.u.tex, 0); gl.activeTexture(gl.TEXTURE0);
+  for (const p of scene.parts) {
+    gl.uniform1f(scene.u.drop, p.drop); gl.bindVertexArray(p.vao);
+    if (p.col) { gl.vertexAttrib2f(scene.a.uv, 0, 0); gl.vertexAttrib4f(scene.a.col, ...p.col, 1); } // constant, no arrays
+    for (const [t, first, n, mode] of p.draws) { // the page's scene lists opaque draws first, glows last
+      gl.uniform1f(scene.u.textured, t ? 1 : 0); gl.uniform1f(scene.u.mode, mode);
+      if (mode >= 2) { gl.enable(gl.BLEND); gl.depthMask(false); mode === 3 ? gl.blendFunc(gl.ONE, gl.ONE) : gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+      if (t) gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_INT, first * 4);
+      if (mode >= 2) { gl.disable(gl.BLEND); gl.depthMask(true); }
+    }
+  }
+}
+
+// a dark ellipse where the unit stands plus a stem up to its marker: shows height and which floor it is on
+function shadow(x, y, z, k) {
+  if (cam.tilt < 0.05) return;
+  const [gx, gy] = toScreen(x, y, z), [, my] = toScreen(x, y, z + LIFT);
+  ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(gx, gy, 6 * k, 6 * k * Math.cos(cam.tilt), 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = k; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, my); ctx.stroke();
+}
+function hpColor(f) { return f > .5 ? "#4caf50" : f > .25 ? "#ffb300" : "#f44336"; }
 function drawMap() {
-  const W = map.width = map.clientWidth * devicePixelRatio, H = map.height = map.clientHeight * devicePixelRatio;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#15171c"; ctx.fillRect(0, 0, W, H);
+  const dpr = devicePixelRatio, W = map.width = map.clientWidth * dpr, H = map.height = map.clientHeight * dpr, s = cam.scale;
+  ctx.clearRect(0, 0, W, H);
+  if (!scene.ok) { ctx.fillStyle = "#0c0e12"; ctx.fillRect(0, 0, W, H); }
   const c = partyCenter(now);
   if (follow && c) { cam.u = c[0]; cam.v = c[1]; }
-  const zRef = c ? c[2] : 0, zAlpha = z => Math.abs(z - zRef) < 12 ? 1 : 0.15;
-  const dpr = devicePixelRatio, s = cam.scale;
-  // grid every 10 yd
-  ctx.strokeStyle = "#1f2229"; ctx.lineWidth = 1;
-  const step = 10 * s, ox = ((-cam.u * s + W / 2) % step + step) % step, oy = ((-cam.v * s + H / 2) % step + step) % step;
-  for (let x = ox; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-  for (let y = oy; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  // route
-  const r = D.route;
-  ctx.lineWidth = 2 * dpr;
-  for (let i = 1; i < r.nodes.length; i++) {
-    const a = r.nodes[i - 1], b = r.nodes[i], [x1, y1] = toScreen(a[0], a[1]), [x2, y2] = toScreen(b[0], b[1]);
-    ctx.strokeStyle = `rgba(90,100,120,${zAlpha((a[2] + b[2]) / 2)})`; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  }
-  ctx.font = `${10 * dpr}px sans-serif`;
-  r.items.forEach(([kind, along, x, y, z, radius, comment]) => {
-    const [sx, sy] = toScreen(x, y), a = zAlpha(z);
-    ctx.strokeStyle = kind === "boss" ? `rgba(255,82,82,${a})` : `rgba(180,140,90,${a})`;
-    ctx.lineWidth = (kind === "boss" ? 2 : 1) * dpr;
-    ctx.beginPath(); ctx.arc(sx, sy, Math.max(radius, kind === "boss" ? 4 : 2.5) * s, 0, 7); ctx.stroke();
-    ctx.fillStyle = `rgba(180,160,130,${a * 0.9})`;
-    ctx.fillText(`${kind} ${along}${kind === "boss" || s > 8 ? " " + comment.slice(0, 40) : ""}`, sx + 4 * dpr, sy - 4 * dpr);
-  });
-  // enemy marks recorded in the last ENEMY_TTL_MS
-  const enemyPos = {};
-  D.enemies.forEach(e => {
-    const age = now - e[0];
-    if (age < 0 || age > ENEMY_TTL_MS) return;
-    enemyPos[e[2]] = e;
-    const [sx, sy] = toScreen(e[5], e[6]), a = (1 - age / ENEMY_TTL_MS) * zAlpha(e[7]);
-    if (age < 6000 && isMember.has(e[3])) {
-      const v = posAt(e[3], now);
-      if (v) { const [vx, vy] = toScreen(v[0], v[1]); ctx.strokeStyle = `rgba(255,82,82,${a * 0.5})`; ctx.lineWidth = dpr; ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(vx, vy); ctx.stroke(); ctx.setLineDash([]); }
+  const zRef = c ? c[2] : 0, sameFloor = z => Math.abs(z - zRef) <= FLOOR_DZ;
+  if (follow && c) cam.zc = zRef;
+  camP = proj(-cam.v, -cam.u, cam.zc);
+  if (scene.ok) drawScene(zRef, W, H);
+  // scale bar
+  ctx.fillStyle = "#181b22d0"; ctx.fillRect(W - 28 * dpr - 10 * s, H - 38 * dpr, 10 * s + 16 * dpr, 28 * dpr);
+  ctx.fillStyle = "#dde1e8"; ctx.font = `${11 * dpr}px sans-serif`;
+  ctx.fillRect(W - 20 * dpr - 10 * s, H - 18 * dpr, 10 * s, 2 * dpr); ctx.fillText("10 码", W - 20 * dpr - 10 * s, H - 22 * dpr);
+  // route (optional)
+  if (showRoute) {
+    const r = D.route;
+    ctx.lineWidth = 2 * dpr; ctx.setLineDash([6 * dpr, 6 * dpr]);
+    for (let i = 1; i < r.nodes.length; i++) {
+      const a = r.nodes[i - 1], b = r.nodes[i], [x1, y1] = toScreen(a[0], a[1], a[2]), [x2, y2] = toScreen(b[0], b[1], b[2]);
+      ctx.strokeStyle = sameFloor((a[2] + b[2]) / 2) ? "rgba(255,213,79,.6)" : "rgba(255,213,79,.15)";
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
-    ctx.fillStyle = e[1] === "killer" ? `rgba(255,23,68,${a})` : e[1] === "combat_holder" ? `rgba(255,171,64,${a})` : `rgba(255,82,82,${a})`;
-    if (e[1] === "killer") { ctx.font = `bold ${14 * dpr}px sans-serif`; ctx.fillText("✕", sx - 5 * dpr, sy + 5 * dpr); }
-    else if (e[1] === "combat_holder") { ctx.beginPath(); ctx.moveTo(sx, sy - 5 * dpr); ctx.lineTo(sx + 5 * dpr, sy); ctx.lineTo(sx, sy + 5 * dpr); ctx.lineTo(sx - 5 * dpr, sy); ctx.fill(); }
-    else { ctx.beginPath(); ctx.arc(sx, sy, 3.5 * dpr, 0, 7); ctx.fill(); }
-    ctx.font = `${10 * dpr}px sans-serif`; ctx.fillStyle = `rgba(255,170,150,${a})`;
-    ctx.fillText(who(e[2]).replace(/#\d+$/, ""), sx + 5 * dpr, sy + 12 * dpr);
+    ctx.setLineDash([]); ctx.font = `${11 * dpr}px sans-serif`;
+    r.items.forEach(([kind, along, x, y, z, radius, comment]) => {
+      if (!sameFloor(z)) return;
+      const [sx, sy] = toScreen(x, y, z);
+      ctx.strokeStyle = kind === "boss" ? "rgba(255,82,82,.8)" : "rgba(255,213,79,.5)"; ctx.lineWidth = dpr;
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(radius, 3) * s, 0, 7); ctx.stroke();
+      ctx.fillStyle = "rgba(255,224,130,.8)";
+      ctx.fillText(`${kind === "boss" ? "首领" : kind === "pack" ? "怪组" : kind} ${along}  ${comment.slice(0, 40)}`, sx + 6 * dpr, sy - 6 * dpr);
+    });
+  }
+  // ground effects: red = an enemy's, blue = the group's own
+  for (const a of Object.values(AOE)) {
+    const i = byT(a.s, now); if (i < 0 || now - a.s[i][0] > 1500) continue;
+    const [, x, y, z, r] = a.s[i], hostile = !isMember.has(a.caster);
+    ctx.beginPath();
+    for (let k = 0; k <= 32; k++) { const [px, py] = toScreen(x + r * Math.cos(k / 16 * Math.PI), y + r * Math.sin(k / 16 * Math.PI), z + 0.3); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.fillStyle = hostile ? "rgba(255,40,40,.22)" : "rgba(80,160,255,.12)"; ctx.fill();
+    ctx.strokeStyle = hostile ? "rgba(255,80,80,.8)" : "rgba(120,180,255,.45)"; ctx.lineWidth = 1.5 * dpr; ctx.stroke();
+    if (hostile) { const [lx, ly] = toScreen(x, y, z); ctx.font = `${11 * dpr}px sans-serif`; ctx.fillStyle = "#ffb3b3"; ctx.fillText(spell(a.spell), lx - 20 * dpr, ly); }
+  }
+  // pulls: a numbered badge where a pack entered combat, for 20 s
+  PULLS.forEach((p, i) => {
+    if (now < p[0] || now - p[0] > 20000) return;
+    const [bx, by] = toScreen(p[3], p[4], p[5] + LIFT + 3), chain = p[6] > 0;
+    ctx.globalAlpha = 1 - (now - p[0]) / 25000;
+    ctx.fillStyle = chain ? "#d32f2f" : "#ef6c00"; ctx.beginPath(); ctx.arc(bx, by, 10 * dpr, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `bold ${11 * dpr}px sans-serif`; ctx.textAlign = "center"; ctx.fillText(i + 1, bx, by + 4 * dpr); ctx.textAlign = "left";
+    ctx.globalAlpha = 1;
   });
-  // hits in the last HIT_MS: member <-> unit with a known position
-  D.events.slice(Math.max(0, evIndex(now - HIT_MS)), evIndex(now) + 1).forEach(e => {
-    if (e[1] !== "damage" || now - e[0] > HIT_MS) return;
-    const inbound = isMember.has(e[3]) && !isMember.has(e[2]);
-    const memberG = inbound ? e[3] : e[2], otherG = inbound ? e[2] : e[3];
-    if (!isMember.has(memberG)) return;
-    const p = posAt(memberG, now), o = enemyPos[otherG] || enemyAt(otherG, now);
-    if (!p || !o) return;
-    const [x1, y1] = toScreen(p[0], p[1]), [x2, y2] = toScreen(o[5], o[6]);
-    ctx.strokeStyle = inbound ? "rgba(255,82,82,.7)" : "rgba(230,211,138,.45)"; ctx.lineWidth = dpr;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  // units
+  const unitPos = {}, labels = [];
+  hits.length = 0;
+  if (hasUnits) {
+    for (const [g, u] of Object.entries(units)) {
+      const a = unitAt(u, now); if (!a) continue;
+      const p = a.p, x = a.dead ? p[1] : a.x, y = a.dead ? p[2] : a.y, z = a.dead ? p[3] : a.z;
+      const [sx, sy] = toScreen(x, y, z + (a.dead ? 0 : LIFT)), dim = sameFloor(z) ? 1 : 0.3;
+      ctx.globalAlpha = dim;
+      if (!a.dead && !triggers.has(u.entry)) shadow(x, y, z, (p[6] > 150000 ? 1.6 : 1) * dpr);
+      if (!triggers.has(u.entry)) hits.push([sx, sy, (p[6] > 150000 ? 9 : 5.5) * dpr, g]);
+      if (a.dead) {
+        ctx.globalAlpha = dim * Math.max(0.2, 1 - a.age / 15000);
+        ctx.strokeStyle = "#9e9e9e"; ctx.lineWidth = 2 * dpr; const r = 4 * dpr;
+        ctx.beginPath(); ctx.moveTo(sx - r, sy - r); ctx.lineTo(sx + r, sy + r); ctx.moveTo(sx + r, sy - r); ctx.lineTo(sx - r, sy + r); ctx.stroke();
+        ctx.globalAlpha = 1; continue;
+      }
+      unitPos[g] = [x, y, z];
+      if (triggers.has(u.entry) && !p[10]) { ctx.fillStyle = "#8a8f99"; ctx.beginPath(); ctx.arc(sx, sy, 2.5 * dpr, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
+      const fighting = p[8], hostile = p[9], big = p[6] > 150000, r = (big ? 9 : 5.5) * dpr;
+      const off = offTankTarget(p);
+      if (fighting && p[11] !== "0" && isMember.has(p[11])) { // the line to its victim: thick orange when that is not a tank
+        const v = posAt(p[11], now);
+        if (v) {
+          const [vx, vy] = toScreen(v[0], v[1], v[2] + LIFT);
+          ctx.strokeStyle = off ? "rgba(255,152,0,.95)" : "rgba(255,80,80,.75)"; ctx.lineWidth = (off ? 3 : 1.5) * dpr;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(vx, vy); ctx.stroke();
+        }
+      }
+      if (off && dim === 1) {
+        const top = p[12] && p[12].length ? String(p[12][0]) : "";
+        labels.push([sx + r + 4 * dpr, sy - 6 * dpr, `打 ${who(p[11])}` + (top && top !== p[11] ? `（仇恨第一 ${who(top)}）` : ""), "#ffb74d", 3]);
+      }
+      const [fx, fy] = toScreen(x + Math.cos(p[4]) * (big ? 3 : 2), y + Math.sin(p[4]) * (big ? 3 : 2), z + LIFT); // facing
+      ctx.strokeStyle = "#fff9"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.fillStyle = !hostile ? "#43a047" : fighting ? "#e53935" : "#7a2a2a";
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#000"; ctx.lineWidth = dpr; ctx.stroke();
+      if (fighting) { // health ring
+        const f = p[5] / Math.max(1, p[6]);
+        ctx.strokeStyle = "#0008"; ctx.lineWidth = 2.5 * dpr; ctx.beginPath(); ctx.arc(sx, sy, r + 3 * dpr, 0, 7); ctx.stroke();
+        ctx.strokeStyle = hpColor(f); ctx.beginPath(); ctx.arc(sx, sy, r + 3 * dpr, -Math.PI / 2, -Math.PI / 2 + f * 2 * Math.PI); ctx.stroke();
+      }
+      if (p[10]) {
+        ctx.strokeStyle = "#ffd54f"; ctx.lineWidth = 1.5 * dpr; ctx.setLineDash([3 * dpr, 2 * dpr]);
+        ctx.beginPath(); ctx.arc(sx, sy, r + 7 * dpr, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        labels.push([sx + r + 8 * dpr, sy + 4 * dpr, "读条 " + spell(p[10]), "#ffd54f", 3]);
+      }
+      if (showNames && (fighting || big || cam.scale > 10) && dim === 1)
+        labels.push([sx - r, sy + r + 13 * dpr, unitName(g) + (fighting ? ` ${Math.round(p[5] / Math.max(1, p[6]) * 100)}%` : ""), fighting ? "#ffcdd2" : "#a1887f", fighting ? 2 : 1]);
+      ctx.globalAlpha = 1;
+    }
+  } else {
+    D.enemies.forEach(e => {
+      const age = now - e[0]; if (age < 0 || age > 20000) return;
+      const [sx, sy] = toScreen(e[5], e[6], e[7] + LIFT); unitPos[e[2]] = [e[5], e[6], e[7]]; hits.push([sx, sy, 5 * dpr, e[2]]);
+      ctx.globalAlpha = 1 - age / 20000; ctx.fillStyle = "#e53935";
+      ctx.beginPath(); ctx.arc(sx, sy, 5 * dpr, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      if (showNames) labels.push([sx + 6 * dpr, sy + 12 * dpr, unitName(e[2]), "#ffcdd2", 2]);
+    });
+  }
+  // outgoing hits (last 1 s): thin yellow line member -> target
+  D.events.slice(Math.max(0, evIndex(now - 1000)), evIndex(now) + 1).forEach(e => {
+    if (e[1] !== "damage" || !isMember.has(e[2]) || isMember.has(e[3])) return;
+    const p = posAt(e[2], now), o = unitPos[e[3]]; if (!p || !o) return;
+    const [x1, y1] = toScreen(p[0], p[1], p[2] + LIFT), [x2, y2] = toScreen(o[0], o[1], o[2] + LIFT);
+    ctx.strokeStyle = "rgba(255,235,130,.35)"; ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   });
-  // members: trail, body, bars, cast
+  // members
+  const hitNow = new Set(D.events.slice(Math.max(0, evIndex(now - 700)), evIndex(now) + 1).filter(e => e[1] === "damage" && isMember.has(e[3]) && e[5] > 0).map(e => e[3]));
   members.forEach(g => {
     const col = info[g].color, a = D.pos[g];
-    ctx.strokeStyle = col + "66"; ctx.lineWidth = 1.5 * dpr; ctx.beginPath();
+    ctx.strokeStyle = col + "55"; ctx.lineWidth = 2 * dpr; ctx.beginPath();
     let started = false;
-    for (let i = Math.max(0, byT(a, now - TRAIL_MS)); i < a.length && a[i][0] <= now; i++) {
-      const [sx, sy] = toScreen(a[i][1], a[i][2]); started ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); started = true;
+    for (let i = Math.max(0, byT(a, now - 10000)); i < a.length && a[i][0] <= now; i++) {
+      const [sx, sy] = toScreen(a[i][1], a[i][2], a[i][3]); started ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); started = true;
     }
     const p = posAt(g, now); if (!p) return;
-    const [sx, sy] = toScreen(p[0], p[1]); if (started) ctx.lineTo(sx, sy); ctx.stroke();
-    const rs = resAt(g, now), alive = !rs || rs[6], al = zAlpha(p[2]) < 1 ? 0.5 : 1;
-    ctx.globalAlpha = al;
-    if (!alive) { ctx.strokeStyle = "#888"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.moveTo(sx - 6 * dpr, sy - 6 * dpr); ctx.lineTo(sx + 6 * dpr, sy + 6 * dpr); ctx.moveTo(sx + 6 * dpr, sy - 6 * dpr); ctx.lineTo(sx - 6 * dpr, sy + 6 * dpr); ctx.stroke(); ctx.globalAlpha = 1; return; }
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, 7 * dpr, 0, 7); ctx.fill();
-    ctx.fillStyle = "#111"; ctx.font = `bold ${10 * dpr}px sans-serif`; ctx.fillText(info[g].role, sx - 3.5 * dpr, sy + 3.5 * dpr);
-    if (rs) {
-      const w = 26 * dpr, bx = sx - w / 2, by = sy - 15 * dpr, hp = rs[1] / Math.max(1, rs[2]);
-      ctx.fillStyle = "#000a"; ctx.fillRect(bx, by, w, 4 * dpr);
-      ctx.fillStyle = hp > .5 ? "#4caf50" : hp > .25 ? "#ffb300" : "#f44336"; ctx.fillRect(bx, by, w * hp, 4 * dpr);
-      if (rs[3] === 0) { ctx.fillStyle = "#000a"; ctx.fillRect(bx, by + 4 * dpr, w, 2 * dpr); ctx.fillStyle = "#42a5f5"; ctx.fillRect(bx, by + 4 * dpr, w * rs[4] / Math.max(1, rs[5]), 2 * dpr); }
-      if (rs[7] && now - rs[0] < rs[8] + 200) {
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.arc(sx, sy, 10 * dpr, 0, 7); ctx.stroke();
-        ctx.fillStyle = "#cfe0ff"; ctx.font = `${10 * dpr}px sans-serif`; ctx.fillText(spell(rs[7]), sx + 12 * dpr, sy - 8 * dpr);
-      }
+    const [gx, gy] = toScreen(p[0], p[1], p[2]); if (started) ctx.lineTo(gx, gy); ctx.stroke();
+    shadow(p[0], p[1], p[2], 1.3 * dpr);
+    const [sx, sy] = toScreen(p[0], p[1], p[2] + LIFT);
+    const rs = resAt(g, now), alive = !rs || rs[6], r = 8 * dpr;
+    hits.push([sx, sy, r, g]);
+    ctx.globalAlpha = sameFloor(p[2]) ? 1 : 0.45;
+    if (!alive) {
+      ctx.fillStyle = "#555"; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = `${12 * dpr}px sans-serif`; ctx.fillText("☠", sx - 6 * dpr, sy + 4 * dpr);
+      labels.push([sx - r, sy + r + 14 * dpr, info[g].name + "（死亡）", "#bdbdbd", 5]);
+      ctx.globalAlpha = 1; return;
     }
+    if (hitNow.has(g)) { ctx.fillStyle = "rgba(255,60,60,.35)"; ctx.beginPath(); ctx.arc(sx, sy, r + 6 * dpr, 0, 7); ctx.fill(); }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2 * dpr; ctx.stroke();
+    if (rs) {
+      const w = 30 * dpr, bx = sx - w / 2, by = sy - r - 9 * dpr, hp = rs[1] / Math.max(1, rs[2]);
+      ctx.fillStyle = "#000b"; ctx.fillRect(bx - dpr, by - dpr, w + 2 * dpr, 7 * dpr);
+      ctx.fillStyle = hpColor(hp); ctx.fillRect(bx, by, w * hp, 3.5 * dpr);
+      if (rs[3] === 0) { ctx.fillStyle = "#42a5f5"; ctx.fillRect(bx, by + 3.5 * dpr, w * rs[4] / Math.max(1, rs[5]), 1.5 * dpr); }
+      if (rs[7] && now - rs[0] < rs[8] + 200) labels.push([sx + r + 4 * dpr, sy - 2 * dpr, "读条 " + spell(rs[7]), "#cfe0ff", 4]);
+    }
+    labels.push([sx - r, sy + r + 14 * dpr, `${info[g].name}`, "#ffffff", 5]);
     ctx.globalAlpha = 1;
+  });
+  const f = focus && hits.find(h => h[3] === focus);
+  if (f) { // selected unit: pulsing yellow ring
+    ctx.strokeStyle = "#ffd54f"; ctx.lineWidth = 2.5 * dpr;
+    ctx.beginPath(); ctx.arc(f[0], f[1], f[2] + (7 + 2 * Math.sin(performance.now() / 150)) * dpr, 0, 7); ctx.stroke();
+  }
+  ctx.font = `${12 * dpr}px "PingFang SC", sans-serif`;
+  // most important first; a label that would overlap one already placed moves down a line, or is dropped
+  // (members' own names are always drawn)
+  const placed = [], lh = 14 * dpr;
+  labels.sort((a, b) => b[4] - a[4]).forEach(([x, y, text, color, prio]) => {
+    const w = ctx.measureText(text).width, hit = yy => placed.some(([px, py, pw]) => x < px + pw && px < x + w && yy - lh < py && py - lh < yy);
+    if (hit(y)) { if (!hit(y + lh)) y += lh; else if (prio < 5) return; }
+    placed.push([x, y, w]);
+    ctx.lineWidth = 3 * dpr; ctx.strokeStyle = "#000c"; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
   });
 }
 
-// ---- events index
-const evT = D.events.map(e => e[0]);
-const evIndex = t => { let lo = 0, hi = evT.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (evT[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
-const KINDS = [["damage-in", "挨打", true], ["damage-out", "输出", false], ["heal", "治疗", true], ["cast", "施法", false],
-  ["action", "AI 动作", false], ["engage", "怪", true], ["death", "死亡", true], ["stage", "阶段", true], ["misc", "其他", true]];
+// ---------- status box
+function stageAt(t) { const i = byT(D.stages, t); return i < 0 ? "" : D.stages[i][1]; }
+function drawStatus() {
+  const alive = members.filter(g => { const r = resAt(g, now); return !r || r[6]; }).length;
+  const st = stageAt(now), wipe = D.wipes.find(([c, l]) => now >= c && now <= l + 5000);
+  let foes = 0, fighting = 0, offNow = 0;
+  if (hasUnits) for (const u of Object.values(units)) { const a = unitAt(u, now); if (a && !a.dead && a.p[9]) { foes++; if (a.p[8]) fighting++; if (offTankTarget(a.p)) offNow++; } }
+  if (unsampled(now)) { // stage rows, resources and positions all start with the first sample
+    $("status").innerHTML = `<span class="big" style="color:#9aa1ae">无采样</span><br><span style="color:#ffab66;font-size:12px">` +
+      `${fmt(SAMPLED_FROM)} 之前没有位置、血量和战斗阶段采样，地图上没人；只有右侧事件日志（检查点场景清前置怪的阶段 raidtest 不采样）</span>`;
+    return;
+  }
+  $("status").innerHTML = `<span class="big" style="color:${wipe ? "#ff6b6b" : st === "fighting" ? "#ffb74d" : "#9ccc65"}">${wipe ? "团灭中" : st === "fighting" ? "战斗中" : st === "all_dead" ? "全员死亡" : "脱战"}</span>` +
+    `　存活 <b>${alive}/${members.length}</b>` + (hasUnits ? `　附近敌人 <b>${foes}</b>（战斗中 ${fighting}）` : "") +
+    (offNow ? `　<b style="color:#ffb74d">打非坦 ${offNow}</b>` : "");
+  const ft = $("focusThreat"), fu = focus && units[focus] && unitAt(units[focus], now);
+  if (ft) ft.textContent = fu && !fu.dead && fu.p[12] && fu.p[12].length
+    ? `　仇恨：${who(String(fu.p[12][0]))} ${k10(fu.p[12][1])}` + (fu.p[12].length > 2 ? ` / ${who(String(fu.p[12][2]))} ${k10(fu.p[12][3])}` : "") : "";
+}
+
+// ---------- death recap
+const recap = $("recap");
+let pinnedDeath = null;
+function drawRecap() {
+  const d = pinnedDeath || D.deaths.filter(([t]) => t <= now && now - t < 30000).pop();
+  if (!d) { recap.style.display = "none"; return; }
+  const [t, g] = d, from = t - 10000, dmg = {}, heals = {};
+  let total = 0, healed = 0;
+  for (let i = Math.max(0, evIndex(from)); i <= evIndex(t); i++) {
+    const e = D.events[i];
+    if (e[1] === "damage" && e[3] === g) { const k = who(e[2]) + "　" + spell(e[4]); (dmg[k] ||= [0, 0]); dmg[k][0] += e[5]; dmg[k][1]++; total += e[5]; }
+    if (e[1] === "heal" && e[3] === g) { const k = who(e[2]); heals[k] = (heals[k] || 0) + e[5]; healed += e[5]; }
+  }
+  const death = D.events[evIndex(t)]?.[1] === "death" ? D.events[evIndex(t)] : D.events.find(e => e[0] === t && e[1] === "death" && e[2] === g);
+  const killer = death ? who(death[3]) : "?";
+  const rows = Object.entries(dmg).sort((a, b) => b[1][0] - a[1][0]).slice(0, 6)
+    .map(([k, [v, n]]) => `<tr><td>${esc(k)}</td><td class="n">${n} 次</td><td class="n">${num(v)}</td></tr>`).join("");
+  const healerLines = [...healers].map(h => {
+    const hp = posAt(h, t), vp = posAt(g, t), r = resAt(h, t);
+    const dist = hp && vp ? Math.hypot(hp[0] - vp[0], hp[1] - vp[1], hp[2] - vp[2]).toFixed(0) : "?";
+    const act = lastEvent("action", h, t), ok = act ? okActions(act[6]) : "";
+    return `${esc(info[h].name)}：离他 ${dist} 码，蓝 ${r ? Math.round(r[4] / Math.max(1, r[5]) * 100) : "?"}%` +
+      (h === g ? "（就是死者）" : "") + (ok ? `，在做 ${esc(ok)}` : "");
+  }).join("<br>");
+  const mh = resAt(g, from);
+  recap.style.display = "block";
+  recap.innerHTML = `<div class="head">☠ ${esc(info[g].name)} 死于 ${fmt(t)}，击杀者 ${esc(killer)}
+    ${pinnedDeath ? '<button id="unpin" style="float:right;padding:0 6px">✕</button>' : ""}</div>
+    <div class="muted">死前 10 秒：受到 <b style="color:#ff9a90">${num(total)}</b> 伤害，被治疗 <b style="color:#8fd18f">${num(healed)}</b>${mh ? `，10 秒前血量 ${Math.round(mh[1] / Math.max(1, mh[2]) * 100)}%` : ""}</div>
+    <table>${rows || "<tr><td class='muted'>没有记录到伤害</td></tr>"}</table>
+    <div class="muted" style="margin-top:4px">治疗当时：<br>${healerLines || "无"}</div>`;
+  const u = $("unpin"); if (u) u.onclick = () => { pinnedDeath = null; };
+}
+
+// ---------- cards & log
+function lastEvent(kind, g, t) { for (let i = evIndex(t); i >= 0 && t - evT[i] < 5000; i--) { const e = D.events[i]; if (e[1] === kind && e[2] === g) return e; } return null; }
+const okActions = s => (s.match(/A:[^|]* - OK/g) || []).map(x => x.slice(2, -5)).join("、");
+function drawCards() {
+  const html = members.map(g => {
+    const r = resAt(g, now), i = info[g], hp = r ? r[1] / Math.max(1, r[2]) : 0, pw = r ? r[4] / Math.max(1, r[5]) : 0;
+    const act = lastEvent("action", g, now), st = lastEvent("tstate", g, now), ok = act ? okActions(act[6]) : "";
+    const cast = r && r[7] && now - r[0] < r[8] + 200 ? `读条 ${esc(spell(r[7]))}` : "";
+    const tgt = st && st[3] !== "0" ? `目标 ${esc(who(st[3]))}` : "";
+    const deb = aurasAt(g, now).filter(enemyDebuff).map(a => esc(spell(a.spell)) + (a.stacks > 1 ? "×" + a.stacks : "") + (a.left > 0 ? ` ${Math.ceil(a.left / 1000)}s` : "")).join("、");
+    const tnt = [...tauntsOf[g]].map(id => { const l = cdLeft(g, id, now); return `${esc(spell(id))} ${l ? Math.ceil(l / 1000) + "s" : "就绪"}`; }).join(" · ");
+    return `<div class="card${g === focus ? " sel" : ""}" data-g="${g}"><div class="sw" style="background:${i.color}"></div><div>
+      <b>${esc(i.name)}</b> <span class="muted">${i.role}</span> ${r && !r[6] ? "☠ 死亡" : ""}
+      <span class="muted" style="float:right">${r ? `${num(r[1])} / ${num(r[2])}` : ""}</span>
+      <div class="bar"><i style="width:${hp * 100}%;background:${hpColor(hp)}"></i></div>
+      ${r && r[3] === 0 ? `<div class="bar" style="height:4px"><i style="width:${pw * 100}%;background:#42a5f5"></i></div>` : ""}
+      ${cast || tgt || ok ? `<div class="act">${[cast, tgt, ok ? "AI 执行 <b>" + esc(ok) + "</b>" : ""].filter(Boolean).join(" · ")}</div>` : ""}
+      ${tnt ? `<div class="act tnt">嘲讽：${tnt}</div>` : ""}${deb ? `<div class="act deb">减益：${deb}</div>` : ""}
+    </div></div>`;
+  }).join("");
+  if (html !== cardsHtml) $("cards").innerHTML = cardsHtml = html; // rewriting it every 100 ms swallowed real clicks
+}
+let cardsHtml = "";
+const KINDS = [["damage-in", "队员挨打", true], ["damage-out", "队员输出", false], ["heal", "治疗", true], ["cast", "施法", false],
+  ["action", "AI 动作", false], ["engage", "开怪", true], ["aura", "队员减益", false], ["death", "死亡", true], ["stage", "战斗开始/结束", true], ["misc", "其他", false]];
 const show = {};
-const filters = document.getElementById("filters");
 KINDS.forEach(([k, label, on]) => {
   show[k] = on;
   const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" ${on ? "checked" : ""}> <span class="k-${k}">${label}</span>`;
   l.querySelector("input").onchange = ev => { show[k] = ev.target.checked; lastLog = -1; };
-  filters.appendChild(l);
+  $("filters").appendChild(l);
 });
-function kindOf(e) {
-  if (e[1] === "damage") return isMember.has(e[3]) ? "damage-in" : "damage-out";
-  if (e[1] === "holder") return "engage";
-  return e[1];
-}
+function kindOf(e) { return e[1] === "damage" ? (isMember.has(e[3]) ? "damage-in" : "damage-out") : e[1] === "holder" || e[1] === "pull" ? "engage" : e[1]; }
+const STAGE = { fighting: "进入战斗", out_of_combat: "脱离战斗", all_dead: "全员死亡" };
 function line(e) {
   const k = e[1];
-  if (k === "damage") return `${who(e[2])} → ${who(e[3])} ${e[5]} ${spell(e[4])}`;
-  if (k === "heal") return `${who(e[2])} 治疗 ${who(e[3])} +${e[5]}`;
+  if (k === "damage") return `${who(e[2])} 打 ${who(e[3])} ${num(e[5])}${e[4] ? "（" + spell(e[4]) + "）" : "（普攻）"}`;
+  if (k === "heal") return `${who(e[2])} 治疗 ${who(e[3])} +${num(e[5])}`;
   if (k === "cast") return `${who(e[2])} 施放 ${spell(e[4])}${e[3] !== "0" ? " → " + who(e[3]) : ""}`;
-  if (k === "death") return `☠ ${who(e[2])} 死亡，击杀者 ${who(e[3])}  ${e[6]}`;
-  if (k === "action") return `${who(e[2])} ${e[6]}`;
-  if (k === "engage" || k === "holder") return `${who(e[2])} ${e[6]}`;
+  if (k === "death") return `☠ ${who(e[2])} 死亡，击杀者 ${who(e[3])}`;
+  if (k === "action") return `${who(e[2])} AI：${okActions(e[6]) || "（没有执行任何动作）"}`;
+  if (k === "engage") return `${who(e[2])} 开始攻击 ${who(e[3])}`;
+  if (k === "aura") return e[5] ? `${who(e[2])} 中了 ${spell(e[4])}${e[5] > 1 ? " ×" + e[5] : ""}${e[3] !== "0" ? "（来自 " + who(e[3]) + "）" : ""}` : `${who(e[2])} 的 ${spell(e[4])} 消失`;
+  if (k === "pull") {
+    const p = PULLS[e[5]], names = {};
+    p[1].forEach(g => { const n = unitName(g); names[n] = (names[n] || 0) + 1; });
+    return `—— 第 ${e[5] + 1} 组开怪：${Object.entries(names).map(([n, c]) => n + (c > 1 ? "×" + c : "")).join("、")} → ${who(p[2])}` +
+      (p[6] ? `（叠怪：前面还有 ${p[6]} 只在打）` : "") + " ——";
+  }
+  if (k === "holder") return `${who(e[2])} 卡住了战斗（路线停滞）`;
+  if (k === "stage") return `—— ${STAGE[e[6].split(":")[1]?.split(" ")[0]] || e[6]} ——`;
   return `${who(e[2])} ${e[6]}`;
 }
 let lastLog = -1;
-const log = document.getElementById("log");
+const log = $("log");
 function drawLog() {
-  const key = Math.floor(now / 100);
-  if (key === lastLog) return; lastLog = key;
-  const lo = Math.max(0, evIndex(now - LOG_BEFORE_MS)), hi = evIndex(now + LOG_AFTER_MS), rows = [];
-  for (let i = hi; i >= lo && rows.length < 300; i--) {
-    const e = D.events[i];
-    if (e[1] === "tstate") continue;
-    const k = kindOf(e); if (!show[k]) continue;
-    rows.push(`<div class="k-${k}${e[0] > now ? " future" : ""}" data-t="${e[0]}">${fmt(e[0])} ${esc(line(e))}</div>`);
+  const key = Math.floor(now / 100); if (key === lastLog) return; lastLog = key;
+  const back = focus ? 60000 : 12000, lo = Math.max(0, evIndex(now - back)), hi = evIndex(now + 2000), rows = [];
+  for (let i = hi; i >= lo && rows.length < (focus ? 500 : 250); i--) {
+    const e = D.events[i]; if (e[1] === "tstate") continue;
+    const k = kindOf(e);
+    if (focus ? e[2] !== focus && e[3] !== focus : !show[k]) continue; // a selected unit shows all its kinds
+    rows.push(`<div class="k-${k}${e[0] > now ? " future" : ""}" data-t="${e[0]}"><span class="t">${fmt(e[0])}</span>${esc(line(e))}</div>`);
   }
   log.innerHTML = rows.join("");
 }
-const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-log.onclick = ev => { const t = ev.target.closest("div")?.dataset.t; if (t) seek(+t); };
-
-const cards = document.getElementById("cards");
-function lastEvent(kind, g, t) { for (let i = evIndex(t); i >= 0 && t - evT[i] < 5000; i--) { const e = D.events[i]; if (e[1] === kind && e[2] === g) return e; } return null; }
-function drawCards() {
-  cards.innerHTML = members.map(g => {
-    const r = resAt(g, now), i = info[g], hp = r ? r[1] / Math.max(1, r[2]) : 0, pw = r ? r[4] / Math.max(1, r[5]) : 0;
-    const act = lastEvent("action", g, now), st = lastEvent("tstate", g, now);
-    const ok = act ? (act[6].match(/A:[^|]* - OK/g) || []).map(s => s.slice(2, -5)).join(", ") : "";
-    const cast = r && r[7] && now - r[0] < r[8] + 200 ? ` · 读条 ${esc(spell(r[7]))}` : "";
-    const tgt = st ? ` · 目标 ${esc(who(st[3]))}` : "";
-    return `<div class="card"><div class="sw" style="background:${i.color}"></div><div>
-      <b>${i.role}</b> ${esc(i.spec)} <span class="muted">#${g}</span> ${r && !r[6] ? "☠" : ""}
-      <span class="muted">${r ? `${r[1]}/${r[2]}` : ""}${cast}${tgt}</span>
-      <div class="bar"><i style="width:${hp * 100}%;background:${hp > .5 ? "#4caf50" : hp > .25 ? "#ffb300" : "#f44336"}"></i></div>
-      ${r && r[3] === 0 ? `<div class="bar"><i style="width:${pw * 100}%;background:#42a5f5"></i></div>` : ""}
-      ${act ? `<div class="act">${ok ? "执行 <b>" + esc(ok) + "</b>" : esc(act[6].slice(0, 200))}</div>` : ""}
-    </div></div>`;
-  }).join("");
+// ---------- selecting a unit: click it on the map or its card; its events only in the log
+let focus = null;
+const hits = []; // [screen x, screen y, radius, guid] of the dots drawn last frame
+function setFocus(g) {
+  focus = g === focus ? null : g; lastLog = -1;
+  const bar = $("focusBar");
+  bar.style.display = focus ? "block" : "none";
+  if (focus) bar.innerHTML = `只看 <b>${esc(who(focus))}</b> 打出、受到的事件（前 60 秒，不受上面勾选影响）<span id="focusThreat"></span>　<button id="unfocus" style="padding:0 6px">✕ 显示全部</button>`;
+  const u = $("unfocus"); if (u) u.onclick = () => setFocus(null);
 }
+$("cards").onmousedown = ev => { const c = ev.target.closest(".card"); if (c) setFocus(c.dataset.g); };
+log.onmousedown = ev => { const t = ev.target.closest("div")?.dataset.t; if (t) seek(+t); };
 
-// ---- timeline: fighting bands, party hp, deaths, wipes
-const END = Math.max(D.end, 1);
-const partyHp = [];
-for (let t = 0; t <= END; t += 1000) {
-  let h = 0, m = 0; members.forEach(g => { const r = resAt(g, t); if (r) { h += r[6] ? r[1] : 0; m += r[2]; } });
-  partyHp.push(m ? h / m : 0);
-}
-function drawTimeline() {
-  const W = tl.width = tl.clientWidth * devicePixelRatio, H = tl.height = tl.clientHeight * devicePixelRatio, X = t => t / END * W;
-  tctx.fillStyle = "#1a1c22"; tctx.fillRect(0, 0, W, H);
+// ---------- per-second tracks: the timeline rows and the wipe card read them
+const END = Math.max(D.end, 1), NSEC = Math.ceil(END / 1000) + 1;
+const track = {}, offTank = new Uint8Array(NSEC), foesFighting = new Uint8Array(NSEC);
+members.forEach(g => {
+  const t = track[g] = { hp: new Float32Array(NSEC), mp: new Float32Array(NSEC).fill(-1), dead: new Uint8Array(NSEC), seen: new Uint8Array(NSEC),
+    hit: new Float32Array(NSEC), idle: new Uint8Array(NSEC), far: new Uint8Array(NSEC) };
+  for (let i = 0; i < NSEC; i++) {
+    const r = resAt(g, i * 1000); if (!r) continue;
+    t.seen[i] = 1; t.hp[i] = r[6] ? r[1] / Math.max(1, r[2]) : 0; t.dead[i] = r[6] ? 0 : 1;
+    if (r[3] === 0) t.mp[i] = r[4] / Math.max(1, r[5]);
+  }
+});
+D.events.forEach(e => {
+  const i = Math.floor(e[0] / 1000);
+  if (e[1] === "damage" && track[e[3]]) { const r = resAt(e[3], e[0]); track[e[3]].hit[i] += e[5] / Math.max(1, r ? r[2] : 1); }
+  if (e[1] === "action" && track[e[2]] && !okActions(e[6])) track[e[2]].idle[i] = 1; // the AI ran and did nothing
+});
+for (let i = 0; i < NSEC; i++) members.forEach(g => { // farther than 40 yards from every other living healer
+  if (!track[g].seen[i] || track[g].dead[i]) return;
+  const hs = [...healers].filter(h => h !== g && track[h].seen[i] && !track[h].dead[i]), p = hs.length && posAt(g, i * 1000);
+  if (!p) return;
+  if (hs.every(h => { const q = posAt(h, i * 1000); return q && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 40; })) track[g].far[i] = 1;
+});
+Object.values(units).forEach(u => u.s.forEach(p => {
+  const i = Math.floor(p[0] / 1000); if (i >= NSEC) return;
+  if (p[7] && p[8] && p[9]) foesFighting[i]++;
+  if (offTankTarget(p)) offTank[i]++;
+}));
+
+// ---------- timeline: a party row, one row per member, a row for mobs hitting non-tanks; drawn once, then the cursor
+const GUT = 64, TL_TOP = 16, ROW = 15, OFF_H = 14, AXIS = 12;
+tl.style.height = TL_TOP + ROW * members.length + OFF_H + AXIS + "px";
+let tlCache = null, tlKey = "";
+const tlX = (t, W, dpr) => GUT * dpr + t / END * (W - GUT * dpr);
+function renderTimeline(W, H, dpr) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g2 = c.getContext("2d"), X = t => tlX(t, W, dpr), sw = Math.max(dpr, (W - GUT * dpr) / NSEC + 0.5);
+  const top = TL_TOP * dpr, row = ROW * dpr, offY = top + row * members.length, axisY = offY + OFF_H * dpr;
+  g2.fillStyle = "#15171d"; g2.fillRect(0, 0, W, H);
   for (let i = 0; i < D.stages.length; i++) {
     if (D.stages[i][1] !== "fighting") continue;
     const a = D.stages[i][0], b = i + 1 < D.stages.length ? D.stages[i + 1][0] : END;
-    tctx.fillStyle = "#3a2328"; tctx.fillRect(X(a), 0, Math.max(1, X(b) - X(a)), H);
+    g2.fillStyle = "#3a2328"; g2.fillRect(X(a), 0, Math.max(1, X(b) - X(a)), top);
   }
-  D.wipes.forEach(([c, l]) => { tctx.fillStyle = "#8b1d2c"; tctx.fillRect(X(c), 0, Math.max(2, X(l) - X(c)), H); });
-  tctx.strokeStyle = "#4caf50"; tctx.lineWidth = devicePixelRatio; tctx.beginPath();
-  partyHp.forEach((v, i) => { const x = X(i * 1000), y = H - 6 - v * (H - 18); i ? tctx.lineTo(x, y) : tctx.moveTo(x, y); }); tctx.stroke();
-  D.deaths.forEach(([t, g]) => { tctx.fillStyle = info[g].color; tctx.fillRect(X(t) - devicePixelRatio, 0, 2 * devicePixelRatio, 12 * devicePixelRatio); });
-  tctx.fillStyle = "#fff"; tctx.fillRect(X(now) - devicePixelRatio, 0, 2 * devicePixelRatio, H);
-  tctx.fillStyle = "#7d8392"; tctx.font = `${10 * devicePixelRatio}px sans-serif`;
-  for (let t = 0; t <= END; t += 300000) tctx.fillText(fmt(t).replace(/\.\d$/, ""), X(t) + 2, H - 2);
+  D.wipes.forEach(([a, b]) => { g2.fillStyle = "#8b1d2c"; g2.fillRect(X(a), 0, Math.max(3, X(b) - X(a)), top); g2.fillStyle = "rgba(139,29,44,.25)"; g2.fillRect(X(a), top, Math.max(3, X(b) - X(a)), axisY - top); });
+  PULLS.forEach(p => { const x = X(p[0]); g2.fillStyle = p[6] ? "#ff5252" : "#ffab66"; g2.beginPath(); g2.moveTo(x - 4 * dpr, top - dpr); g2.lineTo(x + 4 * dpr, top - dpr); g2.lineTo(x, top - 8 * dpr); g2.fill(); });
+  g2.font = `${10 * dpr}px "PingFang SC", sans-serif`;
+  g2.fillStyle = "#7f8696"; g2.fillText("全队", 6 * dpr, top - 4 * dpr);
+  members.forEach((g, n) => {
+    const y = top + n * row, h = row - 2 * dpr, t = track[g], col = info[g].color;
+    g2.fillStyle = g === focus ? "#3a3720" : "#1c1f27"; g2.fillRect(0, y, W, h);
+    for (let i = 0; i < NSEC; i++) {
+      if (!t.seen[i]) continue;
+      const x = X(i * 1000);
+      if (t.dead[i]) { g2.fillStyle = "#3d3d3d"; g2.fillRect(x, y, sw, h); continue; }
+      g2.fillStyle = hpColor(t.hp[i]) + "88"; g2.fillRect(x, y + h - t.hp[i] * (h - 4 * dpr), sw, t.hp[i] * (h - 4 * dpr));
+      if (t.hit[i] > 0.04) { g2.fillStyle = `rgba(255,50,50,${Math.min(1, t.hit[i] * 3)})`; g2.fillRect(x, y, sw, 3 * dpr); }
+      if (t.idle[i]) { g2.fillStyle = "#c8c8c8"; g2.fillRect(x, y + h - 4 * dpr, sw, 2 * dpr); }
+      if (t.far[i]) { g2.fillStyle = "#ff9800"; g2.fillRect(x, y + h - 2 * dpr, sw, 2 * dpr); }
+    }
+    g2.strokeStyle = "#42a5f5"; g2.lineWidth = dpr; g2.beginPath(); let on = false;
+    for (let i = 0; i < NSEC; i++) { if (t.mp[i] < 0 || t.dead[i]) { on = false; continue; } const x = X(i * 1000), yy = y + h - t.mp[i] * (h - 4 * dpr); on ? g2.lineTo(x, yy) : g2.moveTo(x, yy); on = true; }
+    g2.stroke();
+    D.deaths.filter(([, d]) => d === g).forEach(([dt]) => { g2.fillStyle = "#fff"; g2.fillRect(X(dt) - dpr, y, 2 * dpr, h); });
+    g2.fillStyle = "#15171d"; g2.fillRect(0, y, GUT * dpr - 2 * dpr, h);
+    g2.fillStyle = col; g2.fillText(info[g].name, 6 * dpr, y + h - 3 * dpr);
+  });
+  g2.fillStyle = "#7f8696"; g2.fillText("怪打非坦", 6 * dpr, offY + OFF_H * dpr - 4 * dpr);
+  for (let i = 0; i < NSEC; i++) if (offTank[i]) { const hh = Math.min(1, offTank[i] / 4) * (OFF_H - 3) * dpr; g2.fillStyle = "#ff9800"; g2.fillRect(X(i * 1000), offY + OFF_H * dpr - 1 * dpr - hh, sw, hh); }
+  if (SAMPLED_FROM > 2000 && SAMPLED_FROM < Infinity) { g2.fillStyle = "rgba(21,23,29,.7)"; g2.fillRect(X(0), top, X(SAMPLED_FROM) - X(0), axisY - top); g2.fillStyle = "#9aa1ae"; g2.fillText("无位置采样", X(0) + 4 * dpr, top + 12 * dpr); }
+  g2.fillStyle = "#7f8696";
+  const step = END > 1200000 ? 300000 : END > 300000 ? 60000 : 15000;
+  for (let t = 0; t <= END; t += step) g2.fillText(fmt(t).replace(/\.\d$/, ""), X(t) + 2, H - 2);
+  return c;
+}
+function drawTimeline() {
+  const dpr = devicePixelRatio, W = tl.clientWidth * dpr, H = tl.clientHeight * dpr, key = `${W},${H},${focus}`;
+  if (tl.width !== W || tl.height !== H) { tl.width = W; tl.height = H; }
+  if (key !== tlKey) { tlKey = key; tlCache = renderTimeline(W, H, dpr); }
+  tctx.drawImage(tlCache, 0, 0);
+  tctx.fillStyle = "#fff"; tctx.fillRect(tlX(now, W, dpr) - dpr, 0, 2 * dpr, H);
 }
 
-// ---- controls
+// ---------- wipe card: the whole collapse, from 15 s before the first death of it to the last
+const wipeCache = {};
+function wipeCard(i) {
+  if (wipeCache[i]) return wipeCache[i];
+  const [c, l] = D.wipes[i], from = c - 15000, s0 = Math.max(0, Math.floor(from / 1000)), sc = Math.floor(c / 1000);
+  let dmgTank = 0, dmgOther = 0; const bySrc = {};
+  for (let k = Math.max(0, evIndex(from)); k <= evIndex(l); k++) {
+    const e = D.events[k]; if (e[1] !== "damage" || !isMember.has(e[3])) continue;
+    tanks.has(e[3]) ? dmgTank += e[5] : dmgOther += e[5];
+    const n = who(e[2]); bySrc[n] = (bySrc[n] || 0) + e[5];
+  }
+  const total = dmgTank + dmgOther || 1, pct = v => Math.round(v / total * 100) + "%";
+  const first = D.deaths.find(([t]) => t >= c), fe = first && D.events.find(e => e[0] === first[0] && e[1] === "death" && e[2] === first[1]);
+  let peak = 0, peakT = c, offSum = 0, foesPeak = 0;
+  for (let s = s0; s <= sc; s++) { offSum += offTank[s]; if (offTank[s] > peak) { peak = offTank[s]; peakT = s * 1000; } foesPeak = Math.max(foesPeak, foesFighting[s]); }
+  const pulled = PULLS.filter(p => p[0] >= c - 30000 && p[0] <= l), stacked = pulled.filter(p => p[6] > 0);
+  const secs = (g, key) => { let n = 0; for (let s = s0; s <= sc; s++) n += track[g][key][s]; return n; };
+  const mana = (g, t) => { const r = resAt(g, t); return r && r[3] === 0 ? Math.round(r[4] / Math.max(1, r[5]) * 100) + "%" : "?"; };
+  const crew = members.filter(g => tanks.has(g) || healers.has(g)).map(g => {
+    const bits = [];
+    if (healers.has(g)) bits.push(`蓝 ${mana(g, from)}→${mana(g, c)}`);
+    const idle = secs(g, "idle"); if (idle) bits.push(`AI 空转 <b>${idle}</b> 秒`);
+    if (tanks.has(g) && tauntsOf[g].size) { let cd = 0; for (let s = s0; s <= sc; s++) if ([...tauntsOf[g]].every(id => cdLeft(g, id, s * 1000) > 0)) cd++; bits.push(`嘲讽全在冷却 <b>${cd}</b> 秒`); }
+    return `${esc(info[g].name)}：${bits.join("，") || "—"}`;
+  });
+  const far = members.map(g => [g, secs(g, "far")]).filter(([, n]) => n).map(([g, n]) => `${esc(info[g].name)} ${n} 秒`).join("、");
+  const deb = {};
+  members.forEach(g => aurasAt(g, c).filter(enemyDebuff).forEach(a => deb[a.spell] = (deb[a.spell] || 0) + 1));
+  const debTxt = Object.entries(deb).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id, n]) => `${esc(spell(+id))} ${n} 人`).join("、");
+  const top = Object.entries(bySrc).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, v]) => `${esc(n)} ${k10(v)}（${pct(v)}）`).join("、");
+  return wipeCache[i] = `<div class="head">第 ${i + 1} 次团灭：${fmt(c)} 开始崩，${fmt(l)} 全灭（${Math.round((l - c) / 1000)} 秒）</div>
+    <div>首个死者 <b>${first ? esc(info[first[1]].name) : "?"}</b>${fe ? "，击杀者 " + esc(who(fe[3])) : ""}　<span class="muted">以下从崩盘前 15 秒算起</span></div>
+    <div>队员受到伤害 <b>${k10(total)}</b>：坦克 ${pct(dmgTank)}，<b>非坦克 ${pct(dmgOther)}</b><br>来源：${top || "—"}</div>
+    <div>${hasUnits ? `怪打非坦克：崩盘前峰值 <b>${peak}</b> 只（${fmt(peakT)}），平均 ${(offSum / Math.max(1, sc - s0 + 1)).toFixed(1)} 只；战斗中的敌人峰值 ${foesPeak} 只`
+      : `<span class="muted">这份归档没有怪的逐秒数据：看不了怪打非坦克、开怪和叠怪</span>`}</div>
+    ${hasUnits ? `<div>崩盘前 30 秒到全灭：开怪 ${pulled.length} 组${stacked.length ? `，<b>其中叠怪 ${stacked.length} 组</b>（第 ${stacked.map(p => PULLS.indexOf(p) + 1).join("、")} 组）` : ""}</div>` : ""}
+    <div>${crew.join("<br>")}</div>
+    ${far ? `<div>离所有治疗 &gt;40 码：${far}</div>` : ""}
+    ${debTxt ? `<div>崩盘时身上的减益：${debTxt}</div>` : hasAuras ? "<div>崩盘时身上没有减益</div>" : ""}`;
+}
+function drawWipeCard() {
+  const i = D.wipes.findIndex(([c, l]) => now >= c - 15000 && now <= l + 20000), el = $("wipeCard");
+  if (i < 0) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const html = wipeCard(i); if (el.dataset.i !== String(i)) { el.innerHTML = html; el.dataset.i = i; }
+}
+
+// ---------- controls
 function seek(t) { now = Math.min(END, Math.max(0, t)); lastLog = -1; history.replaceState(null, "", "#t=" + (now / 1000).toFixed(1)); }
-const $ = id => document.getElementById(id);
 $("play").onclick = () => { playing = !playing; if (now >= END) now = 0; };
 $("speed").onchange = e => speed = +e.target.value;
 $("back").onclick = () => seek(now - 5000);
 $("fwd").onclick = () => seek(now + 5000);
 $("prevDeath").onclick = () => { const d = D.deaths.filter(([t]) => t < now - 500).pop(); if (d) seek(d[0] - 3000); };
 $("nextDeath").onclick = () => { const d = D.deaths.find(([t]) => t > now + 3500); if (d) seek(d[0] - 3000); };
-$("follow").onclick = () => { follow = !follow; };
+const toggle = (id, get, set) => $(id).onclick = () => { set(!get()); $(id).classList.toggle("on", get()); };
+toggle("follow", () => follow, v => follow = v);
+toggle("tRoute", () => showRoute, v => showRoute = v);
+toggle("tNames", () => showNames, v => showNames = v);
+toggle("t3d", () => cam.tilt > PLAN_TILT + 0.05, v => cam.tilt = v ? TILT : PLAN_TILT);
+$("north").onclick = () => { cam.yaw = 0; };
 const ws = $("wipes");
-ws.innerHTML = `<option value="">团灭 ${D.wipes.length} 次 · 跳到崩盘点前 10 秒</option>` +
-  D.wipes.map(([c, l], i) => `<option value="${c}">#${i + 1} 崩盘 ${fmt(c)} → 全灭 ${fmt(l)}</option>`).join("");
+ws.innerHTML = (D.wipes.length ? `<option value="">团灭 ${D.wipes.length} 次：选一个跳到崩盘前 10 秒</option>` : `<option value="">这场没有团灭</option>`) +
+  D.wipes.map(([c, l], i) => `<option value="${c}">第 ${i + 1} 次团灭：${fmt(c)} 开始崩，${fmt(l)} 全灭</option>`).join("");
 ws.onchange = e => { if (e.target.value) seek(+e.target.value - 10000); };
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "SELECT") return;
   if (e.code === "Space") { e.preventDefault(); $("play").click(); }
   if (e.code === "ArrowLeft") seek(now - (e.shiftKey ? 1000 : 5000));
   if (e.code === "ArrowRight") seek(now + (e.shiftKey ? 1000 : 5000));
+  if (e.code === "KeyQ") cam.yaw -= Math.PI / 12;
+  if (e.code === "KeyE") cam.yaw += Math.PI / 12;
 });
-let tlDrag = false;
-const tlSeek = e => { const r = tl.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * END); };
-tl.onmousedown = e => { tlDrag = true; tlSeek(e); };
+let tlDrag = false, mapDrag = null;
+const tlSeek = e => { const r = tl.getBoundingClientRect(); seek((e.clientX - r.left - GUT) / (r.width - GUT) * END); };
+tl.onmousedown = e => {
+  const r = tl.getBoundingClientRect(), n = Math.floor((e.clientY - r.top - TL_TOP) / ROW);
+  if (e.clientX - r.left < GUT) { if (n >= 0 && n < members.length) setFocus(members[n]); return; } // a name: select that member
+  tlDrag = true; tlSeek(e);
+};
 addEventListener("mousemove", e => { if (tlDrag) tlSeek(e); });
 addEventListener("mouseup", () => { tlDrag = false; mapDrag = null; });
-let mapDrag = null;
-map.onmousedown = e => { mapDrag = [e.clientX, e.clientY, cam.u, cam.v]; follow = false; };
-map.addEventListener("mousemove", e => { if (mapDrag) { cam.u = mapDrag[2] - (e.clientX - mapDrag[0]) * devicePixelRatio / cam.scale; cam.v = mapDrag[3] - (e.clientY - mapDrag[1]) * devicePixelRatio / cam.scale; } });
-map.addEventListener("wheel", e => { e.preventDefault(); cam.scale = Math.min(60, Math.max(0.3, cam.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); }, { passive: false });
+map.oncontextmenu = e => e.preventDefault();
+let downAt = null;
+map.onclick = e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return; // that was a drag
+  const r = map.getBoundingClientRect(), dpr = devicePixelRatio, x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+  let best = null, bd = Infinity;
+  hits.forEach(([hx, hy, hr, g]) => { const d = Math.hypot(hx - x, hy - y); if (d < hr + 6 * dpr && d < bd) { bd = d; best = g; } });
+  if (best) setFocus(best); else if (focus) setFocus(null);
+};
+map.onmousedown = e => {
+  downAt = [e.clientX, e.clientY];
+  const turn = e.button === 2 || e.shiftKey;
+  mapDrag = [e.clientX, e.clientY, cam.u, cam.v, turn, cam.yaw, cam.tilt];
+  if (!turn) { follow = false; $("follow").classList.remove("on"); }
+};
+map.addEventListener("mousemove", e => {
+  if (!mapDrag) return;
+  const dx = e.clientX - mapDrag[0], dy = e.clientY - mapDrag[1];
+  if (mapDrag[4]) { cam.yaw = mapDrag[5] + dx * 0.008; cam.tilt = Math.min(1.25, Math.max(0, mapDrag[6] - dy * 0.006)); $("t3d").classList.toggle("on", cam.tilt > PLAN_TILT + 0.05); return; }
+  // screen delta -> turned ground delta -> world ground delta
+  const dur = dx * devicePixelRatio / cam.scale, dvr = dy * devicePixelRatio / cam.scale / Math.max(0.3, Math.cos(cam.tilt));
+  const c = Math.cos(cam.yaw), sn = Math.sin(cam.yaw);
+  cam.u = mapDrag[2] - (dur * c + dvr * sn); cam.v = mapDrag[3] - (-dur * sn + dvr * c);
+});
+map.addEventListener("wheel", e => { e.preventDefault(); cam.scale = Math.min(60, Math.max(0.5, cam.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); }, { passive: false });
+document.addEventListener("mousedown", e => { // clicking a death tick in the recap pins nothing; clicking a death row in the log pins it
+  const row = e.target.closest("#log div.k-death"); if (!row) return;
+  const t = +row.dataset.t, d = D.deaths.find(([dt]) => dt === t); if (d) pinnedDeath = d;
+});
 
 const h = location.hash.match(/t=([\d.]+)/);
-seek(h ? +h[1] * 1000 : D.wipes.length ? D.wipes[0][0] - 10000 : 0);
+seek(h ? +h[1] * 1000 : D.wipes.length ? D.wipes[0][0] - 10000 : D.deaths.length ? D.deaths[0][0] - 5000 : 0);
 let prev = performance.now(), lastSide = 0;
 function frame(ts) {
   if (playing) { now += (ts - prev) * speed; if (now >= END) { now = END; playing = false; } }
   prev = ts;
-  $("play").textContent = playing ? "⏸" : "▶";
-  $("follow").textContent = follow ? "跟随 ✓" : "跟随";
+  $("play").textContent = playing ? "⏸ 暂停" : "▶ 播放";
   $("clock").textContent = `${fmt(now)} / ${fmt(END)}`;
   drawMap(); drawTimeline();
-  if (ts - lastSide > 100) { drawLog(); drawCards(); lastSide = ts; }
+  if (ts - lastSide > 100) { drawLog(); drawCards(); drawStatus(); drawRecap(); drawWipeCard(); lastSide = ts; }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

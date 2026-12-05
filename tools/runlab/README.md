@@ -6,7 +6,8 @@
 |---|---|
 | `segments.py --route R <批次目录>...` | 各段统计：每个 pack/boss 的到达场次、连带拉怪、死亡、团灭，以及团灭落在哪一段。先看它再决定修哪里。 |
 | `anomalies.py --route R <批次目录>...` | 异常报告：治疗在战斗中停在脱战引擎且队友在掉血、坦克残血 10 秒没人奶、raidtest 报的卡住时仍在战斗的怪、治疗缺蓝喝不了水。按段汇总，列最长的几段。每批跑完先看它。 |
-| `replay.py <realmN 目录> --route R --dbc data/world/dbc/Spell.dbc --names F` | 单场回放：生成一个自包含 HTML（默认写在 realm 目录下 `replay.html`），俯视地图 + 可拖动时间轴，打开即跳到第一次团灭的崩盘点前 10 秒。队员每秒的位置/血蓝/读条、伤害治疗施法、AI 动作、开怪点都在；**怪只在有记录的时刻有位置**（creature_engage、combat_holder、死亡快照的击杀者），raidtest 目前不采样怪的位置。 |
+| `replay.py <realmN 目录> --names F` | 单场回放：生成一个自包含 HTML（默认写在 realm 目录下 `replay.html`），打开即跳到第一次团灭的崩盘点前 10 秒。底图是 WebGL 画的 2.5D 场景：建筑（WMO）和摆件（M2）按游戏里的模型、贴图、烘焙光照画（直接读 `data/client/Data/` 下的客户端 MPQ，即 3.3.5 中文客户端的 `Data` 目录整份拷贝；没有时读 `data/client/` 下按 MPQ 路径提取的文件），其余用服务端碰撞模型（`data/world/vmaps`，判视线用的那套）画成灰色，再加导航网格（`data/world/mmaps`，可走地面），队伍头顶 6 码以上切掉，下层变暗；右键拖动或 Q/E 转视角；队员每秒的位置/血蓝/读条，怪每秒的位置/血量/在打谁（需 mod-raidtest 的 `unit:` 采样，旧归档只有开怪/击杀时刻的坐标）；右栏有死亡回顾（死前 10 秒谁打了多少、治疗当时在哪、在做什么）、团灭解读（崩盘前 15 秒起的伤害来源、坦克/非坦克占比、怪打非坦克峰值、叠怪、治疗蓝量、AI 空转、嘲讽冷却、减益）和中文事件日志；点队员或怪只看它的事件。底部每名队员一行（血量、挨打、AI 空转、离治疗 >40 码），加开怪/叠怪标记和"怪打非坦"行。mod-raidtest 2026-12-05 起的采样另有：减益/增益变化（`aura:`）、冷却开始（`cd:`）、地面技能（`aoe:`，画成圈）、怪的仇恨前两名（`unit:` 行的 `t1=`/`t2=`）。路线、Spell.dbc、vmaps、mmaps 默认从本仓库找；`--names` 还会把不可见的触发器 NPC 标出来画成小灰点。 |
+| `mpq.py <客户端 Data 目录> get <输出目录> <文件名>… / @清单` | 从 3.3.5 客户端 MPQ 取文件（纯标准库，Python 3.7 可跑，可直接放到 Windows 客户端机器上运行）；补丁和语言包优先。没拷整份 MPQ 时，回放用到的文件按 MPQ 内路径提取到 `data/client/`（`DBFilesClient/Spell.dbc` 带中文技能名、`World/`、`DUNGEONS/` 等）。`list <通配>` 查路径。 |
 | `routecheck.py --route R --map M --defaults F` | 路线体检：拉怪点能否在射程内拉到（`PULL_OUT_OF_RANGE`/`PULL_CHASE`）、两组活动范围是否进入 10 码呼救（`ASSIST`）、拉怪点/hold 点是否在别组仇恨内（`AGGRO_*`）。 |
 
 用法要点：
