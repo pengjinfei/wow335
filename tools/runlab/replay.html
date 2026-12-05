@@ -34,7 +34,7 @@
   #wipeCard { margin: 4px 10px 6px; padding: 8px 10px; background: #2a1719; border: 1px solid #8b1d2c; border-radius: 6px; display: none; font-size: 12px; line-height: 1.6; }
   #wipeCard .head { font-weight: 600; color: #ff8a8a; font-size: 13px; }
   #wipeCard b { color: #ffd0d0; font-weight: 600; }
-  .deb { color: #d7a6ff; } .tnt { color: #ffcc80; }
+  .deb { color: #d7a6ff; } .tnt { color: #ffcc80; } .buf { color: #8fd18f; } .cdl { color: #8fb8ff; }
   #recap { margin: 4px 10px 6px; padding: 8px 10px; background: #2a1719; border: 1px solid #5a2a30; border-radius: 6px; display: none; }
   #recap .head { font-weight: 600; color: #ffb4b4; }
   #recap table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12px; }
@@ -164,11 +164,22 @@ const PULLS = D.pulls || [], AOE = D.aoe || {}, auraBy = {}, cdBy = {};
 function aurasAt(g, t) {
   const on = {};
   for (const a of auraBy[g] || []) { if (a[0] > t) break; if (a[3]) on[a[2]] = a; else delete on[a[2]]; }
-  return Object.values(on).map(a => ({ spell: a[2], stacks: a[3], left: a[4] < 0 ? -1 : a[4] - (t - a[0]), harmful: a[6], caster: a[7] }))
+  return Object.values(on).map(a => ({ spell: a[2], stacks: a[3], left: a[4] < 0 ? -1 : a[4] - (t - a[0]), max: a[5], harmful: a[6], caster: a[7] }))
     .filter(a => a.left === -1 || a.left > 0);
 }
 // harmful and put on by someone outside the group: Weakened Soul, Exhaustion, Forbearance are the group's own markers
 const enemyDebuff = a => a.harmful && !isMember.has(a.caster);
+// cooldowns running at t: [[spell, ms left]], soonest first
+function cdsAt(g, t) {
+  const end = {};
+  for (const c of cdBy[g] || []) { if (c[0] > t) break; end[c[2]] = c[0] + c[3]; }
+  return Object.entries(end).map(([id, e]) => [+id, e - t]).filter(([, l]) => l > 0).sort((a, b) => a[1] - b[1]);
+}
+// ranks of one spell share a name: keep the first of each; internal helper spells are named "... Trigger" / "... Cooldown"
+const byName = list => { const seen = new Set(); return list.filter(t => !/Trigger|Cooldown/.test(t) && !seen.has(t.replace(/[×\d s]+$/, "")) && seen.add(t.replace(/[×\d s]+$/, ""))); };
+const auraTxt = a => esc(spell(a.spell)) + (a.stacks > 1 ? "×" + a.stacks : "") + (a.left > 0 ? ` ${Math.ceil(a.left / 1000)}s` : "");
+// buffs worth showing: timed and at most 2 minutes long (the hour-long raid buffs would fill every card)
+const shortBuff = a => !a.harmful && a.left > 0 && a.max > 0 && a.max <= 120000;
 function cdLeft(g, spellId, t) { let end = 0; for (const c of cdBy[g] || []) { if (c[0] > t) break; if (c[2] === spellId) end = c[0] + c[3]; } return Math.max(0, end - t); }
 // every rank of the class taunts (and single-target "make it attack me" spells)
 const TAUNTS = new Set([355, 62124, 31789, 6795, 56222, 49576, 1161, 5209, 694, 7400, 7402, 20559, 20560, 25266]);
@@ -526,8 +537,12 @@ function drawStatus() {
     `　存活 <b>${alive}/${members.length}</b>` + (hasUnits ? `　附近敌人 <b>${foes}</b>（战斗中 ${fighting}）` : "") +
     (offNow ? `　<b style="color:#ffb74d">打非坦 ${offNow}</b>` : "");
   const ft = $("focusThreat"), fu = focus && units[focus] && unitAt(units[focus], now);
-  if (ft) ft.textContent = fu && !fu.dead && fu.p[12] && fu.p[12].length
-    ? `　仇恨：${who(String(fu.p[12][0]))} ${k10(fu.p[12][1])}` + (fu.p[12].length > 2 ? ` / ${who(String(fu.p[12][2]))} ${k10(fu.p[12][3])}` : "") : "";
+  if (ft) {
+    const threat = fu && !fu.dead && fu.p[12] && fu.p[12].length
+      ? `　仇恨：${who(String(fu.p[12][0]))} ${k10(fu.p[12][1])}` + (fu.p[12].length > 2 ? ` / ${who(String(fu.p[12][2]))} ${k10(fu.p[12][3])}` : "") : "";
+    const on = fu && !fu.dead ? aurasAt(focus, now).map(a => spell(a.spell) + (a.stacks > 1 ? "×" + a.stacks : "") + (a.left > 0 ? ` ${Math.ceil(a.left / 1000)}s` : "")).join("、") : "";
+    ft.textContent = threat + (on ? `　身上：${on}` : "");
+  }
 }
 
 // ---------- death recap
@@ -573,7 +588,8 @@ function drawCards() {
     const act = lastEvent("action", g, now), st = lastEvent("tstate", g, now), ok = act ? okActions(act[6]) : "";
     const cast = r && r[7] && now - r[0] < r[8] + 200 ? `读条 ${esc(spell(r[7]))}` : "";
     const tgt = st && st[3] !== "0" ? `目标 ${esc(who(st[3]))}` : "";
-    const deb = aurasAt(g, now).filter(enemyDebuff).map(a => esc(spell(a.spell)) + (a.stacks > 1 ? "×" + a.stacks : "") + (a.left > 0 ? ` ${Math.ceil(a.left / 1000)}s` : "")).join("、");
+    const auras = aurasAt(g, now), deb = byName(auras.filter(enemyDebuff).map(auraTxt)).join("、"), buf = byName(auras.filter(shortBuff).map(auraTxt)).join("、");
+    const cds = byName(cdsAt(g, now).filter(([id]) => !tauntsOf[g].has(id)).map(([id, l]) => `${esc(spell(id))} ${Math.ceil(l / 1000)}s`)).slice(0, 6).join("、");
     const tnt = [...tauntsOf[g]].map(id => { const l = cdLeft(g, id, now); return `${esc(spell(id))} ${l ? Math.ceil(l / 1000) + "s" : "就绪"}`; }).join(" · ");
     return `<div class="card${g === focus ? " sel" : ""}" data-g="${g}"><div class="sw" style="background:${i.color}"></div><div>
       <b>${esc(i.name)}</b> <span class="muted">${i.role}</span> ${r && !r[6] ? "☠ 死亡" : ""}
@@ -582,6 +598,7 @@ function drawCards() {
       ${r && r[3] === 0 ? `<div class="bar" style="height:4px"><i style="width:${pw * 100}%;background:#42a5f5"></i></div>` : ""}
       ${cast || tgt || ok ? `<div class="act">${[cast, tgt, ok ? "AI 执行 <b>" + esc(ok) + "</b>" : ""].filter(Boolean).join(" · ")}</div>` : ""}
       ${tnt ? `<div class="act tnt">嘲讽：${tnt}</div>` : ""}${deb ? `<div class="act deb">减益：${deb}</div>` : ""}
+      ${buf ? `<div class="act buf">增益：${buf}</div>` : ""}${cds ? `<div class="act cdl">冷却中：${cds}</div>` : ""}
     </div></div>`;
   }).join("");
   if (html !== cardsHtml) $("cards").innerHTML = cardsHtml = html; // rewriting it every 100 ms swallowed real clicks
