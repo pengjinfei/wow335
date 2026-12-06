@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-05T22:54:46+08:00",
+  "authorization": "User authorized (2026-12-05 '可以，先用方案 1 跑一批 HoS'): Playerbots.DynamicReactDelay = 0 (masterless combat tick 500 ms -> 250 ms), config only, no compile",
+  "private_directory": "/private/tmp/rd-1205-qYgfQuAz",
+  "base": "core 3be23f8db, playerbots 6881781e, raidtest 770185a (all clean); binary ws-noprogress-1205 (= these heads)",
+  "design": "realms 1-5 start with DynamicReactDelay = 0 (treatment); the shared playerbots.conf is restored before realms 6-8 start (concurrent control, DynamicReactDelay = 1)"
+}

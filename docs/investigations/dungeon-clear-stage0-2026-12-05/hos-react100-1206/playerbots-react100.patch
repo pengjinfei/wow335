@@ -1,0 +1,54 @@
+diff --git a/conf/playerbots.conf.dist b/conf/playerbots.conf.dist
+index c09cdf1c..5029d0c4 100644
+--- a/conf/playerbots.conf.dist
++++ b/conf/playerbots.conf.dist
+@@ -380,6 +380,10 @@ Playerbots.ReactDelay = 100
+ # Dynamically adjust react delay for bots in different status to reduce server lags
+ Playerbots.DynamicReactDelay = 1
+ 
++# Delay between two actions of a bot in combat with no real player as master, when DynamicReactDelay = 0
++# 0 = ReactDelay * 2.5
++Playerbots.CombatReactDelayWithoutMaster = 0
++
+ # Inactivity delay
+ Playerbots.PassiveDelay = 10000
+ 
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 4b09da92..74cef122 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -7141,7 +7141,9 @@ uint32 PlayerbotAI::GetReactDelay()
+             return base * 10;
+ 
+         else if (inCombat)
+-            return static_cast<uint32>(base * 2.5f);
++            return sPlayerbotAIConfig.CombatReactDelayWithoutMaster
++                       ? sPlayerbotAIConfig.CombatReactDelayWithoutMaster
++                       : static_cast<uint32>(base * 2.5f);
+ 
+         return base;
+     }
+diff --git a/src/PlayerbotAIConfig.cpp b/src/PlayerbotAIConfig.cpp
+index efb71449..68fa2940 100644
+--- a/src/PlayerbotAIConfig.cpp
++++ b/src/PlayerbotAIConfig.cpp
+@@ -98,6 +98,7 @@ bool PlayerbotAIConfig::Initialize()
+     DispelAuraDuration = sConfigMgr->GetOption<int32>("Playerbots.DispelAuraDuration", 700);
+     ReactDelay = sConfigMgr->GetOption<int32>("Playerbots.ReactDelay", 100);
+     DynamicReactDelay = sConfigMgr->GetOption<bool>("Playerbots.DynamicReactDelay", true);
++    CombatReactDelayWithoutMaster = sConfigMgr->GetOption<int32>("Playerbots.CombatReactDelayWithoutMaster", 0);
+     PassiveDelay = sConfigMgr->GetOption<int32>("Playerbots.PassiveDelay", 10000);
+     RepeatDelay = sConfigMgr->GetOption<int32>("Playerbots.RepeatDelay", 2000);
+     ErrorDelay = sConfigMgr->GetOption<int32>("Playerbots.ErrorDelay", 100);
+diff --git a/src/PlayerbotAIConfig.h b/src/PlayerbotAIConfig.h
+index f3adc7af..8330e98b 100644
+--- a/src/PlayerbotAIConfig.h
++++ b/src/PlayerbotAIConfig.h
+@@ -112,6 +112,7 @@ public:
+     uint32 GlobalCoolDown, ReactDelay, MaxWaitForMove, DisableMoveSplinePath, MaxMovementSearchTime, ExpireActionTime,
+         DispelAuraDuration, PassiveDelay, RepeatDelay, ErrorDelay, RpgDelay, SitDelay, ReturnDelay, LootDelay;
+     bool DynamicReactDelay;
++    uint32 CombatReactDelayWithoutMaster;
+     float SightDistance, SpellDistance, ReactDistance, GrindDistance, LootDistance, ShootDistance, FleeDistance,
+         TooCloseDistance, MeleeDistance, FollowDistance, WhisperDistance, ContactDistance, AoeRadius, RpgDistance,
+         TargetPosRecalcDistance, FarDistance, HealDistance, AggroDistance;

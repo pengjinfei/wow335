@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-05T23:34:25.803637+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2557,
+      "attempt": 1788429780,
+      "started_at": "2026-12-05 22:55:40",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "treated",
+      "react_conf_sha256": "44831bbf0690063b2061f208142463228cddc62eaf51c3eb7bf9844fced93b4d",
+      "closed": true,
+      "finished_at": "2026-12-05 23:30:36",
+      "terminal_row": "2557\t2026-12-05 23:30:36\t1788429780\tkill\t2096004\t0\tboss state completion"
+    },
+    {
+      "realm": 2,
+      "run": 2535,
+      "attempt": 1788429758,
+      "started_at": "2026-12-05 22:55:53",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "treated",
+      "react_conf_sha256": "44831bbf0690063b2061f208142463228cddc62eaf51c3eb7bf9844fced93b4d",
+      "closed": true,
+      "finished_at": "2026-12-05 23:29:59",
+      "terminal_row": "2535\t2026-12-05 23:29:59\t1788429758\tkill\t2045408\t1\tboss state completion"
+    },
+    {
+      "realm": 3,
+      "run": 2553,
+      "attempt": 1788429776,
+      "started_at": "2026-12-05 22:56:07",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "treated",
+      "react_conf_sha256": "44831bbf0690063b2061f208142463228cddc62eaf51c3eb7bf9844fced93b4d",
+      "closed": true,
+      "finished_at": "2026-12-05 23:31:16",
+      "terminal_row": "2553\t2026-12-05 23:31:16\t1788429776\tkill\t2108947\t0\tboss state completion"
+    },
+    {
+      "realm": 4,
+      "run": 2551,
+      "attempt": 1788429775,
+      "started_at": "2026-12-05 22:56:21",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "treated",
+      "react_conf_sha256": "44831bbf0690063b2061f208142463228cddc62eaf51c3eb7bf9844fced93b4d",
+      "closed": true,
+      "finished_at": "2026-12-05 23:28:41",
+      "terminal_row": "2551\t2026-12-05 23:28:41\t1788429775\tkill\t1939417\t0\tboss state completion"
+    },
+    {
+      "realm": 5,
+      "run": 2513,
+      "attempt": 1788429736,
+      "started_at": "2026-12-05 22:56:34",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "treated",
+      "react_conf_sha256": "44831bbf0690063b2061f208142463228cddc62eaf51c3eb7bf9844fced93b4d",
+      "closed": true,
+      "finished_at": "2026-12-05 23:25:18",
+      "terminal_row": "2513\t2026-12-05 23:25:18\t1788429736\twipe\t1723439\t5\t"
+    },
+    {
+      "realm": 6,
+      "run": 2481,
+      "attempt": 1788429704,
+      "started_at": "2026-12-05 22:56:48",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "control",
+      "react_conf_sha256": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "closed": false
+    },
+    {
+      "realm": 7,
+      "run": 2503,
+      "attempt": 1788429726,
+      "started_at": "2026-12-05 22:57:04",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "control",
+      "react_conf_sha256": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "closed": true,
+      "finished_at": "2026-12-05 23:28:54",
+      "terminal_row": "2503\t2026-12-05 23:28:54\t1788429726\twipe\t1909198\t5\t"
+    },
+    {
+      "realm": 8,
+      "run": 2483,
+      "attempt": 1788429706,
+      "started_at": "2026-12-05 22:57:20",
+      "scenario": "heroic-hos-run-h5g",
+      "arm": "control",
+      "react_conf_sha256": "9f3d76dddeee60a809c4dd98eccb50b3f7ddbddbe73a5a29a48bc8c2560236b2",
+      "closed": true,
+      "finished_at": "2026-12-05 23:34:11",
+      "terminal_row": "2483\t2026-12-05 23:34:11\t1788429706\tkill\t2210729\t1\tboss state completion"
+    }
+  ],
+  "progress": [
+    {
+      "realm": 6,
+      "latest": "2245184\troute_progress:along=2303 pos=1258.3,660.7,189.6 alive=5/5 combat=true"
+    }
+  ]
+}

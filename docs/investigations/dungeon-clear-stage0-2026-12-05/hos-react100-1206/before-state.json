@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-06T09:46:00+08:00",
+  "authorization": "User authorized (2026-12-06 '可以，两步都做，先改默认再编译测 100 ms'): live playerbots.conf default DynamicReactDelay = 0; incremental worldserver build with a masterless combat react delay option; one HoS batch at 100 ms",
+  "private_directory": "/private/tmp/rh-1206-vT57Hsus",
+  "base": "core 3be23f8db, raidtest 770185a (clean), playerbots 6881781e + playerbots-react100.patch; binary ws-react100-1206",
+  "design": "realms 1-5 start with CombatReactDelayWithoutMaster = 100 (treated); shared playerbots.conf restored before realms 6-8 (concurrent control, 250 ms)"
+}

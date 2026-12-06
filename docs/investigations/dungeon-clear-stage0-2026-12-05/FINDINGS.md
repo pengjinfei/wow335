@@ -113,10 +113,64 @@
 - 换目标要先丢目标再重选。记忆 `playerbot-target-switch-tick-cost`：换目标约 4 个 tick ≈ 2.8 s。
 - 新一波刚出现时可能还不在 attackers 列表里。
 
-**还没查清**：每个 tick 内是谁让坦克丢了目标、又被什么卡住。这需要逐动作日志（`Playerbots.txt.gz`，时钟和事件表不同，需要先对齐）。
+**每个 tick 里发生了什么**：见第 6 节。
+
+## 6. 换目标慢的根因：全 bot 队伍在战斗中每 500 ms 才想一次（2026-12-05 追加，只读）
+
+脚本 `tribunal_switch.py`、`tribunal_ticks.py`，输出 `tribunal-ticks.md`。
+逐动作日志 `Playerbots.txt.gz` 没有时钟。`tribunal-ranged-probe` 行带 app_ms（约 1.3 s 一行），坦克的 tick 按它们之间的顺序插值。app_ms 与事件表的偏移，用每波 `tribunal_add_spawn` 之后探针 adds 数上升的时刻求出。
+
+**has-aggro 门不是原因**。"还在打上一波"的 248 个慢波次里，按坦克原目标接触前 2.5 s 在打谁分组：
+
+| 原目标在打 | 波次 | 接手中位 |
+|---|---:|---:|
+| 坦克（TankAssistTrigger 会放行） | 98 | 2176 ms |
+| 没出伤害 | 105 | 2284 ms |
+| 别人（门拦住、坦克留下拉回它） | 45 | 2257 ms |
+
+三组一样慢，说明门放不放行都不影响。
+
+**慢在 tick 数**（HoS 24 批全部波次）：
+
+| 坦克接手 | 波次 | 窗口内坦克 tick 数（中位） | tick 间隔中位 / p90 | 窗口内执行过 tank assist |
+|---|---:|---:|---|---:|
+| 快（<1 s） | 975 | 2 | 640 / 689 ms | 59% |
+| 慢，还在打上一波 | 207 | 4 | 640 / 728 ms | 77% |
+| 慢，其他原因 | 431 | 3 | 640 / 817 ms | 77% |
+
+- 坦克每个 tick 只执行一个动作。慢波次里 77% 执行过 tank assist，也就是"决定换"这一步发生了。之后还要再走几个 tick：
+  - 丢目标（目标死了 → drop target）
+  - 移动（reach melee）
+  - 被更高优先级的动作插队：正义防御、奉献、自由之手、清洁术、躲灼热凝视
+- 每一步 640 ms，3–4 步就是 2–2.5 s。
+- **640 ms 来自配置**。`PlayerbotAI::GetReactDelay()`，`Playerbots.ReactDelay = 100`，`DynamicReactDelay = 1`：
+  - 有真人客户端的主人：100 ms。
+  - 没有主人、在战斗中：base×5 = **500 ms**，加上服务器帧，实测 640 ms。
+  - 关掉 DynamicReactDelay：没有主人、在战斗中为 base×2.5 = 250 ms。
+- 也就是说，真人带 bot 时坦克换目标约 0.5 s；我们的全 bot 测试队要慢 5 倍。这和"全 bot 队伍没开 avoid aoe"一样，是没有主人这一条件造成的测试环境差异，不是坦克的选目标逻辑有问题。
+
+**候选**（未验证）：
+1. **不编译**：`Playerbots.DynamicReactDelay = 0`，战斗 tick 250 ms，脱战 1 s（原 1–3 s）。
+2. **要编译**：加配置项，让没有主人的 bot 在战斗中按 base（100 ms）。与 `AutoAvoidAoeWithoutMaster` 同一类做法。
+
+这是全局行为改动，所有 boss 都受影响，要跨副本回归。还要看 8 路 realm 的 CPU。
 
 ## 下一步（待用户定）
 
 1. **阶段 3**：已实现，验证批见 `nexus-noprogress-1205/`。
-2. **Tribunal**（第 5 节）：在"还在打上一波"的慢波次里，用逐动作日志对齐，查坦克为什么没有立刻换到新一波（`drop target` 和换目标的 tick 成本）。修法预计在 playerbots 共享层，要编译。
+2. **Tribunal**（第 5、6 节）：换目标慢的根因是全 bot 队伍在战斗中的 tick 为 500 ms。下一步先跑一批 HoS，配置为 `DynamicReactDelay = 0`（不编译）。看 Tribunal 接手延迟和法师死亡，再做跨副本回归。
 3. **P2 第二步**（运行时估算）先不做：HoL 的连带主要是漂移；HoS/魔枢的静态连带已经由路线手配处理。
+
+## 7. `DynamicReactDelay = 0` 回归（2026-12-05/06）
+
+同一二进制，处理组 5 场与同时段对照 3 场，共四批：HoS 两批、HoL、AK。目录：`hos-react250-1205/`、`hos-react250-b2-1205/`、`hol-react250-1205/`、`ak-react250-1205/`。
+- **击杀**：处理组 16/20，对照组 8/12，差异不显著。
+- **团灭位置**：处理组的团灭都落在已知问题段：
+  - HoS：Tribunal；
+  - HoL：627 无视线拉怪点；
+  - AK：暮光信徒区。
+- **机制**：坦克 tick 640 → 390 ms。HoS Tribunal 慢接手 37% → 30%，怪打非坦克少 18%。
+- **"还在打上一波"的慢接手没有缩短**：tick 变快后，这类波次窗口内多出来的是排队的动作。要缩短它得改动作本身，例如丢目标后同一 tick 直接攻击、降低插队动作的优先级。
+- **建议**：可以把测试环境默认改为 0（没有退化，机制更接近真人带 bot）。是否改由用户定。
+- **2026-12-06 已改**：用户同意，测试环境 `playerbots.conf` 改为 `DynamicReactDelay = 0`，并加了 `Playerbots.CombatReactDelayWithoutMaster = 0`（0 = 250 ms）。100 ms 单变量批：`hos-react100-1206/`。
+- **100 ms HoS 一批**（`hos-react100-1206/FINDINGS.md`）：tick 238 ms；5/5 对 2/3；≥3 s 慢接手 7% → 2%、怪打非坦克 −22%，≥1 s 不变；多出的 tick 大多被公共冷却挡住，收益递减。HoL/AK 未回归，未改默认。
