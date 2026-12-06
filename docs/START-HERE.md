@@ -31,6 +31,7 @@
 - 阶段 0 已完成：`tools/runlab/oracles.py`、`routecheck.py --estimate`。结论见 [stage0 FINDINGS](investigations/dungeon-clear-stage0-2026-12-05/FINDINGS.md)：P1"输出等坦克"否决；Tribunal 慢接手主因是坦克还在打上一波。
 - 阶段 3：raidtest 无进展判据（300 s，内容信号）已提交 raidtest dev `770185a`（未推送）。魔枢 5 场 3/5，零误报，抓到 1 次 Keristrasza 卡住，比位移判据早约 4.5 分钟。见 [nexus-noprogress-1205](investigations/dungeon-clear-stage0-2026-12-05/nexus-noprogress-1205/FINDINGS.md)。
 - Tribunal 换目标慢的根因：没有主人的 bot 战斗中 tick 为 500 ms（真人带 bot 为 100 ms），见 stage0 FINDINGS 第 6 节。`Playerbots.DynamicReactDelay = 0`（250 ms）在 HoS 试了 5 场，同时段对照 3 场：tick 640 → 390 ms，Tribunal 慢接手 35% → 25%，击杀 4/5 对 2/3。12-06 又补了 HoS、HoL、AK 各一批（同时段对照）。合计处理组 16/20、对照组 8/12，未见退化，团灭都在已知问题段。12-06 用户同意后，测试环境 `env/dist/etc/modules/playerbots.conf` 已改为 `DynamicReactDelay = 0`（8 个 realm 共用；该文件不在任何库里），之后的各副本基线都按 250 ms 计，见 stage0 FINDINGS 第 7 节。100 ms（新配置项 `Playerbots.CombatReactDelayWithoutMaster`，playerbots 本地提交 7f24a011）HoS 一批：tick 388 → 238 ms，处理组 5/5 对同时段 2/3；Tribunal ≥1 s 慢接手不变，≥3 s 7% → 2%，怪打非坦克 −22%（对合并的 250 ms 组）；HoL/AK 未回归，未改默认。见 `hos-react100-1206/FINDINGS.md`。
+- 2026-12-06 上游同步（三库 `sync/2026-12`，未合并 main、未推送；二进制 `ws-sync-orm-1206`，含恢复的 Ormorok 尖刺触发器）后基线，每批 8 场：HoS 8/8、AK 7/8、HoL 4/8、魔枢 8/8；HoL 退化来自上游 a415f8d4d（怪物呼救半径改中心到中心，1165 不再被带来、改为走近拉到并连进 1205）。同二进制 100 ms：HoL 8/8、AK 8/8（合计 16/16 对 250 ms 11/16，p≈0.022），测试环境已改 `CombatReactDelayWithoutMaster = 100`，之后基线按 100 ms 计。见 `docs/investigations/sync-baseline-2026-12-06/FINDINGS.md`。
 
 ## 下一步（待用户定）
 

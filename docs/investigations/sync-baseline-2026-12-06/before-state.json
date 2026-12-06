@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-06T13:16:00+08:00",
+  "authorization": "User (2026-12-06): '跑完后接着跑各副本基线批次'; Ormorok triggers '按照你的建议' (restore, incremental build); 100 ms question answered with a recommendation and its missing HoL/AK regression queued after the baselines",
+  "private_directory": "/private/tmp/sb-1206-RkuYJ3GX",
+  "base": "core 5d31ffab0, playerbots 722afda5, raidtest 6545497 (all sync/2026-12, clean); binary ws-sync-orm-1206",
+  "design": "per dungeon: eight realms, one entry run each, live default 250 ms; then HoL and AK with --react 100"
+}
