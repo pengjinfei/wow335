@@ -11,11 +11,11 @@ def pack(key, along, spawns, spot=None, pull=None, side="0"):
     return dict(key=key, along=along, spawns=spawns, side=side, pull=pull, spot=spot, hold=None, name="")
 
 
-# guid -> (entry, aggro, points, spread)
+# guid -> (entry, aggro, points, spread, z)
 fp = {
-    "1": ("e", 20.0, [(0.0, 0.0), (10.0, 0.0)], 0.0),  # patrols x 0..10
-    "2": ("e", 20.0, [(10.0, 15.0)], 0.0),             # still, 15 yd from the patrol's east end
-    "3": ("e", 20.0, [(100.0, 0.0)], 0.0),             # still, far away
+    "1": ("e", 20.0, [(0.0, 0.0), (10.0, 0.0)], 0.0, 0.0),  # patrols x 0..10
+    "2": ("e", 20.0, [(10.0, 15.0)], 0.0, 0.0),             # still, 15 yd from the patrol's east end
+    "3": ("e", 20.0, [(100.0, 0.0)], 0.0, 0.0),             # still, far away
 }
 packs = [
     pack("pack 1", 1, ["1"], spot=(40.0, 0.0, 0.0), pull=33.0),  # reach 30 > 29.5, trigger 36 -> chase + out of range
@@ -25,10 +25,27 @@ packs = [
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
 assert "PULL_OUT_OF_RANGE" in report["pack 1"] and "PULL_CHASE" in report["pack 1"], report
 assert not any(f.startswith("ASSIST") for f in report["pack 1"]), report  # 15 yd > 10 yd assistance radius
-fp["2"] = ("e", 20.0, [(10.0, 8.0)], 0.0)
+fp["2"] = ("e", 20.0, [(10.0, 8.0)], 0.0, 0.0)
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
 assert any(f.startswith("ASSIST pack 2") for f in report["pack 1"]), report
 assert report["pack 3"] == ["PULL_OUT_OF_RANGE"], report
+
+# CAMP: pack 1 is fought at its spot (40, 0); pack 2 stands 31.0 yd away, pack 3 60 yd
+report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp, camp_margin=35.0)}
+assert "CAMP pack 2 (31.0)" in report["pack 1"] and not any("CAMP pack 3" in f for f in report["pack 1"]), report
+report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}  # default 30
+assert not any(f.startswith("CAMP") for f in report["pack 1"]), report
+packs[0]["hold"] = (12.0, 0.0, 0.0)  # a hold 8.0 yd from pack 2 does not hide the spot: both count
+report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
+assert "CAMP pack 2 (8.2)" in report["pack 1"], report
+packs[0]["hold"] = None
+fp["2"] = ("e", 20.0, [(10.0, 8.0)], 0.0, 10.0)  # floor above: no CAMP
+report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp, camp_margin=35.0)}
+assert not any(f.startswith("CAMP") for f in report["pack 1"]), report
+# no hold or spot: fought where its members stand; pack 2 (0, 30) is 30 yd from pack 4's member
+fp.update({"4": ("e", 20.0, [(0.0, 0.0)], 0.0, 0.0), "5": ("e", 20.0, [(0.0, 30.0)], 0.0, 0.0)})
+report = {p["key"]: flags for p, _, _, flags in routecheck.check([pack("pack 4", 1, ["4"]), pack("pack 5", 2, ["5"])], fp, 35.0)}
+assert report["pack 4"] == ["CAMP pack 5 (30.0)"], report
 
 
 def mob(x, y, z=0.0, aggro=20.0, rank=1, leader=None, path=()):

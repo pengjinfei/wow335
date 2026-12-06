@@ -8,7 +8,13 @@ For each pack it reports:
   checks    PULL_OUT_OF_RANGE  the pack never comes within the pull spell range of the spot: the tank walks in;
             PULL_CHASE         a moving pack is pulled from beyond spell range: the tank chases it ("reach pull");
             ASSIST <pack>      a member comes within the assistance radius of a pack still alive at that time;
-            AGGRO_SPOT/HOLD <pack>  the spot or hold point lies within another live pack's aggro radius (+ margin).
+            AGGRO_SPOT/HOLD <pack>  the spot or hold point lies within another live pack's aggro radius (+ margin);
+            CAMP <pack>        another live pack on the same floor (|dz| <= 8) stands closer than --camp-margin to where
+                               the fight can be: the pull spot and the hold (a patrol that aggroes the tank at the spot
+                               is fought there), or the pack's own spawns when it has neither. Idea from
+                               mod-dungeon-clear's ComputeSafeCamp (25 yd normal, 35 heroic); rule only, our own code.
+                               Default 30: in HoL archives (51 runs) 46% of pack-fights flagged within 30 yd chained,
+                               6% at 30-35 (docs/investigations/camp-margin-2026-12-06).
 "Alive" = later on the route, or skipped (side=1). Static only: no line of sight, no gameobjects.
 
 --estimate adds how many creatures a pull of each pack brings (idea from mod-dungeon-clear's EstimateAggroCount, AGPL;
@@ -18,6 +24,7 @@ brings its whole formation. Weight: elite 3, normal 1. Patrols are listed apart,
 (no creature_linked_respawn table here); creatures not on the route count as alive.
 
 usage: routecheck.py --route <file.route> --map <id> --defaults <mysql ro defaults file> [--all] [--estimate]
+                     [--camp-margin YD]
 """
 import argparse
 import math
@@ -31,6 +38,7 @@ REACH_SUM = 3.0             # shortcut: bot + creature combat reach, model data 
 ASSIST_RADIUS = 10.0        # worldserver.conf CreatureFamilyAssistanceRadius
 AGGRO_MARGIN = 5.0          # aggro radius grows with level difference; HoS heroic mobs are 80-82 vs 80
 SAME_FLOOR = 5.0
+CAMP_FLOOR = 8.0  # HoL 1160's pull spot is 5.4 yd above pack 1165 on a ramp; the tank walks straight down to it
 PLAYER_LEVEL = 80
 FACTION_DBC = Path(__file__).resolve().parents[2] / "data/world/dbc/FactionTemplate.dbc"
 
@@ -59,10 +67,10 @@ def parse_route(path):
 
 
 def footprints(defaults, guids):
-    """guid -> (entry, aggro radius, list of points it can stand on, wander radius)."""
+    """guid -> (entry, aggro radius, list of points it can stand on, wander radius, spawn z)."""
     ids = ",".join(guids)
     rows = query(defaults, f"SELECT c.guid,c.id,c.position_x,c.position_y,c.wander_distance,c.MovementType,"
-                           f"t.detection_range FROM creature c JOIN creature_template t ON t.entry=c.id "
+                           f"t.detection_range,c.position_z FROM creature c JOIN creature_template t ON t.entry=c.id "
                            f"WHERE c.guid IN ({ids})")
     leader = {m: (lead, float(d)) for lead, m, d in query(defaults, f"SELECT leaderGUID,memberGUID,dist FROM "
                                                                     f"creature_formations WHERE memberGUID IN ({ids})")}
@@ -72,7 +80,7 @@ def footprints(defaults, guids):
                                    f"ON w.id=a.path_id WHERE a.guid IN ({walkers}) ORDER BY a.guid,w.point"):
         paths.setdefault(g, []).append((float(x), float(y)))
     out = {}
-    for g, entry, x, y, wander, mtype, aggro in rows:
+    for g, entry, x, y, wander, mtype, aggro, z in rows:
         points = [(float(x), float(y))]
         spread = float(wander) if mtype == "1" else 0.0
         if mtype == "2":
@@ -80,7 +88,7 @@ def footprints(defaults, guids):
         if g in leader and leader[g][0] != g:  # a formation member walks its leader's path at its offset
             points += paths.get(leader[g][0], [])
             spread = max(spread, leader[g][1])
-        out[g] = (entry, float(aggro), points, spread)
+        out[g] = (entry, float(aggro), points, spread, float(z))
     return out
 
 
@@ -88,7 +96,12 @@ def closest(points_a, spread_a, points_b, spread_b=0.0):
     return max(0.0, min(math.dist(p, q) for p in points_a for q in points_b) - spread_a - spread_b)
 
 
-def check(packs, fp):
+def fight_spots(p, members):
+    """[(x, y, z)] where the pack can be fought: the pull spot and the hold, else where its members stand."""
+    return [x for x in (p["spot"], p["hold"]) if x] or [(*m[2][0], m[4]) for m in members]
+
+
+def check(packs, fp, camp_margin=30.0):
     report = []
     for p in packs:
         if p["side"] == "1":
@@ -113,6 +126,11 @@ def check(packs, fp):
             gap = min(closest(m[2], m[3], x[2], x[3]) for m in members for x in others)
             if gap <= ASSIST_RADIUS:
                 flags.append(f"ASSIST {o['key']} ({gap:.1f})")
+            camp = [c for c in fight_spots(p, members) if any(abs(c[2] - x[4]) <= CAMP_FLOOR for x in others)]
+            if camp:
+                d = min(closest(x[2], x[3], [c[:2]]) for x in others for c in camp)
+                if d < camp_margin:
+                    flags.append(f"CAMP {o['key']} ({d:.1f})")
             for label, point in (("SPOT", p["spot"]), ("HOLD", p["hold"])):
                 if point:
                     d = min(closest(x[2], x[3], [point[:2]]) - x[1] for x in others)
@@ -209,6 +227,7 @@ def main():
     parser.add_argument("--defaults", required=True)
     parser.add_argument("--all", action="store_true", help="list packs without findings too")
     parser.add_argument("--estimate", action="store_true", help="list how many creatures a pull of each pack brings")
+    parser.add_argument("--camp-margin", type=float, default=30.0, help="CAMP distance, yd")
     args = parser.parse_args()
     packs = parse_route(args.route)
     if args.estimate:
@@ -227,7 +246,7 @@ def main():
         return
     fp = footprints(args.defaults, sorted({g for p in packs for g in p["spawns"]}))
     print("| along | pack | pull spot reach | pull trigger | findings |\n|---:|---|---:|---:|---|")
-    for p, reach, trigger, flags in check(packs, fp):
+    for p, reach, trigger, flags in check(packs, fp, args.camp_margin):
         if flags or args.all:
             r = f"{reach:.1f}" if reach is not None else ""
             t = f"{trigger:.1f}" if trigger is not None else ""
