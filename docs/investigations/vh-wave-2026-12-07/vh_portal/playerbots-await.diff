@@ -1,0 +1,83 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index fb4fed62..2e544d65 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -519,6 +519,30 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     // Waves with none in the room: wait at the hold point for the next.
+     if (item->repeat && !target)
+     {
++        // Unless the next has shown where it comes from: a Violet Hold portal opens 10 s before its keeper or elites
++        // step out, and players are standing there when they do. Waited for in the middle, the invaders walked past
++        // the group to the seal and broke it over the event (vh-wave-2026-12-07: realms 1 and 6, pull-near 7).
++        if (!item->awaitEntries.empty())
++        {
++            std::list<Creature*> awaited;
++            bot->GetCreatureListWithEntryInGrid(awaited, item->awaitEntries, SUMMON_SIGHT + item->radius);
++            Creature* nearest = nullptr;
++            for (Creature* creature : awaited)
++                if (creature->IsAlive() && creature->GetExactDist(item->x, item->y, item->z) <= item->radius &&
++                    (!nearest || bot->GetExactDist(creature) < bot->GetExactDist(nearest)))
++                    nearest = creature;
++            if (nearest)
++            {
++                if (TraceDue())
++                    LOG_DEBUG("playerbots", "dungeon-run bot={} wave item={} awaited at {} ({:.1f},{:.1f},{:.1f}) dist={:.1f}",
++                              bot->GetName(), index, nearest->GetName(), nearest->GetPositionX(),
++                              nearest->GetPositionY(), nearest->GetPositionZ(), bot->GetExactDist(nearest));
++                if (bot->GetExactDist(nearest) > AWAIT_ARRIVED)
++                    return MoveTo(nearest->GetMapId(), nearest->GetPositionX(), nearest->GetPositionY(),
++                                  nearest->GetPositionZ(), false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
++                return false;
++            }
++        }
+         if (!AtHold(*item))
+             return MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                           MovementPriority::MOVEMENT_NORMAL);
+@@ -1168,6 +1192,11 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     if (!strategy || strategy->HasPullStarted() || !strategy->CanDoPullAction(target))
+         return Attack(target);
++    // Already at the tank and not fighting: there is nothing to pull it to. Cyanigosa lands on the Violet Hold centre
++    // where the group waits; the pull ended at once as arrived, she never aggroes on sight, and both stood there until
++    // the run was called off (home-mbp run 100284, realms 4 and 7).
++    if (!target->IsInCombat() && bot->IsWithinMeleeRange(target))
++        return Attack(target);
+ 
+     // Only a node on the leader's floor: below a drop the nodes behind are 360 yd up, and a pull back to one sent
+     // the tank down a path ending at z 0, through the level (run 1878).
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index c62b0c83..c17c48c8 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -74,6 +74,7 @@ private:
+                                                           // (Taldaram's room is 55 yd from the way down to the Twilight hall)
+     static constexpr float STRAIGHT_STEP = 6.0f;          // no path starts: step this far straight on and re-path
+     static constexpr float HOLD_ARRIVED = 8.0f;           // a member this close to the hold point is there
++    static constexpr float AWAIT_ARRIVED = 4.0f;          // close enough to what a wave is awaited by
+     static constexpr float START_NODE_RANGE = 25.0f;      // a leader this close to a route node joins the route there
+     static constexpr float START_AT_ENTRANCE = 30.0f;     // ... unless that node is this close to the entrance
+     static constexpr uint32 SPOT_WAIT_MS = 120000;        // at a pull spot, wait this long for a pack out of reach
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.cpp b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+index 97370905..520b8b70 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.cpp
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+@@ -218,6 +218,7 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
+         bool const summoned = tokens[0] == "summoned";
+         (item.object ? item.objectEntries : summoned ? item.summonEntries : item.bossEntries) =
+             ParseIdList(Field(tokens, "entry"));
++        item.awaitEntries = ParseIdList(Field(tokens, "await"));
+         if (summoned && item.radius <= 0.0f)
+             item.radius = 20.0f;
+         if (!item.drop && !item.cross && !item.waitMs && item.spawnIds.empty() && item.bossEntries.empty() &&
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.h b/src/Mgr/Dungeon/DungeonRouteMgr.h
+index 2e2e0b1e..7e3c6d94 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.h
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.h
+@@ -59,6 +59,7 @@ struct DungeonRouteItem
+     std::vector<uint32> bossEntries;   // creature entries (boss encounters)
+     std::vector<uint32> objectEntries; // game object entries (objects)
+     std::vector<uint32> summonEntries; // creature entries within radius of the position (script-summoned packs)
++    std::vector<uint32> awaitEntries;  // waves: with none there, wait by the nearest of these (await=<entry,...>)
+ };
+ 
+ // pass <from> 0 0 0 to=<along> entry=<entry,...>: a stretch walked through while fighting creatures that come back as

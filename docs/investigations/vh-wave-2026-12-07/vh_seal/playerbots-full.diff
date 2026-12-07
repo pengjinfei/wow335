@@ -1,0 +1,217 @@
+diff --git a/data/dungeon-routes/608-violet-hold.route b/data/dungeon-routes/608-violet-hold.route
+index b3310c71..47be9f5e 100644
+--- a/data/dungeon-routes/608-violet-hold.route
++++ b/data/dungeon-routes/608-violet-hold.route
+@@ -11,7 +11,18 @@ gossip 25 1830.9 799.5 44.4 entry=30658 menu=9998 option=0 # Lieutenant Sinclari
+ # A portal held open by a Portal Guardian or Keeper sends three or four Azure invaders every 20 s until it dies: it
+ # goes first, wherever it stands round the room. It stays at its portal: the group goes with the leader (held in the
+ # middle the healer was 50 yd off and the tank would not engage, run 2309).
++# Invaders at the seal go before anything else. Each one there takes a point off the seal every 3 s for as long as it
++# lives (spell 58040), and the seal never heals during the event: at 100 it breaks and the event starts over. Fought
++# nearest-first from the middle they were always last - 47 yd off - and lived 23-73 s there; realm 6 broke during
++# Cyanigosa after 242 s of them, realm 1 and the pull-near realm 7 the same way (vh-wave-2026-12-07).
++summoned 89 1845.6 800.7 44.1 radius=20 repeat=1 entry=30661,30961,30662,30962,30663,30918,30664,30963,30666,30667,30668,32191 # at the seal
+ summoned 90 1892.3 805.7 38.4 radius=70 repeat=1 entry=30660,30695,30893 # Portal Guardian / Keepers
+ # The rest of each wave - the invaders walking to the seal, the elite portals' two or three elites, the released cell
+ # boss (and Erekem's guards), Cyanigosa - fought as it comes; none there, the group waits in the middle of the room.
+-summoned 91 1892.3 805.7 38.4 radius=70 repeat=1 hold=1892.3,805.7,38.4 entry=30661,30961,30662,30962,30663,30918,30664,30963,30666,30667,30668,32191,29316,29315,29395,29313,29312,29266,29314,31134 # waves
++summoned 91 1892.3 805.7 38.4 radius=70 repeat=1 hold=1892.3,805.7,38.4 entry=30661,30961,30662,30962,30663,30918,30664,30963,30666,30667,30668,32191,29316,29315,29395,29313,29312,29314,31134 # waves
++# Xevozz is fought at the east rim, 31-33 yd from his Ethereal Spheres' fixed spawn points (spell_target_position
++# 54102/54137/54138, all within 7-23 yd of the middle). Held in the middle, two spheres merged into him at the first
++# check 6 s after he summoned them, and his first Arcane Barrage Volley under Arcane Power hit everyone for 13-20k:
++# 7 wipes out of 7 (vh-wave-2026-12-07). From the rim they need about 10 s, past that first volley. Listed after the
++# waves so that with nothing in the room the group still waits in the middle.
++summoned 91 1917.5 829.0 38.7 radius=70 repeat=1 hold=1917.5,829.0,38.7 entry=29266 # Xevozz
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index fb4fed62..053a1f51 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -1168,6 +1168,11 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     if (!strategy || strategy->HasPullStarted() || !strategy->CanDoPullAction(target))
+         return Attack(target);
++    // Already at the tank and not fighting: there is nothing to pull it to. Cyanigosa lands on the Violet Hold centre
++    // where the group waits; the pull ended at once as arrived, she never aggroes on sight, and both stood there until
++    // the run was called off (home-mbp run 100284, realms 4 and 7).
++    if (!target->IsInCombat() && bot->IsWithinMeleeRange(target))
++        return Attack(target);
+ 
+     // Only a node on the leader's floor: below a drop the nodes behind are 360 yd up, and a pull back to one sent
+     // the tank down a path ending at z 0, through the level (run 1878).
+diff --git a/src/Ai/Dungeon/VH/VHActionContext.h b/src/Ai/Dungeon/VH/VHActionContext.h
+index b761c62c..94b3b33e 100644
+--- a/src/Ai/Dungeon/VH/VHActionContext.h
++++ b/src/Ai/Dungeon/VH/VHActionContext.h
+@@ -19,12 +19,14 @@ public:
+         creators["attack ichor globule"] = &WotlkDungeonVHActionContext::attack_ichor_globule;
+         creators["attack void sentry"] = &WotlkDungeonVHActionContext::attack_void_sentry;
+         creators["attack portal keeper"] = &WotlkDungeonVHActionContext::attack_portal_keeper;
++        creators["attack seal invader"] = &WotlkDungeonVHActionContext::attack_seal_invader;
+     }
+ private:
+     static Action* attack_erekem(PlayerbotAI* botAI) { return new AttackErekemAction(botAI); }
+     static Action* attack_ichor_globule(PlayerbotAI* botAI) { return new AttackIchorGlobuleAction(botAI); }
+     static Action* attack_void_sentry(PlayerbotAI* botAI) { return new AttackVoidSentryAction(botAI); }
+     static Action* attack_portal_keeper(PlayerbotAI* botAI) { return new AttackPortalKeeperAction(botAI); }
++    static Action* attack_seal_invader(PlayerbotAI* botAI) { return new AttackSealInvaderAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/VH/VHActions.cpp b/src/Ai/Dungeon/VH/VHActions.cpp
+index 55f3c5a6..725cbe19 100644
+--- a/src/Ai/Dungeon/VH/VHActions.cpp
++++ b/src/Ai/Dungeon/VH/VHActions.cpp
+@@ -97,6 +97,15 @@ bool AttackVoidSentryAction::Execute(Event /*event*/)
+     return false;
+ }
+ 
++bool AttackSealInvaderAction::Execute(Event /*event*/)
++{
++    Unit* current = AI_VALUE(Unit*, "current target");
++    Unit* invader = VioletHoldSealInvader(bot, current);
++    if (!invader || invader == current)
++        return false;
++    return Attack(invader);
++}
++
+ bool AttackPortalKeeperAction::Execute(Event /*event*/)
+ {
+     Creature* keeper = VioletHoldPortalKeeper(bot);
+diff --git a/src/Ai/Dungeon/VH/VHActions.h b/src/Ai/Dungeon/VH/VHActions.h
+index edcea975..594199ce 100644
+--- a/src/Ai/Dungeon/VH/VHActions.h
++++ b/src/Ai/Dungeon/VH/VHActions.h
+@@ -16,6 +16,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class AttackSealInvaderAction : public AttackAction
++{
++public:
++    AttackSealInvaderAction(PlayerbotAI* ai) : AttackAction(ai, "attack seal invader") {}
++    bool Execute(Event event) override;
++};
++
+ class AttackErekemAction : public AttackAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/VH/VHStrategy.cpp b/src/Ai/Dungeon/VH/VHStrategy.cpp
+index 0a9322ad..bf73124e 100644
+--- a/src/Ai/Dungeon/VH/VHStrategy.cpp
++++ b/src/Ai/Dungeon/VH/VHStrategy.cpp
+@@ -9,6 +9,10 @@
+ 
+ void WotlkDungeonVHStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
++    // The seal first: an invader draining it costs the whole event (see VioletHoldSealInvader)
++    triggers.push_back(new TriggerNode("seal invader",
++        { NextAction("attack seal invader", ACTION_RAID + 2) }));
++
+     // Portals: the keeper first
+     triggers.push_back(new TriggerNode("portal keeper",
+         { NextAction("attack portal keeper", ACTION_RAID + 1) }));
+diff --git a/src/Ai/Dungeon/VH/VHTriggerContext.h b/src/Ai/Dungeon/VH/VHTriggerContext.h
+index 1cb72c0a..d9a2f5e0 100644
+--- a/src/Ai/Dungeon/VH/VHTriggerContext.h
++++ b/src/Ai/Dungeon/VH/VHTriggerContext.h
+@@ -21,6 +21,7 @@ public:
+         creators["shroud of darkness"] = &WotlkDungeonVHTriggerContext::shroud_of_darkness;
+         creators["cyanigosa positioning"] = &WotlkDungeonVHTriggerContext::cyanigosa_positioning;
+         creators["portal keeper"] = &WotlkDungeonVHTriggerContext::portal_keeper;
++        creators["seal invader"] = &WotlkDungeonVHTriggerContext::seal_invader;
+     }
+ private:
+     static Trigger* erekem_target(PlayerbotAI* botAI) { return new ErekemTargetTrigger(botAI); }
+@@ -29,6 +30,7 @@ private:
+     static Trigger* shroud_of_darkness(PlayerbotAI* botAI) { return new ShroudOfDarknessTrigger(botAI); }
+     static Trigger* cyanigosa_positioning(PlayerbotAI* botAI) { return new CyanigosaPositioningTrigger(botAI); }
+     static Trigger* portal_keeper(PlayerbotAI* botAI) { return new PortalKeeperTrigger(botAI); }
++    static Trigger* seal_invader(PlayerbotAI* botAI) { return new SealInvaderTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.cpp b/src/Ai/Dungeon/VH/VHTriggers.cpp
+index 6306b8bd..f7c20db7 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.cpp
++++ b/src/Ai/Dungeon/VH/VHTriggers.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "VHTriggers.h"
+ #include "Playerbots.h"
++#include "SpellAuras.h"
+ #include "ThreatHelpers.h"
+ 
+ bool ErekemTargetTrigger::IsActive()
+@@ -49,6 +50,35 @@ Creature* VioletHoldPortalKeeper(Player* bot)
+     return best;
+ }
+ 
++// An invader draining the seal (its Destroy Door Seal on the Prison Door Seal): each takes a point off the seal every
++// 3 s while it lives, the seal never heals, and at 0 the event starts over with everything despawned. Fought from the
++// middle nearest-first, they were left there: realm 6 lost Cyanigosa at 41% to the two that reached it during her
++// fight (vh-wave-2026-12-07). keep: the one already fought, while it still drains; else the nearest.
++Unit* VioletHoldSealInvader(Player* bot, Unit* keep)
++{
++    Creature* seal = bot->FindNearestCreature(NPC_PRISON_DOOR_SEAL, 150.0f);
++    if (!seal)
++        return nullptr;
++    Unit* best = nullptr;
++    auto const range = seal->GetAppliedAuras().equal_range(SPELL_DESTROY_DOOR_SEAL);
++    for (auto itr = range.first; itr != range.second; ++itr)
++    {
++        Unit* invader = itr->second->GetBase()->GetCaster();
++        if (!invader || !invader->IsAlive() || !bot->IsValidAttackTarget(invader))
++            continue;
++        if (invader == keep)
++            return invader;
++        if (!best || bot->GetDistance(invader) < bot->GetDistance(best))
++            best = invader;
++    }
++    return best;
++}
++
++bool SealInvaderTrigger::IsActive()
++{
++    return bot->IsInCombat() && botAI->IsDps(bot) && VioletHoldSealInvader(bot);
++}
++
+ bool PortalKeeperTrigger::IsActive()
+ {
+     return bot->IsInCombat() && botAI->IsDps(bot) && VioletHoldPortalKeeper(bot);
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.h b/src/Ai/Dungeon/VH/VHTriggers.h
+index cbefe6cd..f75e1d74 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.h
++++ b/src/Ai/Dungeon/VH/VHTriggers.h
+@@ -26,6 +26,10 @@ enum VioletHoldIDs
+     NPC_PORTAL_GUARDIAN                = 30660,
+     NPC_PORTAL_KEEPER_1                = 30695,
+     NPC_PORTAL_KEEPER_2                = 30893,
++
++    // The seal on the prison door
++    NPC_PRISON_DOOR_SEAL               = 30896,
++    SPELL_DESTROY_DOOR_SEAL            = 58040,
+ };
+ 
+ #define SPELL_SHROUD_OF_DARKNESS    DUNGEON_MODE(bot, SPELL_SHROUD_OF_DARKNESS_N, SPELL_SHROUD_OF_DARKNESS_H)
+@@ -62,6 +66,7 @@ public:
+ // group fought the invaders as they came and never reached the keeper; they piled up over waves 7-11 and the group
+ // died (Violet Hold full run 2303). Damage dealers kill the keeper, the tank holds the invaders.
+ Creature* VioletHoldPortalKeeper(Player* bot);
++Unit* VioletHoldSealInvader(Player* bot, Unit* keep = nullptr);
+ 
+ class PortalKeeperTrigger : public Trigger
+ {
+@@ -70,6 +75,13 @@ public:
+     bool IsActive() override;
+ };
+ 
++class SealInvaderTrigger : public Trigger
++{
++public:
++    SealInvaderTrigger(PlayerbotAI* ai) : Trigger(ai, "seal invader") {}
++    bool IsActive() override;
++};
++
+ class CyanigosaPositioningTrigger : public Trigger
+ {
+ public:
