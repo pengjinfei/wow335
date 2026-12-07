@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -40,6 +41,9 @@ KILL_STATE = 2
 OUT = BASE / "vh-full-baseline"
 LANES = range(1, 9)
 BUDGET_S = 3900  # one attempt's timeout (3600 s) plus the harness's own margin
+# Every lane's playerbots shares Playerbots.CommandServerPort = 8888 and its command-server thread logs a bind
+# error when another lane owns it; the thread catches it and the world server is unaffected (PlayerbotCommandServer.
+# Run() wraps the bind in try/catch), so this is noise, not a failure mode.
 LOG_BLOCK = b"""
 # VH batch trace: raidtest lifecycle on the console appender (same block as earlier batches).
 Logger.raidtest=Debug,Console
@@ -57,8 +61,10 @@ def sha(path):
 
 def lane(n):
     conf_dir = DIST / "etc" if n == 1 else DIST / "etc" / f"realm{n}"
+    # Realm 1 keeps its own config's WorldServerPort (8085); realms 2+ were built by make-realm.sh at 45000+n-1.
     return dict(conf=conf_dir / "worldserver.conf", cwd=CORE if n == 1 else CORE / "var" / f"realm{n}",
-                port=45000 + n - 1, db="acore_characters" if n == 1 else f"acore_characters{n}")
+                port=8085 if n == 1 else 45000 + n - 1,
+                db="acore_characters" if n == 1 else f"acore_characters{n}")
 
 
 def query(sql, db="acore_characters"):
@@ -131,10 +137,33 @@ def main():
     if not args.run:
         return
     assert not (OUT / "request.json").exists(), "this batch has already dispatched"
+    import atexit
+    lock = open("/private/tmp/vhwave-batch.lock", "w")
+    lock.write(str(os.getpid()))
+    lock.flush()
+    others = [pid for pid in subprocess.run(["pgrep", "-f", "vh_wave/run.py --run"], capture_output=True,
+                                            text=True).stdout.split() if int(pid) != os.getpid()]
+    assert not others, f"another batch runner is alive: {others}"
     previous = {n: int(query("SELECT COALESCE(MAX(id),0) FROM raidtest_runs", lane(n)["db"]).strip())
                 for n in LANES}
     run_confs, relays, servers, runs = {}, {}, {}, []
     runtime_files = {}
+
+    def log_failure():
+        with open("/private/tmp/vh-1207/batch-tb.txt", "a") as tb:
+            traceback.print_exc(file=tb)
+
+    def deserters():
+        """A lane whose server exited on its own (no `server exit` from this script reached it). Stopping now keeps
+        the real cause in its runtime.txt; if the batch disabled everything instead, the other lanes would be shot
+        too and the evidence lost."""
+        return [n for n in servers if servers[n].poll() is not None
+                and b"server exit" not in (OUT / f"realm{n}/runtime.txt").read_bytes()]
+
+    def watch():
+        gone = deserters()
+        assert not gone, f"lane(s) {gone} exited without a server exit command; check realm*/runtime.txt"
+
     try:
         for n in LANES:
             l = lane(n)
@@ -147,6 +176,10 @@ def main():
                 fifo.unlink()
             os.mkfifo(fifo, 0o600)
             dest = OUT / f"realm{n}"
+            # A lane directory that already owns a live relay means another instance of this script is driving the
+            # same lanes (seen 2026-12-07: an earlier detached run closing lanes 1-3 under the new one).
+            assert not list(dest.glob("request.json")) and not list(dest.glob("owned-processes.json")), \
+                f"lane {n}: evidence dir in use by another run"
             dest.mkdir(exist_ok=True)
             runtime_files[n] = (dest / "runtime.txt").open("wb")
             relays[n] = subprocess.Popen(["python3", "-u", str(ROOT / "scripts/fifo_relay.py"), str(fifo)],
@@ -161,8 +194,7 @@ def main():
         while time.monotonic() < deadline:
             if all(b"(worldserver-daemon) ready" in tail(runtime_files[n].name) for n in LANES):
                 break
-            for n in LANES:
-                assert servers[n].poll() is None, f"lane {n} exited on startup"
+            watch()
             time.sleep(5)
         else:
             raise RuntimeError("startup timeout")
@@ -196,7 +228,7 @@ def main():
                     runs.append(dict(realm=n, run=int(run_id), started_at=at, closed=False))
                     print("QUEUED", json.dumps(runs[-1]), flush=True)
                     break
-                assert servers[n].poll() is None
+                watch()
                 time.sleep(2)
             else:
                 raise RuntimeError(f"lane {n}: run never registered")
@@ -212,7 +244,7 @@ def main():
                             f"WHERE r.id={r['run']} ORDER BY a.seq", lane(n)["db"]).strip()
                 parts = row.split("\t")[:6] if row else []
                 if len(parts) < 6 or parts[0] == "NULL":
-                    assert servers[n].poll() is None, f"lane {n} exited with an open run"
+                    watch()
                     continue
                 r.update(closed=True, finished_at=parts[0], result=parts[2], duration_ms=int(parts[3]),
                          deaths=int(parts[4]), notes=parts[5], attempt=int(parts[1]))
@@ -236,7 +268,8 @@ def main():
         (OUT / "done.json").write_text(json.dumps(dict(at=now(), runs=runs), indent=2) + "\n")
         print("ALL CLOSED", flush=True)
     except BaseException as exc:
-        (OUT / "error.json").write_text(json.dumps(dict(at=now(), reason=str(exc), live_state_preserved=True)) + "\n")
+        (OUT / "error.json").write_text(json.dumps(dict(at=now(), reason=str(exc), live_state_preserved=True),
+                                                   traceback=traceback.format_exc()) + "\n")
         raise
     finally:
         for n in list(servers):
@@ -259,7 +292,7 @@ def close_lane(n, servers, relays, runtime_files, run_confs):
     except subprocess.TimeoutExpired:
         servers[n].terminate()
         servers[n].wait(timeout=120)
-    for _ in range(60):
+    for _ in range(15):
         if relays[n].poll() is not None:
             break
         time.sleep(1)
