@@ -164,6 +164,9 @@ def _vmo_groups(path):
     for _ in range(count):
         o += 24 + 8  # bound, MOGP flags, group WMO id
         nv = struct.unpack_from("<I", b, o + 8)[0]
+        if not nv:  # GroupModel::writeToFile stops a group without geometry here: no TRIM, MBIH or LIQU follow
+            o += 12
+            continue
         verts = struct.unpack_from(f"<{nv * 3}f", b, o + 12)
         o += 12 + nv * 12
         nt = struct.unpack_from("<I", b, o + 8)[0]

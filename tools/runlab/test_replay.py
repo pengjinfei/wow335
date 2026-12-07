@@ -91,9 +91,10 @@ spawn = struct.pack("<IHI3f3ff", 0, 0, 7, mid - 100, mid - 200, 50, 0, 90, 0, 2)
 group = (b"\0" * 24 + struct.pack("<II", 0, 0) + b"VERT" + struct.pack("<II", 40, 3) + struct.pack("<9f", 1, 0, 0, 0, 1, 0, 0, 0, 1)
          + b"TRIM" + struct.pack("<II", 16, 1) + struct.pack("<3I", 0, 1, 2) + b"MBIH" + b"\0" * 24 + struct.pack("<II", 0, 0)
          + b"LIQU" + struct.pack("<I", 0))
+empty = b"\0" * 24 + struct.pack("<II", 0, 0) + b"VERT" + struct.pack("<II", 4, 0)  # no geometry: the group ends here
 with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "599_30_30.vmtile").write_bytes(b"VMAP_4.8" + struct.pack("<I", 1) + spawn)
-    (Path(tmp) / "t.wmo.vmo").write_bytes(b"VMAP_4.8WMOD" + struct.pack("<II", 8, 0) + b"GMOD" + struct.pack("<I", 1) + group)
+    (Path(tmp) / "t.wmo.vmo").write_bytes(b"VMAP_4.8WMOD" + struct.pack("<II", 8, 0) + b"GMOD" + struct.pack("<I", 2) + empty + group)
     vm = replay.load_scene(tmp, None, 599, (0, 0, 300, 300), 0, 100)
     pos = array.array("f", base64.b64decode(vm["pos"]))
     assert [round(v, 2) for v in pos] == [100, 198, 50, 102, 200, 50, 100, 200, 52], pos
