@@ -21,7 +21,7 @@
   #legend { position: absolute; left: 10px; bottom: 10px; background: #181b22e6; padding: 6px 10px; border-radius: 6px; color: #aab0bd; font-size: 12px; line-height: 1.7; }
   #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 3px; }
   #toggles { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
-  aside { width: 440px; border-left: 1px solid #2a2e38; display: flex; flex-direction: column; min-height: 0; }
+  aside { width: 440px; border-left: 1px solid #2a2e38; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
   h3 { margin: 0; padding: 6px 10px 2px; font-size: 12px; color: #7f8696; font-weight: 600; }
   #cards { padding: 0 10px 6px; }
   .card { display: grid; grid-template-columns: 12px 1fr; gap: 0 8px; padding: 4px 0; border-bottom: 1px dashed #262a33; }
@@ -42,7 +42,7 @@
   #filters { padding: 4px 10px; display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid #2a2e38; border-bottom: 1px solid #2a2e38; font-size: 12px; }
   #focusBar { padding: 4px 10px; background: #2b2a1a; border-bottom: 1px solid #5a5530; color: #ffe08a; font-size: 12px; display: none; }
   .card { cursor: pointer; } .card.sel { background: #2b2a1a; }
-  #log { flex: 1; overflow-y: auto; font-size: 12px; }
+  #log { flex: 1 0 180px; overflow-y: auto; font-size: 12px; }  /* never squeezed to nothing by tall cards */
   #log div { padding: 1px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
   #log div:hover { background: #20242c; white-space: normal; }
   #log .future { opacity: .4; }
