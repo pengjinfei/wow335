@@ -47,17 +47,20 @@ if [ -n "$(listener)" ]; then echo "port $PORT already held - aborting"; exit 1;
 # 服务运行中改，内存里已排好的那次重置照样触发（库值不会被改回：核心只往后写）。raidtest 每场自己解绑，不靠每日重置拿新副本。
 # 默认保留每日重置（正式部署忘了也不会被关）；只有本机放了标记文件 env/dist/etc/no-daily-instance-reset 才推后，
 # 它不在任何仓库里，测试机 touch 一次、所有 realm 生效。恢复：删标记文件，停服时 DELETE FROM instance_reset（启动按配置重算）。
+RESET_ENV=""
 if [ -f "$PWD/env/dist/etc/no-daily-instance-reset" ]; then
   PUSHED=$(/opt/homebrew/opt/mysql@8.4/bin/mysql -uacore -pacore -N acore_characters -e "
     UPDATE instance_reset SET resettime = UNIX_TIMESTAMP() + 365*86400; SELECT ROW_COUNT();" 2>/dev/null)
-  # 0 行 = 新库还没有 instance_reset 行：这次启动会按配置写入次日 12:00，再重启一次才推后。
+  # 0 行 = 新库/清过表：核心启动时按「今天 + 周期 + 钟点」补行，周期乘这个倍率，补出来的也在一年后；
+  # 已触发过的重置排下一次时同样乘倍率（环境变量覆盖配置，见 Config.cpp EnvVarForIniKey）。
+  RESET_ENV=AC_RATE_INSTANCE_RESET_TIME=365
   echo "instance_reset pushed one year ahead: ${PUSHED:-FAILED} rows"
 else
   echo "daily instance reset kept (no env/dist/etc/no-daily-instance-reset marker)"
 fi
 # A/B batches: override BIN to run another variant on realm 1 (see scripts/build-variant.sh).
 BIN=${BIN:-$PWD/var/build/obj/src/server/apps/worldserver}
-( nohup sh -c "python3 -u $SELF_DIR/fifo_relay.py $FIFO | $BIN" > "$LOG" 2>&1 & )
+( nohup sh -c "python3 -u $SELF_DIR/fifo_relay.py $FIFO | ${RESET_ENV} $BIN" > "$LOG" 2>&1 & )
 # 端口出现才算起来（地图初始化约 1 分钟）；紧接着发 `raidtest run` 才不会落空。
 PID=""
 for i in $(seq 1 30); do PID=$(listener); [ -n "$PID" ] && break; sleep 5; done
