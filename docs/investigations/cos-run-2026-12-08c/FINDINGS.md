@@ -39,7 +39,19 @@
   - 先在 44 码外等她（`waiting: Ugcgdienfive 44 yd away`）。
   - 等满 `wavewait=120` 后放弃等待，去打下一波。
   - 最后一波 Salramm 刷在她身边，她一个人被打死（878 s）。
-- **还没查清的：** 为什么战斗引擎停不下来，以及她锁定的是哪个目标。这是 bot 层的问题，不是路线执行器的问题。之前的 23 场没有见过。
+- **机制（查清了）：**
+  1. 上一波打完，她丢掉了失效的目标。就在同一时刻 `dps assist` 又给她挑了一个新目标：市政厅门口的一只静态 Risen Zombie。这只怪刚和盗贼交过手，随即脱离了战斗。
+  2. `AttackAction` 把她切进战斗引擎，`reach spell` 让她走到离目标 30 码处（595–599 s）。
+  3. 之后她每个法术都被 `CastSpellAction::CanStartAttack` → `DungeonRunStrategy::CanAssistTarget` 拦下（"开打闸门"：跑本时非坦克不先打没进战斗的怪），日志里都是 `USELESS`。
+  4. 而这个目标活着、可攻击、在射程内，`invalid target` 不会触发，所以她既不会丢弃目标，也回不到非战斗引擎去跟随。
+
+## 修法（ws-cos-1208d，sha `6c845377…0322`，未跑）
+
+`InvalidTargetValue`：当 bot 自己不在战斗中、当前目标又被"开打闸门"拦着时，判这个目标无效。这样会触发 `drop target`，bot 回到非战斗引擎，继续跟随。
+
+- 坦克不受影响：`CanAssistTarget` 对坦克总是放行。
+- 闷棍和其他控场动作不受影响：它们有自己的目标值，不用 `current target`。
+- 这是共享层改动，所有跑本的非坦克都会走到。合并前要在其他副本回归。
 
 ## 没验证的部分
 

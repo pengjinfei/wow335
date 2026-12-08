@@ -69,6 +69,7 @@ run 2550 的路线轨迹：点了 1001，然后打十波（Meathook、Salramm �
 | cos-1207f | 护送防御、去掉 Salramm 躲尸体、`wavewait=120`、市政厅 wp20 | 8/8，0 死亡 | 2 场开打 Salramm 时有队员在 97–127 码外（等待不停已在走的路）；realm7 Arthas 等回蓝时独自走进下一组，死 1 次 | [FINDINGS](../../../investigations/cos-run-2026-12-07/FINDINGS.md) |
 | cos-1208b | + 等波次停步、护送行走不等回蓝 | 4/8 | 散开已解（13–31 码）；4 场 Arthas 在 150 码外被刷新的僵尸（spawntimesecs 300）缠住，领队只在 80 码内找他 | [FINDINGS](../../../investigations/cos-run-2026-12-08/FINDINGS.md) |
 | cos-1208c | + 记住护送 NPC 的 GUID | **8/8**，1 死亡 | 远距救援生效；realm4 萨满 `in_combat=false` 但战斗引擎卡住不跟队，被 Salramm 打死 | [FINDINGS](../../../investigations/cos-run-2026-12-08c/FINDINGS.md) |
+| cos-1208d | + 非坦克脱战时闸门目标判无效（`InvalidTargetValue`） | **8/8**，3 死亡 | 卡住 0 次，Salramm 开打最远 19–37 码；HoS 7/8、AK 7/8 回归失败均另有原因 | [FINDINGS](../../../investigations/gated-target-2026-12-08/FINDINGS.md) |
 
 代码已本地提交（未推送）：playerbots `21b191fa`、`0a6958d3`，raidtest `463455c`。
 
