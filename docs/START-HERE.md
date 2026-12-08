@@ -42,7 +42,7 @@
 
 ## 规则
 
-- 一次一个变量，每批至少 5 场；12:00 每日重置已由重启脚本关掉（启动前把 `instance_reset` 推后一年，见 `scripts/restart_realm.sh`；只对用脚本重启过的 realm 生效，`KEEP_DAILY_RESET=1` 保留重置）；Mac 插电开盖（电池上 caffeinate 无效），跑时监控电源。
+- 一次一个变量，每批至少 5 场；12:00 每日重置在测试机上由重启脚本关掉（需要本机有标记文件 `azerothcore-wotlk/env/dist/etc/no-daily-instance-reset`，脚本启动前把 `instance_reset` 推后一年；没有标记就照常重置，启动输出会提示）；Mac 插电开盖（电池上 caffeinate 无效），跑时监控电源。
 - 不改装备/作弊/难度/补给，不预清 NPC，不同步上游；编译、推送须征得同意。
 - 查库只用只读账号 codex_ro，cnf 放 /private/tmp 私有目录，用完删除。
 - 批次分析：`python3 tools/runlab/segments.py --route <route> <批次目录>`；单场回放 `tools/runlab/replay.py`。
