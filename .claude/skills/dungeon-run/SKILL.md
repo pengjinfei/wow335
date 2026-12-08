@@ -7,15 +7,16 @@ description: Push a full dungeon run (mod-raidtest full-run scenario, all-bot gr
 
 目标：mod-playerbots 在正常规则下稳定通关整本；mod-raidtest 只编排和观察。先读 `docs/START-HERE.md` 和该副本的 boss 台账。
 细节流程见 `docs/testing/WORKFLOW.md`，历史坑见 `docs/testing/LESSONS.md`；本文件只写整本循环和硬约束。
+**定位问题的思路见 `docs/testing/PLAYBOOK.md`**：死亡分类 → 真人怎么打 → 回放页（看不出来先补可视化）→ 服务端源码换算成数字 → 数据核对 → 最小改动。
 
 ## 硬约束（每条都踩过）
 
 - **编译要先征得同意**（增量 worldserver 目标）。不改装备、作弊、难度、补给；不预清 NPC；不同步上游；不应用归档补丁。
 - **一次只改一个变量，每批至少 5 场**。整本击杀率每批在 2/5–4/5 间波动，单看整本成绩判断不了一个改动；用改动所在段的指标判断。
-- **12:00 每日重置已关掉**（2026-12-08）：本机有标记文件 `azerothcore-wotlk/env/dist/etc/no-daily-instance-reset` 时，`scripts/restart_realm.sh` / `restart_world.sh` 启动前把 `instance_reset.resettime` 推后一年，跑批不用再避开中午。默认不关（正式部署安全），启动输出 `daily instance reset kept` 说明标记缺了，`touch` 一下再重启。前提是 realm 由这两个脚本重启过；只能停服时改（运行中改，内存里已排好的那次照样触发）。跑批脚本的重置余量预检读的就是这个值，会自动通过。中午整队被传出副本时，先查该 realm 的 `instance_reset` 是不是还在当天。
-- **接电源、别合盖**：合盖或用电池会进入睡眠，冻结服务器；跑批用 `caffeinate -ims`。
-- **查库只用只读账号** `codex_ro`（defaults 文件放私有临时目录，批后删除）。
-- **提交只在本地**，不推送；提交说明末尾带 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
+- **12:00 每日重置已关掉**（2026-12-08）：本机有标记文件 `azerothcore-wotlk/env/dist/etc/no-daily-instance-reset` 时，`scripts/restart_realm.sh` / `restart_world.sh` 启动前把 `instance_reset.resettime` 推后一年，跑批不用再避开中午。默认不关（正式部署安全），启动输出 `daily instance reset kept` 说明标记缺了，`touch` 一下再重启。前提是 realm 由这两个脚本重启过；只能停服时改（运行中改，内存里已排好的那次照样触发）。跑批脚本的重置余量预检读的就是这个值，会自动通过。中午整队被传出副本时，先查该 realm 的 `instance_reset` 是不是还在当天。自己起 worldserver、不经过这两个脚本的跑批 `run.py` 要自己做同样两步（UPDATE + `AC_RATE_INSTANCE_RESET_TIME=365`），紫罗兰监狱 `vh_keeperback2` 之后的 `run.py` 已带。
+- **会睡眠的机器要防睡眠**：my-mac 合盖或用电池会进入睡眠，冻结服务器，跑批用 `caffeinate -ims`；home-mbp 不睡，不用。
+- **查库只读**：用只读账号 `codex_ro`（defaults 文件放私有临时目录，批后删除）；没有它的机器只跑 SELECT。
+- **提交只在本地**；推送、合并 main 只在用户明确要求时做（fork 走 SSH remote `mine`/`origin`）。合并时不切到 main 检出，用 `git push <remote> HEAD:main` + `git branch -f main HEAD`，避免改文件时间触发全量重编。提交说明末尾带 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
 - **不整批提交混合工作区**：只提交自己的 hunk（见下文"提交"）；做不到就留补丁文件并如实说明。
 - **路线文件和配置是批次的冻结输入**：批次运行中不能改；8 个 realm 的 `playerbots.conf` 都链接到 `env/dist/etc/modules/playerbots.conf`，改一处全生效，批后要还原。
 
@@ -37,7 +38,9 @@ python3 tools/runlab/routecheck.py --route $R --map <id> --defaults <ro.cnf>  # 
 
 - 拉出事件时间线（`realmN/events.tsv.gz`：t、type、src、dst、spell、src_entry、amount、extra；state 行有 resource、pos、heal_actions、heal_strategies、tank_actions、team_stage、creature_engage、combat_holder、route_progress）。
 - **任何"X 与死亡有关"的结论都要和基准比**：Tribunal 里牧师有 46% 的战斗时间停在脱战引擎，看起来像死因；但首次死亡前 10 s 的占比是 48%，队友挨打时的基准是 49%，二者没有关联。
-- 先想真人怎么打（站位、拉法、断视线、等巡逻），再看代码；先读 boss 脚本和怪的 SmartAI。
+- 先想真人怎么打（站位、拉法、击杀顺序、节奏、等什么信号），再看代码（PLAYBOOK 第 1 节）。
+- **每次死亡和团灭都自己开回放页看**（`tools/runlab/replay.py`，chrome-devtools 截图）；回放上看不出原因，先补采样或页面，记进 PLAYBOOK 末尾的待补清单。
+- **读服务端源码把机制换算成数字**：副本脚本的刷怪调度、怪的 AI 和 `smart_scripts`、核心的仇恨半径/选目标/复活/反射规则、DBC 字段；换算后先用历史数据核对再写代码（PLAYBOOK 第 3 节）。
 - 视线用 `.raidtest los` 两遍法（先取地面高度，再用实测地面高度量视线）；空闲 realm 用 `scripts/restart_realm.sh N`，测完 `server exit`。静态探针看不到游戏物件。
 
 ### 2. 选最小的改法
@@ -45,6 +48,7 @@ python3 tools/runlab/routecheck.py --route $R --map <id> --defaults <ro.cnf>  # 
 优先级：路线/配置（不编译）> 模块代码 > 核心。
 - 同一修法已经有另一个 boss 专用的副本 → 该在共享层修（例：Tribunal 和 Krystallus 各有一份"治疗走向坦克"）。
 - 服务端脚本缺陷在核心修，不在 bot 侧绕。
+- 新的站位或等待规则，逐条对照领队和其他层的等待条件（GROUP_RANGE 35 码、集合点 +stay、follow、拉怪状态），并想清触发窗口的开始和结束；vh_spawnclear 就是两层互等撤回的。
 - 改路线数值先用历史数据核对：`pull=` 是边缘距离（GetDistance），技能射程按中心算（圣骑士约 29.5 码）。差点把 pack 202 改成永远拉不到的 `pull=28`。
 
 ### 3. 编译（征得同意后）
@@ -61,12 +65,13 @@ cp var/build/obj/src/server/apps/worldserver var/bin/<ws-名字>; shasum -a 256 
 
 - 复制上一批的 `run.py` 到新证据目录，只改：首行说明、`BINARY` 与其 sha 断言、私有目录前缀；有意改动的冻结输入要显式放行并断言只改了预期的行。
 - `mktemp -d /private/tmp/<前缀>-XXXXXXXX` 放 `mysql-ro.cnf`；写 `before-state.json`（授权、私有目录、基线）和 `PLAN.md`（依据、改动、指标、风险）。
-- `python3 run.py` 预检 → `( nohup caffeinate -ims python3 -u run.py --run > run.log 2>&1 & )` → 后台等 `ALL FIVE CLOSED|Traceback`。
+- `python3 run.py` 预检 → `( nohup caffeinate -ims python3 -u run.py --run > run.log 2>&1 & )`（不睡眠的机器去掉 caffeinate）→ 后台等全部 lane 的 `CLOSED` 或 `Traceback`（lane 数以 run.py 为准，现在多为 8 个）。
 
 ### 5. 收尾
 
 - 对新批次和上一批各跑一次 `segments.py`、`anomalies.py`，比较改动所在段的指标；写 `FINDINGS.md`（含没验证到的部分）；在 `START-HERE.md` 加一行；删除私有目录；还原临时改过的配置。
-- 汇报时说清：整本成绩、改动段指标、和改动无关的团灭在哪、哪些没验证。
+- 指标除了中位数还要看尾部和时长（落后多远、持续多久）；改动变差就撤回，补丁和失败原因留在证据目录。
+- 汇报时说清：整本成绩、改动段指标、每次死亡的回放结论、和改动无关的团灭在哪、哪些没验证。
 
 ### 6. 提交（征得同意后）
 

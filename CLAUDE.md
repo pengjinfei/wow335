@@ -5,6 +5,7 @@
 项目目标：验证 mod-playerbots 在正常规则下处理副本机制并通关，必要时在自己的开发分支优化底层。mod-raidtest 只编排和观察。
 
 - 根目录 AGENTS.md 是会话工作约定；核心及模块各自的 AGENTS.md 同样适用。
+- [排障思路（跨副本通用）](docs/testing/PLAYBOOK.md)
 - [测试/fork/交接流程](docs/testing/WORKFLOW.md)
 - [真人实机验证流程（Windows 客户端连 Mac）](docs/testing/HUMAN-SESSION.md)
 - [逐 boss 记录模板](docs/testing/BOSS-TEMPLATE.md)

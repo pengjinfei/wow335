@@ -1,5 +1,7 @@
 # 单 boss 测试 → 策略修复 → 交接
 
+定位问题的思路（真人打法、回放页、服务端源码、数据核对）见 [PLAYBOOK](PLAYBOOK.md)；整本跑批见 dungeon-run 技能。
+
 ## 1. 接手与基线
 
 从仓库根目录阅读 docs/START-HERE.md，逐库记录 git status、branch、rev-parse HEAD。不要自动 fetch/merge 或更换装备。读取目标策略的注册、trigger、action、multiplier 和附加 Script；检索直接 Kill/DealDamage/SetPower/AddAura/RemoveAura/TeleportTo 后逐处核验上下文，不能只按关键词判定作弊。
