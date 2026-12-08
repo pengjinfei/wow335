@@ -42,6 +42,19 @@ if [ -n "$(listener)" ]; then echo "port $PORT already held - aborting"; exit 1;
     FROM raidtest_runs r WHERE r.finished_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM raidtest_attempts a WHERE a.run_id = r.id);
   UPDATE raidtest_runs SET finished_at = NOW() WHERE finished_at IS NULL;" 2>/dev/null || true
+# 每日英雄/团本全局重置（原 Instance.ResetTimeHour=4 UTC = 北京 12:00，2026-12-08 起 20 = 北京 04:00）会把在飞的整队传出副本、记成 wipe（2026-12-08 起关掉）。
+# 启动时核心直接把 instance_reset.resettime 当下次重置时间（InstanceSaveMgr::LoadResetTimes），只在停服时改才生效：
+# 服务运行中改，内存里已排好的那次重置照样触发（库值不会被改回：核心只往后写）。raidtest 每场自己解绑，不靠每日重置拿新副本。
+# 默认保留每日重置（正式部署忘了也不会被关）；只有本机放了标记文件 env/dist/etc/no-daily-instance-reset 才推后，
+# 它不在任何仓库里，测试机 touch 一次、所有 realm 生效。恢复：删标记文件，停服时 DELETE FROM instance_reset（启动按配置重算）。
+if [ -f "$PWD/env/dist/etc/no-daily-instance-reset" ]; then
+  PUSHED=$(/opt/homebrew/opt/mysql@8.4/bin/mysql -uacore -pacore -N acore_characters -e "
+    UPDATE instance_reset SET resettime = UNIX_TIMESTAMP() + 365*86400; SELECT ROW_COUNT();" 2>/dev/null)
+  # 0 行 = 新库还没有 instance_reset 行：这次启动会按配置写入次日 12:00，再重启一次才推后。
+  echo "instance_reset pushed one year ahead: ${PUSHED:-FAILED} rows"
+else
+  echo "daily instance reset kept (no env/dist/etc/no-daily-instance-reset marker)"
+fi
 # A/B batches: override BIN to run another variant on realm 1 (see scripts/build-variant.sh).
 BIN=${BIN:-$PWD/var/build/obj/src/server/apps/worldserver}
 ( nohup sh -c "python3 -u $SELF_DIR/fifo_relay.py $FIFO | $BIN" > "$LOG" 2>&1 & )
