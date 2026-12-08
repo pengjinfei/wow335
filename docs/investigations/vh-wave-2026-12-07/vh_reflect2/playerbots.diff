@@ -1,0 +1,93 @@
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.cpp b/src/Ai/Dungeon/VH/VHTriggers.cpp
+index 3c7b872b..f34e0065 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.cpp
++++ b/src/Ai/Dungeon/VH/VHTriggers.cpp
+@@ -86,9 +86,21 @@ bool PortalSpawnTrigger::IsActive()
+     Unit* target = AI_VALUE(Unit*, "current target");
+     if (PlayerbotAI::IsTank(bot))
+     {
+-        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+-        return portal && IsVioletHoldKeeper(target) && target->GetVictim() == bot &&
+-               target->GetExactDist(portal) < VH_PORTAL_DRAG;
++        if (!IsVioletHoldKeeper(target) || target->GetVictim() != bot || target->GetGUID() == unfollowedKeeper)
++            return false;
++        // Wide enough to still find the keeper's portal from the point off it (one portal is open at a time).
++        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR + VH_PORTAL_STAND);
++        if (!portal || target->GetExactDist(portal) >= VH_PORTAL_DRAG)
++            return false;
++        // Stepped off and it did not come: a caster stays on its portal and casts at the tank, the melee stood at it
++        // on the portal alone and the next invaders killed the rogue (vh_stairs2 realms 3 and 4). Back to it, so that
++        // what steps out finds the tank there too.
++        if (bot->GetExactDist(portal) >= VH_PORTAL_CLEAR + 2.0f && !target->isMoving())
++        {
++            unfollowedKeeper = target->GetGUID();
++            return false;
++        }
++        return bot->GetExactDist(portal) < VH_PORTAL_CLEAR;
+     }
+     if (PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRangedDps(bot))
+         return VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.h b/src/Ai/Dungeon/VH/VHTriggers.h
+index 286f4fd4..5eeeafbd 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.h
++++ b/src/Ai/Dungeon/VH/VHTriggers.h
+@@ -92,6 +92,10 @@ class PortalSpawnTrigger : public Trigger
+ public:
+     PortalSpawnTrigger(PlayerbotAI* ai) : Trigger(ai, "portal spawn") {}
+     bool IsActive() override;
++
++private:
++    // A keeper the tank stepped off its portal with and that stayed on it, casting: the tank goes back to it.
++    ObjectGuid unfollowedKeeper;
+ };
+ 
+ // Out of combat: everyone but the tank waits off the portal the tank waits at, not on it with the tank. Only that
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index a36769c0..58685b4f 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -128,6 +128,19 @@ void PacketHandlingHelper::AddPacket(WorldPacket const& packet)
+         queue.push(WorldPacket(packet));
+ }
+ 
++// A spell the target reflects comes back at the caster. Azure Raider's Magic Reflection (60158, 100%, 5 s, no dispel
++// type: Purge, Dispel Magic and Spellsteal cannot take it) had the vh_keeperback2 realm 7 mage kill himself with Fireball
++// and Frostfire Bolt (22k). Same reflect rule as Spell::Spell's m_canReflect; a reflect of 50% or more counts.
++static bool TargetReflects(Unit* target, SpellInfo const* spellInfo)
++{
++    return spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MAGIC && !spellInfo->HasAttribute(SPELL_ATTR0_IS_ABILITY) &&
++           !spellInfo->HasAttribute(SPELL_ATTR1_NO_REFLECTION) && !spellInfo->HasAttribute(SPELL_ATTR0_NO_IMMUNITIES) &&
++           !spellInfo->IsPassive() && (!spellInfo->IsPositive() || spellInfo->HasEffect(SPELL_EFFECT_DISPEL)) &&
++           target->GetTotalAuraModifier(SPELL_AURA_REFLECT_SPELLS) +
++                   target->GetTotalAuraModifierByMiscMask(SPELL_AURA_REFLECT_SPELLS_SCHOOL, spellInfo->GetSchoolMask()) >=
++               50;
++}
++
+ PlayerbotAI::PlayerbotAI()
+     : PlayerbotAIBase(true),
+       bot(nullptr),
+@@ -568,6 +581,14 @@ void PlayerbotAI::UpdateAI(uint32 elapsed, bool minimal)
+                     return;
+                 }
+ 
++                // The target put up a reflect after the cast began: 23 of the 26 reflected casts left in vh_reflect.
++                if (spellTarget && spellTarget != bot && TargetReflects(spellTarget, spellInfo))
++                {
++                    bot->InterruptSpell(currentSpell->GetCurrentContainer());
++                    YieldThread(bot, GetReactDelay());
++                    return;
++                }
++
+                 GameObject* goSpellTarget = currentSpell->m_targets.GetGOTarget();
+ 
+                 if (goSpellTarget && !goSpellTarget->isSpawned())
+@@ -3755,6 +3776,9 @@ bool PlayerbotAI::CanCastSpell(uint32 spellid, Unit* target, bool checkHasSpell,
+             // Otherwise, allow Deep Freeze even if immune
+         }
+ 
++        if (target != bot && TargetReflects(target, spellInfo))
++            return false;
++
+         if (bot != target && ServerFacade::instance().GetDistance2d(bot, target) > sPlayerbotAIConfig.SightDistance)
+         {
+             if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && HasGameClientMaster()))

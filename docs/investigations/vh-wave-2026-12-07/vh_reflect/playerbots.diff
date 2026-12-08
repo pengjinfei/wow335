@@ -1,0 +1,120 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index f9455d14..a20bb03e 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -21,6 +21,21 @@
+ #include "ScriptMgr.h"
+ #include "SpellDefines.h"
+ 
++// The route's awaited creature (await=) alive within the item's radius, nearest the bot: a Violet Hold portal open.
++static Creature* AwaitedCreature(Player* bot, DungeonRouteItem const& item, float sight)
++{
++    if (item.awaitEntries.empty())
++        return nullptr;
++    std::list<Creature*> awaited;
++    bot->GetCreatureListWithEntryInGrid(awaited, item.awaitEntries, sight + item.radius);
++    Creature* nearest = nullptr;
++    for (Creature* creature : awaited)
++        if (creature->IsAlive() && creature->GetExactDist(item.x, item.y, item.z) <= item.radius &&
++            (!nearest || bot->GetExactDist(creature) < bot->GetExactDist(nearest)))
++            nearest = creature;
++    return nearest;
++}
++
+ bool DungeonRunAdvanceAction::isUseful()
+ {
+     if ((!bot->IsAlive() || bot->IsInCombat()) && (_backtracking || _backtrackWaitSinceMs))
+@@ -352,7 +367,11 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     // Only a pack this item itself pulled: "anyone held" let it pick Drak'Tharon's scenery corpses (unselectable,
+     // never pulled) next to a held pack and wait on them forever (DTK pack 302, runs after 2026-11-04).
+     bool const waitingForPack = !target && item && item->hold && _pullAttempts.count(index) && AnySpawnAlive(*item);
+-    if (item && item->hold && (target || waitingForPack) && !GroupFighting())
++    // Waiting by an open portal (await=) the group goes with the leader, not held at the hold point: held in the middle
++    // they stood 60 yd off while the tank waited at the portal, and a mage drinking there was the nearest when its
++    // elites stepped out (Violet Hold, vh_keeperback realm 5). Off the portal itself is the dungeon strategy's.
++    bool const awaiting = item && item->repeat && !target && AwaitedCreature(bot, *item, SUMMON_SIGHT);
++    if (item && item->hold && (target || waitingForPack) && !GroupFighting() && !awaiting)
+     {
+         bool const heldHere =
+             !_held.empty() && _holdX == item->holdX && _holdY == item->holdY && _holdZ == item->holdZ;
+@@ -524,13 +543,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         // the group to the seal and broke it over the event (vh-wave-2026-12-07: realms 1 and 6, pull-near 7).
+         if (!item->awaitEntries.empty())
+         {
+-            std::list<Creature*> awaited;
+-            bot->GetCreatureListWithEntryInGrid(awaited, item->awaitEntries, SUMMON_SIGHT + item->radius);
+-            Creature* nearest = nullptr;
+-            for (Creature* creature : awaited)
+-                if (creature->IsAlive() && creature->GetExactDist(item->x, item->y, item->z) <= item->radius &&
+-                    (!nearest || bot->GetExactDist(creature) < bot->GetExactDist(nearest)))
+-                    nearest = creature;
++            Creature* nearest = AwaitedCreature(bot, *item, SUMMON_SIGHT);
+             if (nearest)
+             {
+                 if (TraceDue())
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.cpp b/src/Ai/Dungeon/VH/VHTriggers.cpp
+index 3c7b872b..f34e0065 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.cpp
++++ b/src/Ai/Dungeon/VH/VHTriggers.cpp
+@@ -86,9 +86,21 @@ bool PortalSpawnTrigger::IsActive()
+     Unit* target = AI_VALUE(Unit*, "current target");
+     if (PlayerbotAI::IsTank(bot))
+     {
+-        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+-        return portal && IsVioletHoldKeeper(target) && target->GetVictim() == bot &&
+-               target->GetExactDist(portal) < VH_PORTAL_DRAG;
++        if (!IsVioletHoldKeeper(target) || target->GetVictim() != bot || target->GetGUID() == unfollowedKeeper)
++            return false;
++        // Wide enough to still find the keeper's portal from the point off it (one portal is open at a time).
++        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR + VH_PORTAL_STAND);
++        if (!portal || target->GetExactDist(portal) >= VH_PORTAL_DRAG)
++            return false;
++        // Stepped off and it did not come: a caster stays on its portal and casts at the tank, the melee stood at it
++        // on the portal alone and the next invaders killed the rogue (vh_stairs2 realms 3 and 4). Back to it, so that
++        // what steps out finds the tank there too.
++        if (bot->GetExactDist(portal) >= VH_PORTAL_CLEAR + 2.0f && !target->isMoving())
++        {
++            unfollowedKeeper = target->GetGUID();
++            return false;
++        }
++        return bot->GetExactDist(portal) < VH_PORTAL_CLEAR;
+     }
+     if (PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRangedDps(bot))
+         return VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.h b/src/Ai/Dungeon/VH/VHTriggers.h
+index 286f4fd4..5eeeafbd 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.h
++++ b/src/Ai/Dungeon/VH/VHTriggers.h
+@@ -92,6 +92,10 @@ class PortalSpawnTrigger : public Trigger
+ public:
+     PortalSpawnTrigger(PlayerbotAI* ai) : Trigger(ai, "portal spawn") {}
+     bool IsActive() override;
++
++private:
++    // A keeper the tank stepped off its portal with and that stayed on it, casting: the tank goes back to it.
++    ObjectGuid unfollowedKeeper;
+ };
+ 
+ // Out of combat: everyone but the tank waits off the portal the tank waits at, not on it with the tank. Only that
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index a36769c0..8acd8093 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -3755,6 +3755,17 @@ bool PlayerbotAI::CanCastSpell(uint32 spellid, Unit* target, bool checkHasSpell,
+             // Otherwise, allow Deep Freeze even if immune
+         }
+ 
++        // A spell the target reflects comes back at the caster. Azure Raider's Magic Reflection (60158, 100%, 5 s, no
++        // dispel type: Purge, Dispel Magic and Spellsteal cannot take it) had the vh_keeperback2 realm 7 mage kill
++        // himself with Fireball and Frostfire Bolt (22k). Same reflect rule as Spell::Spell's m_canReflect.
++        if (target != bot && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MAGIC &&
++            !spellInfo->HasAttribute(SPELL_ATTR0_IS_ABILITY) && !spellInfo->HasAttribute(SPELL_ATTR1_NO_REFLECTION) &&
++            !spellInfo->HasAttribute(SPELL_ATTR0_NO_IMMUNITIES) && !spellInfo->IsPassive() &&
++            (!spellInfo->IsPositive() || spellInfo->HasEffect(SPELL_EFFECT_DISPEL)) &&
++            target->GetTotalAuraModifier(SPELL_AURA_REFLECT_SPELLS) +
++                    target->GetTotalAuraModifierByMiscMask(SPELL_AURA_REFLECT_SPELLS_SCHOOL, spellInfo->GetSchoolMask()) >= 50)
++            return false;
++
+         if (bot != target && ServerFacade::instance().GetDistance2d(bot, target) > sPlayerbotAIConfig.SightDistance)
+         {
+             if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && HasGameClientMaster()))
