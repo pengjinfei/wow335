@@ -65,16 +65,19 @@ step "闭合孤儿 run 行"
 # 服务运行中改，内存里已排好的那次重置照样触发（库值不会被改回：核心只往后写）。raidtest 每场自己解绑，不靠每日重置拿新副本。
 # 默认保留每日重置（正式部署忘了也不会被关）；只有本机放了标记文件 env/dist/etc/no-daily-instance-reset 才推后，
 # 它不在任何仓库里，测试机 touch 一次、所有 realm 生效。恢复：删标记文件，停服时 DELETE FROM instance_reset（启动按配置重算）。
+RESET_ENV=""
 if [ -f "$CORE/env/dist/etc/no-daily-instance-reset" ]; then
   PUSHED=$(/opt/homebrew/opt/mysql@8.4/bin/mysql -uacore -pacore -N "acore_characters$N" -e "
     UPDATE instance_reset SET resettime = UNIX_TIMESTAMP() + 365*86400; SELECT ROW_COUNT();" 2>/dev/null)
-  # 0 行 = 新库还没有 instance_reset 行：这次启动会按配置写入次日 12:00，再重启一次才推后。
+  # 0 行 = 新库/清过表：核心启动时按「今天 + 周期 + 钟点」补行，周期乘这个倍率，补出来的也在一年后；
+  # 已触发过的重置排下一次时同样乘倍率（环境变量覆盖配置，见 Config.cpp EnvVarForIniKey）。
+  RESET_ENV=AC_RATE_INSTANCE_RESET_TIME=365
   echo "instance_reset pushed one year ahead: ${PUSHED:-FAILED} rows"
 else
   echo "daily instance reset kept (no env/dist/etc/no-daily-instance-reset marker)"
 fi
 step "启动（BIN=${BIN}）"
-( cd "$RUN" && nohup sh -c "python3 -u $SELF_DIR/fifo_relay.py $FIFO | $BIN -c $CONF" > "$LOG" 2>&1 & )
+( cd "$RUN" && nohup sh -c "python3 -u $SELF_DIR/fifo_relay.py $FIFO | ${RESET_ENV} $BIN -c $CONF" > "$LOG" 2>&1 & )
 step "等端口出现（地图初始化 ~1 分钟，最多 150 秒）"
 # The socket only appears once the maps are up (~1 min), so wait for it rather than reading a pid 3 s in.
 PID=""
