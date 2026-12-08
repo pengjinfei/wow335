@@ -230,7 +230,7 @@ ccacheShowStats` 看命中率）。
 - **配置**：拷 `conf/config.sh` 与 `env/dist/etc`，把 `worldserver.conf` 的 `DataDir` 改成 my-mac 路径；`raidtest-rosters/`、`raidtest-scenes/` 是逐 run 输出，不拷。
 - **编译**：`var/build/build.sh`（显式 cmake 参数与本机 CMakeCache 一致，只编 `worldserver authserver`）；机器空闲时 `-j12` 全量约 8 分钟。
   产物链接的是 `mysql@8.4` 的 `libmysqlclient`（`otool -L` 核对；`isSameClientDB` 要求编译头与运行库版本号完全一致）。
-- **启动**：先 `mkfifo /tmp/ac_world_fifo`，再 `scripts/restart_world.sh <日志名>`；日志在 `/tmp/wow335-worldserver-<日志名>.log`。
+- **启动**：先 `mkfifo /tmp/ac_world_fifo`，再 `scripts/restart_world.sh <日志名>`；日志在 `/tmp/wow335-worldserver-<日志名>.log`。脚本启动前会把 `instance_reset` 推后一年，关掉 12:00 英雄/团本每日重置（`KEEP_DAILY_RESET=1` 跳过）；直接起 worldserver 不经脚本就没有这一步。
 
 ## 常见问题
 

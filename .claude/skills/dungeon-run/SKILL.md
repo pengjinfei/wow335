@@ -12,7 +12,7 @@ description: Push a full dungeon run (mod-raidtest full-run scenario, all-bot gr
 
 - **编译要先征得同意**（增量 worldserver 目标）。不改装备、作弊、难度、补给；不预清 NPC；不同步上游；不应用归档补丁。
 - **一次只改一个变量，每批至少 5 场**。整本击杀率每批在 2/5–4/5 间波动，单看整本成绩判断不了一个改动；用改动所在段的指标判断。
-- **不跨 12:00**（每日副本重置会把整队传出）。HoS 一批实测 37–39 分钟，单场最长 2619 s；跑批脚本的重置余量按"最长单场 + 卡住判定 + 25 分钟"设（HoS 用 4500 s 预检、4200 s 派发），别沿用早期的 6600 s 白等。换副本先量它的最长单场。
+- **12:00 每日重置已关掉**（2026-12-08）：`scripts/restart_realm.sh` / `restart_world.sh` 启动前把 `instance_reset.resettime` 推后一年，跑批不用再避开中午。前提是 realm 由这两个脚本重启过；只能停服时改（运行中改，内存里已排好的那次照样触发）。跑批脚本的重置余量预检读的就是这个值，会自动通过。中午整队被传出副本时，先查该 realm 的 `instance_reset` 是不是还在当天。
 - **接电源、别合盖**：合盖或用电池会进入睡眠，冻结服务器；跑批用 `caffeinate -ims`。
 - **查库只用只读账号** `codex_ro`（defaults 文件放私有临时目录，批后删除）。
 - **提交只在本地**，不推送；提交说明末尾带 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
