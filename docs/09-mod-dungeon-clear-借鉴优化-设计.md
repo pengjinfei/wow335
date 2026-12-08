@@ -52,7 +52,7 @@
    - 做法：按本文描述的规则自己重写，在提交信息或注释里写明参考来源。
 4. **沿用项目规则**：
    - 一次只改一个变量，每批至少 5 场。
-   - 批次不跨 12:00 每日重置。
+   - ~~批次不跨 12:00 每日重置~~（2026-12-08 起重启脚本已关掉每日重置）。
    - 编译和推送都要先征得同意。
    - 共享层改动必须跨副本回归，见记忆 `shared-layer-gains-are-not-universal`。
 
@@ -64,7 +64,7 @@
 | B2 | 连带开怪、多组同上 | AK 暮光厅 ≥6 只没杀完占 64%；第一大厅 Deep Crawler 峰值 ≥4 时团灭率是击杀的 5 倍。HoL 627 等满 120 s 后连带 655。UK 上层两组精英一起上来导致团灭。 | `ak-twilight-chain-pull`、HoL README、UK README |
 | B3 | 巡逻怪混群 | HoS 前段巡逻怪掉头没拉中，追进两组。D5"不追走远目标"已修。 | `hos-front-patrol-pull` |
 | B4 | 卡住却没人报 | 路线层不设超时、判据只看位移，空转 84 分钟没人报。魔枢 Magus 入口卡死 1/20。AK hold 冻死。 | `two-layers-assume-each-other`、`party-split-by-floor-freezes-leader` |
-| B5 | 跨 12:00 重置 | 英雄本每日重置会把整队传出副本，raidtest 记成团灭。现在靠人工预留时间。 | `heroic-daily-reset-noon` |
+| B5 | 跨 12:00 重置 | 英雄本每日重置会把整队传出副本，raidtest 记成团灭。**2026-12-08 已解决**：重启脚本启动前把 `instance_reset` 推后一年，P5 不再需要。 | `heroic-daily-reset-noon` |
 | B6 | 远程怪来回拉扯 | 魔枢 pack 407 远程怪来回（无害）；AK 施法者不进近战。 | 魔枢 README |
 | B7 | 尚未覆盖或卡住的副本 | VH 1/14 通关（波次和守门怪）；PoS 第二波；HoR、CoS、ToC 没有整本路线；魔环 Eregos 需要载具。 | 各本 README / SURVEY |
 | B8 | 量化手段 | 每改一处都要人工从事件里找指标；回放页 2026-12-05 起才有怪的位置、仇恨和光环数据。 | `tools/runlab/` |
@@ -217,7 +217,7 @@
 - **第一步**：对 B4 已知的卡住场次召回率 100%，对正常击杀场次误报 0。
 - **第二步**：魔枢整本 5 场。Magus 入口如果卡住，要在 300 s 内以 `no_progress` 收尾，并附上卡住时刻的状态行。
 
-### P5 每日重置保护 → B5
+### P5 每日重置保护 → B5（不做：每日重置已在重启脚本里关掉）
 
 **对方怎么做**：`ResetGuardUntil` / `NextResetS`（`src/TestRun/DcTestPlan.cpp:368-403`）。
 - 在 `Instance.ResetTimeHour`（UTC）之前 `ResetGuardMin` 分钟（默认 45）到之后 120 s 之间，不启动英雄本和团本。
