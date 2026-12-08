@@ -1,0 +1,756 @@
+diff --git a/src/Ai/Base/Actions/ChooseTargetActions.cpp b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+index c53c78be..5216bf87 100644
+--- a/src/Ai/Base/Actions/ChooseTargetActions.cpp
++++ b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+@@ -60,7 +60,7 @@ bool DropTargetAction::isUseful()
+     // reachable attacker (mirrors the engine-sync rule in PlayerbotAI::UpdateAIInternal, so the two never flap).
+     if (context->GetValue<Unit*>("current target")->Get() != nullptr)
+         return true;
+-    return !bot->IsInCombat() || context->GetValue<GuidVector>("attackers")->Get().empty();
++    return !botAI->HasFight();
+ }
+ 
+ bool DropTargetAction::Execute(Event /*event*/)
+@@ -88,7 +88,7 @@ bool DropTargetAction::Execute(Event /*event*/)
+     // Dropping a target does not end the fight: stay in the combat engine while still in combat (the group is still
+     // fighting), otherwise healers lose their heal strategies until something attacks again. PlayerbotAI::UpdateAIInternal
+     // enforces the same invariant; this just avoids a one-tick flap.
+-    if (!bot->IsInCombat() || context->GetValue<GuidVector>("attackers")->Get().empty())
++    if (!botAI->HasFight())
+         botAI->ChangeEngine(BOT_STATE_NON_COMBAT);
+     if (bot->getClass() == CLASS_HUNTER) // Check for Hunter Class
+     {
+diff --git a/src/Ai/Base/Strategy/ConserveManaStrategy.cpp b/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
+index c9f12207..2d13d929 100644
+--- a/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
++++ b/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "ConserveManaStrategy.h"
+ #include "GenericSpellActions.h"
++#include "PartyMemberToHeal.h"
+ #include "PlayerbotAIConfig.h"
+ #include "Playerbots.h"
+ 
+@@ -65,7 +66,7 @@ float HealerAutoSaveManaMultiplier::GetValue(Action* action)
+     if (!target)
+         return 1.0f;
+     bool isTank = target->ToPlayer() ? PlayerbotAI::IsTank(target->ToPlayer()) : false;
+-    uint8 health = target->GetHealthPct();
++    uint8 health = EffectiveHealthPct(target);
+     HealingManaEfficiency manaEfficiency = healingAction->manaEfficiency;
+     uint8 estAmount = healingAction->estAmount;
+     uint8 lossAmount = 100 - health;
+@@ -84,7 +85,11 @@ float HealerAutoSaveManaMultiplier::GetValue(Action* action)
+         if (health >= sPlayerbotAIConfig.MediumHealth &&
+             (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::MEDIUM))
+             return 0.0f;
+-        if (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::LOW)
++        // Below low health any heal goes, as for a tank: without this floor Flash Heal never went to a non-tank under
++        // the mana threshold, and at 55% mana the priest shielded others while a marked mage at 14% effective health
++        // died to the next Death's Bite (Trial of the Champion toc-1208e realm 1; realm 4 the priest itself).
++        if (health >= sPlayerbotAIConfig.LowHealth &&
++            (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::LOW))
+             return 0.0f;
+     }
+     return 1.0f;
+diff --git a/src/Ai/Dungeon/TOC/TOCActionContext.h b/src/Ai/Dungeon/TOC/TOCActionContext.h
+index f9d53fd5..487c1b19 100644
+--- a/src/Ai/Dungeon/TOC/TOCActionContext.h
++++ b/src/Ai/Dungeon/TOC/TOCActionContext.h
+@@ -21,6 +21,12 @@ public:
+         creators["toc mounted"] = &WotlkDungeonToCActionContext::toc_mounted;
+         creators["toc eadric"] = &WotlkDungeonToCActionContext::toc_eadric;
+         creators["toc paletress shield"] = &WotlkDungeonToCActionContext::toc_paletress_shield;
++        creators["toc protect marked"] = &WotlkDungeonToCActionContext::toc_protect_marked;
++        creators["toc paletress range"] = &WotlkDungeonToCActionContext::toc_paletress_range;
++        creators["toc champion spread"] = &WotlkDungeonToCActionContext::toc_champion_spread;
++        creators["toc avoid bladestorm"] = &WotlkDungeonToCActionContext::toc_avoid_bladestorm;
++        creators["toc sacrifice marked"] = &WotlkDungeonToCActionContext::toc_sacrifice_marked;
++        creators["toc divine sacrifice marked"] = &WotlkDungeonToCActionContext::toc_divine_sacrifice_marked;
+     }
+ private:
+     static Action* toc_lance(PlayerbotAI* botAI) { return new ToCLanceAction(botAI); }
+@@ -29,6 +35,12 @@ private:
+     static Action* toc_mounted(PlayerbotAI* botAI) { return new ToCMountedAction(botAI); }
+     static Action* toc_eadric(PlayerbotAI* botAI) { return new ToCEadricAction(botAI); }
+     static Action* toc_paletress_shield(PlayerbotAI* botAI) { return new ToCPaletressShieldAction(botAI); }
++    static Action* toc_protect_marked(PlayerbotAI* botAI) { return new ToCProtectMarkedAction(botAI); }
++    static Action* toc_paletress_range(PlayerbotAI* botAI) { return new ToCPaletressRangeAction(botAI); }
++    static Action* toc_champion_spread(PlayerbotAI* botAI) { return new ToCChampionSpreadAction(botAI); }
++    static Action* toc_avoid_bladestorm(PlayerbotAI* botAI) { return new ToCAvoidBladestormAction(botAI); }
++    static Action* toc_sacrifice_marked(PlayerbotAI* botAI) { return new ToCSacrificeMarkedAction(botAI); }
++    static Action* toc_divine_sacrifice_marked(PlayerbotAI* botAI) { return new ToCDivineSacrificeMarkedAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/TOC/TOCActions.cpp b/src/Ai/Dungeon/TOC/TOCActions.cpp
+index 3c17b2c6..3dd53f37 100644
+--- a/src/Ai/Dungeon/TOC/TOCActions.cpp
++++ b/src/Ai/Dungeon/TOC/TOCActions.cpp
+@@ -631,6 +631,14 @@ bool ToCMountedAction::Execute(Event /*event*/)
+         return RefreshDefend(vehicleBase, now);
+     }
+ 
++    // Shields first below full stacks, even if that holds the next Charge back up to 2 s (shared category): with
++    // Charge ready the cycle below only flees, approaches or charges, so a rider kept inside Charge range keeps fleeing
++    // and never re-shields. Each stack is -30% damage taken (3 stacks: 10%, 2: 40%). Before a mount was lost it sat
++    // below 3 stacks with Defend off cooldown 34% of the time (12% for all riders), then Charge 8.5k + Thrust 8k killed
++    // the 50k mount and the rider on foot (toc-1208b/d/e; below 2 stacks only in 1208g-p: 2 deaths in 1208p).
++    if (CastDefend(vehicleBase, DEFEND_MAX_STACKS, UINT32_MAX))
++        return true;
++
+     uint32 chargeId = JoustSpellId(vehicleBase, JOUST_SPELL_CHARGE);
+     uint32 chargeWait = chargeId ? CooldownLeft(vehicleBase, chargeId) : UINT32_MAX;
+     float dist = bot->GetDistance2d(target);
+@@ -774,3 +782,110 @@ bool ToCPaletressShieldAction::Execute(Event /*event*/)
+     }
+     return false;
+ }
++
++Unit* ToCProtectMarkedAction::GetTarget() { return FindMarkedMember(bot); }
++
++bool ToCProtectMarkedAction::isUseful()
++{
++    Unit* target = GetTarget();
++    return target && !botAI->HasAura("pain suppression", target) && CastSpellAction::isUseful();
++}
++
++Unit* ToCSacrificeMarkedAction::GetTarget() { return FindUnprotectedMarkedMember(bot); }
++
++bool ToCSacrificeMarkedAction::isUseful()
++{
++    Unit* target = GetTarget();
++    return target && target != bot && CastSpellAction::isUseful();
++}
++
++bool ToCDivineSacrificeMarkedAction::isUseful()
++{
++    Player* marked = FindUnprotectedMarkedMember(bot);
++    return marked && marked != bot && !bot->HasAura(64205 /*divine sacrifice*/) && CastSpellAction::isUseful();
++}
++
++bool ToCAvoidBladestormAction::Execute(Event /*event*/)
++{
++    Unit* warrior = FindNearbyBladestorm(botAI, bot);
++    if (!warrior)
++        return false;
++
++    float const distance = bot->GetExactDist2d(warrior);
++    return MoveAway(warrior, 11.0f - distance);
++}
++
++bool ToCChampionSpreadAction::Execute(Event /*event*/)
++{
++    Position centroid;
++    float nearest;
++    Unit* warrior;
++    if (!FindGroundChampions(botAI, bot, centroid, nearest, warrior))
++        return false;
++
++    // Towards the arena centre (the fight starts at the north wall), each ranged bot on its own bearing.
++    float angle = centroid.GetAngle(&ARENA_CENTER);
++    if (centroid.GetExactDist2d(ARENA_CENTER) < 5.0f)
++        angle = centroid.GetAngle(bot);
++    angle += (static_cast<int32>(bot->GetGUID().GetCounter() % 3) - 1) * 0.5f;
++
++    float const limit = ARENA_RADIUS - ARENA_MARGIN;
++    float x = centroid.GetPositionX() + std::cos(angle) * 28.0f;
++    float y = centroid.GetPositionY() + std::sin(angle) * 28.0f;
++    // Out of the warrior's Intercept band too: in toc-1208s-x it took a ranged bot or the healer 14-22 times a batch,
++    // then Bladestorm or Mortal Strike on it (4 deaths in t-x).
++    if (warrior && warrior->GetExactDist2d(x, y) < WARRIOR_KEEP_AWAY + 3.0f)
++    {
++        float away = warrior->GetAngle(x, y);
++        x = warrior->GetPositionX() + std::cos(away) * (WARRIOR_KEEP_AWAY + 3.0f);
++        y = warrior->GetPositionY() + std::sin(away) * (WARRIOR_KEEP_AWAY + 3.0f);
++    }
++    if (ARENA_CENTER.GetExactDist2d(x, y) > limit)
++    {
++        float edge = ARENA_CENTER.GetAngle(x, y);
++        x = ARENA_CENTER.GetPositionX() + std::cos(edge) * limit;
++        y = ARENA_CENTER.GetPositionY() + std::sin(edge) * limit;
++    }
++    if (bot->GetExactDist2d(x, y) < 1.5f)
++        return false;  // already there (or clamped back onto the bot): let the rotation run
++
++    float z = bot->GetPositionZ();
++    bot->UpdateAllowedPositionZ(x, y, z);
++    return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_COMBAT);
++}
++
++bool ToCPaletressRangeAction::Execute(Event /*event*/)
++{
++    Unit* boss = FindThreatTarget(bot, "argent confessor paletress");
++    if (!boss)
++        return false;
++
++    float const range = 34.0f;
++    float const angle = boss->GetAngle(bot);
++    float const limit = ARENA_RADIUS - ARENA_MARGIN;
++    float x = boss->GetPositionX() + std::cos(angle) * range;
++    float y = boss->GetPositionY() + std::sin(angle) * range;
++    if (ARENA_CENTER.GetExactDist2d(x, y) > limit)
++    {
++        // Straight back leaves the arena: take the nearer point on the rim that is still `range` from the boss.
++        // Clamping the straight line to the rim landed inside 32 yd, so the healer re-ran this move in place every tick
++        // instead of healing (toc-1208q realm 8: 10 s without a heal, rogue died).
++        float const d = ARENA_CENTER.GetExactDist2d(boss);
++        float const a = (d * d + limit * limit - range * range) / (2.0f * d);
++        if (d < 0.1f || std::fabs(a) > limit)
++            return false;
++        float const h = std::sqrt(limit * limit - a * a);
++        float const toBoss = ARENA_CENTER.GetAngle(boss);
++        float const mx = ARENA_CENTER.GetPositionX() + std::cos(toBoss) * a;
++        float const my = ARENA_CENTER.GetPositionY() + std::sin(toBoss) * a;
++        float const px = -std::sin(toBoss) * h, py = std::cos(toBoss) * h;
++        bool const first = bot->GetExactDist2d(mx + px, my + py) <= bot->GetExactDist2d(mx - px, my - py);
++        x = first ? mx + px : mx - px;
++        y = first ? my + py : my - py;
++    }
++    if (boss->GetExactDist2d(x, y) < bot->GetExactDist2d(boss) + 1.0f)
++        return false;  // no farther spot: let the heals run
++    float z = bot->GetPositionZ();
++    bot->UpdateAllowedPositionZ(x, y, z);
++    return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_COMBAT);
++}
+diff --git a/src/Ai/Dungeon/TOC/TOCActions.h b/src/Ai/Dungeon/TOC/TOCActions.h
+index fd7b5add..fd0e75d3 100644
+--- a/src/Ai/Dungeon/TOC/TOCActions.h
++++ b/src/Ai/Dungeon/TOC/TOCActions.h
+@@ -8,6 +8,7 @@
+ #define PLAYERBOTS_TOCACTIONS_H
+ 
+ #include "AttackAction.h"
++#include "GenericSpellActions.h"
+ #include "MovementActions.h"
+ #include "ObjectGuid.h"
+ #include "Position.h"
+@@ -103,4 +104,64 @@ public:
+     bool Execute(Event event) override;
+     bool isUseful() override;
+ };
++
++// Pain Suppression on the member Marked For Death. The generic "protect party member" never picks it: it wants raw
++// health under 30% and a melee attacker, and the mark's damage is the Black Knight's area Death's Bite.
++class ToCProtectMarkedAction : public CastSpellAction
++{
++public:
++    ToCProtectMarkedAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "pain suppression") {}
++    std::string const getName() override { return "toc protect marked"; }
++    Unit* GetTarget() override;
++    bool isUseful() override;
++};
++
++// Paladin cover for a marked member that nothing else protected (a shaman or priest, or Pain Suppression on cooldown
++// after the same member was marked twice running: toc-1208j realm 1 and 3).
++// Paletress: Holy Fire (2.5k + a 3-4k DoT) goes to a random player within 30 yd. Two healer deaths were Holy Fire plus
++// back-to-back Smites (toc-1208h realm 4, which started that wipe; toc-1208n realm 5: 19k in 2.6 s at 24 yd). The
++// healer stands 34 yd off her; the tank stays next to her or her Memory, within heal range.
++class ToCPaletressRangeAction : public MovementAction
++{
++public:
++    ToCPaletressRangeAction(PlayerbotAI* botAI) : MovementAction(botAI, "toc paletress range") {}
++    bool Execute(Event event) override;
++};
++
++// Grand champions on foot: ranged and the healer fought 3-7 yd from them against the north wall, inside Blast Wave
++// (10 yd), Bladestorm and Fan of Knives (8 yd), and the warrior Intercepts anyone 8-25 yd away every 7 s (its hits on
++// the Intercepted mage/shaman were 12-16k a fight). Stand 28 yd off, towards the arena centre.
++class ToCChampionSpreadAction : public MovementAction
++{
++public:
++    ToCChampionSpreadAction(PlayerbotAI* botAI) : MovementAction(botAI, "toc champion spread") {}
++    bool Execute(Event event) override;
++};
++
++// Bladestorm was the largest champion-fight damage on non-tanks (rogue 20.6k a fight on average, casters 8-13k when it
++// Intercepted them), more than the rogue's 18.5k; in a 1 s overlap with Blast Wave and Fan of Knives it killed.
++class ToCAvoidBladestormAction : public MovementAction
++{
++public:
++    ToCAvoidBladestormAction(PlayerbotAI* botAI) : MovementAction(botAI, "toc avoid bladestorm") {}
++    bool Execute(Event event) override;
++};
++
++class ToCSacrificeMarkedAction : public CastSpellAction
++{
++public:
++    ToCSacrificeMarkedAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "hand of sacrifice") {}
++    std::string const getName() override { return "toc sacrifice marked"; }
++    Unit* GetTarget() override;
++    bool isUseful() override;
++};
++
++class ToCDivineSacrificeMarkedAction : public CastSpellAction
++{
++public:
++    ToCDivineSacrificeMarkedAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "divine sacrifice") {}
++    std::string const getName() override { return "toc divine sacrifice marked"; }
++    std::string const GetTargetName() override { return "self target"; }
++    bool isUseful() override;
++};
+ #endif
+diff --git a/src/Ai/Dungeon/TOC/TOCMultipliers.cpp b/src/Ai/Dungeon/TOC/TOCMultipliers.cpp
+index c9af928c..1f626cd1 100644
+--- a/src/Ai/Dungeon/TOC/TOCMultipliers.cpp
++++ b/src/Ai/Dungeon/TOC/TOCMultipliers.cpp
+@@ -90,3 +90,18 @@ float PaletressShieldMultiplier::GetValue(Action* action)
+ 
+     return 1.0f;
+ }
++
++float ToCHeroismMultiplier::GetValue(Action* action)
++{
++    std::string const name = action->getName();
++    if (name != "heroism" && name != "bloodlust")
++        return 1.0f;
++
++    // It went on the argent trash at ~330 s (10 min cooldown), so it was never up for the ~55 s Memory phase, where
++    // random Holy Smites and the Memory's spells kill non-tanks (toc-1208b..i: 6 of 28 Paletress fights had deaths).
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (target && target->GetEntry() == NPC_BLACK_KNIGHT)
++        return 1.0f;
++
++    return IsPaletressMemoryPhase(botAI, bot) ? 1.0f : 0.0f;
++}
+diff --git a/src/Ai/Dungeon/TOC/TOCMultipliers.h b/src/Ai/Dungeon/TOC/TOCMultipliers.h
+index 0cdc3bd5..8b2e648a 100644
+--- a/src/Ai/Dungeon/TOC/TOCMultipliers.h
++++ b/src/Ai/Dungeon/TOC/TOCMultipliers.h
+@@ -17,6 +17,14 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// Heroism/Bloodlust only for Paletress's Memory or the Black Knight.
++class ToCHeroismMultiplier : public Multiplier
++{
++public:
++    ToCHeroismMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "toc heroism") {}
++    float GetValue(Action* action) override;
++};
++
+ class ToCJoustMultiplier : public Multiplier
+ {
+ public:
+diff --git a/src/Ai/Dungeon/TOC/TOCStrategy.cpp b/src/Ai/Dungeon/TOC/TOCStrategy.cpp
+index 70296609..ffec6eb0 100644
+--- a/src/Ai/Dungeon/TOC/TOCStrategy.cpp
++++ b/src/Ai/Dungeon/TOC/TOCStrategy.cpp
+@@ -20,7 +20,26 @@ void WotlkDungeonToCStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("toc eadric",
+         { NextAction("toc eadric", ACTION_RAID + 3) }));
+     triggers.push_back(new TriggerNode("toc paletress shield",
+-        { NextAction("toc paletress shield", ACTION_RAID + 2) }));
++        { NextAction("toc paletress shield", ACTION_RAID + 2), NextAction("heroism", ACTION_RAID + 3),
++          NextAction("bloodlust", ACTION_RAID + 3) }));
++    triggers.push_back(new TriggerNode("toc paletress range",
++        { NextAction("toc paletress range", ACTION_RAID + 1) }));
++    triggers.push_back(new TriggerNode("toc champion spread",
++        { NextAction("toc champion spread", ACTION_RAID + 1) }));
++    triggers.push_back(new TriggerNode("toc bladestorm",
++        { NextAction("toc avoid bladestorm", ACTION_RAID + 7) }));
++    // Memory phase: the melee bleeding from Old Wounds (1.8k/s) died at 68-85% to two spells in the same second (Smite
++    // 6k + Smite or Shadows of the Past 6k), three rogues in toc-1208q/r. Cloak resists those spells for 5 s.
++    triggers.push_back(new TriggerNode("toc memory low", {NextAction("cloak of shadows", ACTION_EMERGENCY + 6)}));
++    // Marked For Death: each Death's Bite (every 2-4 s) on the marked is 11-12k of a 16-18k ranged player. Heal through
++    // it was not enough: 9 of 97 marked windows in toc-1208b..g ended in death, 5 of them the mage's. Ice Block lasts
++    // the whole 10 s mark, Cloak of Shadows resists the bites for 5, Pain Suppression takes 40% off for 8.
++    triggers.push_back(new TriggerNode("toc marked",
++        { NextAction("ice block", ACTION_EMERGENCY + 6), NextAction("cloak of shadows", ACTION_EMERGENCY + 6) }));
++    triggers.push_back(new TriggerNode("toc party member marked",
++        { NextAction("toc protect marked", ACTION_EMERGENCY + 6),
++          NextAction("toc sacrifice marked", ACTION_EMERGENCY + 6),
++          NextAction("toc divine sacrifice marked", ACTION_EMERGENCY + 5) }));
+ 
+ }
+ 
+@@ -28,4 +47,5 @@ void WotlkDungeonToCStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+ {
+     multipliers.push_back(new ToCJoustMultiplier(botAI));
+     multipliers.push_back(new PaletressShieldMultiplier(botAI));
++    multipliers.push_back(new ToCHeroismMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/TOC/TOCTriggerContext.h b/src/Ai/Dungeon/TOC/TOCTriggerContext.h
+index 413b236d..daa1395f 100644
+--- a/src/Ai/Dungeon/TOC/TOCTriggerContext.h
++++ b/src/Ai/Dungeon/TOC/TOCTriggerContext.h
+@@ -21,6 +21,12 @@ public:
+         creators["toc mounted"] = &WotlkDungeonToCTriggerContext::toc_mounted;
+         creators["toc eadric"] = &WotlkDungeonToCTriggerContext::toc_eadric;
+         creators["toc paletress shield"] = &WotlkDungeonToCTriggerContext::toc_paletress_shield;
++        creators["toc paletress range"] = &WotlkDungeonToCTriggerContext::toc_paletress_range;
++        creators["toc champion spread"] = &WotlkDungeonToCTriggerContext::toc_champion_spread;
++        creators["toc bladestorm"] = &WotlkDungeonToCTriggerContext::toc_bladestorm;
++        creators["toc memory low"] = &WotlkDungeonToCTriggerContext::toc_memory_low;
++        creators["toc marked"] = &WotlkDungeonToCTriggerContext::toc_marked;
++        creators["toc party member marked"] = &WotlkDungeonToCTriggerContext::toc_party_member_marked;
+     }
+ private:
+     static Trigger* toc_lance(PlayerbotAI* botAI) { return new ToCLanceTrigger(botAI); }
+@@ -29,6 +35,12 @@ private:
+     static Trigger* toc_mounted(PlayerbotAI* botAI) { return new ToCMountedTrigger(botAI); }
+     static Trigger* toc_eadric(PlayerbotAI* botAI) { return new ToCEadricTrigger(botAI); }
+     static Trigger* toc_paletress_shield(PlayerbotAI* botAI) { return new ToCPaletressShieldTrigger(botAI); }
++    static Trigger* toc_paletress_range(PlayerbotAI* botAI) { return new ToCPaletressRangeTrigger(botAI); }
++    static Trigger* toc_champion_spread(PlayerbotAI* botAI) { return new ToCChampionSpreadTrigger(botAI); }
++    static Trigger* toc_bladestorm(PlayerbotAI* botAI) { return new ToCBladestormTrigger(botAI); }
++    static Trigger* toc_memory_low(PlayerbotAI* botAI) { return new ToCMemoryLowTrigger(botAI); }
++    static Trigger* toc_marked(PlayerbotAI* botAI) { return new ToCMarkedTrigger(botAI); }
++    static Trigger* toc_party_member_marked(PlayerbotAI* botAI) { return new ToCPartyMemberMarkedTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/TOC/TOCTriggers.cpp b/src/Ai/Dungeon/TOC/TOCTriggers.cpp
+index 9da54a26..97478519 100644
+--- a/src/Ai/Dungeon/TOC/TOCTriggers.cpp
++++ b/src/Ai/Dungeon/TOC/TOCTriggers.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "TOCTriggers.h"
+ #include "Playerbots.h"
++#include "TOCActions.h"
+ #include "ThreatHelpers.h"
+ 
+ bool ToCLanceTrigger::IsActive()
+@@ -64,18 +65,9 @@ bool ToCMountedTrigger::IsActive()
+ 
+ bool ToCMountNearTrigger::IsActive()
+ {
+-    if (bot->GetVehicle())
+-        return false;
+-
+-    Unit* mount1 = bot->FindNearestCreature(NPC_ARGENT_WARHORSE, 100.0f);
+-    if (!mount1)
+-        return false;
+-
+-    Unit* mount2 = bot->FindNearestCreature(NPC_ARGENT_BATTLEWORG, 100.0f);
+-    if (!mount2)
+-        return false;
+-
+-    return true;
++    // Any free mount, also mid-joust: requiring both kinds left a rider whose mount died standing on foot for 19 s
++    // when only one kind was left, until it was ridden down (toc-1208y realm 7).
++    return !bot->GetVehicle() && ToCMountAction::FindMount(botAI);
+ }
+ 
+ bool ToCEadricTrigger::IsActive()
+@@ -83,7 +75,9 @@ bool ToCEadricTrigger::IsActive()
+     return FindThreatTarget(bot, "eadric the pure");
+ }
+ 
+-bool ToCPaletressShieldTrigger::IsActive()
++bool ToCPaletressShieldTrigger::IsActive() { return IsPaletressMemoryPhase(botAI, bot); }
++
++bool IsPaletressMemoryPhase(PlayerbotAI* botAI, Player* bot)
+ {
+     Unit* boss = FindThreatTarget(bot, "argent confessor paletress");
+     if (!boss || !boss->HasAura(SPELL_PALETRESS_REFLECTIVE_SHIELD))
+@@ -91,7 +85,7 @@ bool ToCPaletressShieldTrigger::IsActive()
+ 
+     // The shield only breaks by absorbing damage, so holding off her for good lets Renew heal her back to full
+     // (run1223: 23% -> 100%). Stay off her only while her Memory is alive, then break the shield.
+-    GuidVector targets = AI_VALUE(GuidVector, "possible targets");
++    GuidVector targets = botAI->GetAiObjectContext()->GetValue<GuidVector>("possible targets")->Get();
+     for (ObjectGuid const& guid : targets)
+     {
+         Unit* unit = botAI->GetUnit(guid);
+@@ -100,3 +94,141 @@ bool ToCPaletressShieldTrigger::IsActive()
+     }
+     return false;
+ }
++
++Player* FindMarkedMember(Player* bot)
++{
++    Group* group = bot->GetGroup();
++    if (!group)
++        return nullptr;
++
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (member && member->IsAlive() && member->IsInMap(bot) &&
++            (member->HasAura(SPELL_MARKED_FOR_DEATH_H) || member->HasAura(SPELL_MARKED_FOR_DEATH)))
++            return member;
++    }
++    return nullptr;
++}
++
++Player* FindUnprotectedMarkedMember(Player* bot)
++{
++    Group* group = bot->GetGroup();
++    if (!group)
++        return nullptr;
++
++    // Marks overlap for up to a second (a new one every 9 s, each 10 s), so every marked member is checked: toc-1208v
++    // realm 6 spent Hand of Sacrifice on a mark with 1.8 s left, then saw only that protected member while the priest's
++    // fresh mark went uncovered until it died.
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (!member || !member->IsAlive() || !member->IsInMap(bot))
++            continue;
++
++        Aura* mark = member->GetAura(SPELL_MARKED_FOR_DEATH_H);
++        if (!mark)
++            mark = member->GetAura(SPELL_MARKED_FOR_DEATH);
++        if (!mark || mark->GetDuration() < 2000)
++            continue;
++
++        // 0.5 s for the member's own Ice Block, Cloak or Pain Suppression to land first. With no wait for priests
++        // (toc-1208w) Hand and Pain Suppression went on the same mark and the next one found both on cooldown.
++        if (mark->GetMaxDuration() - mark->GetDuration() < 500)
++            continue;
++
++        // Pain Suppression, Ice Block, Cloak of Shadows, Hand of Sacrifice.
++        bool protectedNow = false;
++        for (uint32 spell : {33206u, 45438u, 31224u, 6940u})
++            protectedNow = protectedNow || member->HasAura(spell);
++        if (!protectedNow)
++            return member;
++    }
++    return nullptr;
++}
++
++bool ToCPaletressRangeTrigger::IsActive()
++{
++    if (!PlayerbotAI::IsHeal(bot) || bot->GetVehicleBase())
++        return false;
++
++    Unit* boss = FindThreatTarget(bot, "argent confessor paletress");
++    return boss && boss->IsAlive() && bot->GetExactDist2d(boss) < 32.0f;
++}
++
++bool FindGroundChampions(PlayerbotAI* botAI, Player* bot, Position& centroid, float& nearest, Unit*& warrior)
++{
++    float x = 0.0f, y = 0.0f, z = 0.0f;
++    uint8 count = 0;
++    nearest = 1000.0f;
++    warrior = nullptr;
++    GuidVector attackers = botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get();
++    for (ObjectGuid const& guid : attackers)
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || !unit->IsAlive() || unit->GetVehicleBase())
++            continue;
++
++        switch (unit->GetEntry())
++        {
++            case NPC_MOKRA: case NPC_ERESSEA: case NPC_RUNOK: case NPC_ZULTORE: case NPC_VISCERI:
++            case NPC_JACOB: case NPC_AMBROSE: case NPC_COLOSOS: case NPC_JAELYNE: case NPC_LANA:
++                break;
++            default:
++                continue;
++        }
++        if (unit->GetEntry() == NPC_MOKRA || unit->GetEntry() == NPC_JACOB)
++            warrior = unit;
++        x += unit->GetPositionX();
++        y += unit->GetPositionY();
++        z += unit->GetPositionZ();
++        ++count;
++        nearest = std::min(nearest, bot->GetExactDist2d(unit));
++    }
++    if (!count)
++        return false;
++
++    centroid.Relocate(x / count, y / count, z / count);
++    return true;
++}
++
++bool ToCChampionSpreadTrigger::IsActive()
++{
++    if (PlayerbotAI::IsTank(bot) || !PlayerbotAI::IsRanged(bot) || bot->GetVehicleBase())
++        return false;
++
++    Position centroid;
++    float nearest;
++    Unit* warrior;
++    if (!FindGroundChampions(botAI, bot, centroid, nearest, warrior))
++        return false;
++
++    return nearest < 20.0f || (warrior && bot->GetExactDist2d(warrior) < WARRIOR_KEEP_AWAY);
++}
++
++Unit* FindNearbyBladestorm(PlayerbotAI* botAI, Player* bot)
++{
++    GuidVector attackers = botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get();
++    for (ObjectGuid const& guid : attackers)
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (unit && unit->HasAura(SPELL_BLADESTORM) && bot->GetExactDist2d(unit) < 11.0f)
++            return unit;
++    }
++    return nullptr;
++}
++
++bool ToCBladestormTrigger::IsActive() { return !PlayerbotAI::IsTank(bot) && FindNearbyBladestorm(botAI, bot); }
++
++bool ToCMemoryLowTrigger::IsActive()
++{
++    // While Old Wounds bleeds (1.8k/s), or below half health. At < 80% the Cloak went before the bleed in toc-1208t
++    // realm 3 and toc-1209a realm 5, then the bleed plus two spells killed the rogue (1209a: the start of a wipe).
++    bool const bleeding = bot->HasAura(SPELL_OLD_WOUNDS_H) || bot->HasAura(SPELL_OLD_WOUNDS);
++    return (bleeding || bot->GetHealthPct() < 50.0f) && IsPaletressMemoryPhase(botAI, bot);
++}
++
++bool ToCMarkedTrigger::IsActive()
++{
++    return bot->HasAura(SPELL_MARKED_FOR_DEATH_H) || bot->HasAura(SPELL_MARKED_FOR_DEATH);
++}
+diff --git a/src/Ai/Dungeon/TOC/TOCTriggers.h b/src/Ai/Dungeon/TOC/TOCTriggers.h
+index dc7ba136..f0bb7afa 100644
+--- a/src/Ai/Dungeon/TOC/TOCTriggers.h
++++ b/src/Ai/Dungeon/TOC/TOCTriggers.h
+@@ -23,6 +23,13 @@ enum TocC_IDs
+     SPELL_RADIANCE                  = 66935,
+     SPELL_PALETRESS_REFLECTIVE_SHIELD = 66515,
+ 
++    // The Black Knight, phase 3
++    SPELL_MARKED_FOR_DEATH          = 67823,
++    SPELL_BLADESTORM                = 63784,
++    SPELL_OLD_WOUNDS                = 66620,
++    SPELL_OLD_WOUNDS_H              = 67679,
++    SPELL_MARKED_FOR_DEATH_H        = 67882,
++
+     // Objects
+     OBJECT_LANCE_RACK               = 196398,
+ 
+@@ -127,6 +134,9 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Paletress's Reflective Shield is up and her Memory is alive.
++bool IsPaletressMemoryPhase(PlayerbotAI* botAI, Player* bot);
++
+ class ToCPaletressShieldTrigger : public Trigger
+ {
+ public:
+@@ -134,4 +144,66 @@ public:
+     bool IsActive() override;
+ };
+ 
++// The group member under the Black Knight's Marked For Death (+200% damage taken, 10 s, a new random target every 9 s).
++Player* FindMarkedMember(Player* bot);
++
++// A marked member with at least 2 s of the mark left and no Pain Suppression, Ice Block, Cloak of Shadows or Hand of
++// Sacrifice on it, 0.5 s into the mark (time for its own Ice Block, Cloak or Pain Suppression).
++Player* FindUnprotectedMarkedMember(Player* bot);
++
++// The healer within 32 yd of Paletress (Holy Fire picks a random player within 30 yd, edge to edge).
++class ToCPaletressRangeTrigger : public Trigger
++{
++public:
++    ToCPaletressRangeTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc paletress range") {}
++    bool IsActive() override;
++};
++
++// The grand champions on foot (ground fight) among the bot's attackers: their centroid and the nearest one's distance.
++// Centre distance kept from the warrior champion: Intercept's 25 yd plus both object sizes.
++constexpr float WARRIOR_KEEP_AWAY = 28.0f;
++
++// warrior: Mokra or Jacob on foot, whose Intercept (every 7 s) takes the first player 8-25 yd away (plus both sizes).
++bool FindGroundChampions(PlayerbotAI* botAI, Player* bot, Position& centroid, float& nearest, Unit*& warrior);
++
++class ToCChampionSpreadTrigger : public Trigger
++{
++public:
++    ToCChampionSpreadTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc champion spread") {}
++    bool IsActive() override;
++};
++
++// A grand champion (the warrior) in Bladestorm (8 yd, 6 s) within 11 yd of the bot.
++Unit* FindNearbyBladestorm(PlayerbotAI* botAI, Player* bot);
++
++class ToCBladestormTrigger : public Trigger
++{
++public:
++    ToCBladestormTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc bladestorm") {}
++    bool IsActive() override;
++};
++
++// Memory phase while bleeding from Old Wounds or below 50% health: Smite, Shadows of the Past and Holy Fire are spells
++// that can land together on top of the bleed.
++class ToCMemoryLowTrigger : public Trigger
++{
++public:
++    ToCMemoryLowTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc memory low") {}
++    bool IsActive() override;
++};
++
++class ToCMarkedTrigger : public Trigger
++{
++public:
++    ToCMarkedTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc marked") {}
++    bool IsActive() override;
++};
++
++class ToCPartyMemberMarkedTrigger : public Trigger
++{
++public:
++    ToCPartyMemberMarkedTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc party member marked") {}
++    bool IsActive() override { return FindMarkedMember(bot) != nullptr; }
++};
++
+ #endif
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 58685b4f..26f07491 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -1879,8 +1879,8 @@ void PlayerbotAI::DoNextAction(bool min)
+     // Only when there is something to fight: "attackers" (threat-list units in LOS). A bot flagged in combat with no
+     // reachable attacker (run 496: tank pulling a ghoul behind a door, pull_rejected los=false) must stay in the
+     // non-combat engine, where the pull/approach flow lives; forcing it into the combat engine deadlocked the pull.
+-    if (currentEngine == engines[BOT_STATE_NON_COMBAT] && bot->IsInCombat() &&
+-        !aiObjectContext->GetValue<GuidVector>("attackers")->Get().empty())
++    // A healer also counts its group's fight out of sight (HasFight).
++    if (currentEngine == engines[BOT_STATE_NON_COMBAT] && HasFight())
+     {
+         Unit* currentTarget = aiObjectContext->GetValue<Unit*>("current target")->Get();
+         if (currentTarget != nullptr)
+@@ -5305,6 +5305,32 @@ bool PlayerbotAI::AllowActive(ActivityType activityType)
+     return ActivityNumber < mod;
+ }
+ 
++// A healer fights when its group does, seen or not: Trial of the Champion's herald, where the grand champions are
++// fought, stands 5 yd south of a line-of-sight wall across the arena, and a priest knocked behind it by Blast Wave saw
++// no attacker, dropped to the non-combat engine (no heals, no walking back into sight) and stood there 23 s at full
++// mana while the shaman died (toc-1208d realm 6; toc-1208b realm 5: 14 s, tank down to 7%). In the combat engine
++// "reach party member to heal" walks it back. Not for the others: a tank with no attacker in sight pulls from the
++// non-combat engine (run 496). Same reach as "party member to heal no los".
++bool PlayerbotAI::HasFight()
++{
++    if (!bot->IsInCombat())
++        return false;
++    if (!aiObjectContext->GetValue<GuidVector>("attackers")->Get().empty())
++        return true;
++    Group* group = bot->GetGroup();
++    if (!group || !IsHeal(bot))
++        return false;
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (member && member != bot && member->IsAlive() && member->IsInCombat() && member->IsInMap(bot) &&
++            bot->GetDistance2d(member) < sPlayerbotAIConfig.HealDistance * 2 &&
++            !member->GetThreatMgr().GetThreatenedByMeList().empty())
++            return true;
++    }
++    return false;
++}
++
+ bool PlayerbotAI::AllowActivity(ActivityType activityType, bool checkNow)
+ {
+     const int activityIndex = static_cast<int>(activityType);
+diff --git a/src/Bot/PlayerbotAI.h b/src/Bot/PlayerbotAI.h
+index 0cceafb9..5a39cde0 100644
+--- a/src/Bot/PlayerbotAI.h
++++ b/src/Bot/PlayerbotAI.h
+@@ -585,6 +585,9 @@ public:
+     bool AllowActivity(ActivityType activityType = ALL_ACTIVITY, bool checkNow = false);
+     bool IsActivityAllowedCached() const { return allowActive[ALL_ACTIVITY]; }
+     uint32 AutoScaleActivity(uint32 mod);
++    // In combat with something to fight: an attacker in sight or, for a healer, a member within reach being attacked.
++    // The one rule for running the combat engine (engine-sync and drop target).
++    bool HasFight();
+ 
+     // Check if player is safe to use.
+     bool IsSafe(Player* player);
