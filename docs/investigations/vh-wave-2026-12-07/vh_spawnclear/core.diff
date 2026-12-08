@@ -1,0 +1,31 @@
+diff --git a/src/server/game/Spells/Spell.cpp b/src/server/game/Spells/Spell.cpp
+index 907c17f36..6dcc82a74 100644
+--- a/src/server/game/Spells/Spell.cpp
++++ b/src/server/game/Spells/Spell.cpp
+@@ -6030,17 +6030,24 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
+             if (InstanceScript* instanceScript = unitCaster->GetInstanceScript())
+                 if (instanceScript->IsEncounterInProgress())
+                 {
++                    // Only while the group fights: the Violet Hold's whole event is an encounter in progress, and
++                    // out of combat between its waves nobody could be raised for the rest of it.
++                    bool groupInCombat = false;
+                     if (Group* group = unitCaster->ToPlayer()->GetGroup())
+                         for (GroupReference* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
+                             if (Player* member = itr->GetSource())
+-                                if (member->IsInMap(unitCaster))
++                                if (member->IsInMap(unitCaster) && member->IsAlive() && member->IsInCombat())
++                                {
++                                    groupInCombat = true;
+                                     if (Unit* victim = member->GetVictim())
+                                         if (victim->IsInCombat() && unitCaster->GetDistance(victim) < unitCaster->GetVisibilityRange())
+                                         {
+                                             unitCaster->EngageWithTarget(victim);
+                                             break;
+                                         }
+-                    return SPELL_FAILED_TARGET_CANNOT_BE_RESURRECTED;
++                                }
++                    if (groupInCombat)
++                        return SPELL_FAILED_TARGET_CANNOT_BE_RESURRECTED;
+                 }
+     }
+ 

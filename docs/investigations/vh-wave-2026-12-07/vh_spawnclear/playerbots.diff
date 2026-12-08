@@ -1,0 +1,342 @@
+diff --git a/src/Ai/Dungeon/VH/VHActions.cpp b/src/Ai/Dungeon/VH/VHActions.cpp
+index df4d0785..5fcdbaa9 100644
+--- a/src/Ai/Dungeon/VH/VHActions.cpp
++++ b/src/Ai/Dungeon/VH/VHActions.cpp
+@@ -99,6 +99,10 @@ bool AttackVoidSentryAction::Execute(Event /*event*/)
+ 
+ bool MoveFromPortalAction::Execute(Event /*event*/)
+ {
++    if (Creature* due = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT + VH_AGGRO_CLEAR))
++        if (!PlayerbotAI::IsTank(bot) && VioletHoldSpawnDue(bot, due) &&
++            VioletHoldInSpawnReach(due, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ()))
++            return MoveOff(due);
+     // Melee step off a hidden elite portal too: its elites stand on it until the tank has them.
+     bool const visibleOnly = !PlayerbotAI::IsMelee(bot) || PlayerbotAI::IsTank(bot);
+     Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR, visibleOnly);
+@@ -107,13 +111,12 @@ bool MoveFromPortalAction::Execute(Event /*event*/)
+ 
+ bool AwaitOffPortalAction::Execute(Event /*event*/)
+ {
+-    Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT);
+-    Player* tank = VioletHoldTank(bot);
+-    if (!portal || !tank || tank->GetExactDist(portal) > VH_PORTAL_DRAG)
++    Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT + VH_AGGRO_CLEAR);
++    if (!portal)
+         return false;
+-    // Already off it: stay, rather than follow the tank onto the spot the wave steps out on.
+-    float const dist = bot->GetExactDist(portal);
+-    if (dist >= VH_PORTAL_CLEAR + 2.0f && dist <= VH_PORTAL_STAND + 3.0f)
++    // Already off it and out of what steps out's reach: stay, rather than follow the tank onto that spot.
++    if (!VioletHoldInSpawnReach(portal, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ()) &&
++        bot->GetExactDist(portal) <= VH_AGGRO_CLEAR + 12.0f)
+         return true;
+     return MoveOff(portal);
+ }
+@@ -130,29 +133,35 @@ bool MoveFromPortalAction::MoveOff(Creature* portal)
+     Unit* side = tank && !tankOnPortal ? static_cast<Unit*>(tank) : static_cast<Unit*>(bot);
+     // The stairs below the ledge too: the south ledge is a narrow strip, on it the only points are beside the portal,
+     // and the east one won from the stairs as well (vh_awaitside realm 7). The floor below a ledge is still out (10+ yd).
+-    float const below = 10.0f;
++    // Beyond the aggro radius of what steps out (VH_AGGRO_CLEAR), off the start of its walk where a point is (the
++    // floor below a ledge counts now: 25 yd out there is little else). Then nearest the side.
++    float const below = 14.0f;
+     float const px = portal->GetPositionX(), py = portal->GetPositionY(), pz = portal->GetPositionZ();
+     float bestX = 0.0f, bestY = 0.0f, bestZ = 0.0f, bestDist = -1.0f;
+-    for (int i = 0; i < 16; ++i)
+-    {
+-        float const angle = i * float(M_PI) / 8.0f;
+-        float const x = px + VH_PORTAL_STAND * std::cos(angle);
+-        float const y = py + VH_PORTAL_STAND * std::sin(angle);
+-        float const z = bot->GetMapHeight(x, y, pz + 3.0f, true, 3.0f + below);
+-        if (z <= INVALID_HEIGHT || z > pz + 3.0f || z < pz - below)
+-            continue;
+-        if (!bot->GetMap()->isInLineOfSight(x, y, z + 2.0f, px, py, pz + 2.0f, bot->GetPhaseMask(),
+-                                            LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
+-            continue;
+-        float const dist = side->GetExactDist(x, y, z);
+-        if (bestDist < 0.0f || dist < bestDist)
++    bool bestClear = false;
++    for (float const radius : {VH_AGGRO_CLEAR + 1.0f, VH_AGGRO_CLEAR + 6.0f})
++        for (int i = 0; i < 24; ++i)
+         {
+-            bestDist = dist;
+-            bestX = x;
+-            bestY = y;
+-            bestZ = z;
++            float const angle = i * float(M_PI) / 12.0f;
++            float const x = px + radius * std::cos(angle);
++            float const y = py + radius * std::sin(angle);
++            float const z = bot->GetMapHeight(x, y, pz + 4.0f, true, 4.0f + below);
++            if (z <= INVALID_HEIGHT || z > pz + 4.0f || z < pz - below || portal->GetExactDist(x, y, z) < VH_AGGRO_CLEAR)
++                continue;
++            if (!bot->GetMap()->isInLineOfSight(x, y, z + 2.0f, px, py, pz + 2.0f, bot->GetPhaseMask(),
++                                                LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
++                continue;
++            bool const clear = VioletHoldWalkDistance(portal, x, y) >= VH_PATH_CLEAR;
++            float const dist = side->GetExactDist(x, y, z);
++            if (bestDist < 0.0f || (clear && !bestClear) || (clear == bestClear && dist < bestDist))
++            {
++                bestDist = dist;
++                bestClear = clear;
++                bestX = x;
++                bestY = y;
++                bestZ = z;
++            }
+         }
+-    }
+     if (bestDist < 0.0f)
+         return false;
+     return MoveTo(bot->GetMapId(), bestX, bestY, bestZ, false, false, false, false, MovementPriority::MOVEMENT_COMBAT);
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.cpp b/src/Ai/Dungeon/VH/VHTriggers.cpp
+index 3c7b872b..c657f6f7 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.cpp
++++ b/src/Ai/Dungeon/VH/VHTriggers.cpp
+@@ -5,8 +5,15 @@
+  */
+ 
+ #include "VHTriggers.h"
++
++#include <array>
++#include <mutex>
++#include <unordered_map>
++#include <vector>
++
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
++#include "Timer.h"
+ 
+ bool ErekemTargetTrigger::IsActive()
+ {
+@@ -73,6 +80,98 @@ Player* VioletHoldTank(Player* bot)
+     return nullptr;
+ }
+ 
++// PortalLocations and the walks from them to the seal (violet_hold.h); the second portal has two walks.
++static std::array<std::array<float, 2>, 6> const VH_PORTALS = {{{1877.51f, 850.104f}, {1918.37f, 853.437f},
++    {1936.07f, 803.198f}, {1927.61f, 758.436f}, {1890.64f, 753.471f}, {1908.31f, 809.657f}}};
++using VioletHoldWalk = std::vector<std::array<float, 2>>;
++static VioletHoldWalk const VH_WALK_FIRST = {{1877.67f, 842.28f}, {1877.34f, 834.62f}, {1872.16f, 823.85f},
++    {1864.86f, 815.79f}, {1858.95f, 810.05f}, {1843.71f, 805.81f}};
++static VioletHoldWalk const VH_WALK_SECOND_1 = {{1902.56f, 853.33f}, {1895.49f, 855.38f}, {1882.81f, 854.99f},
++    {1877.67f, 842.28f}, {1877.34f, 834.62f}, {1872.16f, 823.85f}, {1864.86f, 815.79f}, {1858.95f, 810.05f}};
++static VioletHoldWalk const VH_WALK_SECOND_2 = {{1929.39f, 837.61f}, {1928.29f, 824.75f}, {1915.54f, 826.92f},
++    {1900.93f, 818.86f}, {1886.81f, 813.54f}, {1869.08f, 808.70f}, {1860.84f, 806.65f}};
++static VioletHoldWalk const VH_WALK_THIRD = {{1934.05f, 815.78f}, {1928.29f, 824.75f}, {1915.54f, 826.92f},
++    {1900.93f, 818.86f}, {1886.81f, 813.54f}, {1869.08f, 808.70f}, {1860.84f, 806.65f}};
++static VioletHoldWalk const VH_WALK_FOURTH = {{1921.66f, 761.66f}, {1910.56f, 755.78f}, {1896.66f, 752.92f},
++    {1887.40f, 763.63f}, {1879.02f, 775.40f}, {1872.44f, 782.57f}, {1863.57f, 791.17f}};
++static VioletHoldWalk const VH_WALK_FIFTH = {{1887.40f, 763.63f}, {1879.02f, 775.40f}, {1872.44f, 782.57f},
++    {1863.57f, 791.17f}, {1857.81f, 796.77f}};
++static VioletHoldWalk const VH_WALK_SIXTH = {{1888.86f, 805.07f}, {1869.79f, 804.14f}, {1861.54f, 804.15f}};
++
++static float SegmentDistance(float x, float y, std::array<float, 2> const& a, std::array<float, 2> const& b)
++{
++    float const dx = b[0] - a[0], dy = b[1] - a[1];
++    float const len2 = dx * dx + dy * dy;
++    float const u = len2 > 0.0f ? std::clamp(((x - a[0]) * dx + (y - a[1]) * dy) / len2, 0.0f, 1.0f) : 0.0f;
++    return std::hypot(x - (a[0] + u * dx), y - (a[1] + u * dy));
++}
++
++float VioletHoldWalkDistance(Creature* portal, float x, float y)
++{
++    int index = -1;
++    for (int i = 0; i < 6; ++i)
++        if (std::hypot(portal->GetPositionX() - VH_PORTALS[i][0], portal->GetPositionY() - VH_PORTALS[i][1]) < 5.0f)
++            index = i;
++    std::vector<VioletHoldWalk const*> walks;
++    switch (index)
++    {
++        case 0: walks = {&VH_WALK_FIRST}; break;
++        case 1: walks = {&VH_WALK_SECOND_1, &VH_WALK_SECOND_2}; break;
++        case 2: walks = {&VH_WALK_THIRD}; break;
++        case 3: walks = {&VH_WALK_FOURTH}; break;
++        case 4: walks = {&VH_WALK_FIFTH}; break;
++        case 5: walks = {&VH_WALK_SIXTH}; break;
++        default: return 1000.0f;  // the saboteur's portal and anything else: no walk known
++    }
++    std::array<float, 2> const start = {portal->GetPositionX(), portal->GetPositionY()};
++    float best = 1000.0f;
++    for (VioletHoldWalk const* walk : walks)
++    {
++        std::array<float, 2> from = start;
++        for (std::array<float, 2> const& to : *walk)
++        {
++            best = std::min(best, SegmentDistance(x, y, from, to));
++            if (std::hypot(to[0] - start[0], to[1] - start[1]) > 35.0f)
++                break;  // by then the tank has it
++            from = to;
++        }
++    }
++    return best;
++}
++
++bool VioletHoldInSpawnReach(Creature* portal, float x, float y, float z)
++{
++    return portal->GetExactDist(x, y, z) < VH_AGGRO_CLEAR || VioletHoldWalkDistance(portal, x, y) < VH_PATH_CLEAR;
++}
++
++// A keeper's invaders come every 20 s from its summoning; first seen stands in for that (every bot looks each tick).
++static uint32 KeeperAgeMs(Creature* keeper)
++{
++    static std::mutex lock;
++    static std::unordered_map<uint64, uint32> firstSeen;
++    std::lock_guard<std::mutex> guard(lock);
++    uint32 const now = getMSTime();
++    auto const [it, added] = firstSeen.try_emplace(keeper->GetGUID().GetRawValue(), now);
++    if (added && firstSeen.size() > 64)
++        for (auto old = firstSeen.begin(); old != firstSeen.end();)
++            old = getMSTimeDiff(old->second, now) > 600000 ? firstSeen.erase(old) : std::next(old);
++    return getMSTimeDiff(it->second, now);
++}
++
++bool VioletHoldSpawnDue(Player* bot, Creature* portal)
++{
++    if (!portal->IsVisible())
++        return false;  // its elites are out
++    if (!portal->IsNonMeleeSpellCast(false))
++        return true;   // not yet sent anything
++    Creature* keeper = VioletHoldPortalKeeper(bot);
++    if (!keeper)
++        return false;
++    uint32 const age = KeeperAgeMs(keeper);
++    uint32 const phase = age % 20000;
++    return phase >= 17000 || (age >= 20000 && phase <= 4000);
++}
++
+ static bool IsVioletHoldKeeper(Unit* unit)
+ {
+     return unit && (unit->GetEntry() == NPC_PORTAL_GUARDIAN || unit->GetEntry() == NPC_PORTAL_KEEPER_1 ||
+@@ -86,10 +185,26 @@ bool PortalSpawnTrigger::IsActive()
+     Unit* target = AI_VALUE(Unit*, "current target");
+     if (PlayerbotAI::IsTank(bot))
+     {
+-        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+-        return portal && IsVioletHoldKeeper(target) && target->GetVictim() == bot &&
+-               target->GetExactDist(portal) < VH_PORTAL_DRAG;
++        if (!IsVioletHoldKeeper(target) || target->GetVictim() != bot || target->GetGUID() == unfollowedKeeper)
++            return false;
++        // Wide enough to still find the keeper's portal from the point off it (one portal is open at a time).
++        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR + VH_PORTAL_STAND);
++        if (!portal || target->GetExactDist(portal) >= VH_PORTAL_DRAG)
++            return false;
++        // Stepped off and it did not come: a caster stays on its portal and casts at the tank, the melee stood at it
++        // on the portal alone and the next invaders killed the rogue (vh_stairs2 realms 3 and 4). Back to it, so that
++        // what steps out finds the tank there too.
++        if (bot->GetExactDist(portal) >= VH_PORTAL_CLEAR + 2.0f && !target->isMoving())
++        {
++            unfollowedKeeper = target->GetGUID();
++            return false;
++        }
++        return bot->GetExactDist(portal) < VH_PORTAL_CLEAR;
+     }
++    if (Creature* due = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT + VH_AGGRO_CLEAR))
++        if (VioletHoldSpawnDue(bot, due) &&
++            VioletHoldInSpawnReach(due, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ()))
++            return true;
+     if (PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRangedDps(bot))
+         return VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+     if (!VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR, false))
+@@ -102,9 +217,16 @@ bool PortalAwaitTrigger::IsActive()
+ {
+     if (bot->IsInCombat() || PlayerbotAI::IsTank(bot))
+         return false;
+-    Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT);
++    Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_AWAIT + VH_AGGRO_CLEAR);
+     Player* tank = VioletHoldTank(bot);
+-    return portal && tank && tank->GetExactDist(portal) <= VH_PORTAL_DRAG;
++    if (!portal || !tank)
++        return false;
++    // Walking in with the tank the priest was 7 yd off the first portal as its Stalkers stepped out (vh_awaitfollow
++    // realm 3): off it whenever something is due, not only once the tank stands at it.
++    if (VioletHoldSpawnDue(bot, portal) &&
++        VioletHoldInSpawnReach(portal, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ()))
++        return true;
++    return tank->GetExactDist(portal) <= VH_PORTAL_DRAG;
+ }
+ 
+ bool PortalKeeperTrigger::IsActive()
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.h b/src/Ai/Dungeon/VH/VHTriggers.h
+index 286f4fd4..ceea834e 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.h
++++ b/src/Ai/Dungeon/VH/VHTriggers.h
+@@ -80,6 +80,20 @@ static constexpr float VH_PORTAL_CLEAR = 12.0f;  // closer than this to a portal
+ static constexpr float VH_PORTAL_STAND = 16.0f;  // to a point this far from it
+ static constexpr float VH_PORTAL_AWAIT = 30.0f;  // out of combat, a portal this close is waited for off it
+ static constexpr float VH_PORTAL_DRAG = 8.0f;    // a keeper the tank holds this close to its portal is taken off it
++// What steps out attacks whoever it first sees inside its aggro radius, not the nearest (npc_escortAI::
++// MoveInLineOfSight), then walks a fixed path to the seal: the heroic invaders and elites are level 80-81 with a
++// detection range of 20, a 20 yd radius against level 80. The 16 yd point off the portal was inside it: all twelve
++// deaths to fresh spawns over seven batches (56 runs) were 2-20 yd from the portal. Off it beyond that while something
++// is due, and off the start of its walk too.
++static constexpr float VH_AGGRO_CLEAR = 25.0f;   // from the portal
++static constexpr float VH_PATH_CLEAR = 22.0f;    // from its walk's first 35 yd
++// Something steps out of this portal now or within 3 s: its keeper or elites (10 s after it opens, while it is not yet
++// channelling at a keeper) or its keeper's invaders (every 20 s of the keeper's life).
++bool VioletHoldSpawnDue(Player* bot, Creature* portal);
++// Within an invader's aggro radius of the portal or of its walk's first 35 yd.
++bool VioletHoldInSpawnReach(Creature* portal, float x, float y, float z);
++// 2D distance from a point to the portal's walk's first 35 yd (violet_hold.h, *PortalTrashWPs).
++float VioletHoldWalkDistance(Creature* portal, float x, float y);
+ // The nearest live portal within range; visibleOnly skips an elite portal, hidden once its elites are out.
+ Creature* VioletHoldOpenPortal(Player* bot, float range, bool visibleOnly = true);
+ // The group's living tank, or none.
+@@ -92,6 +106,10 @@ class PortalSpawnTrigger : public Trigger
+ public:
+     PortalSpawnTrigger(PlayerbotAI* ai) : Trigger(ai, "portal spawn") {}
+     bool IsActive() override;
++
++private:
++    // A keeper the tank stepped off its portal with and that stayed on it, casting: the tank goes back to it.
++    ObjectGuid unfollowedKeeper;
+ };
+ 
+ // Out of combat: everyone but the tank waits off the portal the tank waits at, not on it with the tank. Only that
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index a36769c0..58685b4f 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -128,6 +128,19 @@ void PacketHandlingHelper::AddPacket(WorldPacket const& packet)
+         queue.push(WorldPacket(packet));
+ }
+ 
++// A spell the target reflects comes back at the caster. Azure Raider's Magic Reflection (60158, 100%, 5 s, no dispel
++// type: Purge, Dispel Magic and Spellsteal cannot take it) had the vh_keeperback2 realm 7 mage kill himself with Fireball
++// and Frostfire Bolt (22k). Same reflect rule as Spell::Spell's m_canReflect; a reflect of 50% or more counts.
++static bool TargetReflects(Unit* target, SpellInfo const* spellInfo)
++{
++    return spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MAGIC && !spellInfo->HasAttribute(SPELL_ATTR0_IS_ABILITY) &&
++           !spellInfo->HasAttribute(SPELL_ATTR1_NO_REFLECTION) && !spellInfo->HasAttribute(SPELL_ATTR0_NO_IMMUNITIES) &&
++           !spellInfo->IsPassive() && (!spellInfo->IsPositive() || spellInfo->HasEffect(SPELL_EFFECT_DISPEL)) &&
++           target->GetTotalAuraModifier(SPELL_AURA_REFLECT_SPELLS) +
++                   target->GetTotalAuraModifierByMiscMask(SPELL_AURA_REFLECT_SPELLS_SCHOOL, spellInfo->GetSchoolMask()) >=
++               50;
++}
++
+ PlayerbotAI::PlayerbotAI()
+     : PlayerbotAIBase(true),
+       bot(nullptr),
+@@ -568,6 +581,14 @@ void PlayerbotAI::UpdateAI(uint32 elapsed, bool minimal)
+                     return;
+                 }
+ 
++                // The target put up a reflect after the cast began: 23 of the 26 reflected casts left in vh_reflect.
++                if (spellTarget && spellTarget != bot && TargetReflects(spellTarget, spellInfo))
++                {
++                    bot->InterruptSpell(currentSpell->GetCurrentContainer());
++                    YieldThread(bot, GetReactDelay());
++                    return;
++                }
++
+                 GameObject* goSpellTarget = currentSpell->m_targets.GetGOTarget();
+ 
+                 if (goSpellTarget && !goSpellTarget->isSpawned())
+@@ -3755,6 +3776,9 @@ bool PlayerbotAI::CanCastSpell(uint32 spellid, Unit* target, bool checkHasSpell,
+             // Otherwise, allow Deep Freeze even if immune
+         }
+ 
++        if (target != bot && TargetReflects(target, spellInfo))
++            return false;
++
+         if (bot != target && ServerFacade::instance().GetDistance2d(bot, target) > sPlayerbotAIConfig.SightDistance)
+         {
+             if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && HasGameClientMaster()))

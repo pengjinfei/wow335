@@ -1,0 +1,44 @@
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.cpp b/src/Ai/Dungeon/VH/VHTriggers.cpp
+index 3c7b872b..f34e0065 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.cpp
++++ b/src/Ai/Dungeon/VH/VHTriggers.cpp
+@@ -86,9 +86,21 @@ bool PortalSpawnTrigger::IsActive()
+     Unit* target = AI_VALUE(Unit*, "current target");
+     if (PlayerbotAI::IsTank(bot))
+     {
+-        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+-        return portal && IsVioletHoldKeeper(target) && target->GetVictim() == bot &&
+-               target->GetExactDist(portal) < VH_PORTAL_DRAG;
++        if (!IsVioletHoldKeeper(target) || target->GetVictim() != bot || target->GetGUID() == unfollowedKeeper)
++            return false;
++        // Wide enough to still find the keeper's portal from the point off it (one portal is open at a time).
++        Creature* portal = VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR + VH_PORTAL_STAND);
++        if (!portal || target->GetExactDist(portal) >= VH_PORTAL_DRAG)
++            return false;
++        // Stepped off and it did not come: a caster stays on its portal and casts at the tank, the melee stood at it
++        // on the portal alone and the next invaders killed the rogue (vh_stairs2 realms 3 and 4). Back to it, so that
++        // what steps out finds the tank there too.
++        if (bot->GetExactDist(portal) >= VH_PORTAL_CLEAR + 2.0f && !target->isMoving())
++        {
++            unfollowedKeeper = target->GetGUID();
++            return false;
++        }
++        return bot->GetExactDist(portal) < VH_PORTAL_CLEAR;
+     }
+     if (PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRangedDps(bot))
+         return VioletHoldOpenPortal(bot, VH_PORTAL_CLEAR);
+diff --git a/src/Ai/Dungeon/VH/VHTriggers.h b/src/Ai/Dungeon/VH/VHTriggers.h
+index 286f4fd4..5eeeafbd 100644
+--- a/src/Ai/Dungeon/VH/VHTriggers.h
++++ b/src/Ai/Dungeon/VH/VHTriggers.h
+@@ -92,6 +92,10 @@ class PortalSpawnTrigger : public Trigger
+ public:
+     PortalSpawnTrigger(PlayerbotAI* ai) : Trigger(ai, "portal spawn") {}
+     bool IsActive() override;
++
++private:
++    // A keeper the tank stepped off its portal with and that stayed on it, casting: the tank goes back to it.
++    ObjectGuid unfollowedKeeper;
+ };
+ 
+ // Out of combat: everyone but the tank waits off the portal the tank waits at, not on it with the tank. Only that
