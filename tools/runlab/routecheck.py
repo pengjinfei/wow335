@@ -68,6 +68,8 @@ def parse_route(path):
 
 def footprints(defaults, guids):
     """guid -> (entry, aggro radius, list of points it can stand on, wander radius, spawn z)."""
+    if not guids:  # a route of gossips and waves only (Culling of Stratholme)
+        return {}
     ids = ",".join(guids)
     rows = query(defaults, f"SELECT c.guid,c.id,c.position_x,c.position_y,c.wander_distance,c.MovementType,"
                            f"t.detection_range,c.position_z FROM creature c JOIN creature_template t ON t.entry=c.id "
