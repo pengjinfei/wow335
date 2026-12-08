@@ -42,7 +42,7 @@ if [ -n "$(listener)" ]; then echo "port $PORT already held - aborting"; exit 1;
     FROM raidtest_runs r WHERE r.finished_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM raidtest_attempts a WHERE a.run_id = r.id);
   UPDATE raidtest_runs SET finished_at = NOW() WHERE finished_at IS NULL;" 2>/dev/null || true
-# 每天 12:00（Instance.ResetTimeHour=4 UTC）英雄/团本全局重置会把在飞的整队传出副本、记成 wipe（2026-12-08 起关掉）。
+# 每日英雄/团本全局重置（原 Instance.ResetTimeHour=4 UTC = 北京 12:00，2026-12-08 起 20 = 北京 04:00）会把在飞的整队传出副本、记成 wipe（2026-12-08 起关掉）。
 # 启动时核心直接把 instance_reset.resettime 当下次重置时间（InstanceSaveMgr::LoadResetTimes），只在停服时改才生效：
 # 服务运行中改，内存里已排好的那次重置照样触发（库值不会被改回：核心只往后写）。raidtest 每场自己解绑，不靠每日重置拿新副本。
 # 默认保留每日重置（正式部署忘了也不会被关）；只有本机放了标记文件 env/dist/etc/no-daily-instance-reset 才推后，
