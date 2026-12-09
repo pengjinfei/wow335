@@ -1,0 +1,82 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index b63cb6c1..54db8f23 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -273,15 +273,8 @@ bool IckAndKrickAction::ExplosiveBarrage(Unit* boss)
+ 
+ bool AttackColdwraithAction::Execute(Event /*event*/)
+ {
+-    Unit* nearest = nullptr;
+-    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
+-    {
+-        Unit* unit = botAI->GetUnit(guid);
+-        if (unit && unit->GetEntry() == NPC_WRATHBONE_COLDWRAITH && unit->IsAlive() &&
+-            (!nearest || bot->GetDistance(unit) < bot->GetDistance(nearest)))
+-            nearest = unit;
+-    }
+-    return nearest && Attack(nearest);
++    Unit* focus = ColdwraithFocus(botAI);
++    return focus && Attack(focus);
+ }
+ 
+ bool TyrannusAction::Execute(Event /*event*/)
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 5a1a8b91..af22ee03 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -48,21 +48,28 @@ bool FreezingCircleTrigger::IsActive()
+     return stalker && stalker->IsAlive();
+ }
+ 
++Unit* ColdwraithFocus(PlayerbotAI* botAI)
++{
++    Unit* focus = nullptr;
++    // Only casters already in the fight: "attackers" keeps an unpulled pack out of it.
++    for (ObjectGuid const& guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get())
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || unit->GetEntry() != NPC_WRATHBONE_COLDWRAITH || !unit->IsAlive())
++            continue;
++        if (!focus || unit->GetHealth() < focus->GetHealth() ||
++            (unit->GetHealth() == focus->GetHealth() && unit->GetGUID() < focus->GetGUID()))
++            focus = unit;
++    }
++    return focus;
++}
++
+ bool ColdwraithFirstTrigger::IsActive()
+ {
+     if (!PlayerbotAI::IsDps(bot))
+         return false;
+-
+-    Unit* target = AI_VALUE(Unit*, "current target");
+-    if (target && target->GetEntry() == NPC_WRATHBONE_COLDWRAITH && target->IsAlive())
+-        return false;
+-
+-    // Only casters already in the fight: "attackers" keeps an unpulled pack out of it.
+-    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
+-        if (Unit* unit = botAI->GetUnit(guid))
+-            if (unit->GetEntry() == NPC_WRATHBONE_COLDWRAITH && unit->IsAlive())
+-                return true;
+-    return false;
++    Unit* focus = ColdwraithFocus(botAI);
++    return focus && AI_VALUE(Unit*, "current target") != focus;
+ }
+ 
+ bool TyrannusTrigger::IsActive()
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index cf3d1c4c..2789ea10 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -72,6 +72,11 @@ public:
+ // The ambushes after Ick and the tunnel bring Wrathbone Coldwraiths: casters that stay 25-30 yd back and Frostbolt
+ // the tank every 3.5 s (heroic 70277, 5-8k). In the heroic second ambush that was 40-64% of what the tank took, and
+ // the one run of eight that got through had its ranged on them (7 interrupts, both dead) - pos_base 2026-12-08.
++// The Coldwraith every DPS kills first: lowest health, then lowest guid, among those in the fight. Each on its nearest
++// split the damage: the ambush halves lost after the change killed one of two (4 of 5, pos_cwmult/pos_tyrwait).
++// The pick converges: with AoE held back, the one everybody hits stays the lowest.
++Unit* ColdwraithFocus(PlayerbotAI* botAI);
++
+ class ColdwraithFirstTrigger : public Trigger
+ {
+ public:
