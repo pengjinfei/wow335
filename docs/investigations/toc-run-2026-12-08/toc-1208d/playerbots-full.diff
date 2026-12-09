@@ -1,0 +1,110 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index eec05b11..0aa937ef 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -43,7 +43,10 @@ bool DungeonRunAdvanceAction::isUseful()
+     if ((!bot->IsAlive() || bot->IsInCombat()) && (_backtracking || _backtrackWaitSinceMs))
+         ReleaseGroup();
+     // Let the existing recovery approach combat holders excluded by the target selector's LOS check.
+-    return bot->IsAlive() && (!bot->IsInCombat() || AI_VALUE_REF(GuidVector, "attackers").empty()) &&
++    // Not while charmed: the packs read as friends, so every summoned pack left was taken as cleared - the Argent
++    // Priestess mind-controlled the leader mid-fight and the east soldiers were never pulled (toc-1208c realm 4).
++    return bot->IsAlive() && !bot->IsCharmed() &&
++           (!bot->IsInCombat() || AI_VALUE_REF(GuidVector, "attackers").empty()) &&
+            DungeonRouteMgr::instance().Get(bot->GetMapId());
+ }
+ 
+diff --git a/src/Ai/Base/Trigger/HealthTriggers.cpp b/src/Ai/Base/Trigger/HealthTriggers.cpp
+index 4e8a87b1..e21938cd 100644
+--- a/src/Ai/Base/Trigger/HealthTriggers.cpp
++++ b/src/Ai/Base/Trigger/HealthTriggers.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "HealthTriggers.h"
++#include "PartyMemberToHeal.h"
+ #include "Playerbots.h"
+ 
+ bool HealthInRangeTrigger::IsActive()
+@@ -14,6 +15,13 @@ bool HealthInRangeTrigger::IsActive()
+ 
+ float HealthInRangeTrigger::GetValue() { return AI_VALUE2(uint8, "health", GetTargetName()); }
+ 
++// The member chosen by effective health is also judged by it: a marked member at 56% is one bite from death.
++float PartyMemberLowHealthTrigger::GetValue()
++{
++    Unit* target = GetTarget();
++    return target ? EffectiveHealthPct(target) : HealthInRangeTrigger::GetValue();
++}
++
+ namespace
+ {
+     // 队里的治疗蓝低于此值（或已阵亡）才接手，别抢正常治疗的活
+diff --git a/src/Ai/Base/Trigger/HealthTriggers.h b/src/Ai/Base/Trigger/HealthTriggers.h
+index 33bb327a..be3556dd 100644
+--- a/src/Ai/Base/Trigger/HealthTriggers.h
++++ b/src/Ai/Base/Trigger/HealthTriggers.h
+@@ -95,6 +95,7 @@ public:
+     }
+ 
+     std::string const GetTargetName() override { return "party member to heal"; }
++    float GetValue() override;
+ };
+ 
+ class PartyMemberCriticalHealthTrigger : public PartyMemberLowHealthTrigger
+diff --git a/src/Ai/Base/Value/PartyMemberToHeal.cpp b/src/Ai/Base/Value/PartyMemberToHeal.cpp
+index 14b26fb0..cd82d87a 100644
+--- a/src/Ai/Base/Value/PartyMemberToHeal.cpp
++++ b/src/Ai/Base/Value/PartyMemberToHeal.cpp
+@@ -27,6 +27,19 @@ public:
+     }
+ };
+ 
++// A member who takes at least double damage (the Black Knight's Marked For Death, +200%) is as close to death as its
++// health divided by that factor: Trial of the Champion toc-1208b lost four ranged to it, each marked, at 56-70% while
++// the healer, with mana to spare, shielded members at 64-83%; one bite on the marked is 7-11k of their 17k.
++float EffectiveHealthPct(Unit const* unit)
++{
++    float const health = unit->GetHealthPct();
++    if (health >= sPlayerbotAIConfig.AlmostFullHealth)
++        return health;
++    float const taken =
++        unit->GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, SPELL_SCHOOL_MASK_ALL);
++    return taken >= 2.0f ? health / taken : health;
++}
++
+ namespace
+ {
+ // 治疗把自己排在最后是会死的。因格瓦尔 2026-09-15 十场实测：治疗在 50% 血以下停留 **94 秒**，
+@@ -47,7 +60,7 @@ Unit* PreferSelfWhenHealerIsWounded(Player* bot, Unit* target)
+     if (bot->GetHealthPct() >= sPlayerbotAIConfig.MediumHealth)
+         return target;
+ 
+-    if (target && target != bot && target->GetHealthPct() <= sPlayerbotAIConfig.LowHealth)
++    if (target && target != bot && EffectiveHealthPct(target) <= sPlayerbotAIConfig.LowHealth)
+         return target;
+ 
+     return bot;
+@@ -107,7 +120,7 @@ Unit* PartyMemberToHeal::Calculate()
+             continue;
+         if (player && player->IsAlive())
+         {
+-            float health = player->GetHealthPct();
++            float health = EffectiveHealthPct(player);
+             if (isRaid || health < sPlayerbotAIConfig.MediumHealth || !IsTargetOfSpellCast(player, predicate))
+             {
+                 float probeValue = 100.0f;
+diff --git a/src/Ai/Base/Value/PartyMemberToHeal.h b/src/Ai/Base/Value/PartyMemberToHeal.h
+index 43cd1637..3e258fdc 100644
+--- a/src/Ai/Base/Value/PartyMemberToHeal.h
++++ b/src/Ai/Base/Value/PartyMemberToHeal.h
+@@ -13,6 +13,9 @@ class Pet;
+ class PlayerbotAI;
+ class Unit;
+ 
++// Health in percent, divided by the damage-taken factor once that is at least 2 (below almost full health only).
++float EffectiveHealthPct(Unit const* unit);
++
+ class PartyMemberToHeal : public PartyMemberValue
+ {
+ public:

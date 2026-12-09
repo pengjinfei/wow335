@@ -1,0 +1,16 @@
+--- src/Ai/Dungeon/TOC/TOCActions.cpp	2026-12-06 11:14:00
++++ /private/tmp/claude-501/s/046395760129/scratchpad/TOCActions.new.cpp	2026-12-08 23:07:06
+@@ -631,6 +631,13 @@
+         return RefreshDefend(vehicleBase, now);
+     }
+ 
++    // Shields first once down to one stack, even if that holds the next Charge back up to 2 s (shared category): with
++    // Charge ready the cycle below only flees, approaches or charges, and a rider two champions keep inside Charge range
++    // flees forever and never re-shields. In the 30 s before a mount was lost it sat on 0-1 stacks with Defend off
++    // cooldown 30% of the time (4% for all riders), then Charge 8.5k + Thrust 8k killed the 50k mount (toc-1208b/d/e).
++    if (CastDefend(vehicleBase, 2, UINT32_MAX))
++        return true;
++
+     uint32 chargeId = JoustSpellId(vehicleBase, JOUST_SPELL_CHARGE);
+     uint32 chargeWait = chargeId ? CooldownLeft(vehicleBase, chargeId) : UINT32_MAX;
+     float dist = bot->GetDistance2d(target);
