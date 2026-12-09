@@ -1,0 +1,250 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index 40f1a147..ae230166 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -18,6 +18,7 @@ public:
+         creators["ick and krick"] = &WotlkDungeonPoSActionContext::ick_and_krick;
+         creators["tyrannus"] = &WotlkDungeonPoSActionContext::tyrannus;
+         creators["rimefang icy blast"] = &WotlkDungeonPoSActionContext::rimefang_icy_blast;
++        creators["collapsing icicle"] = &WotlkDungeonPoSActionContext::collapsing_icicle;
+         creators["garfrost hide behind rock"] = &WotlkDungeonPoSActionContext::garfrost_hide_behind_rock;
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
+@@ -29,6 +30,7 @@ private:
+     static Action* ick_and_krick(PlayerbotAI* botAI) { return new IckAndKrickAction(botAI); }
+     static Action* tyrannus(PlayerbotAI* botAI) { return new TyrannusAction(botAI); }
+     static Action* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastAction(botAI); }
++    static Action* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleAction(botAI); }
+     static Action* garfrost_hide_behind_rock(PlayerbotAI* botAI) { return new GarfrostHideBehindRockAction(botAI); }
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
+     static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index a24e6985..d9375333 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -9,6 +9,8 @@
+ #include <algorithm>
+ #include <cmath>
+ #include <limits>
++#include <tuple>
++#include <vector>
+ 
+ #include "GameObject.h"
+ #include "EncounterHelpers.h"
+@@ -299,6 +301,64 @@ bool AttackColdwraithAction::Execute(Event /*event*/)
+     return nearest && Attack(nearest);
+ }
+ 
++namespace
++{
++// The nearest spot `clear` yd from every hazard and in sight, within `reach` of `center` where one exists (2 per yd
++// beyond it), out to `maxStep` yd. False when there is none.
++bool NearestClearSpot(Player* bot, std::vector<Position> const& hazards, float clear, Unit* center, float reach,
++                      float maxStep, float& tx, float& ty)
++{
++    float const bx = bot->GetPositionX(), by = bot->GetPositionY(), bz = bot->GetPositionZ();
++    std::vector<std::tuple<float, float, float>> spots;
++    for (float step = 3.0f; step <= maxStep; step += 1.5f)
++        for (int i = 0; i < 24; ++i)
++        {
++            float const angle = i * float(M_PI) / 12.0f;
++            float const x = bx + std::cos(angle) * step, y = by + std::sin(angle) * step;
++            if (std::any_of(hazards.begin(), hazards.end(),
++                            [&](Position const& h) { return h.GetExactDist2d(x, y) < clear; }))
++                continue;
++            float cost = step;
++            if (center)
++                cost += 2.0f * std::max(0.0f, center->GetExactDist2d(x, y) - reach);
++            spots.emplace_back(cost, x, y);
++        }
++    std::sort(spots.begin(), spots.end());
++    // A spot behind the tunnel wall is no way out; check sight only for the best few.
++    for (auto const& [cost, x, y] : spots)
++        if (bot->IsWithinLOS(x, y, bz))
++        {
++            tx = x, ty = y;
++            return true;
++        }
++    return false;
++}
++
++float ReachFor(PlayerbotAI* botAI, Player* bot)
++{
++    if (!PlayerbotAI::IsRanged(bot))
++        return 4.0f;
++    return (botAI->IsHeal(bot) ? sPlayerbotAIConfig.HealDistance : sPlayerbotAIConfig.SpellDistance) - 2.0f;
++}
++}  // namespace
++
++bool CollapsingIcicleAction::Execute(Event /*event*/)
++{
++    std::vector<Position> const icicles = FallingIcicles(bot);
++    if (icicles.empty())
++        return false;
++    Unit* center = botAI->IsTank(bot) ? nullptr
++                   : botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
++                                        : AI_VALUE(Unit*, "current target");
++    if (center && (center == bot || !center->IsAlive()))
++        center = nullptr;
++    float tx, ty;
++    if (!NearestClearSpot(bot, icicles, ICICLE_CLEAR + 0.5f, center, ReachFor(botAI, bot), 12.0f, tx, ty))
++        return false;
++    return MoveTo(bot->GetMapId(), tx, ty, bot->GetPositionZ(), false, false, false, false,
++                  MovementPriority::MOVEMENT_COMBAT);
++}
++
+ // The general avoid-aoe steps out of the one patch the bot stands in, by its radius plus a yard, without looking at
+ // the others: where the patches joined up the bots, slowed by 76%, walked from one into the next and died there
+ // (pos_wgap r2 priest, 13.5k in 6 s between patches 16 yd apart; pos_glac r6/r7, pos_glac2 r7, pos_wgap r1). Take
+@@ -308,39 +368,13 @@ bool RimefangIcyBlastAction::Execute(Event /*event*/)
+     std::vector<Position> const patches = IcyBlastPatches(bot);
+     if (patches.empty())
+         return false;
+-
+-    bool const healer = botAI->IsHeal(bot);
+     Unit* center = botAI->IsTank(bot) ? nullptr
+-                   : healer          ? AI_VALUE(Unit*, "main tank")
+-                                     : FindThreatTarget(bot, "scourgelord tyrannus");
++                   : botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
++                                        : FindThreatTarget(bot, "scourgelord tyrannus");
+     if (center && (center == bot || !center->IsAlive()))
+         center = nullptr;
+-    float const reach = !PlayerbotAI::IsRanged(bot) ? 4.0f
+-                        : (healer ? sPlayerbotAIConfig.HealDistance : sPlayerbotAIConfig.SpellDistance) - 2.0f;
+-
+-    float const bx = bot->GetPositionX(), by = bot->GetPositionY();
+-    float bestCost = std::numeric_limits<float>::max(), tx = 0.0f, ty = 0.0f;
+-    for (float step = 3.0f; step <= 18.0f; step += 1.5f)
+-        for (int i = 0; i < 24; ++i)
+-        {
+-            float const angle = i * float(M_PI) / 12.0f;
+-            float const x = bx + std::cos(angle) * step, y = by + std::sin(angle) * step;
+-            bool clear = true;
+-            for (Position const& patch : patches)
+-                if (patch.GetExactDist2d(x, y) < ICY_BLAST_CLEAR + 0.5f)
+-                {
+-                    clear = false;
+-                    break;
+-                }
+-            if (!clear)
+-                continue;
+-            float cost = step;
+-            if (center)
+-                cost += 2.0f * std::max(0.0f, center->GetExactDist2d(x, y) - reach);
+-            if (cost < bestCost)
+-                bestCost = cost, tx = x, ty = y;
+-        }
+-    if (bestCost == std::numeric_limits<float>::max())
++    float tx, ty;
++    if (!NearestClearSpot(bot, patches, ICY_BLAST_CLEAR + 0.5f, center, ReachFor(botAI, bot), 18.0f, tx, ty))
+         return false;
+     return MoveTo(bot->GetMapId(), tx, ty, bot->GetPositionZ(), false, false, false, false,
+                   MovementPriority::MOVEMENT_COMBAT);
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index 778eb13b..8a5a1168 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -70,6 +70,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class CollapsingIcicleAction : public MovementAction
++{
++public:
++    CollapsingIcicleAction(PlayerbotAI* botAI) : MovementAction(botAI, "collapsing icicle") {}
++    bool Execute(Event event) override;
++};
++
+ class RimefangIcyBlastAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index 7ee7c197..a6cb9e82 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -24,6 +24,9 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("rimefang icy blast",
+         { NextAction("rimefang icy blast", ACTION_EMERGENCY + 1) }));
+ 
++    triggers.push_back(new TriggerNode("collapsing icicle",
++        { NextAction("collapsing icicle", ACTION_EMERGENCY + 1) }));
++
+     triggers.push_back(new TriggerNode("hoarfrost",
+         { NextAction("hoarfrost", ACTION_EMERGENCY + 2) }));
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index 86477037..aafa18c4 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -18,6 +18,7 @@ public:
+         creators["ick and krick"] = &WotlkDungeonPoSTriggerContext::ick_and_krick;
+         creators["tyrannus"] = &WotlkDungeonPoSTriggerContext::tyrannus;
+         creators["rimefang icy blast"] = &WotlkDungeonPoSTriggerContext::rimefang_icy_blast;
++        creators["collapsing icicle"] = &WotlkDungeonPoSTriggerContext::collapsing_icicle;
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+@@ -30,6 +31,7 @@ private:
+     static Trigger* ick_and_krick(PlayerbotAI* botAI) { return new IckAndKrickTrigger(botAI); }
+     static Trigger* tyrannus(PlayerbotAI* botAI) { return new TyrannusTrigger(botAI); }
+     static Trigger* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastTrigger(botAI); }
++    static Trigger* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleTrigger(botAI); }
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index c7d1751b..7ae044ab 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -197,6 +197,25 @@ std::vector<Position> IcyBlastPatches(Player* bot)
+     return patches;
+ }
+ 
++std::vector<Position> FallingIcicles(Player* bot)
++{
++    std::list<Creature*> icicles;
++    bot->GetCreatureListWithEntryInGrid(icicles, NPC_COLLAPSING_ICICLE, 20.0f);
++    std::vector<Position> falling;
++    for (Creature* icicle : icicles)
++        if (icicle->IsAlive() && icicle->GetDisplayId() == icicle->GetNativeDisplayId())
++            falling.push_back(icicle->GetPosition());
++    return falling;
++}
++
++bool CollapsingIcicleTrigger::IsActive()
++{
++    for (Position const& icicle : FallingIcicles(bot))
++        if (icicle.GetExactDist2d(bot) < ICICLE_CLEAR)
++            return true;
++    return false;
++}
++
+ bool RimefangIcyBlastTrigger::IsActive()
+ {
+     if (!FindThreatTarget(bot, "scourgelord tyrannus"))
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 1b043361..ecaa2165 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -138,6 +138,21 @@ public:
+ constexpr float ICY_BLAST_CLEAR = 10.0f;
+ std::vector<Position> IcyBlastPatches(Player* bot);
+ 
++// Tunnel icicles: a Collapsing Icicle (36847) appears over a spot, falls 2.5 s later and Ice Shards (70827 heroic,
++// 69425 normal) hit 5.7k within 7 yd with a knockback; it turns invisible 7 s after appearing. Nobody stepped
++// aside: ~27 hits and 125k a heroic run (pos_rock, pos_wgap, pos_icyesc), in 4 of the 7 tunnel deaths in 96 runs.
++constexpr uint32 NPC_COLLAPSING_ICICLE = 36847;
++constexpr float ICICLE_CLEAR = 9.5f;
++std::vector<Position> FallingIcicles(Player* bot);
++
++class CollapsingIcicleTrigger : public Trigger
++{
++public:
++    CollapsingIcicleTrigger(PlayerbotAI* botAI) : Trigger(botAI, "collapsing icicle") {}
++
++    bool IsActive() override;
++};
++
+ class RimefangIcyBlastTrigger : public Trigger
+ {
+ public:

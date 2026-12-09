@@ -41,6 +41,7 @@
 
 - 2026-12-08 home-mbp 英雄萨隆矿坑整本（heroic-pos-run-h5g）：基线 0/8（第二波伏击坦克 9–27 s 先死）→ **pos_kill 8/8**（死亡 0–2）。三处改动：输出职业先杀 Wrathbone Coldwraith（触发 + ColdwraithMultiplier 压 dps assist/群攻，单有触发会逐 tick 互抢目标），路线 `wait 1662` 站进 Tyrannus 开场触发器 5633，场景改 `KillOnInstanceData = 2:3`（PoS 副本不设 boss state）。playerbots `mymac/pos` 72d34a7e/2fcee0ec、raidtest `mymac/pos` 5bab135（未合并、未推送）。见 [pos-run-2026-12-08](investigations/pos-run-2026-12-08/pos_kill/FINDINGS.md)。
 - 2026-12-09 home-mbp 萨隆矿坑夜间推进：pos_kill 8/8（死亡 0–2）→ **pos_hold + pos_cand 15/16 击杀、8/16 零死亡、其余击杀各死 1 人**。第二波伏击（路线两半前各等冷却、防骑不开复仇之怒、戒律给坦克痛苦压制）、Garfrost（全员躲岩石、深度冻结保命）、Ick 新星 22 码、Tyrannus（只打 boss、远程避开将军的 Fallen Warrior 通道）、第一波伏击掉队怪条目、隧道 pack 1330 集合点。自写 Icy Blast 出圈两版都比默认 avoid aoe 差，已撤。剩余死亡：Rimefang（Hoarfrost+冰面）、深度冻结（萨满）、Tyrannus 段偶发 FW。playerbots `mymac/pos` d9642dcb..42f850ca（含 4 个共享层提交，待跨副本回归；未合并、未推送）。见 [pos_cand](investigations/pos-run-2026-12-08/pos_cand/FINDINGS.md)。
+- 2026-12-10 home-mbp 萨隆矿坑第二夜：合并主分支后 15 批 120 场；当前提交（864d3368）最近三批 22/24 击杀、16/24 零死亡（pos_cand 时 15/16、8/16）。修掉的机制：Glacial Strike 要奶满才掉（日志里来源为空的“环境伤害”）、深度冻结治疗先走进视线、副本动作与职业动作重名（法师 deep freeze 从不开冰箱）、Tyrannus 远程冰面最少穿越与 10 码逃离（实测半径 9 码）、Garfrost 坦克去任意岩石（爆发按层数放大到 80k）、路线 wait 被战斗打断重新计时（共享层：Krick 剧情前进伏击区→两波伏击都不来）、隧道冰柱躲避、打断 Necrolyte、Tyrannus 坦克远离 FW 路线。撤回：Toxic Waste 逃离（跳数反增）。剩余：第二波伏击上层波偶发团灭、Ick 段零散、前段与伏击里近战打远程、Boss 复位后路线 90 s 跳过 boss（共享层，未改）。playerbots `mymac/pos` 至 864d3368（含共享层提交 d9f028aa 等，待跨副本回归；未推送）。见 [pos_head1](investigations/pos-run-2026-12-08/pos_head1/FINDINGS.md)。
 
 ## 下一步（待用户定）
 
