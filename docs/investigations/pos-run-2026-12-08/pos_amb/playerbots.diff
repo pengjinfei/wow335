@@ -1,0 +1,109 @@
+diff --git a/src/Ai/Base/Actions/CheckMountStateAction.cpp b/src/Ai/Base/Actions/CheckMountStateAction.cpp
+index 05dad036..7cde741e 100644
+--- a/src/Ai/Base/Actions/CheckMountStateAction.cpp
++++ b/src/Ai/Base/Actions/CheckMountStateAction.cpp
+@@ -224,6 +224,12 @@ bool CheckMountStateAction::isUseful()
+ 
+ bool CheckMountStateAction::Mount()
+ {
++    // Not again within 10 s: a mount lost right after the cast came back through the speed-change packet at priority
++    // 100 every 2.2 s, and the leader stood recasting it for 300 s at the Pit of Saron tunnel mouth (950,-89; 4 runs).
++    if (lastMountAttemptMs && GetMSTimeDiffToNow(lastMountAttemptMs) < 10 * IN_MILLISECONDS)
++        return false;
++    lastMountAttemptMs = getMSTime();
++
+     // Remove current Shapeshift if need be
+     if (botInShapeshiftForm != FORM_TRAVEL &&
+         botInShapeshiftForm != FORM_FLIGHT &&
+diff --git a/src/Ai/Base/Actions/CheckMountStateAction.h b/src/Ai/Base/Actions/CheckMountStateAction.h
+index f30864b0..ba011d19 100644
+--- a/src/Ai/Base/Actions/CheckMountStateAction.h
++++ b/src/Ai/Base/Actions/CheckMountStateAction.h
+@@ -47,6 +47,7 @@ public:
+ 
+ private:
+     bool IsLootTargetInRange();
++    uint32 lastMountAttemptMs = 0;
+     Player* master;
+     ShapeshiftForm masterInShapeshiftForm;
+     ShapeshiftForm botInShapeshiftForm;
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index 2fc3aad9..9faae7c6 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -52,6 +52,9 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("overlords brand",
+         { NextAction("stop for overlords brand", ACTION_RAID + 8) }));
+ 
++    triggers.push_back(new TriggerNode("pos tank defensive",
++        { NextAction("divine protection", ACTION_EMERGENCY + 2) }));
++
+     triggers.push_back(new TriggerNode("tyrannus",
+         { NextAction("tyrannus", ACTION_RAID + 5) }));
+ }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index 1785f704..1decbf10 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -22,6 +22,7 @@ public:
+         creators["necrolyte cast"] = &WotlkDungeonPoSTriggerContext::necrolyte_cast;
+         creators["krick toxic waste"] = &WotlkDungeonPoSTriggerContext::krick_toxic_waste;
+         creators["overlords brand"] = &WotlkDungeonPoSTriggerContext::overlords_brand;
++        creators["pos tank defensive"] = &WotlkDungeonPoSTriggerContext::tank_defensive;
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+@@ -38,6 +39,7 @@ private:
+     static Trigger* necrolyte_cast(PlayerbotAI* botAI) { return new NecrolyteCastTrigger(botAI); }
+     static Trigger* krick_toxic_waste(PlayerbotAI* botAI) { return new KrickToxicWasteTrigger(botAI); }
+     static Trigger* overlords_brand(PlayerbotAI* botAI) { return new OverlordsBrandTrigger(botAI); }
++    static Trigger* tank_defensive(PlayerbotAI* botAI) { return new TankDefensiveTrigger(botAI); }
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 939bd999..ea7f7a55 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -207,6 +207,19 @@ bool OverlordsBrandTrigger::IsActive()
+     return BrandedDamageDealer(bot) && (bot->GetVictim() || bot->IsNonMeleeSpellCast(false));
+ }
+ 
++bool TankDefensiveTrigger::IsActive()
++{
++    if (bot->getClass() != CLASS_PALADIN || !botAI->IsTank(bot) || bot->GetHealthPct() >= 60.0f)
++        return false;
++
++    uint32 onMe = 0;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++        if (Unit* unit = botAI->GetUnit(guid))
++            if (unit->IsAlive() && unit->GetVictim() == bot)
++                ++onMe;
++    return onMe >= 3;
++}
++
+ std::vector<Position> ToxicWastePools(Player* bot)
+ {
+     std::vector<Position> pools = EncounterHelpers::GetDynamicObjectPositions(bot, 40.0f, 70436);
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 77743ca6..07007e7e 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -164,6 +164,17 @@ public:
+ 
+     bool IsActive() override;
+ };
++
++// A paladin tank with three or more mobs on it, under 60%: Divine Protection then, not only as the critical-health
++// fallback. In the second ambush four Fallen Warriors and a Coldwraith took 33k off the tank in 5 s and it came at 1.3k,
++// after which the group wiped (pos_head3 r7).
++class TankDefensiveTrigger : public Trigger
++{
++public:
++    TankDefensiveTrigger(PlayerbotAI* botAI) : Trigger(botAI, "pos tank defensive") {}
++
++    bool IsActive() override;
++};
+ Unit* CastingNecrolyte(Player* bot);
+ 
+ // Krick's Toxic Waste (69024, 70436 heroic): 4 yd pools, 5-6k a tick, every 3-5 s on a player. The general
