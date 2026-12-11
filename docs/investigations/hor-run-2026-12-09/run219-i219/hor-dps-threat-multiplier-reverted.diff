@@ -1,0 +1,69 @@
+diff --git a/src/Ai/Dungeon/HoR/HoRMultipliers.cpp b/src/Ai/Dungeon/HoR/HoRMultipliers.cpp
+index 65f5d4e9..ddca2bcc 100644
+--- a/src/Ai/Dungeon/HoR/HoRMultipliers.cpp
++++ b/src/Ai/Dungeon/HoR/HoRMultipliers.cpp
+@@ -8,6 +8,15 @@
+ #include "HoRTriggers.h"
+ #include "Playerbots.h"
+ 
++float HoRDpsThreatMultiplier::GetValue(Action* action)
++{
++    // Tanks lead the threat; healers' group heals are AoE-typed and must never wait on it.
++    if (PlayerbotAI::IsTank(bot) || PlayerbotAI::IsHeal(bot))
++        return 1.0f;
++
++    return ThreatMultiplier::GetValue(action);
++}
++
+ float HoRHoldHeroismForBossMultiplier::GetValue(Action* action)
+ {
+     std::string const name = action->getName();
+diff --git a/src/Ai/Dungeon/HoR/HoRMultipliers.h b/src/Ai/Dungeon/HoR/HoRMultipliers.h
+index e77c7d65..335c93c6 100644
+--- a/src/Ai/Dungeon/HoR/HoRMultipliers.h
++++ b/src/Ai/Dungeon/HoR/HoRMultipliers.h
+@@ -8,6 +8,7 @@
+ #define PLAYERBOTS_HORMULTIPLIERS_H
+ 
+ #include "Multiplier.h"
++#include "ThreatStrategy.h"
+ 
+ // Falric's and Marwyn's waves: hold Heroism/Bloodlust for the boss instead of the first wave of spirits.
+ class HoRHoldHeroismForBossMultiplier : public Multiplier
+@@ -18,4 +19,15 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// Damage dealers hold their AoE until the tank leads on threat (the shared "threat" strategy, which no bot runs in
++// combat). Every spirit and escape add opens on whoever is farthest or nearest, and a fire mage's AoE kept them: two
++// footmen took a 19k mage from full in 2-3 s (hor g219c/h219: first death in 4 of 6 wave wipes).
++class HoRDpsThreatMultiplier : public ThreatMultiplier
++{
++public:
++    HoRDpsThreatMultiplier(PlayerbotAI* ai) : ThreatMultiplier(ai) {}
++
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/HoR/HoRStrategy.cpp b/src/Ai/Dungeon/HoR/HoRStrategy.cpp
+index b5691fa4..a4189ab3 100644
+--- a/src/Ai/Dungeon/HoR/HoRStrategy.cpp
++++ b/src/Ai/Dungeon/HoR/HoRStrategy.cpp
+@@ -11,11 +11,16 @@ void WotlkDungeonHoRStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
+     triggers.push_back(new TriggerNode("hor wave boss boost",
+         { NextAction("heroism", ACTION_RAID + 1), NextAction("bloodlust", ACTION_RAID + 1) }));
++    // Above the heals (they cannot land through the plinth anyway), under avoid aoe (ACTION_EMERGENCY).
++    triggers.push_back(new TriggerNode("hor wave stack", { NextAction("hor wave stack", ACTION_RAID + 2) }));
+     triggers.push_back(new TriggerNode("hor escape keep up",
+         { NextAction("hor escape keep up", ACTION_RAID + 4) }));
++    triggers.push_back(new TriggerNode("hor witch doctor volley",
++        { NextAction("hor interrupt volley", ACTION_INTERRUPT + 5) }));
+ }
+ 
+ void WotlkDungeonHoRStrategy::InitMultipliers(std::vector<Multiplier*>& multipliers)
+ {
+     multipliers.push_back(new HoRHoldHeroismForBossMultiplier(botAI));
++    multipliers.push_back(new HoRDpsThreatMultiplier(botAI));
+ }

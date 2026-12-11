@@ -1,0 +1,47 @@
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+index f9280553..49a59f59 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -25,6 +25,15 @@
+ #include "SpellMgr.h"
+ #include "Timer.h"
+ 
++bool CastDivineShieldAction::isUseful()
++{
++    // A tank's immunity suppresses its threat (ThreatReference::ShouldBeSuppressed): everything on it turns to the
++    // group. In hor s219-u219b all 7 runs where the tank used it wiped, a non-tank dying 8-16 s later.
++    if (PlayerbotAI::IsTank(bot) && bot->GetGroup() && bot->GetGroup()->GetMembersCount() > 1)
++        return false;
++    return CastBuffSpellAction::isUseful();
++}
++
+ bool CastConsecrationAction::isUseful()
+ {
+     if (!CastSpellAction::isUseful())
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.h b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+index a35430cb..6f7ac6fc 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -147,6 +147,8 @@ class CastDivineShieldAction : public CastBuffSpellAction
+ {
+ public:
+     CastDivineShieldAction(PlayerbotAI* botAI) : CastBuffSpellAction(botAI, "divine shield") {}
++
++    bool isUseful() override;
+ };
+ 
+ class CastHolyWrathAction : public CastMeleeSpellAction
+diff --git a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+index b61a75f1..6154da0d 100644
+--- a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
++++ b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+@@ -79,6 +79,9 @@ void TankPaladinStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
+     GenericPaladinStrategy::InitTriggers(triggers);
+ 
++    // In a group the tank takes Divine Protection, not Divine Shield (see CastDivineShieldAction::isUseful).
++    triggers.push_back(new TriggerNode("critical health", { NextAction("divine protection", ACTION_EMERGENCY) }));
++
+     triggers.push_back(
+         new TriggerNode(
+             "seal",

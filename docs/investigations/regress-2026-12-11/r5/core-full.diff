@@ -1,0 +1,20 @@
+diff --git a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+index 31d0dfacb..3f276457c 100644
+--- a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
++++ b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+@@ -771,8 +771,13 @@ void PathGenerator::BuildPointPath(float const* startPoint, float const* endPoin
+             _pointPathLimit);    // maximum number of points
+     }
+ 
+-    // Special case with start and end positions very close to each other
+-    if (_polyLength == 1 && pointCount == 1 && !(dtResult & DT_SLOPE_TOO_STEEP))
++    // Special case with start and end positions very close to each other. Across a polygon border too: the smooth path
++    // starts and ends on the border, so a step of a few tenths of a yard collapses to one point and was reported as no
++    // path, which flagged a boss with its tank in melee range unreachable (it evaded every hit and regenerated).
++    // Only within the smooth path's own end tolerance: a single point a few yards away is a real failure (accepting
++    // up to 4 yd let a move onto a ledge above win the path search and walked a tank off a platform edge).
++    if ((_polyLength == 1 || InRangeYZX(startPoint, endPoint, SMOOTH_PATH_SLOP, 1.0f)) && pointCount == 1 &&
++        !(dtResult & DT_SLOPE_TOO_STEEP))
+     {
+         // First point is start position, append end position
+         dtVcopy(&pathPoints[1 * VERTEX_SIZE], endPoint);

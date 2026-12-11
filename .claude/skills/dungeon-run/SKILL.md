@@ -39,6 +39,10 @@ python3 tools/runlab/routecheck.py --route $R --map <id> --defaults <ro.cnf>  # 
 - 拉出事件时间线（`realmN/events.tsv.gz`：t、type、src、dst、spell、src_entry、amount、extra；state 行有 resource、pos、heal_actions、heal_strategies、tank_actions、team_stage、creature_engage、combat_holder、route_progress）。
 - **任何"X 与死亡有关"的结论都要和基准比**：Tribunal 里牧师有 46% 的战斗时间停在脱战引擎，看起来像死因；但首次死亡前 10 s 的占比是 48%，队友挨打时的基准是 49%，二者没有关联。
 - 先想真人怎么打（站位、拉法、击杀顺序、节奏、等什么信号），再看代码（PLAYBOOK 第 1 节）。
+- **每次团灭先倒推首个死者，再做聚合**：`python3 tools/runlab/wipe_trace.py <realmN> --names <ro.cnf>`（`--at 秒` 指定某次死亡），回答三件事：谁走向了谁（间距被谁拉近）、伤害是 TARGETED 还是 SPLASH、坦克那几秒执行了什么动作；再按 1 秒步进看回放崩盘前 15 秒的移动。先查我们自己的站位/移动规则有没有把人送进伤害范围，再查仇恨和输出。非坦克承伤要分"怪在打他"和"溅射/AoE"两类统计，只按怪的目标统计会漏掉顺劈（HoR 2026-12-10：三个改动白做，用户看回放才发现是坦克 keep up 往回走，把憎恶带到牧师身上）。
+- 拿不准原因、或连续两个改动都撤回时，起一个子 agent 做独立判读：只给 `wipe_trace.py` 输出和回放地址，不给自己的假设。
+- **少见的团灭先扫全部批次找前兆**（PLAYBOOK 第 0 节）：同一现象多数时候不致命，列出全部出现次数和条件才看得出规律。boss 战中突然回血先看 `anomalies.py` 的 `creature_evade`（核心判"够不着"，映像大厅曾为此团灭）。
+- 源码看不出走哪条分支，就在核心加按 entry 过滤的临时诊断日志跑一批取证，再撤掉（PLAYBOOK 第 3 节）。
 - **每次死亡和团灭都自己开回放页看**（`tools/runlab/replay.py`，chrome-devtools 截图）；回放上看不出原因，先补采样或页面，记进 PLAYBOOK 末尾的待补清单。
 - **读服务端源码把机制换算成数字**：副本脚本的刷怪调度、怪的 AI 和 `smart_scripts`、核心的仇恨半径/选目标/复活/反射规则、DBC 字段；换算后先用历史数据核对再写代码（PLAYBOOK 第 3 节）。
 - 视线用 `.raidtest los` 两遍法（先取地面高度，再用实测地面高度量视线）；空闲 realm 用 `scripts/restart_realm.sh N`，测完 `server exit`。静态探针看不到游戏物件。
@@ -63,7 +67,7 @@ cp var/build/obj/src/server/apps/worldserver var/bin/<ws-名字>; shasum -a 256 
 
 ### 4. 跑一批
 
-- 复制上一批的 `run.py` 到新证据目录，只改：首行说明、`BINARY` 与其 sha 断言、私有目录前缀；有意改动的冻结输入要显式放行并断言只改了预期的行。
+- 复制上一批的 `run.py` 到新证据目录，只改：首行说明、`BINARY` 与其 sha 断言、私有目录前缀；有意改动的冻结输入要显式放行并断言只改了预期的行。未提交的核心改动（修复或诊断）列进 `CORE_DIFF_FILES`/`CORE_DIFF_SHA`，否则预检拒跑。`Server.log`（核心诊断写在这里）随批归档为 `realmN/Server.txt.gz`，下次启动会覆盖原文件。最新模板：`docs/investigations/regress-2026-12-11/run.py`（`--plan "1:vh,2:uk"` 每个 realm 跑一本）。
 - `mktemp -d /private/tmp/<前缀>-XXXXXXXX` 放 `mysql-ro.cnf`；写 `before-state.json`（授权、私有目录、基线）和 `PLAN.md`（依据、改动、指标、风险）。
 - `python3 run.py` 预检 → `( nohup caffeinate -ims python3 -u run.py --run > run.log 2>&1 & )`（不睡眠的机器去掉 caffeinate）→ 后台等全部 lane 的 `CLOSED` 或 `Traceback`（lane 数以 run.py 为准，现在多为 8 个）。
 

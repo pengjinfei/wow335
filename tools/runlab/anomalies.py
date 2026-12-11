@@ -10,6 +10,11 @@ Checks (each an episode with a start, a duration and the fight it falls in):
                      healer is alive with mana above HEALER_MANA_PCT.
   combat_holder      raidtest reported a creature holding the group in combat while the route stalled.
   drink_blocked      healer out of combat under DRINK_MANA_PCT mana and its drink action IMPOSSIBLE for DRINK_S.
+  creature_evade     every group hit on one creature dealt 0 for EVADE_S or longer (EVADE_HITS hits at least): the core
+                     flagged its target unreachable (Creature::IsEvadingAttacks) and, from the 5th second, it regains a
+                     third of its health every 2 s; detail gives its health from the start to EVADE_AFTER_MS after.
+                     Mostly harmless at 97% in a fight's first seconds; it hid a core pathing bug for 22 batches until
+                     Falric healed 10% -> 77% and wiped the group (hor 2026-12-11). Also catches immunity phases.
 
 Roles come from the logs: tank = source of tank_state rows, healers = sources of heal_strategies rows.
 A run is keyed by batch/realmN. Fights and their route labels come from segments.fights().
@@ -31,8 +36,13 @@ TANK_UNHEALED_S = 10
 HEALER_MANA_PCT = 20
 DRINK_MANA_PCT = 40
 DRINK_S = 30
+EVADE_S = 2
+EVADE_HITS = 8
+EVADE_AFTER_MS = 5000
+UNIT_HP = re.compile(r"^unit:.*? hp=(\d+)/(\d+)")
 NC_MIN_GROUP_DPS = 300
-MIN_EPISODE_S = {"healer_nc_engine": 5, "tank_unhealed": 0, "combat_holder": 0, "drink_blocked": DRINK_S}
+MIN_EPISODE_S = {"healer_nc_engine": 5, "tank_unhealed": 0, "combat_holder": 0, "drink_blocked": DRINK_S,
+                 "creature_evade": EVADE_S}
 HOLDER = re.compile(r"combat_holder:reason=(\S+) .*?name=(.*?) spawn=.*? hp=(\S+)")
 HOLDER_GAP_MS = 35000  # raidtest repeats the row about every 30 s
 RESOURCE = re.compile(r"hp=(\d+)/(\d+) power_type=\d+ power=(\d+)/(\d+) in_combat=(\w+) alive=(\w+)")
@@ -65,6 +75,8 @@ def scan(events_file):
     nc, unhealed, drink = Tracker(), Tracker(), Tracker()
     holders, open_holders = [], {}
     hits = []  # (t, amount) taken by members who are not healers
+    unit_hp, entry = collections.defaultdict(list), {}  # creature -> [(t, hp%)], creature -> entry
+    zero, evades = {}, []  # creature -> [first, last, hits] of the current run of 0-damage group hits
     end = 0
     for r in rows:
         t = int(r[0])
@@ -72,8 +84,19 @@ def scan(events_file):
         kind, src, text = r[1], r[2], r[7]
         if kind == "damage" and r[3] in res and r[3] not in healers:
             hits.append((t, int(r[6])))
+        if kind == "damage" and src in res and r[3] not in res:
+            if int(r[6] or 0) == 0:
+                z = zero.setdefault(r[3], [t, t, 0])
+                z[1], z[2] = t, z[2] + 1
+            elif r[3] in zero:
+                evades.append((r[3], *zero.pop(r[3])))
         if kind != "state":
             continue
+        if text.startswith("unit:"):
+            m = UNIT_HP.match(text)
+            if m:
+                unit_hp[src].append((t, 100 * int(m[1]) // max(1, int(m[2]))))
+                entry[src] = r[5]
         if text.startswith("resource:"):
             m = RESOURCE.search(text)
             if m:
@@ -113,13 +136,22 @@ def scan(events_file):
     for tracker in (nc, unhealed, drink):
         tracker.close(end)
     holders += [tuple(h) for h in open_holders.values()]
+    evades += [(c, *z) for c, z in zero.items()]
+    evading = []
+    for c, first, last, n in evades:
+        if n < EVADE_HITS or last - first < EVADE_S * 1000:
+            continue
+        before = [hp for s, hp in unit_hp[c] if s <= first]
+        after = [hp for s, hp in unit_hp[c] if first <= s <= last + EVADE_AFTER_MS]
+        hp = f"hp {before[-1]}% -> {max(after)}%" if before and after else "hp ?"
+        evading.append((f"entry {entry.get(c, '?')} guid {c}", first, last, f"{n} hits, {hp}"))
     busy = []
     for key, start, stop, _ in nc.episodes:
         dps = sum(a for t, a in hits if start <= t <= stop) / max(1.0, (stop - start) / 1000)
         if dps >= NC_MIN_GROUP_DPS:
             busy.append((key, start, stop, f"others take {dps:.0f}/s"))
     return dict(healer_nc_engine=busy, tank_unhealed=unhealed.episodes, drink_blocked=drink.episodes,
-                combat_holder=holders)
+                combat_holder=holders, creature_evade=evading)
 
 
 def main():
@@ -159,7 +191,7 @@ def main():
                     longest[check].append((secs, run, start / 1000, key, where, detail))
 
     print(f"runs: {runs}")
-    for check in ("healer_nc_engine", "tank_unhealed", "combat_holder", "drink_blocked"):
+    for check in ("healer_nc_engine", "tank_unhealed", "combat_holder", "drink_blocked", "creature_evade"):
         rows = total[check]
         print(f"\n## {check}\n")
         if not rows:
