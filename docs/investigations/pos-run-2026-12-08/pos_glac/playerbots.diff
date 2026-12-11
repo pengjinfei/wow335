@@ -1,0 +1,160 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index 25e48987..9a8687b5 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -21,6 +21,7 @@ public:
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
+         creators["hoarfrost"] = &WotlkDungeonPoSActionContext::hoarfrost;
++        creators["glacial strike"] = &WotlkDungeonPoSActionContext::glacial_strike;
+         creators["attack coldwraith"] = &WotlkDungeonPoSActionContext::attack_coldwraith;
+     }
+ private:
+@@ -30,6 +31,7 @@ private:
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
+     static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
+     static Action* hoarfrost(PlayerbotAI* botAI) { return new HoarfrostAction(botAI); }
++    static Action* glacial_strike(PlayerbotAI* botAI) { return new GlacialStrikeAction(botAI); }
+     static Action* attack_coldwraith(PlayerbotAI* botAI) { return new AttackColdwraithAction(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index 276534c3..5f3489c0 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -539,6 +539,17 @@ bool HoarfrostAction::Execute(Event /*event*/)
+     return false;
+ }
+ 
++bool GlacialStrikeAction::Execute(Event /*event*/)
++{
++    Unit* victim = GlacialStrikeVictim(botAI);
++    if (!victim)
++        return false;
++    for (char const* heal : {"flash heal", "flash of light", "lesser healing wave", "regrowth"})
++        if (botAI->CanCastSpell(heal, victim))
++            return botAI->CastSpell(heal, victim);
++    return false;
++}
++
+ bool DeepFreezeAction::Execute(Event /*event*/)
+ {
+     Aura* deepFreeze = nullptr;
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index 2e7ca391..1b61ee22 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -42,6 +42,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class GlacialStrikeAction : public Action
++{
++public:
++    GlacialStrikeAction(PlayerbotAI* botAI) : Action(botAI, "glacial strike") {}
++    bool Execute(Event event) override;
++};
++
+ class DeepFreezeAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index da5678a2..3aed2186 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -18,6 +18,10 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ 
+     // Above the heals and Pain Suppression on the tank: the burst is a one-shot.
+     // Not "deep freeze": a mage resolved that to its own frost spell action, so it never Ice Blocked (pos_walk r7).
++    // Between the critical (30) and medium (20) heals.
++    triggers.push_back(new TriggerNode("glacial strike",
++        { NextAction("glacial strike", ACTION_MEDIUM_HEAL + 5) }));
++
+     triggers.push_back(new TriggerNode("hoarfrost",
+         { NextAction("hoarfrost", ACTION_EMERGENCY + 2) }));
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index eb6375aa..5981bb6b 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -21,6 +21,7 @@ public:
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+         creators["hoarfrost"] = &WotlkDungeonPoSTriggerContext::hoarfrost;
++        creators["glacial strike"] = &WotlkDungeonPoSTriggerContext::glacial_strike;
+         creators["coldwraith first"] = &WotlkDungeonPoSTriggerContext::coldwraith_first;
+     }
+ 
+@@ -31,6 +32,7 @@ private:
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+     static Trigger* hoarfrost(PlayerbotAI* botAI) { return new HoarfrostTrigger(botAI); }
++    static Trigger* glacial_strike(PlayerbotAI* botAI) { return new GlacialStrikeTrigger(botAI); }
+     static Trigger* coldwraith_first(PlayerbotAI* botAI) { return new ColdwraithFirstTrigger(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 6eeb7796..69b6eebd 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -114,6 +114,25 @@ bool HealerCanReach(Player* bot, Unit* target)
+     return bot->GetExactDist(target) < sPlayerbotAIConfig.HealDistance && bot->IsWithinLOSInMap(target);
+ }
+ 
++Unit* GlacialStrikeVictim(PlayerbotAI* botAI)
++{
++    Unit* victim = nullptr;
++    for (ObjectGuid const& guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("group members")->Get())
++    {
++        Unit* member = botAI->GetUnit(guid);
++        if (!member || !member->IsAlive() || member->IsFullHealth())
++            continue;
++        if (!member->HasAura(SPELL_GLACIAL_STRIKE) && !member->HasAura(SPELL_GLACIAL_STRIKE_HC) &&
++            !member->HasAura(SPELL_GLACIAL_STRIKE_HC2))
++            continue;
++        if (!victim || member->GetHealthPct() < victim->GetHealthPct())
++            victim = member;
++    }
++    return victim;
++}
++
++bool GlacialStrikeTrigger::IsActive() { return botAI->IsHeal(bot) && GlacialStrikeVictim(botAI); }
++
+ bool DeepFreezeTrigger::IsActive()
+ {
+     Aura* deepFreeze = nullptr;
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 0d82977b..e547aa86 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -45,6 +45,9 @@ enum PitOfSaronIDs
+     SPELL_DEEP_FREEZE_AURA_HC           = 72930,
+     SPELL_WEAKENED_SOUL_POS             = 6788,
+     SPELL_PAIN_SUPPRESSION_POS          = 33206,
++    SPELL_GLACIAL_STRIKE                = 70292,
++    SPELL_GLACIAL_STRIKE_HC             = 71316,
++    SPELL_GLACIAL_STRIKE_HC2            = 71317,
+ };
+ 
+ class IckAndKrickTrigger : public Trigger
+@@ -69,6 +72,20 @@ public:
+ // pos_garfhide were a full-health caster with 0-4 stacks. The target needs a shield or a cooldown before the burst.
+ Unit* DeepFreezeVictim(PlayerbotAI* botAI, Player* bot, Aura*& deepFreeze);
+ bool HealerCanReach(Player* bot, Unit* target);
++// A group member under Glacial Strike below full health, the lowest first; null when none.
++Unit* GlacialStrikeVictim(PlayerbotAI* botAI);
++
++// Glacial Strike (70292, Ymirjar Skycaller; 71316/71317) leaves 15% of max health every 3 s that stops only when a
++// tick finds the target at full health (spell_pos_glacial_strike_aura); its caster's death does not end it. Healers
++// topped the tank up to 80-90% and left it: 26 of 64 runs had the tank taking it for up to 31 ticks (126k, pos_appr
++// r1), out of combat too, and it killed him at Garfrost (pos_dflos2 r8). The healer brings the victim to full.
++class GlacialStrikeTrigger : public Trigger
++{
++public:
++    GlacialStrikeTrigger(PlayerbotAI* ai) : Trigger(ai, "glacial strike") {}
++
++    bool IsActive() override;
++};
+ constexpr float HOARFROST_CLEAR = 8.0f + 3.0f;  // Hoarfrost radius (69645) and a margin
+ // The target of the Hoarfrost Rimefang is casting, with the cast's time left; null when he is not casting it.
+ Unit* HoarfrostTarget(Player* bot, int32& castLeft);

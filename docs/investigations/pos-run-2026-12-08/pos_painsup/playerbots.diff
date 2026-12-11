@@ -1,0 +1,119 @@
+diff --git a/src/Ai/Class/Priest/PriestActions.h b/src/Ai/Class/Priest/PriestActions.h
+index 67c83864..a2eafe9e 100644
+--- a/src/Ai/Class/Priest/PriestActions.h
++++ b/src/Ai/Class/Priest/PriestActions.h
+@@ -248,6 +248,12 @@ public:
+     Unit* GetTarget() override;
+ };
+ 
++class CastPainSuppressionOnMainTankAction : public BuffOnMainTankAction
++{
++public:
++    CastPainSuppressionOnMainTankAction(PlayerbotAI* botAI) : BuffOnMainTankAction(botAI, "pain suppression") {}
++};
++
+ class CastFearWardOnMainTankAction : public BuffOnMainTankAction
+ {
+ public:
+diff --git a/src/Ai/Class/Priest/PriestAiObjectContext.cpp b/src/Ai/Class/Priest/PriestAiObjectContext.cpp
+index 99e6c336..f3517430 100644
+--- a/src/Ai/Class/Priest/PriestAiObjectContext.cpp
++++ b/src/Ai/Class/Priest/PriestAiObjectContext.cpp
+@@ -100,6 +100,7 @@ public:
+         creators["hex of weakness"] = &PriestTriggerFactoryInternal::hex_of_weakness;
+         creators["shadowguard"] = &PriestTriggerFactoryInternal::shadowguard;
+         creators["fear ward on main tank"] = &PriestTriggerFactoryInternal::fear_ward_on_main_tank;
++        creators["pain suppression on main tank"] = &PriestTriggerFactoryInternal::pain_suppression_on_main_tank;
+         creators["feedback"] = &PriestTriggerFactoryInternal::feedback;
+         creators["binding heal"] = &PriestTriggerFactoryInternal::binding_heal;
+         creators["chastise"] = &PriestTriggerFactoryInternal::chastise;
+@@ -139,6 +140,7 @@ private:
+     static Trigger* shackle_undead(PlayerbotAI* botAI) { return new ShackleUndeadTrigger(botAI); }
+     static Trigger* feedback(PlayerbotAI* botAI) { return new FeedbackTrigger(botAI); }
+     static Trigger* fear_ward_on_main_tank(PlayerbotAI* botAI) { return new FearWardOnMainTankTrigger(botAI); }
++    static Trigger* pain_suppression_on_main_tank(PlayerbotAI* botAI) { return new PainSuppressionOnMainTankTrigger(botAI); }
+     static Trigger* shadowguard(PlayerbotAI* botAI) { return new ShadowguardTrigger(botAI); }
+     static Trigger* hex_of_weakness(PlayerbotAI* botAI) { return new HexOfWeaknessTrigger(botAI); }
+     static Trigger* touch_of_weakness(PlayerbotAI* botAI) { return new TouchOfWeaknessTrigger(botAI); }
+@@ -230,6 +232,7 @@ public:
+         creators["mass dispel"] = &PriestAiObjectContextInternal::mass_dispel;
+         creators["pain suppression"] = &PriestAiObjectContextInternal::pain_suppression;
+         creators["pain suppression on party"] = &PriestAiObjectContextInternal::pain_suppression_on_party;
++        creators["pain suppression on main tank"] = &PriestAiObjectContextInternal::pain_suppression_on_main_tank;
+         creators["prayer of mending on party"] = &PriestAiObjectContextInternal::prayer_of_mending;
+         creators["binding heal"] = &PriestAiObjectContextInternal::binding_heal;
+         creators["penance on party"] = &PriestAiObjectContextInternal::penance_on_party;
+@@ -327,6 +330,7 @@ private:
+     static Action* prayer_of_mending(PlayerbotAI* botAI) { return new CastPrayerOfMendingAction(botAI); }
+     static Action* pain_suppression_on_party(PlayerbotAI* botAI) { return new CastPainSuppressionOnPartyAction(botAI); }
+     static Action* pain_suppression(PlayerbotAI* botAI) { return new CastPainSuppressionAction(botAI); }
++    static Action* pain_suppression_on_main_tank(PlayerbotAI* botAI) { return new CastPainSuppressionOnMainTankAction(botAI); }
+     static Action* mass_dispel(PlayerbotAI* botAI) { return new CastMassDispelAction(botAI); }
+     static Action* shadowfiend(PlayerbotAI* botAI) { return new CastShadowfiendAction(botAI); }
+     static Action* shadow_word_death(PlayerbotAI* botAI) { return new CastShadowWordDeathAction(botAI); }
+diff --git a/src/Ai/Class/Priest/PriestTriggers.cpp b/src/Ai/Class/Priest/PriestTriggers.cpp
+index 2db8fbad..103ea0fd 100644
+--- a/src/Ai/Class/Priest/PriestTriggers.cpp
++++ b/src/Ai/Class/Priest/PriestTriggers.cpp
+@@ -43,6 +43,20 @@ bool FearWardOnMainTankTrigger::IsActive()
+     return BuffOnMainTankTrigger::IsActive();
+ }
+ 
++bool PainSuppressionOnMainTankTrigger::IsActive()
++{
++    Unit* tank = GetTarget();
++    if (!tank || tank == bot || !tank->IsAlive() || !tank->IsInCombat() ||
++        tank->GetHealthPct() >= sPlayerbotAIConfig.LowHealth)
++        return false;
++
++    uint32 const spellId = AI_VALUE2(uint32, "spell id", spell);
++    if (!spellId || bot->GetSpellHistory()->HasCooldown(spellId))
++        return false;
++
++    return BuffOnMainTankTrigger::IsActive();
++}
++
+ bool ShadowformTrigger::IsActive() { return !botAI->HasAura("shadowform", bot); }
+ 
+ bool ShadowfiendTrigger::IsActive() { return BoostTrigger::IsActive() && !bot->GetSpellHistory()->HasCooldown(34433); }
+diff --git a/src/Ai/Class/Priest/PriestTriggers.h b/src/Ai/Class/Priest/PriestTriggers.h
+index ced82284..b9447ced 100644
+--- a/src/Ai/Class/Priest/PriestTriggers.h
++++ b/src/Ai/Class/Priest/PriestTriggers.h
+@@ -96,6 +96,17 @@ public:
+     bool IsActive() override;
+ };
+ 
++// "protect party member" skips tanks (it is shared with paladin Blessing of Protection), so disc priests almost
++// never put Pain Suppression on the tank: 2 casts in 57 heroic PoS ambush fights, where 8 of 9 lost fights had the
++// tank sit under 50% for 5 s or more before dying (pos-run-2026-12-08).
++class PainSuppressionOnMainTankTrigger : public BuffOnMainTankTrigger
++{
++public:
++    PainSuppressionOnMainTankTrigger(PlayerbotAI* botAI) : BuffOnMainTankTrigger(botAI, "pain suppression") {}
++
++    bool IsActive() override;
++};
++
+ class BindingHealTrigger : public PartyMemberLowHealthTrigger
+ {
+ public:
+diff --git a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+index d4802583..f188b078 100644
+--- a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
++++ b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+@@ -103,6 +103,14 @@ void DiscPriestStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         )
+     );
+ 
++    triggers.push_back(
++        new TriggerNode(
++            "pain suppression on main tank",
++            {
++                NextAction("pain suppression on main tank", ACTION_EMERGENCY + 2)
++            }
++        )
++    );
+     triggers.push_back(
+         new TriggerNode(
+             "critical health", {

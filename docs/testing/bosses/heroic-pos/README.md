@@ -27,3 +27,9 @@
 - 隔离形态：`FixtureInstanceData = 0:3,1:3,4:5`（Garfrost/Ick DONE、progress 5），跳过隧道 gauntlet；队伍传到 AT 5633 内，坦克发 AT 包开战，约 38 秒剧情后 Tyrannus 从 Rimefang 上跳下。移除奴隶刷点旁编队 202248/202163/202246/202165。
 - 框架：Tyrannus 是 Rimefang 的载具乘客、无 DB spawn，用 `BossSpawnMode=script`；raidtest `9f59430` 放开 script 模式可配 `EngageTrigger=areatrigger`。开战确认在 AT 触发时即成立（boss_in_combat），38 秒无伤害阶段未被误判卡住。
 - bot 未改。承伤：Icy Blast 地面区域（69628）击杀场约 4 万，团灭场 run1330 **14.6 万**（站在冰区里）；Overlord's Brand 复制伤害（69189）2–4 万，不是瓶颈。
+
+## 2026-12-11 整本稳定通关（`heroic-pos-run-h5g`，home-mbp）
+
+- 最终配置 pos_lowatk + pos_lowatk2：**16/16 击杀、0 死亡、0 中止**（ilvl 200 档 `heroic5gear-n5talents-v2`）。12-08 基线 0/8。
+- 全部机制与逐批结果见 [pos-run-2026-12-08](../../../investigations/pos-run-2026-12-08/) 各批 FINDINGS.md 与 [START-HERE](../../../START-HERE.md) 12-08 至 12-11 各行。
+- 路线 `658-pit-of-saron.route`；playerbots 至 `cb3c4e21`（PoS 策略、路线与共享层改动），raidtest `5bab135`（`KillOnInstanceData = 2:3`）。

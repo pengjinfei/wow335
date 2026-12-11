@@ -1,0 +1,41 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 0aa937ef..23e007bf 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -508,11 +508,15 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+             return MoveTo(bot->GetMapId(), item->x, item->y, item->z, false, false, false, false,
+                           MovementPriority::MOVEMENT_NORMAL);
+         uint32 const now = getMSTime();
+-        if (_waitItem != index)
++        // Only time stood there counts: a fight in between restarts it. Pit of Saron's wait for the Krick scene ran
++        // through a 240 s Ick fight and was over when Ick died; the leader reached the first ambush's trigger 60 s
++        // before Tyrannus reached his mark, the ambush never came and neither did the second (pos_rock r4).
++        if (_waitItem != index || getMSTimeDiff(_waitLastMs, now) > WAIT_GAP_MS)
+         {
+             _waitItem = index;
+             _waitSinceMs = now;
+         }
++        _waitLastMs = now;
+         if (getMSTimeDiff(_waitSinceMs, now) < item->waitMs)
+             return false;
+         _waitsDone.insert(index);
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index d0b92152..ab8ea876 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -64,6 +64,7 @@ private:
+     static constexpr float SUMMON_SIGHT = 80.0f;          // closer than this, a summoned pack is judged by what stands
+     static constexpr uint32 MAX_USE_ATTEMPTS = 5;         // uses of one object before it is skipped
+     static constexpr uint32 HELD_IN_COMBAT_MS = 15000;    // a member in combat this long: go to what holds it
++    static constexpr uint32 WAIT_GAP_MS = 5000;           // away from a wait this long (a fight) restarts it
+     static constexpr uint32 SENT_WAIT_MS = 240000;        // longest wait for a pack the encounter sends; then pull it
+     static constexpr float DROP_DEPTH = 50.0f;            // this far under a hole's rim counts as having dropped
+     static constexpr float PROGRESS_WINDOW = 100.0f;      // nodes this far ahead along the route count as reached
+@@ -161,6 +162,7 @@ private:
+     std::set<ObjectGuid> _waveDirect;        // wave members walked straight at (stop short refused)
+     uint32 _waitItem = UINT32_MAX;                     // wait being stood, and since when
+     uint32 _waitSinceMs = 0;
++    uint32 _waitLastMs = 0;                           // last tick stood there; a gap restarts the wait
+     uint32 _bossWaitItem = UINT32_MAX;                 // boss item waited on, and since when
+     uint32 _bossWaitSinceMs = 0;
+     uint32 _lastWaitLogMs = 0;

@@ -1,0 +1,636 @@
+diff --git a/data/dungeon-routes/658-pit-of-saron.route b/data/dungeon-routes/658-pit-of-saron.route
+index 7709d200..e421d2b7 100644
+--- a/data/dungeon-routes/658-pit-of-saron.route
++++ b/data/dungeon-routes/658-pit-of-saron.route
+@@ -148,9 +148,11 @@ node 1646 1033.1 145.9 628.7
+ node 1662 1024.1 159.1 628.7
+ node 1685 1017.3 169.0 642.9
+ summoned 1680 1000.0 170.0 628.5 radius=45 entry=36658  # Scourgelord Tyrannus
+-summoned 960 899.0 65.0 540.0 radius=28 entry=36892,36840,36893 sent=1 hold=845.0,70.0,516.8 from=853.0,52.0,514.4 pull=33  # first ambush
++summoned 960 899.0 65.0 540.0 radius=28 entry=36892,36840,36893 sent=1 hold=845.0,70.0,516.8 from=853.0,52.0,514.4 pull=33 cc=0  # first ambush (cc=0: the sap mark sent the rogue alone under the ledge to the unreleased Ymirjar, killed when they dropped - pos_painsup r3/r7)
+ summoned 1000 937.8 21.2 574.6 radius=15 entry=36841,36842 sent=1 hold=947.0,44.0,569.3 from=947.0,44.0,569.3 pull=33 cc=0  # second ambush, lower
++wait 1020 947.0 44.0 569.3 ms=120000  # between the halves: the upper six stand at (926,-46) until approached; with the cooldowns spent on the lower half the upper wiped 4 of 8 (pos_noaw)
+ summoned 1040 926.1 -46.6 591.2 radius=15 entry=36841,36842 sent=1 hold=930.5,-18.0,585.5 from=930.5,-18.0,585.5 pull=33 cc=0  # second ambush, upper
+ wait 950 820.0 100.0 509.5 ms=100000
+-wait 990 948.0 62.0 566.0 ms=2000
++summoned 985 919.7 89.1 559.0 radius=8 entry=36892,36840,36893 pull=33 cc=0  # first-ambush straggler: one Ymirjar stuck on the ledge here never comes down, and the second ambush waits for all of the first to die (pos_focus r4, pos_wait r7 stalled)
++wait 990 948.0 62.0 566.0 ms=90000  # rest before the second ambush: Pain Suppression (3 min) and Divine Protection were spent on the first ambush 90 s earlier (pos_painsup/pos_noaw)
+ wait 1662 1024.1 159.1 628.7 ms=2000  # inside Tyrannus event trigger 5633 (1006.9,179.0 r 51.5): 1630 is 58 yd out, and Tyrannus, unattackable until it fires, reads as cleared within 80 yd
+diff --git a/src/Ai/Base/Actions/ChooseTargetActions.cpp b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+index c53c78be..5216bf87 100644
+--- a/src/Ai/Base/Actions/ChooseTargetActions.cpp
++++ b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+@@ -60,7 +60,7 @@ bool DropTargetAction::isUseful()
+     // reachable attacker (mirrors the engine-sync rule in PlayerbotAI::UpdateAIInternal, so the two never flap).
+     if (context->GetValue<Unit*>("current target")->Get() != nullptr)
+         return true;
+-    return !bot->IsInCombat() || context->GetValue<GuidVector>("attackers")->Get().empty();
++    return !botAI->HasFight();
+ }
+ 
+ bool DropTargetAction::Execute(Event /*event*/)
+@@ -88,7 +88,7 @@ bool DropTargetAction::Execute(Event /*event*/)
+     // Dropping a target does not end the fight: stay in the combat engine while still in combat (the group is still
+     // fighting), otherwise healers lose their heal strategies until something attacks again. PlayerbotAI::UpdateAIInternal
+     // enforces the same invariant; this just avoids a one-tick flap.
+-    if (!bot->IsInCombat() || context->GetValue<GuidVector>("attackers")->Get().empty())
++    if (!botAI->HasFight())
+         botAI->ChangeEngine(BOT_STATE_NON_COMBAT);
+     if (bot->getClass() == CLASS_HUNTER) // Check for Hunter Class
+     {
+diff --git a/src/Ai/Base/Strategy/ConserveManaStrategy.cpp b/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
+index c9f12207..bcfa4411 100644
+--- a/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
++++ b/src/Ai/Base/Strategy/ConserveManaStrategy.cpp
+@@ -84,7 +84,11 @@ float HealerAutoSaveManaMultiplier::GetValue(Action* action)
+         if (health >= sPlayerbotAIConfig.MediumHealth &&
+             (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::MEDIUM))
+             return 0.0f;
+-        if (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::LOW)
++        // Below low health any heal goes, as for a tank: without this floor Flash Heal never went to a non-tank under
++        // the mana threshold (Trial of the Champion toc-1208e; Pit of Saron pos_painsup realm 4, the priest at 54% mana
++        // standing idle in Icy Blast down to 35% health and dying).
++        if (health >= sPlayerbotAIConfig.LowHealth &&
++            (lossAmount < estAmount || manaEfficiency <= HealingManaEfficiency::LOW))
+             return 0.0f;
+     }
+     return 1.0f;
+diff --git a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+index b61a75f1..713f3306 100644
+--- a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
++++ b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+@@ -194,14 +194,11 @@ void TankPaladinStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+             }
+         )
+     );
+-    triggers.push_back(
+-        new TriggerNode(
+-            "avenging wrath",
+-            {
+-                NextAction("avenging wrath", ACTION_HIGH + 2)
+-            }
+-        )
+-    );
++    // No Avenging Wrath for the tank: it puts Forbearance on him for 30 s, and the "critical health" saves (Divine Shield,
++    // its alternative Divine Protection, Lay on Hands) cannot be used under Forbearance. Opened at every big pull, it
++    // left the tank with none of them: heroic Pit of Saron second ambush, opened with it in the lower half, had Divine
++    // Protection in 2 of 32 lower halves against 15 of 29 upper ones, and 3 of the 4 lower-half tank deaths (12-20 s in)
++    // came under it; the Garfrost tank sat under 25% for 12 s with no save (pos_combo realm 5, pos-run-2026-12-08).
+     triggers.push_back(
+         new TriggerNode(
+             "target critical health",
+diff --git a/src/Ai/Class/Priest/PriestActions.h b/src/Ai/Class/Priest/PriestActions.h
+index 67c83864..a2eafe9e 100644
+--- a/src/Ai/Class/Priest/PriestActions.h
++++ b/src/Ai/Class/Priest/PriestActions.h
+@@ -248,6 +248,12 @@ public:
+     Unit* GetTarget() override;
+ };
+ 
++class CastPainSuppressionOnMainTankAction : public BuffOnMainTankAction
++{
++public:
++    CastPainSuppressionOnMainTankAction(PlayerbotAI* botAI) : BuffOnMainTankAction(botAI, "pain suppression") {}
++};
++
+ class CastFearWardOnMainTankAction : public BuffOnMainTankAction
+ {
+ public:
+diff --git a/src/Ai/Class/Priest/PriestAiObjectContext.cpp b/src/Ai/Class/Priest/PriestAiObjectContext.cpp
+index 99e6c336..f3517430 100644
+--- a/src/Ai/Class/Priest/PriestAiObjectContext.cpp
++++ b/src/Ai/Class/Priest/PriestAiObjectContext.cpp
+@@ -100,6 +100,7 @@ public:
+         creators["hex of weakness"] = &PriestTriggerFactoryInternal::hex_of_weakness;
+         creators["shadowguard"] = &PriestTriggerFactoryInternal::shadowguard;
+         creators["fear ward on main tank"] = &PriestTriggerFactoryInternal::fear_ward_on_main_tank;
++        creators["pain suppression on main tank"] = &PriestTriggerFactoryInternal::pain_suppression_on_main_tank;
+         creators["feedback"] = &PriestTriggerFactoryInternal::feedback;
+         creators["binding heal"] = &PriestTriggerFactoryInternal::binding_heal;
+         creators["chastise"] = &PriestTriggerFactoryInternal::chastise;
+@@ -139,6 +140,7 @@ private:
+     static Trigger* shackle_undead(PlayerbotAI* botAI) { return new ShackleUndeadTrigger(botAI); }
+     static Trigger* feedback(PlayerbotAI* botAI) { return new FeedbackTrigger(botAI); }
+     static Trigger* fear_ward_on_main_tank(PlayerbotAI* botAI) { return new FearWardOnMainTankTrigger(botAI); }
++    static Trigger* pain_suppression_on_main_tank(PlayerbotAI* botAI) { return new PainSuppressionOnMainTankTrigger(botAI); }
+     static Trigger* shadowguard(PlayerbotAI* botAI) { return new ShadowguardTrigger(botAI); }
+     static Trigger* hex_of_weakness(PlayerbotAI* botAI) { return new HexOfWeaknessTrigger(botAI); }
+     static Trigger* touch_of_weakness(PlayerbotAI* botAI) { return new TouchOfWeaknessTrigger(botAI); }
+@@ -230,6 +232,7 @@ public:
+         creators["mass dispel"] = &PriestAiObjectContextInternal::mass_dispel;
+         creators["pain suppression"] = &PriestAiObjectContextInternal::pain_suppression;
+         creators["pain suppression on party"] = &PriestAiObjectContextInternal::pain_suppression_on_party;
++        creators["pain suppression on main tank"] = &PriestAiObjectContextInternal::pain_suppression_on_main_tank;
+         creators["prayer of mending on party"] = &PriestAiObjectContextInternal::prayer_of_mending;
+         creators["binding heal"] = &PriestAiObjectContextInternal::binding_heal;
+         creators["penance on party"] = &PriestAiObjectContextInternal::penance_on_party;
+@@ -327,6 +330,7 @@ private:
+     static Action* prayer_of_mending(PlayerbotAI* botAI) { return new CastPrayerOfMendingAction(botAI); }
+     static Action* pain_suppression_on_party(PlayerbotAI* botAI) { return new CastPainSuppressionOnPartyAction(botAI); }
+     static Action* pain_suppression(PlayerbotAI* botAI) { return new CastPainSuppressionAction(botAI); }
++    static Action* pain_suppression_on_main_tank(PlayerbotAI* botAI) { return new CastPainSuppressionOnMainTankAction(botAI); }
+     static Action* mass_dispel(PlayerbotAI* botAI) { return new CastMassDispelAction(botAI); }
+     static Action* shadowfiend(PlayerbotAI* botAI) { return new CastShadowfiendAction(botAI); }
+     static Action* shadow_word_death(PlayerbotAI* botAI) { return new CastShadowWordDeathAction(botAI); }
+diff --git a/src/Ai/Class/Priest/PriestTriggers.cpp b/src/Ai/Class/Priest/PriestTriggers.cpp
+index 2db8fbad..103ea0fd 100644
+--- a/src/Ai/Class/Priest/PriestTriggers.cpp
++++ b/src/Ai/Class/Priest/PriestTriggers.cpp
+@@ -43,6 +43,20 @@ bool FearWardOnMainTankTrigger::IsActive()
+     return BuffOnMainTankTrigger::IsActive();
+ }
+ 
++bool PainSuppressionOnMainTankTrigger::IsActive()
++{
++    Unit* tank = GetTarget();
++    if (!tank || tank == bot || !tank->IsAlive() || !tank->IsInCombat() ||
++        tank->GetHealthPct() >= sPlayerbotAIConfig.LowHealth)
++        return false;
++
++    uint32 const spellId = AI_VALUE2(uint32, "spell id", spell);
++    if (!spellId || bot->GetSpellHistory()->HasCooldown(spellId))
++        return false;
++
++    return BuffOnMainTankTrigger::IsActive();
++}
++
+ bool ShadowformTrigger::IsActive() { return !botAI->HasAura("shadowform", bot); }
+ 
+ bool ShadowfiendTrigger::IsActive() { return BoostTrigger::IsActive() && !bot->GetSpellHistory()->HasCooldown(34433); }
+diff --git a/src/Ai/Class/Priest/PriestTriggers.h b/src/Ai/Class/Priest/PriestTriggers.h
+index ced82284..b9447ced 100644
+--- a/src/Ai/Class/Priest/PriestTriggers.h
++++ b/src/Ai/Class/Priest/PriestTriggers.h
+@@ -96,6 +96,17 @@ public:
+     bool IsActive() override;
+ };
+ 
++// "protect party member" skips tanks (it is shared with paladin Blessing of Protection), so disc priests almost
++// never put Pain Suppression on the tank: 2 casts in 57 heroic PoS ambush fights, where 8 of 9 lost fights had the
++// tank sit under 50% for 5 s or more before dying (pos-run-2026-12-08).
++class PainSuppressionOnMainTankTrigger : public BuffOnMainTankTrigger
++{
++public:
++    PainSuppressionOnMainTankTrigger(PlayerbotAI* botAI) : BuffOnMainTankTrigger(botAI, "pain suppression") {}
++
++    bool IsActive() override;
++};
++
+ class BindingHealTrigger : public PartyMemberLowHealthTrigger
+ {
+ public:
+diff --git a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+index d4802583..f188b078 100644
+--- a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
++++ b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+@@ -103,6 +103,14 @@ void DiscPriestStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         )
+     );
+ 
++    triggers.push_back(
++        new TriggerNode(
++            "pain suppression on main tank",
++            {
++                NextAction("pain suppression on main tank", ACTION_EMERGENCY + 2)
++            }
++        )
++    );
+     triggers.push_back(
+         new TriggerNode(
+             "critical health", {
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index 6ffa82c8..ea7f4277 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["tyrannus"] = &WotlkDungeonPoSActionContext::tyrannus;
+         creators["garfrost hide behind rock"] = &WotlkDungeonPoSActionContext::garfrost_hide_behind_rock;
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
++        creators["deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
+         creators["attack coldwraith"] = &WotlkDungeonPoSActionContext::attack_coldwraith;
+     }
+ private:
+@@ -26,6 +27,7 @@ private:
+     static Action* tyrannus(PlayerbotAI* botAI) { return new TyrannusAction(botAI); }
+     static Action* garfrost_hide_behind_rock(PlayerbotAI* botAI) { return new GarfrostHideBehindRockAction(botAI); }
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
++    static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
+     static Action* attack_coldwraith(PlayerbotAI* botAI) { return new AttackColdwraithAction(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index b63cb6c1..fd659ba0 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -134,12 +134,26 @@ bool IckAndKrickAction::Pursuit(bool pursuit, Unit* boss)
+ 
+ bool IckAndKrickAction::PoisonNova(bool poisonNova, Unit* boss)
+ {
+-    if (bot->GetExactDist2d(boss) < 20.0f && poisonNova)
+-        return MoveAway(boss, 11.0f);
+-    else if (poisonNova)
++    if (!poisonNova)
++        return false;
++
++    // The nova reaches 15 yd (70434). An 11 yd step from melee range left every victim 10-14 yd out: 7 deaths in 40
++    // heroic runs, each 24-29k at once (pos-run-2026-12-08). Go to a ring well outside it instead, straight out first.
++    constexpr float safe = 22.0f;
++    if (bot->GetExactDist2d(boss) >= safe - 1.0f)
+         return true;
+ 
+-    return false;
++    float const away = boss->GetAngle(bot);
++    for (float turn : {0.0f, 0.524f, -0.524f, 1.047f, -1.047f, 1.571f, -1.571f, 2.094f, -2.094f, 2.618f, -2.618f, 3.142f})
++    {
++        float const angle = away + turn;
++        float const x = boss->GetPositionX() + safe * std::cos(angle);
++        float const y = boss->GetPositionY() + safe * std::sin(angle);
++        if (MoveTo(bot->GetMapId(), x, y, bot->GetPositionZ(), false, false, false, false,
++                   MovementPriority::MOVEMENT_COMBAT))
++            return true;
++    }
++    return MoveAway(boss, safe - bot->GetExactDist2d(boss));
+ }
+ 
+ bool IckAndKrickAction::ExplosiveBarrage(Unit* boss)
+@@ -290,6 +304,9 @@ bool TyrannusAction::Execute(Event /*event*/)
+     if (!boss)
+         return false;
+ 
++    if (PlayerbotAI::IsRanged(bot) && KeepOutOfSlaveFight())
++        return true;
++
+     bool rangedSpread = false;
+ 
+     if (PlayerbotAI::IsRanged(bot) && boss->HealthBelowPct(99))
+@@ -298,9 +315,39 @@ bool TyrannusAction::Execute(Event /*event*/)
+     if (rangedSpread && RangedSpread(rangedSpread))
+         return true;
+ 
++    // Damage dealers on Tyrannus, not on the Fallen Warriors the general keeps summoning (see TyrannusMultiplier).
++    if (PlayerbotAI::IsDps(bot) && AI_VALUE(Unit*, "current target") != boss)
++        return Attack(boss);
++
+     return false;
+ }
+ 
++// The general keeps summoning Fallen Warriors at (1061,103) that walk to about (1052,123) to fight the freed slaves,
++// and they take a player standing within ~16 yd instead. The intro puts everyone in combat while Tyrannus is still
++// up in the air, so a healer at the edge of heal range stays where it stood: in both Tyrannus wipes of pos_wait the
++// priest stood 13-21 yd from that spot when the Warriors came, they took it, and the tank went over to pick them up
++// with Tyrannus in tow. Ranged move out to the landing side while the tank is out of it.
++bool TyrannusAction::KeepOutOfSlaveFight()
++{
++    constexpr float laneX = 1052.0f, laneY = 123.0f;  // where the Warriors meet the slaves
++    constexpr float landX = 1017.0f, landY = 169.0f;  // where Tyrannus lands on the tank
++    constexpr float keepAway = 32.0f;
++
++    if (bot->GetMapId() != 658 || bot->GetDistance2d(laneX, laneY) >= keepAway)
++        return false;
++
++    // A tank fighting in there already has the Warriors; a healer kept out of range would only walk back in.
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (tank && tank != bot && tank->IsAlive() && tank->GetDistance2d(laneX, laneY) < keepAway)
++        return false;
++
++    float const dx = landX - laneX, dy = landY - laneY;
++    float const len = std::hypot(dx, dy);
++    float const step = keepAway + 3.0f;
++    return MoveTo(bot->GetMapId(), laneX + dx / len * step, laneY + dy / len * step, bot->GetPositionZ(), false, false,
++                  false, false, MovementPriority::MOVEMENT_COMBAT);
++}
++
+ bool TyrannusAction::RangedSpread(bool rangedSpread)
+ {
+     float radius = 10.0f;
+@@ -377,6 +424,26 @@ bool GarfrostHideBehindRockAction::Execute(Event /*event*/)
+                   false, false, true, MovementPriority::MOVEMENT_COMBAT);
+ }
+ 
++bool DeepFreezeAction::Execute(Event /*event*/)
++{
++    Aura* deepFreeze = nullptr;
++    Unit* frozen = DeepFreezeVictim(botAI, bot, deepFreeze);
++    if (!frozen)
++        return false;
++
++    if (frozen == bot && bot->getClass() == CLASS_MAGE)
++        return deepFreeze->GetDuration() <= 2500 && botAI->CastSpell("ice block", bot);
++
++    if (!botAI->IsHeal(bot) || deepFreeze->GetDuration() > 6000)
++        return false;
++    if (!frozen->HasAura(SPELL_WEAKENED_SOUL_POS) && botAI->CanCastSpell("power word: shield", frozen))
++        return botAI->CastSpell("power word: shield", frozen);
++    if (deepFreeze->GetDuration() <= 4000 && !frozen->HasAura(SPELL_PAIN_SUPPRESSION_POS) &&
++        botAI->CanCastSpell("pain suppression", frozen))
++        return botAI->CastSpell("pain suppression", frozen);
++    return frozen->GetHealthPct() < 100.0f && botAI->CastSpell("flash heal", frozen);
++}
++
+ bool FreezingCircleAction::Execute(Event /*event*/)
+ {
+     Creature* stalker = bot->FindNearestCreature(NPC_FROSTBITE_STALKER, FREEZING_CIRCLE_DANGER);
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index 99408834..90ee2360 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -35,6 +35,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class DeepFreezeAction : public Action
++{
++public:
++    DeepFreezeAction(PlayerbotAI* botAI) : Action(botAI, "deep freeze") {}
++    bool Execute(Event event) override;
++};
++
+ class FreezingCircleAction : public MovementAction
+ {
+ public:
+@@ -56,5 +63,6 @@ public:
+     bool Execute(Event event) override;
+ 
+     bool RangedSpread(bool rangedSpread);
++    bool KeepOutOfSlaveFight();
+ };
+ #endif
+diff --git a/src/Ai/Dungeon/PoS/PoSMultipliers.cpp b/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
+index cf460a4f..45efe556 100644
+--- a/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
+@@ -25,6 +25,16 @@ float ColdwraithMultiplier::GetValue(Action* action)
+     return 1.0f;
+ }
+ 
++float TyrannusMultiplier::GetValue(Action* action)
++{
++    if (!PlayerbotAI::IsDps(bot))
++        return 1.0f;
++    if (!dynamic_cast<DpsAssistAction*>(action) && action->getThreatType() != Action::ActionThreatType::Aoe)
++        return 1.0f;
++    Unit* boss = FindThreatTarget(bot, "scourgelord tyrannus");
++    return boss && boss->IsAlive() && boss->IsInCombat() ? 0.0f : 1.0f;
++}
++
+ float IckAndKrickMultiplier::GetValue(Action* action)
+ {
+     Unit* boss = FindThreatTarget(bot, "ick");
+diff --git a/src/Ai/Dungeon/PoS/PoSMultipliers.h b/src/Ai/Dungeon/PoS/PoSMultipliers.h
+index 0268d3ab..8bce8e8b 100644
+--- a/src/Ai/Dungeon/PoS/PoSMultipliers.h
++++ b/src/Ai/Dungeon/PoS/PoSMultipliers.h
+@@ -25,4 +25,14 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// During Tyrannus the friendly general summons a Fallen Warrior every 3 s (up to 3) to fight the freed slaves
++// (pit_of_saron.cpp EVENT_GENERAL_SUMMON_FALLEN_WARRIOR). Dps assist and area attacks pulled them onto the group:
++// 13 of them in one 108 s fight, 4 of 8 runs wiped at Tyrannus (pos_noaw). Damage dealers stay on Tyrannus.
++class TyrannusMultiplier : public Multiplier
++{
++public:
++    TyrannusMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "tyrannus focus") {}
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index 3226dd0e..df89cf22 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -16,6 +16,10 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("garfrost permafrost",
+         { NextAction("garfrost hide behind rock", ACTION_RAID + 1) }));
+ 
++    // Above the heals and Pain Suppression on the tank: the burst is a one-shot.
++    triggers.push_back(new TriggerNode("deep freeze",
++        { NextAction("deep freeze", ACTION_EMERGENCY + 3) }));
++
+     triggers.push_back(new TriggerNode("freezing circle",
+         { NextAction("freezing circle", ACTION_RAID + 6) }));
+ 
+@@ -31,4 +35,5 @@ void WotlkDungeonPoSStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+ {
+     multipliers.push_back(new IckAndKrickMultiplier(botAI));
+     multipliers.push_back(new ColdwraithMultiplier(botAI));
++    multipliers.push_back(new TyrannusMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index f70ac387..2a906229 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["tyrannus"] = &WotlkDungeonPoSTriggerContext::tyrannus;
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
++        creators["deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+         creators["coldwraith first"] = &WotlkDungeonPoSTriggerContext::coldwraith_first;
+     }
+ 
+@@ -27,6 +28,7 @@ private:
+     static Trigger* tyrannus(PlayerbotAI* botAI) { return new TyrannusTrigger(botAI); }
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
++    static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+     static Trigger* coldwraith_first(PlayerbotAI* botAI) { return new ColdwraithFirstTrigger(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 5a1a8b91..b7c0a8e7 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -15,29 +15,83 @@ bool IckAndKrickTrigger::IsActive()
+ 
+ bool GarfrostPermafrostTrigger::IsActive()
+ {
+-    // Permafrost skips any target with a Saronite Rock between it and Garfrost. A healer behind a rock loses line of
+-    // sight to the tank, and melee damage dealers stepping out cost more damage than the stacks they save (heroic
+-    // run1288-1291 with melee hiding: 0/4, boss at 39-69%, against 1/3 ranged-only), so ranged and the tank use it.
+-    // The tank goes later and takes Garfrost with him: the boss has to walk around the rock, and each stack lasts
+-    // only 3 s without a refresh (70336), so a few seconds out of his line of sight clear them all.
+-    bool const tank = botAI->IsTank(bot);
+-    if (!tank && (botAI->IsHeal(bot) || !botAI->IsRanged(bot)))
++    // Permafrost skips any target with a Saronite Rock between it and Garfrost, and each stack lasts only 3 s without
++    // a refresh (70336), so a few seconds behind a rock clear them all. The tank takes Garfrost with him (the boss
++    // walks round the rock). Each stack also raises damage taken (aura 87), and Deep Freeze (72930) bursts after
++    // 14 s for 6000 frost (70384) that the stacks multiply: 4.8-5.8k on a cleared tank or mage, 28-67k on a rogue
++    // or priest still carrying them. Melee and the healer used to stay out (heroic run1288-1291, low gear, the
++    // boss outlived the lost damage) and took 17 of 17 Garfrost deaths in 38 h5g fights (pos-run-2026-12-08,
++    // stacks up to 30 or a Deep Freeze burst), so everyone hides now.
++    Unit* boss = FindThreatTarget(bot, "forgemaster garfrost");
++    if (!boss || !boss->IsInCombat())
+         return false;
+ 
+-    // Hide once the stacks start to hurt; behind the rock they are no longer refreshed, the aura runs out
+-    // and the trigger releases the bot back to its rotation.
+-    uint8 const hideAtStacks = tank ? 8 : 6;
+     Aura* permafrost = bot->GetAura(SPELL_PERMAFROST_AURA_HC);
+     if (!permafrost)
+         permafrost = bot->GetAura(SPELL_PERMAFROST_AURA);
+-    if (!permafrost || permafrost->GetStackAmount() < hideAtStacks)
++    uint8 const stacks = permafrost ? permafrost->GetStackAmount() : 0;
++
++    Aura* deepFreeze = bot->GetAura(SPELL_DEEP_FREEZE_AURA_HC);
++    if (!deepFreeze)
++        deepFreeze = bot->GetAura(SPELL_DEEP_FREEZE_AURA);
++
++    // Behind the rock the stacks stop refreshing and drop, which releases the trigger; a Deep Freeze target stays
++    // for the burst's last 6 s so it lands on no stacks.
++    bool hide;
++    if (deepFreeze && (stacks >= 2 || deepFreeze->GetDuration() <= 6 * IN_MILLISECONDS))
++        hide = true;
++    else
++    {
++        uint8 const hideAtStacks = botAI->IsTank(bot) ? 8 : botAI->IsRanged(bot) && !botAI->IsHeal(bot) ? 6 : 10;
++        hide = stacks >= hideAtStacks;
++    }
++    if (!hide)
+         return false;
+ 
++    return bot->FindNearestGameObject(GO_SARONITE_ROCK, 80.0f) != nullptr;
++}
++
++Unit* DeepFreezeVictim(PlayerbotAI* botAI, Player* bot, Aura*& deepFreeze)
++{
+     Unit* boss = FindThreatTarget(bot, "forgemaster garfrost");
+     if (!boss || !boss->IsInCombat())
++        return nullptr;
++
++    for (ObjectGuid const& guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("group members")->Get())
++    {
++        Unit* member = botAI->GetUnit(guid);
++        if (!member || !member->IsAlive())
++            continue;
++        deepFreeze = member->GetAura(SPELL_DEEP_FREEZE_AURA_HC);
++        if (!deepFreeze)
++            deepFreeze = member->GetAura(SPELL_DEEP_FREEZE_AURA);
++        if (deepFreeze)
++            return member;
++    }
++    return nullptr;
++}
++
++bool DeepFreezeTrigger::IsActive()
++{
++    Aura* deepFreeze = nullptr;
++    Unit* frozen = DeepFreezeVictim(botAI, bot, deepFreeze);
++    if (!frozen)
+         return false;
+ 
+-    return bot->FindNearestGameObject(GO_SARONITE_ROCK, 80.0f) != nullptr;
++    // Ice Block makes the mage immune when the burst lands.
++    if (frozen == bot && bot->getClass() == CLASS_MAGE)
++        return deepFreeze->GetDuration() <= 2500 && botAI->CanCastSpell("ice block", bot);
++
++    // Only the burst's last 6 s: a shield put on early was broken by Permafrost ticks 5 s before it, and Weakened Soul
++    // kept a second one off; the rogue took the 17.5k at 14.4k of 18.5k health (pos_noaw realm 8).
++    if (!botAI->IsHeal(bot) || deepFreeze->GetDuration() > 6000)
++        return false;
++    if (!frozen->HasAura(SPELL_WEAKENED_SOUL_POS) && botAI->CanCastSpell("power word: shield", frozen))
++        return true;
++    if (deepFreeze->GetDuration() <= 4000 && !frozen->HasAura(SPELL_PAIN_SUPPRESSION_POS) &&
++        botAI->CanCastSpell("pain suppression", frozen))
++        return true;
++    return frozen->GetHealthPct() < 100.0f && botAI->CanCastSpell("flash heal", frozen);
+ }
+ 
+ bool FreezingCircleTrigger::IsActive()
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index cf3d1c4c..5b78a3f8 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -41,6 +41,10 @@ enum PitOfSaronIDs
+     RIMEFANG_SPELL_HOARFROST_HC2        = 69645,
+     SPELL_PERMAFROST_AURA               = 68786,
+     SPELL_PERMAFROST_AURA_HC            = 70336,
++    SPELL_DEEP_FREEZE_AURA              = 70381,
++    SPELL_DEEP_FREEZE_AURA_HC           = 72930,
++    SPELL_WEAKENED_SOUL_POS             = 6788,
++    SPELL_PAIN_SUPPRESSION_POS          = 33206,
+ };
+ 
+ class IckAndKrickTrigger : public Trigger
+@@ -59,6 +63,20 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Deep Freeze (72930) bursts after 14 s for 6000 frost (70384), and in the mace phase Garfrost's Forge Frostborn Mace
++// adds 200% to his frost damage (70335, aura 79 school 16): about 18k, more with Permafrost stacks (aura 87, frost).
++// Mage and shaman have 16.5-17.2k health, so clearing the stacks is not enough: 3 of 3 Garfrost deaths in
++// pos_garfhide were a full-health caster with 0-4 stacks. The target needs a shield or a cooldown before the burst.
++Unit* DeepFreezeVictim(PlayerbotAI* botAI, Player* bot, Aura*& deepFreeze);
++
++class DeepFreezeTrigger : public Trigger
++{
++public:
++    DeepFreezeTrigger(PlayerbotAI* ai) : Trigger(ai, "deep freeze") {}
++
++    bool IsActive() override;
++};
++
+ // The tunnel's Wrathbone Coldwraiths summon an invisible stalker under the group (Freezing Circle, 69574); five
+ // seconds later it bursts (34779) for 9-14k on everyone round it. Three of five died to one in the ambush (run 2283).
+ class FreezingCircleTrigger : public Trigger
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 58685b4f..26f07491 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -1879,8 +1879,8 @@ void PlayerbotAI::DoNextAction(bool min)
+     // Only when there is something to fight: "attackers" (threat-list units in LOS). A bot flagged in combat with no
+     // reachable attacker (run 496: tank pulling a ghoul behind a door, pull_rejected los=false) must stay in the
+     // non-combat engine, where the pull/approach flow lives; forcing it into the combat engine deadlocked the pull.
+-    if (currentEngine == engines[BOT_STATE_NON_COMBAT] && bot->IsInCombat() &&
+-        !aiObjectContext->GetValue<GuidVector>("attackers")->Get().empty())
++    // A healer also counts its group's fight out of sight (HasFight).
++    if (currentEngine == engines[BOT_STATE_NON_COMBAT] && HasFight())
+     {
+         Unit* currentTarget = aiObjectContext->GetValue<Unit*>("current target")->Get();
+         if (currentTarget != nullptr)
+@@ -5305,6 +5305,32 @@ bool PlayerbotAI::AllowActive(ActivityType activityType)
+     return ActivityNumber < mod;
+ }
+ 
++// A healer fights when its group does, seen or not: Trial of the Champion's herald, where the grand champions are
++// fought, stands 5 yd south of a line-of-sight wall across the arena, and a priest knocked behind it by Blast Wave saw
++// no attacker, dropped to the non-combat engine (no heals, no walking back into sight) and stood there 23 s at full
++// mana while the shaman died (toc-1208d realm 6; toc-1208b realm 5: 14 s, tank down to 7%). In the combat engine
++// "reach party member to heal" walks it back. Not for the others: a tank with no attacker in sight pulls from the
++// non-combat engine (run 496). Same reach as "party member to heal no los".
++bool PlayerbotAI::HasFight()
++{
++    if (!bot->IsInCombat())
++        return false;
++    if (!aiObjectContext->GetValue<GuidVector>("attackers")->Get().empty())
++        return true;
++    Group* group = bot->GetGroup();
++    if (!group || !IsHeal(bot))
++        return false;
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (member && member != bot && member->IsAlive() && member->IsInCombat() && member->IsInMap(bot) &&
++            bot->GetDistance2d(member) < sPlayerbotAIConfig.HealDistance * 2 &&
++            !member->GetThreatMgr().GetThreatenedByMeList().empty())
++            return true;
++    }
++    return false;
++}
++
+ bool PlayerbotAI::AllowActivity(ActivityType activityType, bool checkNow)
+ {
+     const int activityIndex = static_cast<int>(activityType);
+diff --git a/src/Bot/PlayerbotAI.h b/src/Bot/PlayerbotAI.h
+index 0cceafb9..5a39cde0 100644
+--- a/src/Bot/PlayerbotAI.h
++++ b/src/Bot/PlayerbotAI.h
+@@ -585,6 +585,9 @@ public:
+     bool AllowActivity(ActivityType activityType = ALL_ACTIVITY, bool checkNow = false);
+     bool IsActivityAllowedCached() const { return allowActive[ALL_ACTIVITY]; }
+     uint32 AutoScaleActivity(uint32 mod);
++    // In combat with something to fight: an attacker in sight or, for a healer, a member within reach being attacked.
++    // The one rule for running the combat engine (engine-sync and drop target).
++    bool HasFight();
+ 
+     // Check if player is safe to use.
+     bool IsSafe(Player* player);
