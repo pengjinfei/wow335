@@ -1,0 +1,82 @@
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.cpp b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+index d1e7f2cd..ea8702a4 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.cpp
++++ b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+@@ -60,8 +60,25 @@ bool CheckStealthAction::Execute(Event /*event*/)
+ bool CastVanishAction::isUseful()
+ {
+     // do not use with WSG flag or EYE flag
+-    return !bot->HasAura(BG_WS_SPELL_WARSONG_FLAG) && !bot->HasAura(BG_WS_SPELL_SILVERWING_FLAG) &&
+-           !bot->HasAura(BG_EY_NETHERSTORM_FLAG_SPELL);
++    if (bot->HasAura(BG_WS_SPELL_WARSONG_FLAG) || bot->HasAura(BG_WS_SPELL_SILVERWING_FLAG) ||
++        bot->HasAura(BG_EY_NETHERSTORM_FLAG_SPELL))
++        return false;
++    // Vanish hands what attacks the rogue to whoever else it has threat on; one with nobody else leaves combat and
++    // goes home. A Hadronox crusher pack that engaged the stealthed rogue did so, and its evade reset the whole
++    // encounter (Azjol-Nerub, xd9 realm 6 and xd_anb realm 8).
++    for (Unit* attacker : bot->getAttackers())
++    {
++        bool other = false;
++        for (ThreatReference const* ref : attacker->GetThreatMgr().GetUnsortedThreatList())
++            if (ref->GetVictim() != bot && ref->GetVictim()->IsControlledByPlayer())
++            {
++                other = true;
++                break;
++            }
++        if (!other)
++            return false;
++    }
++    return true;
+ }
+ 
+ bool CastEnvenomAction::isUseful()
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.cpp b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+index dd4815a7..a2d226ce 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.cpp
++++ b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+@@ -127,3 +127,16 @@ float AnubarakHeroismMultiplier::GetValue(Action* action)
+     // 第三次出土之前一律不许放（判据与 AnubarakHeroismTrigger 完全一致）
+     return AnubarakAfterThirdEmerge(botAI, bot) ? 1.0f : 0.0f;
+ }
++
++float HadronoxWalkMultiplier::GetValue(Action* action)
++{
++    if (!action)
++        return 1.0f;
++    std::string const& name = action->getName();
++    if (action->getThreatType() != Action::ActionThreatType::Aoe && name != "consecration" &&
++        name != "fan of knives" && name != "living bomb" && name != "living bomb on attacker")
++        return 1.0f;
++    constexpr uint32 kHadronox = 28921;
++    Creature* boss = bot->FindNearestCreature(kHadronox, 30.0f);
++    return boss && boss->HasReactState(REACT_PASSIVE) ? 0.0f : 1.0f;
++}
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.h b/src/Ai/Dungeon/AN/ANMultipliers.h
+index 539a5bcc..2ad38d79 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.h
++++ b/src/Ai/Dungeon/AN/ANMultipliers.h
+@@ -40,4 +40,14 @@ class AnubarakHeroismMultiplier : public Multiplier
+         float GetValue(Action* action) override;
+ };
+ 
++// Hadronox walks up to the upper platform and webs the tunnel doors shut once there; hit on the way, she turns on the
++// group, never webs them and heals on the adds that keep coming (xd_an realm 1: a Living Bomb, Fan of Knives and
++// Consecration on door adds beside her path). No splash while she walks: the script keeps her passive until then.
++class HadronoxWalkMultiplier : public Multiplier
++{
++public:
++    HadronoxWalkMultiplier(PlayerbotAI* ai) : Multiplier(ai, "hadronox walk") {}
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/AN/ANStrategy.cpp b/src/Ai/Dungeon/AN/ANStrategy.cpp
+index e407cd9e..3b5c8c52 100644
+--- a/src/Ai/Dungeon/AN/ANStrategy.cpp
++++ b/src/Ai/Dungeon/AN/ANStrategy.cpp
+@@ -78,4 +78,5 @@ void WotlkDungeonANStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new KrikthirMultiplier(botAI));
+     multipliers.push_back(new AnubarakMageManaMultiplier(botAI));
+     multipliers.push_back(new AnubarakHeroismMultiplier(botAI));
++    multipliers.push_back(new HadronoxWalkMultiplier(botAI));
+ }
