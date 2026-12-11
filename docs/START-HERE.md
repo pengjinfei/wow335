@@ -24,6 +24,7 @@
 | 灵魂洪炉 | 5/5（pullmargin-fos-1118） | — | [FoS](testing/bosses/heroic-fos-run/README.md) |
 | 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
 | 乌特加德之巅 | 4/5（pullmargin-up-1118） | — | [UP](testing/bosses/heroic-up-run/README.md) |
+| 映像大厅（219 档） | **8/8+8/8 零死亡两次**（aj219/aj219b、al219/al219b）；最终二进制 6/6 零死亡（regress r7，12-11） | 逃亡两墙之间顺劈斩打到远程 3–7 次/批（遗留） | [hor-run](investigations/hor-run-2026-12-09/FINDINGS.md) |
 
 证据目录：`docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/<批次>/`（FINDINGS.md、run.py、realmN/events.tsv.gz；逐动作日志 `*.txt.gz` 只在本机）。五本回归与拉怪射程：[regress-1117](investigations/hos-tribunal-taunt-targets-2026-11-06/evidence/regress-1117-FINDINGS.md)。
 
