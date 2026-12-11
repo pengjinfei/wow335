@@ -1,0 +1,62 @@
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 1fd5a544..84912ab2 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -477,11 +477,11 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+     auto const reject = [&](char const* reason)
+     {
+         LogTribunalMove(botAI, bot, getName(), reason, mapId, x, y, z, priority);
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+-            sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 668) && bot->IsInCombat() && getName() == "reach party member to heal" &&
++            sLog->ShouldLog("playerbots", LOG_LEVEL_DEBUG))
+         {
+             LastMovement const& last = AI_VALUE(LastMovement&, "last movement");
+-            LOG_TRACE("playerbots.tribunaltaunt",
++            LOG_DEBUG("playerbots",
+                       "tribunal-heal-move app_ms={} bot={} reason={} moving={} request={:.3f},{:.3f},{:.3f} "
+                       "previous={:.3f},{:.3f},{:.3f} last_ms={} wait_ms={:.0f} priority={} previous_priority={} "
+                       "issuer='{}'",
+@@ -1192,14 +1192,22 @@ bool MovementAction::ReachCombatTo(Unit* target, float distance)
+ {
+     auto const trace = [&](bool moved, char const* stage, uint32 pathType = 0)
+     {
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+-            sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+-            LOG_TRACE("playerbots.tribunaltaunt",
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 668) && bot->IsInCombat() && getName() == "reach party member to heal" &&
++            sLog->ShouldLog("playerbots", LOG_LEVEL_DEBUG))
++            LOG_DEBUG("playerbots",
+                       "tribunal-heal-reach app_ms={} bot={} target={} stage={} moved={} moving={} "
+-                      "dist={:.2f} range={:.2f} los={} path_type={}",
++                      "dist={:.2f} range={:.2f} los={} path_type={} los_vmap={} los_go={} "
++                      "bot_pos={:.2f},{:.2f},{:.2f} target_pos={:.2f},{:.2f},{:.2f}",
+                       getMSTime(), bot->GetName(), target ? target->GetName() : "none", stage, moved,
+                       !bot->movespline->Finalized(), target ? bot->GetExactDist(target) : -1.0f, distance,
+-                      target && bot->IsInMap(target) && bot->IsWithinLOSInMap(target), pathType);
++                      target && bot->IsInMap(target) && bot->IsWithinLOSInMap(target), pathType,
++                      target && bot->IsInMap(target) &&
++                          bot->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::Nothing, LINEOFSIGHT_CHECK_VMAP),
++                      target && bot->IsInMap(target) &&
++                          bot->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::Nothing, LINEOFSIGHT_CHECK_GOBJECT_ALL),
++                      bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++                      target ? target->GetPositionX() : 0.0f, target ? target->GetPositionY() : 0.0f,
++                      target ? target->GetPositionZ() : 0.0f);
+         return moved;
+     };
+     if (!IsMovingAllowed(target))
+diff --git a/src/Ai/Base/Value/AoeHealValues.cpp b/src/Ai/Base/Value/AoeHealValues.cpp
+index bd825383..4daa0d40 100644
+--- a/src/Ai/Base/Value/AoeHealValues.cpp
++++ b/src/Ai/Base/Value/AoeHealValues.cpp
+@@ -32,7 +32,9 @@ uint8 AoeHealValue::Calculate()
+         if (!player || !player->IsAlive())
+             continue;
+ 
+-        if (player->GetDistance(bot) >= sPlayerbotAIConfig.SightDistance)
++        // Only members a group heal can reach: counting out to sight distance (100 yd) started an 8 s Divine Hymn
++        // with every wounded member 43-59 yd away, which healed only the priest (Halls of Reflection, Falric).
++        if (player->GetDistance(bot) >= sPlayerbotAIConfig.HealDistance)
+             continue;
+ 
+         float percent = (static_cast<float>(player->GetHealth()) / player->GetMaxHealth()) * 100;

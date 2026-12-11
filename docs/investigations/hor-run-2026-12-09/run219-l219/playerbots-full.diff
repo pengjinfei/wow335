@@ -1,0 +1,536 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 0aa937ef..a2405aa0 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -580,7 +580,10 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                 return true;
+             }
+         }
+-        if (!npc || bot->GetExactDist(npc) > GOSSIP_DISTANCE)
++        // The range a player talks from, as the core checks it: Jaina's escape post sits off the navmesh and the
++        // leader's path ends 4.99 yd from her, out of a 4 yd centre-to-centre limit, so the escape never started
++        // (hor g219b realms 4, 6, 8).
++        if (!npc || !npc->IsWithinDistInMap(bot, INTERACTION_DISTANCE))
+         {
+             float const x = npc ? npc->GetPositionX() : item->x;
+             float const y = npc ? npc->GetPositionY() : item->y;
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index d0b92152..020c2b06 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -60,7 +60,6 @@ private:
+     static constexpr uint32 CC_NO_PLAN_MS = 10000;        // no crowd-control icon after this long: pull anyway
+     static constexpr float OBJECT_SIGHT = 80.0f;          // closer than this, an object item is judged by its state
+     static constexpr uint32 WAVE_WAIT_MS = 20000;       // a wave waits this long for a resurrection or a drink
+-    static constexpr float GOSSIP_DISTANCE = 4.0f;        // close enough to talk to a creature
+     static constexpr float SUMMON_SIGHT = 80.0f;          // closer than this, a summoned pack is judged by what stands
+     static constexpr uint32 MAX_USE_ATTEMPTS = 5;         // uses of one object before it is skipped
+     static constexpr uint32 HELD_IN_COMBAT_MS = 15000;    // a member in combat this long: go to what holds it
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 1fd5a544..84912ab2 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -477,11 +477,11 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+     auto const reject = [&](char const* reason)
+     {
+         LogTribunalMove(botAI, bot, getName(), reason, mapId, x, y, z, priority);
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+-            sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 668) && bot->IsInCombat() && getName() == "reach party member to heal" &&
++            sLog->ShouldLog("playerbots", LOG_LEVEL_DEBUG))
+         {
+             LastMovement const& last = AI_VALUE(LastMovement&, "last movement");
+-            LOG_TRACE("playerbots.tribunaltaunt",
++            LOG_DEBUG("playerbots",
+                       "tribunal-heal-move app_ms={} bot={} reason={} moving={} request={:.3f},{:.3f},{:.3f} "
+                       "previous={:.3f},{:.3f},{:.3f} last_ms={} wait_ms={:.0f} priority={} previous_priority={} "
+                       "issuer='{}'",
+@@ -1192,14 +1192,22 @@ bool MovementAction::ReachCombatTo(Unit* target, float distance)
+ {
+     auto const trace = [&](bool moved, char const* stage, uint32 pathType = 0)
+     {
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+-            sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+-            LOG_TRACE("playerbots.tribunaltaunt",
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 668) && bot->IsInCombat() && getName() == "reach party member to heal" &&
++            sLog->ShouldLog("playerbots", LOG_LEVEL_DEBUG))
++            LOG_DEBUG("playerbots",
+                       "tribunal-heal-reach app_ms={} bot={} target={} stage={} moved={} moving={} "
+-                      "dist={:.2f} range={:.2f} los={} path_type={}",
++                      "dist={:.2f} range={:.2f} los={} path_type={} los_vmap={} los_go={} "
++                      "bot_pos={:.2f},{:.2f},{:.2f} target_pos={:.2f},{:.2f},{:.2f}",
+                       getMSTime(), bot->GetName(), target ? target->GetName() : "none", stage, moved,
+                       !bot->movespline->Finalized(), target ? bot->GetExactDist(target) : -1.0f, distance,
+-                      target && bot->IsInMap(target) && bot->IsWithinLOSInMap(target), pathType);
++                      target && bot->IsInMap(target) && bot->IsWithinLOSInMap(target), pathType,
++                      target && bot->IsInMap(target) &&
++                          bot->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::Nothing, LINEOFSIGHT_CHECK_VMAP),
++                      target && bot->IsInMap(target) &&
++                          bot->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::Nothing, LINEOFSIGHT_CHECK_GOBJECT_ALL),
++                      bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++                      target ? target->GetPositionX() : 0.0f, target ? target->GetPositionY() : 0.0f,
++                      target ? target->GetPositionZ() : 0.0f);
+         return moved;
+     };
+     if (!IsMovingAllowed(target))
+diff --git a/src/Ai/Base/Value/AoeHealValues.cpp b/src/Ai/Base/Value/AoeHealValues.cpp
+index bd825383..4daa0d40 100644
+--- a/src/Ai/Base/Value/AoeHealValues.cpp
++++ b/src/Ai/Base/Value/AoeHealValues.cpp
+@@ -32,7 +32,9 @@ uint8 AoeHealValue::Calculate()
+         if (!player || !player->IsAlive())
+             continue;
+ 
+-        if (player->GetDistance(bot) >= sPlayerbotAIConfig.SightDistance)
++        // Only members a group heal can reach: counting out to sight distance (100 yd) started an 8 s Divine Hymn
++        // with every wounded member 43-59 yd away, which healed only the priest (Halls of Reflection, Falric).
++        if (player->GetDistance(bot) >= sPlayerbotAIConfig.HealDistance)
+             continue;
+ 
+         float percent = (static_cast<float>(player->GetHealth()) / player->GetMaxHealth()) * 100;
+diff --git a/src/Ai/Dungeon/HoR/HoRActionContext.h b/src/Ai/Dungeon/HoR/HoRActionContext.h
+index 78471eab..2bb16a12 100644
+--- a/src/Ai/Dungeon/HoR/HoRActionContext.h
++++ b/src/Ai/Dungeon/HoR/HoRActionContext.h
+@@ -16,10 +16,16 @@ public:
+     WotlkDungeonHoRActionContext()
+     {
+         creators["hor escape keep up"] = &WotlkDungeonHoRActionContext::hor_escape_keep_up;
++        creators["hor escape formation"] = &WotlkDungeonHoRActionContext::hor_escape_formation;
++        creators["hor wave stack"] = &WotlkDungeonHoRActionContext::hor_wave_stack;
++        creators["hor interrupt volley"] = &WotlkDungeonHoRActionContext::hor_interrupt_volley;
+     }
+ 
+ private:
++    static Action* hor_interrupt_volley(PlayerbotAI* ai) { return new HoRInterruptVolleyAction(ai); }
++    static Action* hor_wave_stack(PlayerbotAI* ai) { return new HoRWaveStackAction(ai); }
+     static Action* hor_escape_keep_up(PlayerbotAI* ai) { return new HoREscapeKeepUpAction(ai); }
++    static Action* hor_escape_formation(PlayerbotAI* ai) { return new HoREscapeFormationAction(ai); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/HoR/HoRActions.cpp b/src/Ai/Dungeon/HoR/HoRActions.cpp
+index a9a96d80..a720fcc8 100644
+--- a/src/Ai/Dungeon/HoR/HoRActions.cpp
++++ b/src/Ai/Dungeon/HoR/HoRActions.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "HoRActions.h"
+ #include "HoRTriggers.h"
++#include "MgTShared.h"
+ #include "Playerbots.h"
+ 
+ bool HoREscapeKeepUpAction::Execute(Event /*event*/)
+@@ -14,10 +15,14 @@ bool HoREscapeKeepUpAction::Execute(Event /*event*/)
+     if (!escape.leader)
+         return false;
+ 
+-    // Gather a few yards around the leader, spread by group slot.
+-    float const angle = escape.leader->GetOrientation() + float(botAI->GetGroupSlotIndex(bot)) * 1.256637f;
+-    float const x = escape.leader->GetPositionX() + 5.0f * std::cos(angle);
+-    float const y = escape.leader->GetPositionY() + 5.0f * std::sin(angle);
++    // At a wall: the wall formation. On the way: a few yards around the leader, spread by group slot.
++    float x, y, z;
++    if (!GetHoREscapeSpot(bot, escape.leader, x, y, z))
++    {
++        float const angle = escape.leader->GetOrientation() + float(botAI->GetGroupSlotIndex(bot)) * 1.256637f;
++        x = escape.leader->GetPositionX() + 5.0f * std::cos(angle);
++        y = escape.leader->GetPositionY() + 5.0f * std::sin(angle);
++    }
+     if (!sPlayerbotAIConfig.LogInGroupOnly)
+         LOG_DEBUG("playerbots", "hor-escape bot={} leaderDist={:.1f} lkBehind={:.1f}", bot->GetName(),
+                   bot->GetExactDist2d(escape.leader),
+@@ -26,3 +31,35 @@ bool HoREscapeKeepUpAction::Execute(Event /*event*/)
+     return MoveTo(bot->GetMapId(), x, y, escape.leader->GetPositionZ(), false, false, false, true,
+                   MovementPriority::MOVEMENT_COMBAT);
+ }
++
++bool HoREscapeFormationAction::Execute(Event /*event*/)
++{
++    HoREscape const escape = GetHoREscape(bot);
++    float x, y, z;
++    if (!escape.leader || !GetHoREscapeSpot(bot, escape.leader, x, y, z))
++        return false;
++    bot->UpdateAllowedPositionZ(x, y, z);
++    if (!sPlayerbotAIConfig.LogInGroupOnly)
++        LOG_DEBUG("playerbots", "hor-escape-formation bot={} dist={:.1f} leaderDist={:.1f}", bot->GetName(),
++                  bot->GetExactDist2d(x, y), bot->GetExactDist2d(escape.leader));
++    return MoveTo(bot->GetMapId(), x, y, z, false, false, false, true, MovementPriority::MOVEMENT_COMBAT);
++}
++
++bool HoRInterruptVolleyAction::Execute(Event /*event*/)
++{
++    Creature* doctor = GetHoRVolleyCaster(bot);
++    // Urgency 0: dedicated interrupts only (kick, wind shear, counterspell), no stuns.
++    return doctor && !MagistersTerrace::CastInterrupt(botAI, doctor, 0).empty();
++}
++
++bool HoRWaveStackAction::Execute(Event /*event*/)
++{
++    float x, y;
++    GetHoRWaveStackSpot(bot, x, y);
++    float z = bot->GetPositionZ();
++    bot->UpdateAllowedPositionZ(x, y, z);
++    if (!sPlayerbotAIConfig.LogInGroupOnly)
++        LOG_DEBUG("playerbots", "hor-wave-stack bot={} dist={:.1f}", bot->GetName(),
++                  bot->GetExactDist2d(HOR_WAVE_STACK_X, HOR_WAVE_STACK_Y));
++    return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_COMBAT);
++}
+diff --git a/src/Ai/Dungeon/HoR/HoRActions.h b/src/Ai/Dungeon/HoR/HoRActions.h
+index 14383e6a..f3fc67ec 100644
+--- a/src/Ai/Dungeon/HoR/HoRActions.h
++++ b/src/Ai/Dungeon/HoR/HoRActions.h
+@@ -16,4 +16,27 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class HoREscapeFormationAction : public MovementAction
++{
++public:
++    HoREscapeFormationAction(PlayerbotAI* ai) : MovementAction(ai, "hor escape formation") {}
++    bool Execute(Event event) override;
++};
++
++// Interrupt a witch doctor's volley whatever the bot is attacking: the class interrupts only watch the current target,
++// which during the escape is mostly an abomination or a ghoul (hor g219c: 27-69 volleys landed a run, ~10 interrupts).
++class HoRInterruptVolleyAction : public Action
++{
++public:
++    HoRInterruptVolleyAction(PlayerbotAI* ai) : Action(ai, "hor interrupt volley") {}
++    bool Execute(Event event) override;
++};
++
++class HoRWaveStackAction : public MovementAction
++{
++public:
++    HoRWaveStackAction(PlayerbotAI* ai) : MovementAction(ai, "hor wave stack") {}
++    bool Execute(Event event) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/HoR/HoRStrategy.cpp b/src/Ai/Dungeon/HoR/HoRStrategy.cpp
+index b5691fa4..047ab90e 100644
+--- a/src/Ai/Dungeon/HoR/HoRStrategy.cpp
++++ b/src/Ai/Dungeon/HoR/HoRStrategy.cpp
+@@ -11,8 +11,14 @@ void WotlkDungeonHoRStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
+     triggers.push_back(new TriggerNode("hor wave boss boost",
+         { NextAction("heroism", ACTION_RAID + 1), NextAction("bloodlust", ACTION_RAID + 1) }));
++    // Above the heals (they cannot land through the plinth anyway), under avoid aoe (ACTION_EMERGENCY).
++    triggers.push_back(new TriggerNode("hor wave stack", { NextAction("hor wave stack", ACTION_RAID + 2) }));
+     triggers.push_back(new TriggerNode("hor escape keep up",
+         { NextAction("hor escape keep up", ACTION_RAID + 4) }));
++    triggers.push_back(new TriggerNode("hor escape formation",
++        { NextAction("hor escape formation", ACTION_RAID + 3) }));
++    triggers.push_back(new TriggerNode("hor witch doctor volley",
++        { NextAction("hor interrupt volley", ACTION_INTERRUPT + 5) }));
+ }
+ 
+ void WotlkDungeonHoRStrategy::InitMultipliers(std::vector<Multiplier*>& multipliers)
+diff --git a/src/Ai/Dungeon/HoR/HoRTriggerContext.h b/src/Ai/Dungeon/HoR/HoRTriggerContext.h
+index e6eb8078..bb94a70d 100644
+--- a/src/Ai/Dungeon/HoR/HoRTriggerContext.h
++++ b/src/Ai/Dungeon/HoR/HoRTriggerContext.h
+@@ -17,10 +17,16 @@ public:
+     {
+         creators["hor wave boss boost"] = &WotlkDungeonHoRTriggerContext::hor_wave_boss_boost;
+         creators["hor escape keep up"] = &WotlkDungeonHoRTriggerContext::hor_escape_keep_up;
++        creators["hor escape formation"] = &WotlkDungeonHoRTriggerContext::hor_escape_formation;
++        creators["hor wave stack"] = &WotlkDungeonHoRTriggerContext::hor_wave_stack;
++        creators["hor witch doctor volley"] = &WotlkDungeonHoRTriggerContext::hor_witch_doctor_volley;
+     }
+ 
+ private:
+     static Trigger* hor_escape_keep_up(PlayerbotAI* ai) { return new HoREscapeKeepUpTrigger(ai); }
++    static Trigger* hor_escape_formation(PlayerbotAI* ai) { return new HoREscapeFormationTrigger(ai); }
++    static Trigger* hor_witch_doctor_volley(PlayerbotAI* ai) { return new HoRWitchDoctorVolleyTrigger(ai); }
++    static Trigger* hor_wave_stack(PlayerbotAI* ai) { return new HoRWaveStackTrigger(ai); }
+     static Trigger* hor_wave_boss_boost(PlayerbotAI* ai) { return new HoRWaveBossBoostTrigger(ai); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/HoR/HoRTriggers.cpp b/src/Ai/Dungeon/HoR/HoRTriggers.cpp
+index d8a6c95f..18cd7512 100644
+--- a/src/Ai/Dungeon/HoR/HoRTriggers.cpp
++++ b/src/Ai/Dungeon/HoR/HoRTriggers.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "HoRTriggers.h"
++#include "InstanceScript.h"
+ #include "Playerbots.h"
+ 
+ HoRWaveBossState GetHoRWaveBossState(Player* bot)
+@@ -22,13 +23,33 @@ HoRWaveBossState GetHoRWaveBossState(Player* bot)
+     return state;
+ }
+ 
++Creature* GetHoRVolleyCaster(Player* bot)
++{
++    std::list<Creature*> doctors;
++    bot->GetCreatureListWithEntryInGrid(doctors, NPC_RISEN_WITCH_DOCTOR, 30.0f);
++    Creature* best = nullptr;
++    for (Creature* doctor : doctors)
++    {
++        Spell* spell = doctor->IsAlive() ? doctor->GetCurrentSpell(CURRENT_GENERIC_SPELL) : nullptr;
++        if (!spell || (spell->m_spellInfo->Id != SPELL_WD_VOLLEY && spell->m_spellInfo->Id != SPELL_WD_VOLLEY_H))
++            continue;
++        if (!best || bot->GetExactDist2d(doctor) < bot->GetExactDist2d(best))
++            best = doctor;
++    }
++    return best;
++}
++
+ HoREscape GetHoREscape(Player* bot)
+ {
+     HoREscape escape;
++    // The run starts at the gossip, which sets the Lich King's encounter in progress. Not his being in combat: he
++    // fights the leader through the confrontation before it, and keeping up with her as she walked to her escape post
++    // pulled the group's leader off the route's wait at the trigger, so no one ever talked to her (hor e219: 7 of 8).
++    InstanceScript* instance = bot->GetInstanceScript();
++    if (!instance || instance->GetBossState(HOR_BOSS_LICH_KING) != IN_PROGRESS)
++        return escape;
+     Creature* lichKing = bot->FindNearestCreature(NPC_ESCAPE_LICH_KING, 200.0f);
+-    // The run starts at the gossip (he leaves the ice prison and pulls everyone into combat); Remorseless Winter
+-    // only comes up at his second waypoint, by which time the leader is already ~90 yd ahead.
+-    if (!lichKing || !lichKing->IsAlive() || (!lichKing->IsInCombat() && !lichKing->HasAura(SPELL_REMORSELESS_WINTER)))
++    if (!lichKing || !lichKing->IsAlive())
+         return escape;
+ 
+     Creature* leader = bot->FindNearestCreature(NPC_ESCAPE_LEADER_JAINA, 250.0f);
+@@ -42,6 +63,69 @@ HoREscape GetHoREscape(Player* bot)
+     return escape;
+ }
+ 
++bool GetHoREscapeSpot(Player* bot, Creature* leader, float& x, float& y, float& z)
++{
++    if (!leader || leader->isMoving())
++        return false;
++
++    // Back along her way: she faces on towards the next wall.
++    float const back = Position::NormalizeOrientation(leader->GetOrientation() + float(M_PI));
++    float const across = Position::NormalizeOrientation(back + float(M_PI) / 2.0f);
++    float behind = HOR_ESCAPE_PARTY_BACK;
++    float side = 0.0f;
++    if (PlayerbotAI::IsTank(bot))
++        behind = HOR_ESCAPE_TANK_BACK;
++    else if (!PlayerbotAI::IsHeal(bot))
++    {
++        int rank = 0;
++        if (Group* group = bot->GetGroup())
++            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++            {
++                Player* member = ref->GetSource();
++                if (member == bot)
++                    break;
++                if (member && !PlayerbotAI::IsTank(member) && !PlayerbotAI::IsHeal(member))
++                    ++rank;
++            }
++        side = float(rank / 2 + 1) * (rank % 2 ? -1.0f : 1.0f) * HOR_ESCAPE_SPREAD;
++    }
++
++    x = leader->GetPositionX() + behind * std::cos(back) + side * std::cos(across);
++    y = leader->GetPositionY() + behind * std::sin(back) + side * std::sin(across);
++    z = leader->GetPositionZ();
++    // Clip to the passage: a spot inside its walls would be walked at forever.
++    leader->GetMap()->CheckCollisionAndGetValidCoords(leader, leader->GetPositionX(), leader->GetPositionY(),
++                                                      leader->GetPositionZ(), x, y, z);
++    return true;
++}
++
++bool HoRWallSummonsEngaged(Player* bot)
++{
++    for (uint32 entry : { NPC_RISEN_WITCH_DOCTOR, NPC_LUMBERING_ABOMINATION, NPC_RAGING_GHOUL })
++        if (Creature* add = bot->FindNearestCreature(entry, 40.0f, true))
++            if (add->IsInCombat())
++                return true;
++    return false;
++}
++
++bool HoREscapeFormationTrigger::IsActive()
++{
++    HoREscape const escape = GetHoREscape(bot);
++    float x, y, z;
++    if (!escape.leader || !GetHoREscapeSpot(bot, escape.leader, x, y, z))
++        return false;
++
++    float slack = HOR_ESCAPE_SPOT_SLACK;
++    if (HoRWallSummonsEngaged(bot))
++    {
++        // Once they are here the tank and melee fight them; ranged and healers keep their distance.
++        if (PlayerbotAI::IsTank(bot) || (!PlayerbotAI::IsRanged(bot) && !PlayerbotAI::IsHeal(bot)))
++            return false;
++        slack = HOR_ESCAPE_FIGHT_LEAVE;
++    }
++    return bot->GetExactDist2d(x, y) > slack;
++}
++
+ bool HoREscapeKeepUpTrigger::IsActive()
+ {
+     HoREscape const escape = GetHoREscape(bot);
+@@ -53,13 +137,67 @@ bool HoREscapeKeepUpTrigger::IsActive()
+     if (behind > HOR_ESCAPE_ZAP_BEHIND - 8.0f)
+         return true;
+ 
++    float const leaderDist = bot->GetExactDist2d(escape.leader);
++    // Fight each wall's summons at the leader's wall, as players do: they follow whoever they fight. Meeting them on the
++    // way left the group 40-135 yd behind her, split, and in the Lich King's Remorseless Winter (hor f219 realms 1, 6).
++    if (leaderDist > 25.0f)
++        return true;
++
+     // Summons of the current wall still up nearby: fight them here.
+     for (uint32 entry : { NPC_RISEN_WITCH_DOCTOR, NPC_LUMBERING_ABOMINATION, NPC_RAGING_GHOUL })
+         if (Creature* add = bot->FindNearestCreature(entry, 30.0f, true))
+             if (add->IsInCombat())
+                 return false;
+ 
+-    return bot->GetExactDist2d(escape.leader) > 15.0f;
++    return leaderDist > 15.0f;
++}
++
++bool HoRWaveStackTrigger::IsActive()
++{
++    if (!bot->IsInCombat() || !bot->IsAlive() || GetHoRWaveBossState(bot) == HoRWaveBossState::None)
++        return false;
++    float x, y;
++    GetHoRWaveStackSpot(bot, x, y);
++    return bot->GetExactDist2d(x, y) > HOR_WAVE_STACK_LEAVE;
++}
++
++void GetHoRWaveStackSpot(Player* bot, float& x, float& y)
++{
++    x = HOR_WAVE_STACK_X;
++    y = HOR_WAVE_STACK_Y;
++    if (PlayerbotAI::IsTank(bot))
++        return;
++    if (!PlayerbotAI::IsRanged(bot) && !PlayerbotAI::IsHeal(bot))
++    {
++        PlayerbotAI* botAI = GET_PLAYERBOT_AI(bot);
++        float const angle = float(botAI ? botAI->GetGroupSlotIndex(bot) : 0) * 1.256637f;
++        x += HOR_WAVE_STACK_RING * std::cos(angle);
++        y += HOR_WAVE_STACK_RING * std::sin(angle);
++        return;
++    }
++
++    // Away from the hall's centre, then across: the healer in the middle, other ranged alternating sides.
++    float const dx = HOR_WAVE_STACK_X - HOR_WAVE_CENTRE_X, dy = HOR_WAVE_STACK_Y - HOR_WAVE_CENTRE_Y;
++    float const len = std::sqrt(dx * dx + dy * dy);
++    float const ux = dx / len, uy = dy / len;
++    float side = 0.0f;
++    if (!PlayerbotAI::IsHeal(bot))
++    {
++        int rank = 0;
++        if (Group* group = bot->GetGroup())
++            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++            {
++                Player* member = ref->GetSource();
++                if (member == bot)
++                    break;
++                if (member && !PlayerbotAI::IsTank(member) && !PlayerbotAI::IsHeal(member) &&
++                    PlayerbotAI::IsRanged(member))
++                    ++rank;
++            }
++        side = float(rank / 2 + 1) * (rank % 2 ? -1.0f : 1.0f);
++    }
++    x += ux * HOR_WAVE_RANGED_BACK - uy * side * HOR_WAVE_RANGED_SPREAD;
++    y += uy * HOR_WAVE_RANGED_BACK + ux * side * HOR_WAVE_RANGED_SPREAD;
+ }
+ 
+ bool HoRWaveBossBoostTrigger::IsActive()
+diff --git a/src/Ai/Dungeon/HoR/HoRTriggers.h b/src/Ai/Dungeon/HoR/HoRTriggers.h
+index feca06c7..a0a63bf8 100644
+--- a/src/Ai/Dungeon/HoR/HoRTriggers.h
++++ b/src/Ai/Dungeon/HoR/HoRTriggers.h
+@@ -27,6 +27,32 @@ enum class HoRWaveBossState
+ 
+ HoRWaveBossState GetHoRWaveBossState(Player* bot);
+ 
++// Wave spirits engage the farthest player (SelectTargetMethod::MaxDistance) and chase in melee, so a spread group drags
++// them, and the tank after them, across the hall; the centre plinth and Frostmourne altar then block the healer's sight.
++// Players stack on the door side and let the waves come. 35 yd from the centre: inside the 40 yd restart check.
++constexpr float HOR_WAVE_STACK_X = 5285.6f;
++constexpr float HOR_WAVE_STACK_Y = 1980.8f;
++constexpr float HOR_WAVE_STACK_LEAVE = 8.0f;  // back to the stack once this far out
++constexpr float HOR_WAVE_STACK_RING = 3.0f;   // melee on a ring around the tank's spot
++// Ranged and healers stand back in the door corridor, away from the centre: the spirits fight on the tank, and the
++// ghostly priests' Circle of Destruction (72323) hits 10 yd around its target (2.8 members a cast when all stacked, hor
++// h219), as do the frost traps and Flamestrikes dropped on the pile. Spots 5 yd apart, the healer in the middle.
++constexpr float HOR_WAVE_CENTRE_X = 5309.5f;  // the spirits' circle (route "summoned" entry)
++constexpr float HOR_WAVE_CENTRE_Y = 2006.5f;
++constexpr float HOR_WAVE_RANGED_BACK = 12.0f;
++constexpr float HOR_WAVE_RANGED_SPREAD = 5.0f;
++
++// Where this bot stands during the waves.
++void GetHoRWaveStackSpot(Player* bot, float& x, float& y);
++
++class HoRWaveStackTrigger : public Trigger
++{
++public:
++    HoRWaveStackTrigger(PlayerbotAI* ai) : Trigger(ai, "hor wave stack") {}
++
++    bool IsActive() override;
++};
++
+ // Lich King escape: the Lich King (36954, unkillable, heals back to 75%) walks after the leader, who runs from ice
+ // wall to ice wall while the walls' summons are killed. Remorseless Winter (69780) is up for the whole run.
+ enum HoREscapeIds
+@@ -38,6 +64,9 @@ enum HoREscapeIds
+     NPC_LUMBERING_ABOMINATION    = 37069,
+     NPC_RAGING_GHOUL             = 36940,
+     SPELL_REMORSELESS_WINTER     = 69780,
++    SPELL_WD_VOLLEY              = 70145,  // Shadow Bolt Volley, every 9 s per witch doctor
++    SPELL_WD_VOLLEY_H            = 70184,
++    HOR_BOSS_LICH_KING           = 2,      // DATA_LICH_KING, the escape's encounter
+ };
+ 
+ // Every 2 s the Lich King zaps (10k) anyone with (x - lkX) + (y - lkY) > 20: the run heads towards -x/-y.
+@@ -49,7 +78,7 @@ struct HoREscape
+     Creature* leader = nullptr;
+ };
+ 
+-// Both are set only while the escape runs (the Lich King is in combat or has Remorseless Winter).
++// Both are set only while the escape runs (the Lich King's encounter is in progress).
+ HoREscape GetHoREscape(Player* bot);
+ 
+ // Keep up with the leader and stay clear of the Lich King's back: behind him, or a wall cleared and the leader gone
+@@ -62,6 +91,41 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Wall formation. Each wall's summons rise behind the group and each attacks the player nearest to it (JustSummoned:
++// SelectNearestPlayer, 1000 threat), which on a ring around the leader was whoever stood furthest back: the priest,
++// mage or rogue, the tank 3-10 yd further (hor j219). So while the leader stands at a wall the tank waits 12 yd back
++// along her way, the others 2 yd back: out of the summons' first pick, and out of the abominations' 10 yd Vomit Spray
++// cone and Cleave once the tank holds them. Spread across the passage; the healer in the middle.
++constexpr float HOR_ESCAPE_TANK_BACK = 12.0f;
++constexpr float HOR_ESCAPE_PARTY_BACK = 2.0f;
++constexpr float HOR_ESCAPE_SPREAD = 4.0f;
++constexpr float HOR_ESCAPE_SPOT_SLACK = 3.0f;  // before the summons engage
++constexpr float HOR_ESCAPE_FIGHT_LEAVE = 8.0f; // ranged and healers while fighting
++
++// False unless the leader stands still (at a wall); x/y are this bot's spot, clipped to what she can walk to.
++bool GetHoREscapeSpot(Player* bot, Creature* leader, float& x, float& y, float& z);
++// A wall summon in combat within 40 yd.
++bool HoRWallSummonsEngaged(Player* bot);
++
++class HoREscapeFormationTrigger : public Trigger
++{
++public:
++    HoREscapeFormationTrigger(PlayerbotAI* ai) : Trigger(ai, "hor escape formation") {}
++
++    bool IsActive() override;
++};
++
++// A witch doctor within 30 yd casting Shadow Bolt Volley, the escape's largest source of group damage.
++Creature* GetHoRVolleyCaster(Player* bot);
++
++class HoRWitchDoctorVolleyTrigger : public Trigger
++{
++public:
++    HoRWitchDoctorVolleyTrigger(PlayerbotAI* ai) : Trigger(ai, "hor witch doctor volley") {}
++
++    bool IsActive() override { return GetHoRVolleyCaster(bot); }
++};
++
+ // Heroism/Bloodlust once Falric or Marwyn engages. The generic boost trigger fires on "balance", which
+ // against a single 5-man boss never drops to its 50% threshold (Falric: 5x80 against 3x82), so on the
+ // boss itself it never casts.

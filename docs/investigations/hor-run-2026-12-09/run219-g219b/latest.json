@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-09T17:29:16.828227+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2619,
+      "attempt": 1788429842,
+      "started_at": "2026-12-09 17:03:09",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:14:56",
+      "terminal_row": "2619\t2026-12-09 17:14:56\t1788429842\twipe\t706214\t5\t"
+    },
+    {
+      "realm": 2,
+      "run": 2604,
+      "attempt": 1788429827,
+      "started_at": "2026-12-09 17:03:39",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:16:21",
+      "terminal_row": "2604\t2026-12-09 17:16:21\t1788429827\twipe\t761498\t5\t"
+    },
+    {
+      "realm": 3,
+      "run": 2615,
+      "attempt": 1788429838,
+      "started_at": "2026-12-09 17:04:15",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:17:22",
+      "terminal_row": "2615\t2026-12-09 17:17:22\t1788429838\taborted\t785252\t0\troute stalled at 68 yd (tank at 5291.0,1985.7,707.7)"
+    },
+    {
+      "realm": 4,
+      "run": 2612,
+      "attempt": 1788429836,
+      "started_at": "2026-12-09 17:04:47",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:28:09",
+      "terminal_row": "2612\t2026-12-09 17:28:09\t1788429836\taborted\t1401549\t0\tno progress for 300 s at 479 yd (tank at 5577.0,2240.5,733.0)"
+    },
+    {
+      "realm": 5,
+      "run": 2574,
+      "attempt": 1788429797,
+      "started_at": "2026-12-09 17:05:28",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:17:52",
+      "terminal_row": "2574\t2026-12-09 17:17:52\t1788429797\twipe\t742711\t5\t"
+    },
+    {
+      "realm": 6,
+      "run": 2542,
+      "attempt": 1788429765,
+      "started_at": "2026-12-09 17:06:03",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": false
+    },
+    {
+      "realm": 7,
+      "run": 2563,
+      "attempt": 1788429786,
+      "started_at": "2026-12-09 17:06:57",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-09 17:18:14",
+      "terminal_row": "2563\t2026-12-09 17:18:14\t1788429786\twipe\t674640\t5\t"
+    },
+    {
+      "realm": 8,
+      "run": 2543,
+      "attempt": 1788429766,
+      "started_at": "2026-12-09 17:07:57",
+      "scenario": "heroic-hor-run-h219",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": false
+    }
+  ],
+  "progress": [
+    {
+      "realm": 6,
+      "latest": "1376138\troute_progress:along=479 pos=5574.6,2241.0,733.0 alive=5/5 combat=false"
+    },
+    {
+      "realm": 8,
+      "latest": "1265586\troute_progress:along=479 pos=5571.7,2241.5,733.0 alive=5/5 combat=false"
+    }
+  ]
+}

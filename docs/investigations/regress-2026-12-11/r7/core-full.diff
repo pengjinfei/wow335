@@ -1,0 +1,22 @@
+diff --git a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+index 31d0dfacb..4cc930c11 100644
+--- a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
++++ b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+@@ -771,8 +771,15 @@ void PathGenerator::BuildPointPath(float const* startPoint, float const* endPoin
+             _pointPathLimit);    // maximum number of points
+     }
+ 
+-    // Special case with start and end positions very close to each other
+-    if (_polyLength == 1 && pointCount == 1 && !(dtResult & DT_SLOPE_TOO_STEEP))
++    // Special case with start and end positions very close to each other. Across a polygon border too: the smooth path
++    // starts and ends on the border, so a step of a few tenths of a yard collapses to one point and was reported as no
++    // path, which flagged a boss with its tank in melee range unreachable (it evaded every hit and regenerated).
++    // Only for a complete corridor and within the smooth path's own end tolerance: a partial corridor towards a floor
++    // overhead also ends beside the start, and as a two-point path it was the shortest candidate of a bot's height
++    // search, picked the floor overhead and froze Ahn'kahet's leader below node 1122 (regress 2026-12-11).
++    bool const collapsedStep =
++        !(_type & PATHFIND_INCOMPLETE) && InRangeYZX(startPoint, endPoint, SMOOTH_PATH_SLOP, 1.0f);
++    if ((_polyLength == 1 || collapsedStep) && pointCount == 1 && !(dtResult & DT_SLOPE_TOO_STEEP))
+     {
+         // First point is start position, append end position
+         dtVcopy(&pathPoints[1 * VERTEX_SIZE], endPoint);
