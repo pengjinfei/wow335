@@ -1,0 +1,368 @@
+"""Heroic Pit of Saron full run, pos_forced: mymac/pos 58ff54d6 + Icy Blast, icicle and Toxic Waste escapes move at MOVEMENT_FORCED (pos_forced/playerbots.diff); = 5b17efbf + Deep Freeze rename (6aedee42) merged with fork
+main 8d557519; raidtest mymac/pos 498f6bc merged with dev d954ae2 (ws-pos-merge),
+live react delays (CombatReactDelayWithoutMaster 100). First PoS full run since 2026-10-07; branch pos-2026-12-08.
+
+Preflight: binary, the eight lane configs and the scenario are fingerprinted; no lane may own its port; no lane
+may have an open run row; every lane's PoS (658) daily reset must be far enough away for the run's budget - the
+same check drainers ran for the other dungeons (camp-margin-2026-12-06/run.py), which the server's daily
+roll-over repeats for bound instances.
+
+    python3 pos_forced/run.py                # preflight only
+    python3 pos_forced/run.py --run          # launch eight lanes (up to 80 min)
+
+Each lane gets a trace-enabled copy of its config in env/dist/etc (ConfigMgr refuses configs elsewhere) and its
+own FIFO and relay; the copy is removed and the lane's logs archived when it closes. On a monitoring failure the
+servers, runs and logs are left in place.
+"""
+
+import argparse
+import datetime
+import gzip
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE = Path(__file__).resolve().parent
+ROOT = next(p for p in BASE.parents if (p / "docs/START-HERE.md").exists())
+CORE = ROOT / "azerothcore-wotlk"
+DIST = CORE / "env/dist"
+BINARY = CORE / "var/bin/ws-pos-forced"
+BINARY_SHA = "7749739205b5cc3eabc06bbf88bbde0093d116bfc9d1a630eba70dccf419aff1"
+ROUTE = CORE / "modules/mod-playerbots/data/dungeon-routes/658-pit-of-saron.route"
+ROUTE_SHA = "1f19fe44648271c642c7bf5a1757c56035b622f7b4219c256d00fd90b90c5a93"  # + first ambush cc=0 + wait 990 90 s + wait 1020 120 s + summoned 985 stragglers r45 + pack 1330 hold
+MYSQL = "/opt/homebrew/opt/mysql@8.4/bin/mysql"
+SCENARIO = "heroic-pos-run-h5g"
+MAP = 658
+KILL_STATE = 2
+OUT = BASE / "batch"
+LANES = range(1, 9)
+# The scripts' opt-out of the daily instance reset (scripts/restart_realm.sh): with this marker the reset rows are pushed
+# a year ahead before the servers start and the servers run with a 365x reset period, so refilled rows are a year out too.
+# This script starts worldserver itself and skipped that step (fixed since 2026-12-08).
+NO_RESET_MARKER = DIST / "etc/no-daily-instance-reset"
+RESET_ENV = dict(AC_RATE_INSTANCE_RESET_TIME="365")
+BUDGET_S = 4800  # one attempt's timeout (4500 s) plus the harness's own margin
+# Every lane's playerbots shares Playerbots.CommandServerPort = 8888 and its command-server thread logs a bind
+# error when another lane owns it; the thread catches it and the world server is unaffected (PlayerbotCommandServer.
+# Run() wraps the bind in try/catch), so this is noise, not a failure mode.
+LOG_BLOCK = b"""
+# PoS batch trace: raidtest lifecycle on the console appender (same block as earlier batches).
+Logger.raidtest=Debug,Console
+Appender.Console=1,4,0,"1 9 3 6 5 8"
+"""
+
+
+def now():
+    return datetime.datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def lane(n):
+    conf_dir = DIST / "etc" if n == 1 else DIST / "etc" / f"realm{n}"
+    # Realm 1 keeps its own config's WorldServerPort (8085); realms 2+ were built by make-realm.sh at 45000+n-1.
+    return dict(conf=conf_dir / "worldserver.conf", cwd=CORE if n == 1 else CORE / "var" / f"realm{n}",
+                port=8085 if n == 1 else 45000 + n - 1,
+                db="acore_characters" if n == 1 else f"acore_characters{n}")
+
+
+def query(sql, db="acore_characters"):
+    assert sql.lstrip().upper().startswith("SELECT "), "read-only"
+    args = [MYSQL, "--protocol=TCP", "--host=127.0.0.1", "--port=3306", "--user=acore", "--password=acore",
+            "--batch", "--raw", "--skip-column-names", db, "--execute", sql]
+    result = subprocess.run(args, capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, "database query failed"
+    return result.stdout
+
+
+def push_resets(n):
+    """The scripts' UPDATE, with every server stopped (the core only reads the table at startup)."""
+    args = [MYSQL, "--protocol=TCP", "--host=127.0.0.1", "--port=3306", "--user=acore", "--password=acore",
+            "--batch", "--raw", "--skip-column-names", lane(n)["db"], "--execute",
+            "UPDATE instance_reset SET resettime = UNIX_TIMESTAMP() + 365*86400; SELECT ROW_COUNT();"]
+    result = subprocess.run(args, capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, "instance_reset push failed"
+    return int(result.stdout.split()[-1])
+
+
+def listener(port):
+    p = subprocess.run(["lsof", "-t", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN"], capture_output=True, text=True)
+    return p.stdout.split()
+
+
+def reset_budget(n):
+    row = query(f"SELECT resettime-UNIX_TIMESTAMP(), FROM_UNIXTIME(resettime) FROM instance_reset "
+                f"WHERE mapid={MAP} AND difficulty=1", lane(n)["db"]).strip().split("\t")
+    return dict(realm=n, remaining_seconds=int(row[0]), reset_at=row[1])
+
+
+def preflight():
+    problems, info = [], {}
+    info["binary"] = dict(path=str(BINARY.relative_to(ROOT)), sha256=sha(BINARY))
+    if info["binary"]["sha256"] != BINARY_SHA:
+        problems.append("binary sha256 is not ws-pos-forced")
+    info["route"] = dict(path=str(ROUTE.relative_to(ROOT)), sha256=sha(ROUTE))
+    if info["route"]["sha256"] != ROUTE_SHA:
+        problems.append("route sha256 is not the pos_wait route")
+    info["heads"] = {name: subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+                     for name, path in [("management", ROOT), ("core", CORE),
+                                        ("playerbots", CORE / "modules/mod-playerbots"),
+                                        ("raidtest", CORE / "modules/mod-raidtest")]}
+    info["worktrees"] = {name: subprocess.check_output(["git", "-C", str(path), "status", "--short"], text=True)
+                         .splitlines()
+                         for name, path in [("core", CORE), ("playerbots", CORE / "modules/mod-playerbots"),
+                                            ("raidtest", CORE / "modules/mod-raidtest")]}
+    scenarios, confs, resets, orphans = {}, {}, {}, {}
+    for n in LANES:
+        l = lane(n)
+        scene = l["conf"].parent / "modules" / f"mod-raidtest-scenario-{SCENARIO}.conf"
+        if not scene.exists():
+            problems.append(f"lane {n}: no {SCENARIO} config")
+            continue
+        text = scene.read_text()
+        if "KillOnInstanceData = 2:3" not in text or "\nKillOnBossState" in text or "DungeonDifficulty = heroic" not in text:
+            problems.append(f"lane {n}: scenario flags changed")
+        scenarios[n] = sha(scene)
+        confs[n] = sha(l["conf"])
+        if listener(l["port"]):
+            problems.append(f"lane {n}: port {l['port']} already listening")
+        orphans[n] = int(query("SELECT COUNT(*) FROM raidtest_runs WHERE finished_at IS NULL", l["db"]).strip())
+        if orphans[n]:
+            problems.append(f"lane {n}: {orphans[n]} open run rows")
+        resets[n] = reset_budget(n)
+        if resets[n]["remaining_seconds"] < BUDGET_S and not NO_RESET_MARKER.exists():
+            problems.append(f"lane {n}: PoS resets in {resets[n]['remaining_seconds']} s (< {BUDGET_S})")
+    info.update(scenario_sha256=scenarios, lane_conf_sha256=confs, resets=resets, open_runs=orphans)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "preflight.json").write_text(json.dumps(dict(at=now(), problems=problems, **info), indent=2) + "\n")
+    return problems, info
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", action="store_true")
+    args = parser.parse_args()
+    problems, info = preflight()
+    print(json.dumps(dict(problems=problems, resets={n: r["reset_at"] for n, r in info["resets"].items()}),
+                     ensure_ascii=False, indent=1), flush=True)
+    if problems:
+        sys.exit("preflight FAILED")
+    print("PREFLIGHT PASSED", flush=True)
+    if not args.run:
+        return
+    assert not (OUT / "request.json").exists(), "this batch has already dispatched"
+    import atexit
+    lock = open("/private/tmp/posrun-batch.lock", "w")
+    lock.write(str(os.getpid()))
+    lock.flush()
+    # The wrappers around this runner carry the same command line and are not others: the shell that launched it, and
+    # caffeinate, which on macOS runs as a child of this process.
+    def parent(pid):
+        return int(subprocess.run(["ps", "-o", "ppid=", "-p", str(pid)], capture_output=True, text=True).stdout or 1)
+    mine, pid = set(), os.getpid()
+    while pid > 1:
+        mine.add(pid)
+        pid = parent(pid)
+    others = [pid for pid in subprocess.run(["pgrep", "-f", "pos_(base|cwfirst|cwmult|tyrwait|kill|focus|painsup|garfhide|combo|noaw|wait|lane|lane2|icy|icy2|hold|cand|hoar|walk|conf|merge|merge2|appr|dflos|dflos2|glac|glac2|appr2|appr3|rock|wgap|icyesc|icicle|necro|tlane|toxic|head1|toxic2|brand|forced)/run.py --run"], capture_output=True,
+                                            text=True).stdout.split()
+              if int(pid) not in mine and parent(int(pid)) != os.getpid()]
+    assert not others, f"another batch runner is alive: {others}"
+    previous = {n: int(query("SELECT COALESCE(MAX(id),0) FROM raidtest_runs", lane(n)["db"]).strip())
+                for n in LANES}
+    run_confs, relays, servers, runs = {}, {}, {}, []
+    runtime_files = {}
+
+    def log_failure():
+        with open("/private/tmp/pos-ro-o5lmrdU8/batch-tb.txt", "a") as tb:
+            traceback.print_exc(file=tb)
+
+    def deserters():
+        """A lane whose server exited on its own (no `server exit` from this script reached it). Stopping now keeps
+        the real cause in its runtime.txt; if the batch disabled everything instead, the other lanes would be shot
+        too and the evidence lost."""
+        return [n for n in servers if servers[n].poll() is not None
+                and b"server exit" not in (OUT / f"realm{n}/runtime.txt").read_bytes()]
+
+    def watch():
+        gone = deserters()
+        assert not gone, f"lane(s) {gone} exited without a server exit command; check realm*/runtime.txt"
+
+    try:
+        for n in LANES:
+            l = lane(n)
+            conf = DIST / "etc" / f"worldserver-posrun-l{n}.conf"
+            assert not conf.exists()
+            conf.write_bytes(l["conf"].read_bytes() + LOG_BLOCK)
+            run_confs[n] = conf
+            fifo = Path(f"/private/tmp/posrun-l{n}.fifo")
+            if fifo.exists():
+                fifo.unlink()
+            os.mkfifo(fifo, 0o600)
+            dest = OUT / f"realm{n}"
+            # A lane directory that already owns a live relay means another instance of this script is driving the
+            # same lanes (seen 2026-12-07: an earlier detached run closing lanes 1-3 under the new one).
+            assert not list(dest.glob("request.json")) and not list(dest.glob("owned-processes.json")), \
+                f"lane {n}: evidence dir in use by another run"
+            dest.mkdir(exist_ok=True)
+            runtime_files[n] = (dest / "runtime.txt").open("wb")
+            relays[n] = subprocess.Popen(["python3", "-u", str(ROOT / "scripts/fifo_relay.py"), str(fifo)],
+                                         stdout=subprocess.PIPE)
+            if NO_RESET_MARKER.exists():
+                print(f"lane {n}: instance_reset pushed one year ahead: {push_resets(n)} rows", flush=True)
+            servers[n] = subprocess.Popen([str(BINARY), "-c", str(conf)], cwd=l["cwd"], stdin=relays[n].stdout,
+                                          stdout=runtime_files[n], stderr=subprocess.STDOUT,
+                                          env={**os.environ, **RESET_ENV} if NO_RESET_MARKER.exists() else None)
+            relays[n].stdout.close()
+            (dest / "owned-processes.json").write_text(
+                json.dumps(dict(at=now(), worldserver=servers[n].pid, relay=relays[n].pid)) + "\n")
+            print(f"lane {n}: started worldserver {servers[n].pid}", flush=True)
+        deadline = time.monotonic() + 900
+        while time.monotonic() < deadline:
+            if all(b"(worldserver-daemon) ready" in tail(runtime_files[n].name) for n in LANES):
+                break
+            watch()
+            time.sleep(5)
+        else:
+            raise RuntimeError("startup timeout")
+        for n in LANES:
+            l = lane(n)
+            assert listener(l["port"]) == [str(servers[n].pid)], f"lane {n}: unexpected port owner"
+            fifo = Path(f"/private/tmp/posrun-l{n}.fifo")
+
+            def send(command, fifo=fifo, n=n):
+                fd = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
+                try:
+                    os.write(fd, (command + "\n").encode())
+                finally:
+                    os.close(fd)
+                with (OUT / f"realm{n}/commands.jsonl").open("a") as stream:
+                    stream.write(json.dumps(dict(at=now(), command=command)) + "\n")
+            send("raidtest status")
+            send("raidtest scenario show " + SCENARIO)
+            send(f"raidtest run {SCENARIO} --attempts 1")
+            (OUT / f"realm{n}/request.json").write_text(json.dumps(
+                dict(at=now(), scenario=SCENARIO, attempts=1, previous_max_run_id=previous[n])) + "\n")
+        (OUT / "request.json").write_text(json.dumps(dict(at=now(), scenario=SCENARIO, lanes=list(LANES),
+                                                         previous_max_run_id=previous)) + "\n")
+        for n in LANES:
+            started = time.monotonic() + 180
+            while time.monotonic() < started:
+                row = query(f"SELECT id, started_at FROM raidtest_runs WHERE id>{previous[n]} "
+                            f"AND scenario_key='{SCENARIO}' ORDER BY id DESC LIMIT 1", lane(n)["db"]).strip()
+                if row:
+                    run_id, at = row.split("\t")
+                    runs.append(dict(realm=n, run=int(run_id), started_at=at, closed=False))
+                    print("QUEUED", json.dumps(runs[-1]), flush=True)
+                    break
+                watch()
+                time.sleep(2)
+            else:
+                raise RuntimeError(f"lane {n}: run never registered")
+        (OUT / "runs.json").write_text(json.dumps(runs, indent=2) + "\n")
+        last_report = 0.0
+        while not all(r["closed"] for r in runs):
+            for r in runs:
+                if r["closed"]:
+                    continue
+                n = r["realm"]
+                row = query("SELECT r.finished_at, a.id, a.result, a.duration_ms, a.deaths, COALESCE(a.notes,'') "
+                            "FROM raidtest_runs r JOIN raidtest_attempts a ON a.run_id=r.id "
+                            f"WHERE r.id={r['run']} ORDER BY a.seq", lane(n)["db"]).strip("\n")  # notes may be empty: keep its tab
+                parts = row.split("\t")[:6] if row else []
+                if len(parts) < 6 or parts[0] == "NULL":
+                    watch()
+                    continue
+                r.update(closed=True, finished_at=parts[0], result=parts[2], duration_ms=int(parts[3]),
+                         deaths=int(parts[4]), notes=parts[5], attempt=int(parts[1]))
+                (OUT / f"realm{n}/terminal.tsv").write_text(row + "\n")
+                (OUT / "runs.json").write_text(json.dumps(runs, indent=2) + "\n")
+                print("CLOSED", n, row, flush=True)
+                close_lane(n, servers, relays, runtime_files, run_confs)
+            if time.monotonic() - last_report >= 120:
+                progress = []
+                for r in runs:
+                    if r["closed"]:
+                        continue
+                    latest = query("SELECT rel_ms, detail FROM raidtest_events "
+                                   f"WHERE attempt_id IN (SELECT id FROM raidtest_attempts WHERE run_id={r['run']}) "
+                                   "AND detail LIKE 'route_progress:%' ORDER BY id DESC "
+                                   "LIMIT 1", lane(r["realm"])["db"]).strip()
+                    progress.append(dict(realm=r["realm"], run=r["run"], latest=latest))
+                (OUT / "latest.json").write_text(json.dumps(dict(at=now(), progress=progress), indent=2) + "\n")
+                print("PROGRESS", json.dumps(progress), flush=True)
+                last_report = time.monotonic()
+            time.sleep(15)
+        (OUT / "done.json").write_text(json.dumps(dict(at=now(), runs=runs), indent=2) + "\n")
+        print("ALL CLOSED", flush=True)
+    except BaseException as exc:
+        (OUT / "error.json").write_text(json.dumps(dict(at=now(), reason=str(exc), live_state_preserved=True,
+                                                        traceback=traceback.format_exc())) + "\n")
+        raise
+    finally:
+        for n in list(servers):
+            close_lane(n, servers, relays, runtime_files, run_confs)
+
+
+def close_lane(n, servers, relays, runtime_files, run_confs):
+    """Stop one lane (server exit through its FIFO), archive its logs and events, remove its run config."""
+    dest = OUT / f"realm{n}"
+    fifo = Path(f"/private/tmp/posrun-l{n}.fifo")
+    began = (dest / "runtime.txt").stat().st_mtime if (dest / "runtime.txt").exists() else 0
+    try:
+        fd = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
+        os.write(fd, b"server exit\n")
+        os.close(fd)
+    except OSError:
+        pass
+    try:
+        servers[n].wait(timeout=240)
+    except subprocess.TimeoutExpired:
+        servers[n].terminate()
+        servers[n].wait(timeout=120)
+    for _ in range(15):
+        if relays[n].poll() is not None:
+            break
+        time.sleep(1)
+    if relays[n].poll() is None:
+        relays[n].terminate()
+        relays[n].wait(timeout=15)
+    runtime_files[n].close()
+    for name in ("Playerbots.log", "Server.log", "Errors.log"):
+        path = lane(n)["cwd"] / name
+        if path.exists() and path.stat().st_mtime >= began:
+            with path.open("rb") as src, gzip.open(dest / (path.stem + ".txt.gz"), "wb") as dst:
+                shutil.copyfileobj(src, dst)
+    terminal = (dest / "terminal.tsv")
+    if terminal.exists():
+        attempt = terminal.read_text().split("\t")[1].strip()
+        events = query("SELECT rel_ms,event_type,source_guid,target_guid,spell_id,actor_entry,value,detail "
+                       f"FROM raidtest_events WHERE attempt_id={attempt} ORDER BY rel_ms,id", lane(n)["db"])
+        with gzip.open(dest / "events.tsv.gz", "wt") as stream:
+            stream.write(events)
+    if run_confs.get(n) and run_confs[n].exists():
+        run_confs[n].unlink()
+    fifo.unlink(missing_ok=True)
+    (dest / "archived.json").write_text(json.dumps(dict(at=now(), stopped=True)) + "\n")
+
+
+def tail(path):
+    try:
+        size = Path(path).stat().st_size
+        with Path(path).open("rb") as stream:
+            stream.seek(max(0, size - 40000))
+            return stream.read()
+    except FileNotFoundError:
+        return b""
+
+
+if __name__ == "__main__":
+    main()

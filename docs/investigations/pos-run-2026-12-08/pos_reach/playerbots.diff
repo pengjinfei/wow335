@@ -1,0 +1,211 @@
+diff --git a/data/dungeon-routes/658-pit-of-saron.route b/data/dungeon-routes/658-pit-of-saron.route
+index 19837caa..9f3692ff 100644
+--- a/data/dungeon-routes/658-pit-of-saron.route
++++ b/data/dungeon-routes/658-pit-of-saron.route
+@@ -148,7 +148,7 @@ node 1646 1033.1 145.9 628.7
+ node 1662 1024.1 159.1 628.7
+ node 1685 1017.3 169.0 642.9
+ summoned 1680 1000.0 170.0 628.5 radius=45 entry=36658  # Scourgelord Tyrannus
+-summoned 960 899.0 65.0 540.0 radius=28 entry=36892,36840,36893 sent=1 hold=845.0,70.0,516.8 from=853.0,52.0,514.4 pull=33 cc=0  # first ambush (cc=0: the sap mark sent the rogue alone under the ledge to the unreleased Ymirjar, killed when they dropped - pos_painsup r3/r7)
++summoned 960 899.0 65.0 540.0 radius=28 entry=36892,36840,36893 sent=1 hold=845.0,70.0,516.8 from=853.0,52.0,514.4 pull=33 cc=0 stay=1  # first ambush (stay=1: following the tank to the pull spot, the shaman, rogue and mage were left there as it walked back, the nearest to the Ymirjar coming down - pos_drk2 r2, shaman dead; cc=0: the sap mark sent the rogue alone under the ledge to the unreleased Ymirjar, killed when they dropped - pos_painsup r3/r7)
+ summoned 1000 937.8 21.2 574.6 radius=15 entry=36841,36842 sent=1 hold=947.0,44.0,569.3 from=947.0,44.0,569.3 pull=33 cc=0  # second ambush, lower
+ wait 1020 947.0 44.0 569.3 ms=120000  # between the halves: the upper six stand at (926,-46) until approached; with the cooldowns spent on the lower half the upper wiped 4 of 8 (pos_noaw)
+ summoned 1040 926.1 -46.6 591.2 radius=15 entry=36841,36842 sent=1 hold=930.5,-18.0,585.5 from=930.5,-18.0,585.5 pull=33 cc=0  # second ambush, upper
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 23e007bf..7cc33dee 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -1289,7 +1289,11 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+ {
+     // The pull is on: the others come again. Kept at the hold point, they stood 60 yd off while the patrol the
+     // leader pulled killed it alone (Ahn'kahet, run 1974); following, they meet the leader on its way back.
+-    ReleaseGroup();
++    // stay=1 keeps them at the hold, where the pull ends: following the tank to Pit of Saron's first-ambush spot,
++    // the shaman, rogue and mage were left there as it walked back, the nearest to the Ymirjar coming down
++    // (pos_drk2 realm 2, shaman dead).
++    if (!item.stay)
++        ReleaseGroup();
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     if (!strategy || strategy->HasPullStarted() || !strategy->CanDoPullAction(target))
+         return Attack(target);
+diff --git a/src/Ai/Base/Actions/ReachTargetActions.cpp b/src/Ai/Base/Actions/ReachTargetActions.cpp
+index 1690231b..7b8b7ed3 100644
+--- a/src/Ai/Base/Actions/ReachTargetActions.cpp
++++ b/src/Ai/Base/Actions/ReachTargetActions.cpp
+@@ -169,7 +169,11 @@ bool ReachPartyMemberToHealAction::Execute(Event /*event*/)
+     // 「已经在这个距离内」→ 直接返回 false。第一版写成 max(8, distance*0.5) = 20 码，
+     // 而治疗本来就站在 17–19 码，实测 6 次推入 6 次 FAILED，一步没走。
+     // 先靠到 8 码；若已经在 10 码内还是看不见（贴着柱子），再靠到 2 码。
+-    float const closeTo = bot->GetExactDist2d(target) > 10.0f ? 8.0f : 2.0f;
++    // Measured as ReachCombatTo measures, combat reaches included: with the bare 2d distance a healer 10-11 yd from the
++    // tank asked for 8 yd, ReachCombatTo took that as reached (8 + 3 yd of reach), and it stood out of sight 15 s while
++    // the tank died (Pit of Saron pack 1586, pos_fw realm 8).
++    float const reach = bot->GetCombatReach() + target->GetCombatReach();
++    float const closeTo = bot->GetExactDist(target) > 10.0f + reach ? 8.0f : 2.0f;
+     return ReachCombatTo(target, closeTo);
+ }
+ 
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index 2c7bac68..9194942f 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -46,6 +46,18 @@ bool PullEndTrigger::IsActive()
+     if (secondsSincePullStarted >= PullStrategy::GetMaxPullTime())
+         return true;
+ 
++    // It fights me from where it stands and I am back where the pull ends: it is not coming, the pull is over. A Ymirjar
++    // Deathbringer casts from its spot; waiting for it to walk up held the tank 12 s, melee and judgements off, going
++    // back and forth while the two Ymirjar already on it went over to the healer and the shaman, who died (Pit of
++    // Saron first ambush, pos_drk2 realm 2).
++    if (target->IsInCombat() && !target->isMoving() && botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
++    {
++        PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
++        if (pullPosition.isSet() && pullPosition.mapId == bot->GetMapId() &&
++            bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= botAI->GetRange("follow"))
++            return true;
++    }
++
+     float distanceToPullTarget = bot->GetDistance(target);
+     if (distanceToPullTarget > ATTACK_DISTANCE && !target->IsNonMeleeSpellCast(false, false, true) &&
+         (!PlayerbotAI::IsRanged(bot) || distanceToPullTarget > botAI->GetRange("spell")))
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+index 68e37470..954647c4 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -223,7 +223,7 @@ namespace
+ 
+ bool ai::paladin::IsTribunalTauntTraceEnabled(Player* bot)
+ {
+-    return bot->GetMapId() == 599 && bot->IsInCombat() &&
++    return (bot->GetMapId() == 599 || bot->GetMapId() == 658) && bot->IsInCombat() &&
+            sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE) && PlayerbotAI::IsTank(bot);
+ }
+ 
+@@ -351,9 +351,20 @@ Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 trac
+ 
+     if (traceTime)
+     {
+-        std::list<Creature*> guards;
+-        bot->GetCreatureListWithEntryInGrid(guards, NPC_TRIBUNAL_PROTECTOR, sPlayerbotAIConfig.SightDistance);
+-        for (Creature* guard : guards)
++        std::list<Unit*> guards;
++        if (bot->GetMapId() == 599)
++        {
++            std::list<Creature*> protectors;
++            bot->GetCreatureListWithEntryInGrid(protectors, NPC_TRIBUNAL_PROTECTOR, sPlayerbotAIConfig.SightDistance);
++            guards.assign(protectors.begin(), protectors.end());
++        }
++        else
++            // Elsewhere whatever attacks a teammate, listed or not - what the spell itself takes (getAttackers).
++            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++                if (Player* member = ref->GetSource(); member && member != bot && member->IsInMap(bot))
++                    for (Unit* unit : member->getAttackers())
++                        guards.push_back(unit);
++        for (Unit* guard : guards)
+         {
+             Unit* victim = guard->GetVictim();
+             if (!guard->IsAlive() || !victim || !group->IsMember(victim->GetGUID()))
+@@ -374,8 +385,9 @@ Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 trac
+                       bot->GetDistance(guard), bot->IsWithinLOSInMap(guard), bot->GetDistance(victim),
+                       bot->IsWithinLOSInMap(victim), guard->HasAura(SPELL_RIGHTEOUS_DEFENSE_EFFECT, bot->GetGUID()),
+                       guard->HasAura(SPELL_HAND_OF_RECKONING, bot->GetGUID()), early);
+-            if (early || (reason && std::string_view(reason) == "outside_melee"))
+-                TraceRighteousDefensePrehit(bot, guard, victim, traceTime);
++            if (Creature* protector = guard->ToCreature();
++                protector && (early || (reason && std::string_view(reason) == "outside_melee")))
++                TraceRighteousDefensePrehit(bot, protector, victim, traceTime);
+         }
+     }
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index ae94c91f..87d0f6a3 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -460,12 +460,26 @@ bool TyrannusAction::Execute(Event /*event*/)
+ // up in the air, so a healer at the edge of heal range stays where it stood: in both Tyrannus wipes of pos_wait the
+ // priest stood 13-21 yd from that spot when the Warriors came, they took it, and the tank went over to pick them up
+ // with Tyrannus in tow. Ranged move out to the landing side while the tank is out of it.
++namespace
++{
++constexpr float WARRIOR_SPAWN_X = 1061.0f, WARRIOR_SPAWN_Y = 103.0f;  // where the general summons them
++constexpr float WARRIOR_LANE_X = 1052.0f, WARRIOR_LANE_Y = 123.0f;    // where the Warriors meet the slaves
++constexpr float WARRIOR_KEEP_AWAY = 24.0f;  // the Warriors took players 13-21 yd from their walk
++
++// Distance from (x, y) to the Fallen Warriors' whole walk, spawn to lane.
++float WarriorWalkDistance(float x, float y)
++{
++    float const wx = WARRIOR_LANE_X - WARRIOR_SPAWN_X, wy = WARRIOR_LANE_Y - WARRIOR_SPAWN_Y;
++    float const t = std::clamp(((x - WARRIOR_SPAWN_X) * wx + (y - WARRIOR_SPAWN_Y) * wy) / (wx * wx + wy * wy), 0.0f, 1.0f);
++    return std::hypot(x - (WARRIOR_SPAWN_X + t * wx), y - (WARRIOR_SPAWN_Y + t * wy));
++}
++}
++
+ bool TyrannusAction::KeepOutOfSlaveFight()
+ {
+-    constexpr float spawnX = 1061.0f, spawnY = 103.0f;  // where the general summons them
+-    constexpr float laneX = 1052.0f, laneY = 123.0f;    // where the Warriors meet the slaves
++    constexpr float laneX = WARRIOR_LANE_X, laneY = WARRIOR_LANE_Y;
+     constexpr float landX = 1017.0f, landY = 169.0f;    // where Tyrannus lands on the tank
+-    constexpr float rangedKeepAway = 24.0f;  // start: the Warriors took players 13-21 yd from there
++    constexpr float rangedKeepAway = WARRIOR_KEEP_AWAY;  // start: the Warriors took players 13-21 yd from there
+     // The tank stands further off: Forceful Smash throws him ~20 yd away from Tyrannus, and every landing within 24 yd of
+     // the walk (15-24 yd, from 36-40 yd out) brought 6-26k of Warrior damage, two of them before a wipe (pos_toxic2 r2,
+     // pos_forced r5); no landing beyond 29 yd did.
+@@ -477,10 +491,7 @@ bool TyrannusAction::KeepOutOfSlaveFight()
+         return false;
+     // Distance to their whole walk, spawn to lane: in pos_hoar r3 the intro caught the priest 7 yd from the spawn
+     // point, 28 yd from the lane, and the first Warrior took it there.
+-    float const wx = laneX - spawnX, wy = laneY - spawnY;
+-    float const t = std::clamp(((bot->GetPositionX() - spawnX) * wx + (bot->GetPositionY() - spawnY) * wy) /
+-                                   (wx * wx + wy * wy), 0.0f, 1.0f);
+-    if (bot->GetDistance2d(spawnX + t * wx, spawnY + t * wy) >= keepAway)
++    if (WarriorWalkDistance(bot->GetPositionX(), bot->GetPositionY()) >= keepAway)
+         return false;
+ 
+     // A tank fighting in there already has the Warriors; a healer kept out of range would only walk back in.
+@@ -549,6 +560,10 @@ bool TyrannusAction::ApproachAroundPatches(Unit* boss)
+                 int const crossed = crossings(x, y);
+                 if (crossed < 0)
+                     continue;
++                // Not by the Warriors' walk: knocked 54 yd off the tank, the priest took a way round the patches that
++                // ended 21 yd from it, and three Warriors killed it; the group wiped (pos_pull r4).
++                if (WarriorWalkDistance(x, y) < WARRIOR_KEEP_AWAY)
++                    continue;
+                 if (crossed == 0 && step == 0 && radius == reach)
+                     return false;  // the straight way in is clear: nothing to change
+                 float const cost = crossed * 100.0f + std::hypot(x - bx, y - by);
+@@ -731,8 +746,9 @@ bool FreezingCircleAction::Execute(Event /*event*/)
+         float const angle = away + turn;
+         float const x = stalker->GetPositionX() + FREEZING_CIRCLE_SAFE * std::cos(angle);
+         float const y = stalker->GetPositionY() + FREEZING_CIRCLE_SAFE * std::sin(angle);
++        // Forced: the mage stood 3.5 yd from one for its whole 5 s and died to the burst (pos_drk2 realm 8).
+         if (MoveTo(bot->GetMapId(), x, y, bot->GetPositionZ(), false, false, false, false,
+-                   MovementPriority::MOVEMENT_COMBAT))
++                   MovementPriority::MOVEMENT_FORCED))
+             return true;
+     }
+     return false;
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.cpp b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+index 97e154e9..3829b0b0 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.cpp
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+@@ -144,6 +144,7 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
+         item.side = Field(tokens, "side") == "1";
+         item.sent = Field(tokens, "sent") == "1";
+         item.noCc = Field(tokens, "cc") == "0";
++        item.stay = Field(tokens, "stay") == "1";
+         if (std::string_view const away = Field(tokens, "away"); !away.empty())
+         {
+             size_t const colon = away.find(':');
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.h b/src/Mgr/Dungeon/DungeonRouteMgr.h
+index e3e23790..a1341fc9 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.h
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.h
+@@ -52,6 +52,7 @@ struct DungeonRouteItem
+     uint32 waveWaitMs = 0;             // wavewait=<s> (repeat): how long a wave waits for the group (default 20 s)
+     float pullDistance = 0.0f;         // pull=<yd>: engage from this far instead of the default
+     bool noCc = false;                 // cc=0: no crowd control before the pull (a stealthed sapper is seen first)
++    bool stay = false;                 // stay=1: the group stays at hold= while the leader pulls from from=
+     uint32 awaySpawn = 0;              // away=<spawnId>:<yd>: go to the pull spot only while that unit (a patrol)...
+     float awayDistance = 0.0f;         // ...is at least this far from it
+     uint32 clearSpawn = 0;             // clear=<spawnId>:<yd>: pull only while that unit (a patrol) is at least...

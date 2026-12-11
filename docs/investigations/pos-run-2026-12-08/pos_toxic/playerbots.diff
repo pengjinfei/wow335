@@ -1,0 +1,158 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index 2bd3cff9..6d5a90bd 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -20,6 +20,7 @@ public:
+         creators["rimefang icy blast"] = &WotlkDungeonPoSActionContext::rimefang_icy_blast;
+         creators["collapsing icicle"] = &WotlkDungeonPoSActionContext::collapsing_icicle;
+         creators["interrupt necrolyte"] = &WotlkDungeonPoSActionContext::interrupt_necrolyte;
++        creators["krick toxic waste"] = &WotlkDungeonPoSActionContext::krick_toxic_waste;
+         creators["garfrost hide behind rock"] = &WotlkDungeonPoSActionContext::garfrost_hide_behind_rock;
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
+@@ -33,6 +34,7 @@ private:
+     static Action* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastAction(botAI); }
+     static Action* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleAction(botAI); }
+     static Action* interrupt_necrolyte(PlayerbotAI* botAI) { return new NecrolyteCastAction(botAI); }
++    static Action* krick_toxic_waste(PlayerbotAI* botAI) { return new KrickToxicWasteAction(botAI); }
+     static Action* garfrost_hide_behind_rock(PlayerbotAI* botAI) { return new GarfrostHideBehindRockAction(botAI); }
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
+     static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index 754fb168..68116746 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -343,6 +343,23 @@ float ReachFor(PlayerbotAI* botAI, Player* bot)
+ }
+ }  // namespace
+ 
++bool KrickToxicWasteAction::Execute(Event /*event*/)
++{
++    std::vector<Position> const pools = ToxicWastePools(bot);
++    if (pools.empty())
++        return false;
++    Unit* center = botAI->IsTank(bot) ? nullptr
++                   : botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
++                                        : FindThreatTarget(bot, "ick");
++    if (center && (center == bot || !center->IsAlive()))
++        center = nullptr;
++    float tx, ty;
++    if (!NearestClearSpot(bot, pools, TOXIC_WASTE_CLEAR + 0.5f, center, ReachFor(botAI, bot), 12.0f, tx, ty))
++        return false;
++    return MoveTo(bot->GetMapId(), tx, ty, bot->GetPositionZ(), false, false, false, false,
++                  MovementPriority::MOVEMENT_COMBAT);
++}
++
+ // Kick, Counterspell, Wind Shear and the like; no stuns (urgency 0).
+ bool NecrolyteCastAction::Execute(Event /*event*/)
+ {
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index cedd00c7..5f2dc6b6 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -70,6 +70,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class KrickToxicWasteAction : public MovementAction
++{
++public:
++    KrickToxicWasteAction(PlayerbotAI* botAI) : MovementAction(botAI, "krick toxic waste") {}
++    bool Execute(Event event) override;
++};
++
+ class NecrolyteCastAction : public Action
+ {
+ public:
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index aeb99c00..c75d8764 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -28,6 +28,9 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("necrolyte cast",
+         { NextAction("interrupt necrolyte", ACTION_RAID + 7) }));
+ 
++    triggers.push_back(new TriggerNode("krick toxic waste",
++        { NextAction("krick toxic waste", ACTION_EMERGENCY + 1) }));
++
+     triggers.push_back(new TriggerNode("collapsing icicle",
+         { NextAction("collapsing icicle", ACTION_EMERGENCY + 1) }));
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index 07926338..9db91ecc 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -20,6 +20,7 @@ public:
+         creators["rimefang icy blast"] = &WotlkDungeonPoSTriggerContext::rimefang_icy_blast;
+         creators["collapsing icicle"] = &WotlkDungeonPoSTriggerContext::collapsing_icicle;
+         creators["necrolyte cast"] = &WotlkDungeonPoSTriggerContext::necrolyte_cast;
++        creators["krick toxic waste"] = &WotlkDungeonPoSTriggerContext::krick_toxic_waste;
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+@@ -34,6 +35,7 @@ private:
+     static Trigger* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastTrigger(botAI); }
+     static Trigger* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleTrigger(botAI); }
+     static Trigger* necrolyte_cast(PlayerbotAI* botAI) { return new NecrolyteCastTrigger(botAI); }
++    static Trigger* krick_toxic_waste(PlayerbotAI* botAI) { return new KrickToxicWasteTrigger(botAI); }
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index a88248f3..eb7ad331 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -197,6 +197,28 @@ std::vector<Position> IcyBlastPatches(Player* bot)
+     return patches;
+ }
+ 
++std::vector<Position> ToxicWastePools(Player* bot)
++{
++    std::vector<Position> pools = EncounterHelpers::GetDynamicObjectPositions(bot, 40.0f, 70436);
++    std::vector<Position> const normal = EncounterHelpers::GetDynamicObjectPositions(bot, 40.0f, 69024);
++    pools.insert(pools.end(), normal.begin(), normal.end());
++    return pools;
++}
++
++// Not for Ick's Pursuit target or during Poison Nova: the Ick action runs those, away from him.
++bool KrickToxicWasteTrigger::IsActive()
++{
++    Unit* ick = FindThreatTarget(bot, "ick");
++    if (!ick || bot->HasAura(SPELL_PURSUIT) ||
++        (ick->HasUnitState(UNIT_STATE_CASTING) && (ick->FindCurrentSpellBySpellId(SPELL_POISON_NOVA_POS) ||
++                                                   ick->FindCurrentSpellBySpellId(SPELL_POISON_NOVA_POS_HC))))
++        return false;
++    for (Position const& pool : ToxicWastePools(bot))
++        if (pool.GetExactDist2d(bot) < TOXIC_WASTE_CLEAR)
++            return true;
++    return false;
++}
++
+ Unit* CastingNecrolyte(Player* bot)
+ {
+     std::list<Creature*> necrolytes;
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 6684c503..c80a3053 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -151,6 +151,20 @@ std::vector<Position> FallingIcicles(Player* bot);
+ constexpr uint32 NPC_DEATHWHISPER_NECROLYTE = 36788;
+ Unit* CastingNecrolyte(Player* bot);
+ 
++// Krick's Toxic Waste (69024, 70436 heroic): 4 yd pools, 5-6k a tick, every 3-5 s on a player. The general
++// avoid-aoe stepped radius + 1 yd from the bot, or failed: 90-107 ticks and 300-420k a batch of 8 heroic runs, the
++// tank alone 300k over 16 (pos_necro, pos_tlane), and it was in two of the four Ick deaths of the last 32 runs.
++constexpr float TOXIC_WASTE_CLEAR = 5.5f;
++std::vector<Position> ToxicWastePools(Player* bot);
++
++class KrickToxicWasteTrigger : public Trigger
++{
++public:
++    KrickToxicWasteTrigger(PlayerbotAI* botAI) : Trigger(botAI, "krick toxic waste") {}
++
++    bool IsActive() override;
++};
++
+ class NecrolyteCastTrigger : public Trigger
+ {
+ public:

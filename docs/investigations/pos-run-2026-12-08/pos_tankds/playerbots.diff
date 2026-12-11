@@ -1,0 +1,37 @@
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+index f9280553..68e37470 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -408,3 +408,20 @@ bool CastCancelDivineSacrificeAction::isUseful()
+ {
+     return botAI->HasAura("divine sacrifice", GetTarget(), false, true, -1, true);
+ }
++
++// Creatures skip a target immune to their damage, so a tank's bubble hands everything it holds to the next on the threat
++// list: on heroic Pit of Saron each of the four second-ambush deaths in 80 runs came within 15 s of the tank's Divine
++// Shield, the Fallen Warriors leaving him all at once for a 17k-health caster (pos_tland2 r2, pos_forced r3, pos_brand
++// r7, pos_icyesc r5). A tank with someone alive beside him takes the alternative, Divine Protection.
++bool CastDivineShieldAction::isPossible()
++{
++    if (botAI->IsTank(bot))
++        if (Group* group = bot->GetGroup())
++            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++            {
++                Player* member = ref->GetSource();
++                if (member && member != bot && member->IsAlive() && member->IsInWorld() && member->GetMap() == bot->GetMap())
++                    return false;
++            }
++    return CastBuffSpellAction::isPossible();
++}
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.h b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+index a35430cb..3545091e 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.h
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.h
+@@ -147,6 +147,7 @@ class CastDivineShieldAction : public CastBuffSpellAction
+ {
+ public:
+     CastDivineShieldAction(PlayerbotAI* botAI) : CastBuffSpellAction(botAI, "divine shield") {}
++    bool isPossible() override;
+ };
+ 
+ class CastHolyWrathAction : public CastMeleeSpellAction

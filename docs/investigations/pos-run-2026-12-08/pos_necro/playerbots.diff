@@ -1,0 +1,147 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index ae230166..2bd3cff9 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["tyrannus"] = &WotlkDungeonPoSActionContext::tyrannus;
+         creators["rimefang icy blast"] = &WotlkDungeonPoSActionContext::rimefang_icy_blast;
+         creators["collapsing icicle"] = &WotlkDungeonPoSActionContext::collapsing_icicle;
++        creators["interrupt necrolyte"] = &WotlkDungeonPoSActionContext::interrupt_necrolyte;
+         creators["garfrost hide behind rock"] = &WotlkDungeonPoSActionContext::garfrost_hide_behind_rock;
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
+@@ -31,6 +32,7 @@ private:
+     static Action* tyrannus(PlayerbotAI* botAI) { return new TyrannusAction(botAI); }
+     static Action* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastAction(botAI); }
+     static Action* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleAction(botAI); }
++    static Action* interrupt_necrolyte(PlayerbotAI* botAI) { return new NecrolyteCastAction(botAI); }
+     static Action* garfrost_hide_behind_rock(PlayerbotAI* botAI) { return new GarfrostHideBehindRockAction(botAI); }
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
+     static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index d9375333..3503b7a1 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -13,6 +13,7 @@
+ #include <vector>
+ 
+ #include "GameObject.h"
++#include "MgTShared.h"
+ #include "EncounterHelpers.h"
+ #include "Playerbots.h"
+ #include "PoSTriggers.h"
+@@ -342,6 +343,13 @@ float ReachFor(PlayerbotAI* botAI, Player* bot)
+ }
+ }  // namespace
+ 
++// Kick, Counterspell, Wind Shear and the like; no stuns (urgency 0).
++bool NecrolyteCastAction::Execute(Event /*event*/)
++{
++    Unit* necrolyte = CastingNecrolyte(bot);
++    return necrolyte && !MagistersTerrace::CastInterrupt(botAI, necrolyte, 0).empty();
++}
++
+ bool CollapsingIcicleAction::Execute(Event /*event*/)
+ {
+     std::vector<Position> const icicles = FallingIcicles(bot);
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index 8a5a1168..cedd00c7 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -70,6 +70,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class NecrolyteCastAction : public Action
++{
++public:
++    NecrolyteCastAction(PlayerbotAI* botAI) : Action(botAI, "interrupt necrolyte") {}
++    bool Execute(Event event) override;
++};
++
+ class CollapsingIcicleAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index a6cb9e82..aeb99c00 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -24,6 +24,10 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("rimefang icy blast",
+         { NextAction("rimefang icy blast", ACTION_EMERGENCY + 1) }));
+ 
++    // Above the boss and focus actions: one interrupt saves a 15k Shadow Bolt.
++    triggers.push_back(new TriggerNode("necrolyte cast",
++        { NextAction("interrupt necrolyte", ACTION_RAID + 7) }));
++
+     triggers.push_back(new TriggerNode("collapsing icicle",
+         { NextAction("collapsing icicle", ACTION_EMERGENCY + 1) }));
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index aafa18c4..07926338 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["tyrannus"] = &WotlkDungeonPoSTriggerContext::tyrannus;
+         creators["rimefang icy blast"] = &WotlkDungeonPoSTriggerContext::rimefang_icy_blast;
+         creators["collapsing icicle"] = &WotlkDungeonPoSTriggerContext::collapsing_icicle;
++        creators["necrolyte cast"] = &WotlkDungeonPoSTriggerContext::necrolyte_cast;
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["garfrost deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
+@@ -32,6 +33,7 @@ private:
+     static Trigger* tyrannus(PlayerbotAI* botAI) { return new TyrannusTrigger(botAI); }
+     static Trigger* rimefang_icy_blast(PlayerbotAI* botAI) { return new RimefangIcyBlastTrigger(botAI); }
+     static Trigger* collapsing_icicle(PlayerbotAI* botAI) { return new CollapsingIcicleTrigger(botAI); }
++    static Trigger* necrolyte_cast(PlayerbotAI* botAI) { return new NecrolyteCastTrigger(botAI); }
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 7ae044ab..a88248f3 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -197,6 +197,18 @@ std::vector<Position> IcyBlastPatches(Player* bot)
+     return patches;
+ }
+ 
++Unit* CastingNecrolyte(Player* bot)
++{
++    std::list<Creature*> necrolytes;
++    bot->GetCreatureListWithEntryInGrid(necrolytes, NPC_DEATHWHISPER_NECROLYTE, 30.0f);
++    for (Creature* necrolyte : necrolytes)
++        if (necrolyte->IsAlive() && necrolyte->IsInCombat() && necrolyte->IsNonMeleeSpellCast(true))
++            return necrolyte;
++    return nullptr;
++}
++
++bool NecrolyteCastTrigger::IsActive() { return CastingNecrolyte(bot); }
++
+ std::vector<Position> FallingIcicles(Player* bot)
+ {
+     std::list<Creature*> icicles;
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index ecaa2165..6684c503 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -145,6 +145,20 @@ constexpr uint32 NPC_COLLAPSING_ICICLE = 36847;
+ constexpr float ICICLE_CLEAR = 9.5f;
+ std::vector<Position> FallingIcicles(Player* bot);
+ 
++// Deathwhisper Necrolyte (36788): Shadow Bolt (70270 heroic) is a 3 s cast for 6.7k on average and 15-17k on a crit;
++// nobody interrupted it unless it was their own target, and it killed a mage or shaman in 4 of 48 heroic runs
++// (pos_appr2 r1, pos_rock r7, pos_icyesc r8, pos_icicle r8).
++constexpr uint32 NPC_DEATHWHISPER_NECROLYTE = 36788;
++Unit* CastingNecrolyte(Player* bot);
++
++class NecrolyteCastTrigger : public Trigger
++{
++public:
++    NecrolyteCastTrigger(PlayerbotAI* botAI) : Trigger(botAI, "necrolyte cast") {}
++
++    bool IsActive() override;
++};
++
+ class CollapsingIcicleTrigger : public Trigger
+ {
+ public:

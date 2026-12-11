@@ -1,0 +1,202 @@
+diff --git a/src/Ai/Dungeon/PoS/PoSActionContext.h b/src/Ai/Dungeon/PoS/PoSActionContext.h
+index ea7f4277..db68905c 100644
+--- a/src/Ai/Dungeon/PoS/PoSActionContext.h
++++ b/src/Ai/Dungeon/PoS/PoSActionContext.h
+@@ -20,6 +20,7 @@ public:
+         creators["garfrost hide behind rock"] = &WotlkDungeonPoSActionContext::garfrost_hide_behind_rock;
+         creators["freezing circle"] = &WotlkDungeonPoSActionContext::freezing_circle;
+         creators["deep freeze"] = &WotlkDungeonPoSActionContext::deep_freeze;
++        creators["hoarfrost"] = &WotlkDungeonPoSActionContext::hoarfrost;
+         creators["attack coldwraith"] = &WotlkDungeonPoSActionContext::attack_coldwraith;
+     }
+ private:
+@@ -28,6 +29,7 @@ private:
+     static Action* garfrost_hide_behind_rock(PlayerbotAI* botAI) { return new GarfrostHideBehindRockAction(botAI); }
+     static Action* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleAction(botAI); }
+     static Action* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeAction(botAI); }
++    static Action* hoarfrost(PlayerbotAI* botAI) { return new HoarfrostAction(botAI); }
+     static Action* attack_coldwraith(PlayerbotAI* botAI) { return new AttackColdwraithAction(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index 24f4604a..88aeb475 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -424,6 +424,48 @@ bool GarfrostHideBehindRockAction::Execute(Event /*event*/)
+                   false, false, true, MovementPriority::MOVEMENT_COMBAT);
+ }
+ 
++bool HoarfrostAction::Execute(Event /*event*/)
++{
++    int32 castLeft = 0;
++    Unit* target = HoarfrostTarget(bot, castLeft);
++    if (!target || !target->IsAlive())
++        return false;
++
++    if (target == bot)
++        if (char const* save = HoarfrostSelfSave(botAI, bot, castLeft))
++            return botAI->CastSpell(save, bot);
++
++    if (botAI->IsHeal(bot))
++    {
++        if (!target->HasAura(SPELL_WEAKENED_SOUL_POS) && botAI->CanCastSpell("power word: shield", target))
++            return botAI->CastSpell("power word: shield", target);
++        if (target->GetHealthPct() < 100.0f && botAI->CanCastSpell("flash heal", target))
++            return botAI->CastSpell("flash heal", target);
++        return false;
++    }
++
++    if (target == bot || bot->GetExactDist2d(target) >= HOARFROST_CLEAR)
++        return false;
++    // Straight away from the target, clear of Icy Blast patches (69628 heroic, 69238): a stun would hold the bot in one.
++    std::vector<Position> patches = EncounterHelpers::GetDynamicObjectPositions(bot, 40.0f, 69628);
++    std::vector<Position> const normal = EncounterHelpers::GetDynamicObjectPositions(bot, 40.0f, 69238);
++    patches.insert(patches.end(), normal.begin(), normal.end());
++    float const away = bot->GetExactDist2d(target) > 0.5f ? target->GetAngle(bot) : bot->GetOrientation();
++    for (float turn : {0.0f, 0.524f, -0.524f, 1.047f, -1.047f, 1.571f, -1.571f})
++    {
++        float const x = target->GetPositionX() + std::cos(away + turn) * (HOARFROST_CLEAR + 1.0f);
++        float const y = target->GetPositionY() + std::sin(away + turn) * (HOARFROST_CLEAR + 1.0f);
++        bool clear = true;
++        for (Position const& patch : patches)
++            if (patch.GetExactDist2d(x, y) < 8.5f)
++                clear = false;
++        if (clear && MoveTo(bot->GetMapId(), x, y, bot->GetPositionZ(), false, false, false, false,
++                            MovementPriority::MOVEMENT_COMBAT))
++            return true;
++    }
++    return false;
++}
++
+ bool DeepFreezeAction::Execute(Event /*event*/)
+ {
+     Aura* deepFreeze = nullptr;
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.h b/src/Ai/Dungeon/PoS/PoSActions.h
+index 90ee2360..2b0edd9c 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.h
++++ b/src/Ai/Dungeon/PoS/PoSActions.h
+@@ -35,6 +35,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class HoarfrostAction : public MovementAction
++{
++public:
++    HoarfrostAction(PlayerbotAI* botAI) : MovementAction(botAI, "hoarfrost") {}
++    bool Execute(Event event) override;
++};
++
+ class DeepFreezeAction : public Action
+ {
+ public:
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index df89cf22..1e32a9de 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -17,6 +17,9 @@ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         { NextAction("garfrost hide behind rock", ACTION_RAID + 1) }));
+ 
+     // Above the heals and Pain Suppression on the tank: the burst is a one-shot.
++    triggers.push_back(new TriggerNode("hoarfrost",
++        { NextAction("hoarfrost", ACTION_EMERGENCY + 2) }));
++
+     triggers.push_back(new TriggerNode("deep freeze",
+         { NextAction("deep freeze", ACTION_EMERGENCY + 3) }));
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggerContext.h b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+index 2a906229..d17f3ec0 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggerContext.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggerContext.h
+@@ -20,6 +20,7 @@ public:
+         creators["garfrost permafrost"] = &WotlkDungeonPoSTriggerContext::garfrost_permafrost;
+         creators["freezing circle"] = &WotlkDungeonPoSTriggerContext::freezing_circle;
+         creators["deep freeze"] = &WotlkDungeonPoSTriggerContext::deep_freeze;
++        creators["hoarfrost"] = &WotlkDungeonPoSTriggerContext::hoarfrost;
+         creators["coldwraith first"] = &WotlkDungeonPoSTriggerContext::coldwraith_first;
+     }
+ 
+@@ -29,6 +30,7 @@ private:
+     static Trigger* garfrost_permafrost(PlayerbotAI* botAI) { return new GarfrostPermafrostTrigger(botAI); }
+     static Trigger* freezing_circle(PlayerbotAI* botAI) { return new FreezingCircleTrigger(botAI); }
+     static Trigger* deep_freeze(PlayerbotAI* botAI) { return new DeepFreezeTrigger(botAI); }
++    static Trigger* hoarfrost(PlayerbotAI* botAI) { return new HoarfrostTrigger(botAI); }
+     static Trigger* coldwraith_first(PlayerbotAI* botAI) { return new ColdwraithFirstTrigger(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.cpp b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+index 0aa25a07..3538ae8a 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.cpp
+@@ -71,6 +71,44 @@ Unit* DeepFreezeVictim(PlayerbotAI* botAI, Player* bot, Aura*& deepFreeze)
+     return nullptr;
+ }
+ 
++Unit* HoarfrostTarget(Player* bot, int32& castLeft)
++{
++    if (!bot->IsInCombat())
++        return nullptr;
++    Creature* rimefang = bot->FindNearestCreature(NPC_RIMEFANG, 200.0f);
++    if (!rimefang)
++        return nullptr;
++    Spell* spell = rimefang->GetCurrentSpell(CURRENT_GENERIC_SPELL);
++    if (!spell || spell->GetSpellInfo()->Id != RIMEFANG_SPELL_HOARFROST)
++        return nullptr;
++    castLeft = spell->GetCastTimeRemaining();
++    return spell->m_targets.GetUnitTarget();
++}
++
++char const* HoarfrostSelfSave(PlayerbotAI* botAI, Player* bot, int32 castLeft)
++{
++    // Only when the hit could kill: 9.8k at most, and a stun after it.
++    if (castLeft > 1500 || bot->GetHealth() >= 12000)
++        return nullptr;
++    char const* spell = bot->getClass() == CLASS_MAGE    ? "ice block"
++                        : bot->getClass() == CLASS_ROGUE ? "cloak of shadows"
++                                                         : nullptr;
++    return spell && botAI->CanCastSpell(spell, bot) ? spell : nullptr;
++}
++
++bool HoarfrostTrigger::IsActive()
++{
++    int32 castLeft = 0;
++    Unit* target = HoarfrostTarget(bot, castLeft);
++    if (!target || !target->IsAlive())
++        return false;
++    if (target == bot && HoarfrostSelfSave(botAI, bot, castLeft))
++        return true;
++    if (botAI->IsHeal(bot))
++        return true;
++    return target != bot && !botAI->IsTank(bot) && bot->GetExactDist2d(target) < HOARFROST_CLEAR;
++}
++
+ bool DeepFreezeTrigger::IsActive()
+ {
+     Aura* deepFreeze = nullptr;
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 5b78a3f8..39dbc973 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -68,6 +68,23 @@ public:
+ // Mage and shaman have 16.5-17.2k health, so clearing the stacks is not enough: 3 of 3 Garfrost deaths in
+ // pos_garfhide were a full-health caster with 0-4 stacks. The target needs a shield or a cooldown before the burst.
+ Unit* DeepFreezeVictim(PlayerbotAI* botAI, Player* bot, Aura*& deepFreeze);
++constexpr float HOARFROST_CLEAR = 8.0f + 3.0f;  // Hoarfrost radius (69645) and a margin
++// The target of the Hoarfrost Rimefang is casting, with the cast's time left; null when he is not casting it.
++Unit* HoarfrostTarget(Player* bot, int32& castLeft);
++// Ice Block or Cloak of Shadows for a Hoarfrost target low enough to die to it, in the cast's last 1.5 s.
++char const* HoarfrostSelfSave(PlayerbotAI* botAI, Player* bot, int32 castLeft);
++
++// Rimefang's Hoarfrost (69246): a 5 s cast on a random player, then 7.9-9.8k frost and a 5 s stun on everyone within
++// 8 yd of him (69645). Not dodgeable by the target, but a mage already down from an Icy Blast patch died to it in
++// both pos_cand Rimefang deaths, and 8 of 48 casts hit two or three (pos_hold, pos_cand). During the cast the
++// healer tops the target up and the others step away from him.
++class HoarfrostTrigger : public Trigger
++{
++public:
++    HoarfrostTrigger(PlayerbotAI* ai) : Trigger(ai, "hoarfrost") {}
++
++    bool IsActive() override;
++};
+ 
+ class DeepFreezeTrigger : public Trigger
+ {
