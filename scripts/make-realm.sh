@@ -10,6 +10,9 @@ CORE=$SELF_DIR/../azerothcore-wotlk
 BASE=$CORE/env/dist/etc
 REALM_PORT_BASE=${REALM_PORT_BASE:-45000}
 REALM_SOAP_BASE=${REALM_SOAP_BASE:-45020}
+# host;port;user;pass of realm 1's characters DB, so a machine whose MySQL is not on 3306 (the Windows WSL box: 3316) works too
+CHAR_DB=$(sed -n 's/^CharacterDatabaseInfo *= *"\(.*\);[^;]*"$/\1/p' "$BASE/worldserver.conf")
+[ -n "$CHAR_DB" ] || { echo "no CharacterDatabaseInfo in $BASE/worldserver.conf"; exit 1; }
 
 for n in "$@"; do
   CONF=$CORE/env/dist/etc/realm$n
@@ -21,7 +24,7 @@ for n in "$@"; do
 
   sed -e "s|^RealmID = .*|RealmID = $n|" \
       -e "s|^WorldServerPort = .*|WorldServerPort = $port|" \
-      -e "s|^CharacterDatabaseInfo .*|CharacterDatabaseInfo = \"127.0.0.1;3306;acore;acore;acore_characters$n\"|" \
+      -e "s|^CharacterDatabaseInfo .*|CharacterDatabaseInfo = \"$CHAR_DB;acore_characters$n\"|" \
       -e "s|^SOAP.Port = .*|SOAP.Port = $soap|" \
       "$BASE/worldserver.conf" > "$CONF/worldserver.conf"
 
