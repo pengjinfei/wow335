@@ -1,0 +1,40 @@
+235c235
+< index 056b4915..94a7fc83 100644
+---
+> index 056b4915..f0624b1c 100644
+327a328,362
+> @@ -369,8 +411,16 @@ bool OccDrakeAttackAction::EmeraldDrakeAction(Unit* target)
+>              return CastDrakeSpellAction(healingTarget, SPELL_DREAM_FUNNEL, 0);
+>      };
+>  
+> +    // Both cost this drake's own health (Touch the Nightmare 30%, Dream Funnel channels it away), and the leader's
+> +    // Emerald is the one Eregos fights: below half only Leeching Poison, which heals it. The leader lost its drake
+> +    // 660 yd up mid-fight and the group wiped (oc_final8 realm 4, oc_eregos8c realm 6).
+> +    bool const ownDrakeLow = vehicleBase->HealthBelowPct(50);
+> +    // shortcut: temporary diagnosis (does the leader's drake get low before it is lost?), remove before commit.
+> +    if (ownDrakeLow)
+> +        LOG_DEBUG("playerbots", "occ emerald-low bot={} drake_hp={:.0f}%", bot->GetName(), vehicleBase->GetHealthPct());
+> +
+>      // Heal before damage whenever a drake is hurt: Leeching Poison refreshes took every global cooldown before.
+> -    if (healingTarget && healingTarget->HealthBelowPct(90) && funnel())
+> +    if (!ownDrakeLow && healingTarget && healingTarget->HealthBelowPct(90) && funnel())
+>          return true;
+>  
+>      Aura* poisonStacks = target->GetAura(SPELL_LEECHING_POISON, vehicleBase->GetGUID());
+> @@ -381,14 +431,14 @@ bool OccDrakeAttackAction::EmeraldDrakeAction(Unit* target)
+>              return true;
+>          }
+>  
+> -    if (!vehicleBase->GetSpellHistory()->HasCooldown(SPELL_TOUCH_THE_NIGHTMARE) &&
+> +    if (!ownDrakeLow && !vehicleBase->GetSpellHistory()->HasCooldown(SPELL_TOUCH_THE_NIGHTMARE) &&
+>          (!target->HasAura(SPELL_TOUCH_THE_NIGHTMARE) || vehicleBase->HealthAbovePct(90)))
+>      {
+>          if (CastDrakeSpellAction(target, SPELL_TOUCH_THE_NIGHTMARE, 10000))
+>              return true;
+>      }
+>  
+> -    if (funnel())
+> +    if (!ownDrakeLow && funnel())
+>          return true;
+>  
+>      // Fill GCDs with Leeching Poison to refresh timer, rather than idling

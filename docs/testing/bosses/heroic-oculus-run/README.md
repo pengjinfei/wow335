@@ -1,0 +1,22 @@
+# 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
+
+设计：[08-整本通关与AI带队](../../../08-整本通关与AI带队-设计.md)。逐 boss 隔离记录见 [heroic-oculus](../heroic-oculus/README.md)。
+
+**2026-12-12 home-mbp 稳定通关**：ws-oc-1212p 连续 16 场全击杀、零死亡、无中止（oc_full8g + oc_full8h，每场约 16 分钟）。阵容 ilvl 200 档。
+检查点场景 `heroic-oc-run-from-varos-h5g`：Drakos、Varos 与环上 26 只怪预置已死，从 Varos 台出发，Eregos 死了算通关。
+
+## 打法
+
+- 精华：Drakos 死后直接发到背包（等价于找 NPC 对话）。
+- 龙技能只能打 Azure Ring Captain/Guardian、Greater Ley-Whelp、Eregos（`conditions`）：构造体、Ring-Lord、Varos、Urom 都下龙步行打，龙只用来转场和打 Eregos。
+- 路线 `mod-playerbots data/dungeon-routes/578-the-oculus.route`（生成：`tools/route-gen/routegen.py 578 1837,1064,937 ... --skeleton/--overrides 578-the-oculus.txt`）：
+  大厅 Drakos → 飞内环东侧、步行清内环四组 → 飞外环南台、北台 → Varos 台 → 台中部 `wait` 后上龙 → Urom 外环三台（`summoned entry=27655` 开怪）→ 中心台 Urom → 上龙打 Eregos。
+- 新路线能力：`fly`（组长上龙、等队员、直飞、全队下龙）；`fight=x,y,z`（坦克接怪点，放在 `hold=` 集合点前方，配合 `stay=1`）。
+- 完成判据：Eregos 死亡。
+
+## 遗留
+
+- Eregos 战中组长偶发丢龙（约 3/100），龙单位不在采样里，原因未查明；翡翠龙低血保护试过无效已撤。下一步先补载具单位采样。
+- Varos（Arcane Beam + Energize Cores）、Eregos（坦克被 Arcane Barrage 打死）各有过 1 次偶发死亡。
+
+证据与逐批记录：[oc-run-2026-12-12](../../../investigations/oc-run-2026-12-12/FINDINGS.md)。
