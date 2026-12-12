@@ -1,0 +1,371 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 7cc33dee..619aea5e 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -86,11 +86,11 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         // others). Step over again.
+         if (bot->GetPositionZ() > drop.z - DROP_DEPTH)
+         {
+-            PushOverDrop(drop, GROUP_RANGE);
++            PushOverDrop(drop);
+             StepOverDrop(drop);
+             return true;
+         }
+-        if (PushOverDrop(drop, 1000.0f))
++        if (PushOverDrop(drop))
+             return false;
+         _dropItem = UINT32_MAX;
+     }
+@@ -152,6 +152,8 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         _backtrackItem = UINT32_MAX;
+     };
+     bool const distanceWaiting = !ready && waitReason.ends_with(" yd away");
++    if (distanceWaiting && bot->GetGroup())
++        FetchStillStragglers();
+     if (_backtracking || distanceWaiting)
+     {
+         Group* group = bot->GetGroup();
+@@ -675,7 +677,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+             return MoveTo(bot->GetMapId(), item->rimX, item->rimY, item->rimZ, false, false, false, false,
+                           MovementPriority::MOVEMENT_NORMAL);
+         _dropItem = index;
+-        PushOverDrop(*item, GROUP_RANGE);
++        PushOverDrop(*item);
+         StepOverDrop(*item);
+         LOG_DEBUG("playerbots", "dungeon-run bot={} drop item={} along={:.0f} at ({:.1f},{:.1f},{:.1f})",
+                   bot->GetName(), index, item->along, item->x, item->y, item->z);
+@@ -1212,7 +1214,53 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+     return across;
+ }
+ 
+-bool DungeonRunAdvanceAction::PushOverDrop(DungeonRouteItem const& item, float range)
++// A member out of range that stands still with nothing hitting it is walked over to the leader. One whose combat
++// flag outlives its fight stays in the combat engine, which has no follow, and the leader waited for it until the run
++// stalled: Azjol-Nerub an_ncaoe realm 4, the priest 38 yd off and 13 yd up the ramp with a path of 58 yd to the
++// tank, kept in combat by Hadronox fighting the door adds 70 yd away. The regrouping below skips any member in
++// combat, so it never came for her either. Only on a whole navmesh path, and not a member sitting down to drink.
++void DungeonRunAdvanceAction::FetchStillStragglers()
++{
++    static constexpr uint32 STILL_MS = 8000;
++    static constexpr float STILL_MOVED = 1.0f;
++    uint32 const now = getMSTime();
++    for (GroupReference* ref = bot->GetGroup()->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (!member || member == bot)
++            continue;
++        if (!member->IsInWorld() || member->GetMapId() != bot->GetMapId() || !member->IsAlive() ||
++            !GET_PLAYERBOT_AI(member) || bot->GetDistance(member) <= GROUP_RANGE || !member->getAttackers().empty() ||
++            member->IsSitState() || member->IsNonMeleeSpellCast(false))
++        {
++            _stillSince.erase(member->GetGUID());
++            continue;
++        }
++        auto it = _stillSince.find(member->GetGUID());
++        if (it == _stillSince.end() || it->second.first.GetExactDist(member) > STILL_MOVED)
++        {
++            _stillSince[member->GetGUID()] = {member->GetPosition(), now};
++            continue;
++        }
++        if (getMSTimeDiff(it->second.second, now) < STILL_MS || !member->movespline->Finalized() ||
++            member->GetMotionMaster()->GetMotionSlotType(MOTION_SLOT_CONTROLLED) != NULL_MOTION_TYPE)
++            continue;
++        it->second.second = now;  // judged again only after it has had time to walk
++        PathGenerator path(member);
++        path.CalculatePath(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ());
++        PathType const type = path.GetPathType();
++        bool const whole = (type & PATHFIND_NORMAL) && !(type & (PATHFIND_INCOMPLETE | PATHFIND_NOPATH));
++        LOG_DEBUG("playerbots", "dungeon-run bot={} fetching {} still {:.0f} yd away in_combat={} path_type={}{}",
++                  bot->GetName(), member->GetName(), bot->GetDistance(member), member->IsInCombat(), uint32(type),
++                  whole ? "" : " - no whole path, left");
++        if (whole)
++            member->GetMotionMaster()->MovePoint(0, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++                                                 FORCED_MOVEMENT_NONE, 0.0f, 0.0f, true, false,
++                                                 MOTION_SLOT_CONTROLLED);
++    }
++}
++
++bool DungeonRunAdvanceAction::PushOverDrop(DungeonRouteItem const& item)
+ {
+     Group* group = bot->GetGroup();
+     if (!group)
+@@ -1239,18 +1287,9 @@ bool DungeonRunAdvanceAction::PushOverDrop(DungeonRouteItem const& item, float r
+                                                     DROP_JUMP_SPEED_Z);
+             continue;
+         }
++        // Still above: it goes over by itself once the leader is down (PlayerbotAI::UpdateRouteDrop). Sent over
++        // from here, its own follow replaced the walk or the fall.
+         above = true;
+-        // Mid-jump or mid-walk to the rim: let it finish; a new order every tick restarted the jump.
+-        if (member->GetExactDist2d(item.x, item.y) > range || !member->movespline->Finalized())
+-            continue;
+-        // At the rim: straight over it, no path (there is none). Farther: walk to the rim first. In the controlled
+-        // slot, so the member's own follow movement does not replace it (only one of five went over in run 1865).
+-        if (member->GetExactDist(item.rimX, item.rimY, item.rimZ) > DROP_AT_RIM)
+-            member->GetMotionMaster()->MovePoint(0, item.rimX, item.rimY, item.rimZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f,
+-                                                 true, true, MOTION_SLOT_CONTROLLED);
+-        else
+-            member->GetMotionMaster()->MoveJump(item.x, item.y, item.z + DROP_JUMP_HEIGHT, DROP_JUMP_SPEED_XY,
+-                                                DROP_JUMP_SPEED_Z);
+     }
+     if (above && TraceDue())
+         LOG_DEBUG("playerbots", "dungeon-run bot={} bringing the group down the hole at ({:.1f},{:.1f})",
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index ab8ea876..a560a415 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -106,7 +106,8 @@ private:
+     bool CcGateOpen(DungeonRouteItem const& item, Unit* nearest);
+     bool UseObject(DungeonRouteItem const& item, uint32 index, GameObject* object);
+     // Send the group's bots still above the hole to it, and over the rim once they stand at it; true if any is above.
+-    bool PushOverDrop(DungeonRouteItem const& item, float range);
++    bool PushOverDrop(DungeonRouteItem const& item);
++    void FetchStillStragglers();
+     bool CrossOver(DungeonRouteItem const& item, uint32 index);  // true once the whole group is across
+     void StepOverDrop(DungeonRouteItem const& item);  // the leader itself, over the rim
+     // Every path refused: step straight towards (x, y) and re-path from there - what WASD gives a player and the
+@@ -156,6 +157,7 @@ private:
+     uint32 _backtrackItem = UINT32_MAX;                // item whose cross-floor distance wait is being watched
+     uint32 _backtrackWaitSinceMs = 0;
+     bool _backtracking = false;
++    std::unordered_map<ObjectGuid, std::pair<Position, uint32>> _stillSince;  // far member -> where, since when
+     uint32 _backtrackNode = UINT32_MAX;  // current node or adjacent step being walked to
+     float _backtrackMinAlong = 0.0f;
+     float _backtrackClosest = 0.0f;    // closest aggregate farthest distance in the wait window
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.cpp b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+index d1e7f2cd..ea8702a4 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.cpp
++++ b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+@@ -60,8 +60,25 @@ bool CheckStealthAction::Execute(Event /*event*/)
+ bool CastVanishAction::isUseful()
+ {
+     // do not use with WSG flag or EYE flag
+-    return !bot->HasAura(BG_WS_SPELL_WARSONG_FLAG) && !bot->HasAura(BG_WS_SPELL_SILVERWING_FLAG) &&
+-           !bot->HasAura(BG_EY_NETHERSTORM_FLAG_SPELL);
++    if (bot->HasAura(BG_WS_SPELL_WARSONG_FLAG) || bot->HasAura(BG_WS_SPELL_SILVERWING_FLAG) ||
++        bot->HasAura(BG_EY_NETHERSTORM_FLAG_SPELL))
++        return false;
++    // Vanish hands what attacks the rogue to whoever else it has threat on; one with nobody else leaves combat and
++    // goes home. A Hadronox crusher pack that engaged the stealthed rogue did so, and its evade reset the whole
++    // encounter (Azjol-Nerub, xd9 realm 6 and xd_anb realm 8).
++    for (Unit* attacker : bot->getAttackers())
++    {
++        bool other = false;
++        for (ThreatReference const* ref : attacker->GetThreatMgr().GetUnsortedThreatList())
++            if (ref->GetVictim() != bot && ref->GetVictim()->IsControlledByPlayer())
++            {
++                other = true;
++                break;
++            }
++        if (!other)
++            return false;
++    }
++    return true;
+ }
+ 
+ bool CastEnvenomAction::isUseful()
+diff --git a/src/Ai/Dungeon/AN/ANActions.cpp b/src/Ai/Dungeon/AN/ANActions.cpp
+index 1612cb67..01026f75 100644
+--- a/src/Ai/Dungeon/AN/ANActions.cpp
++++ b/src/Ai/Dungeon/AN/ANActions.cpp
+@@ -365,7 +365,10 @@ float base = std::atan2(bot->GetPositionY() - by, bot->GetPositionX() - bx);
+ if (bot->GetExactDist2d(boss->GetPosition()) < 0.5f)  // 贴脸时沿 boss 背后方向退
+     base = boss->GetOrientation() + float(M_PI);
+ 
+-static constexpr int kSteps[] = {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6};
++// The far side too, round the boss: pinned on the north edge, 26-36 yd from the centre with the boss 9 yd south, every
++// point on the near half lay off the arena, the shaman stood in Pound's 10 yd target range and died to it six times in
++// sixteen runs (72 of 97 keep-range tries no_candidate, xd_an realm 2). Dodging keeps its own path check below.
++static constexpr int kSteps[] = {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9, 10, -10, 11, -11, 12};
+ for (int k : kSteps)
+ {
+     float const ang = base + float(k) * 15.0f * float(M_PI) / 180.0f;
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.cpp b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+index dd4815a7..a2d226ce 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.cpp
++++ b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+@@ -127,3 +127,16 @@ float AnubarakHeroismMultiplier::GetValue(Action* action)
+     // 第三次出土之前一律不许放（判据与 AnubarakHeroismTrigger 完全一致）
+     return AnubarakAfterThirdEmerge(botAI, bot) ? 1.0f : 0.0f;
+ }
++
++float HadronoxWalkMultiplier::GetValue(Action* action)
++{
++    if (!action)
++        return 1.0f;
++    std::string const& name = action->getName();
++    if (action->getThreatType() != Action::ActionThreatType::Aoe && name != "consecration" &&
++        name != "fan of knives" && name != "living bomb" && name != "living bomb on attacker")
++        return 1.0f;
++    constexpr uint32 kHadronox = 28921;
++    Creature* boss = bot->FindNearestCreature(kHadronox, 30.0f);
++    return boss && boss->HasReactState(REACT_PASSIVE) ? 0.0f : 1.0f;
++}
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.h b/src/Ai/Dungeon/AN/ANMultipliers.h
+index 539a5bcc..2ad38d79 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.h
++++ b/src/Ai/Dungeon/AN/ANMultipliers.h
+@@ -40,4 +40,14 @@ class AnubarakHeroismMultiplier : public Multiplier
+         float GetValue(Action* action) override;
+ };
+ 
++// Hadronox walks up to the upper platform and webs the tunnel doors shut once there; hit on the way, she turns on the
++// group, never webs them and heals on the adds that keep coming (xd_an realm 1: a Living Bomb, Fan of Knives and
++// Consecration on door adds beside her path). No splash while she walks: the script keeps her passive until then.
++class HadronoxWalkMultiplier : public Multiplier
++{
++public:
++    HadronoxWalkMultiplier(PlayerbotAI* ai) : Multiplier(ai, "hadronox walk") {}
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/AN/ANStrategy.cpp b/src/Ai/Dungeon/AN/ANStrategy.cpp
+index e407cd9e..3b5c8c52 100644
+--- a/src/Ai/Dungeon/AN/ANStrategy.cpp
++++ b/src/Ai/Dungeon/AN/ANStrategy.cpp
+@@ -78,4 +78,5 @@ void WotlkDungeonANStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new KrikthirMultiplier(botAI));
+     multipliers.push_back(new AnubarakMageManaMultiplier(botAI));
+     multipliers.push_back(new AnubarakHeroismMultiplier(botAI));
++    multipliers.push_back(new HadronoxWalkMultiplier(botAI));
+ }
+diff --git a/src/Bot/Factory/AiFactory.cpp b/src/Bot/Factory/AiFactory.cpp
+index 92198c3b..74c8a23f 100644
+--- a/src/Bot/Factory/AiFactory.cpp
++++ b/src/Bot/Factory/AiFactory.cpp
+@@ -631,6 +631,12 @@ void AiFactory::AddDefaultNonCombatStrategies(Player* player, PlayerbotAI* const
+     if (sPlayerbotAIConfig.AutoSaveMana && PlayerbotAI::IsHeal(player, true))
+         nonCombatEngine->addStrategy("save mana", false);
+ 
++    // A ground effect outlives the fight: Hadronox's Acid Cloud ticked on the group drinking beside her body for a
++    // minute after she died and killed three (Azjol-Nerub, an_keep realm 7); every run took 20k-310k from it.
++    if (sPlayerbotAIConfig.AutoAvoidAoe &&
++        (facade->HasGameClientMaster() || sPlayerbotAIConfig.AutoAvoidAoeWithoutMaster))
++        nonCombatEngine->addStrategy("avoid aoe", false);
++
+     if ((sRandomPlayerbotMgr.IsRandomBot(player)) && !player->InBattleground())
+     {
+         Player* master = facade->GetMaster();
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 26f07491..6993f08b 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -15,6 +15,8 @@
+ #include "Common.h"
+ #include "CreatureData.h"
+ #include "DBCStores.h"
++#include "DungeonRouteMgr.h"
++#include "PathGenerator.h"
+ #include "DungeonRunStrategy.h"
+ #include "EmoteAction.h"
+ #include "Engine.h"
+@@ -310,6 +312,86 @@ void PlayerbotAI::UpdateAreaTriggers(uint32 elapsed)
+     _lastAreaTrigger = inside;
+ }
+ 
++// A hole the route jumps down (Azjol-Nerub: from Hadronox's pit into the pool of Anub'arak's cavern, 357 yd below).
++// Once someone of the group is down, a member still above goes over by itself: to the rim on the navmesh, a jump out
++// over the hole, then straight down to the water at a fall's speed. Every step is in the controlled slot and the
++// member's own AI waits until it is down. Sent over by the leader, the member's own follow kept replacing the walk
++// or, in the active slot, the fall: 5-29 falls a member per run, waits of 25-290 s (an_walk to an_drop2).
++bool PlayerbotAI::UpdateRouteDrop()
++{
++    static constexpr float DROP_DEPTH = 50.0f;  // this far under the hole's rim is down (as DungeonRunAdvanceAction)
++    static constexpr float AT_RIM = 4.0f;
++    static constexpr float OVER_HOLE = 3.0f;
++    static constexpr float FALL_SPEED = 40.0f;
++    Group* group = bot->GetGroup();
++    if (!group || !bot->IsAlive() || !bot->getAttackers().empty() || bot->IsSitState() || bot->GetVehicle() ||
++        bot->GetTransport() || bot->IsInFlight())
++        return false;
++    DungeonRoute const* route = DungeonRouteMgr::instance().Get(bot->GetMapId());
++    if (!route)
++        return false;
++    for (DungeonRouteItem const& item : route->items)
++    {
++        if (!item.drop || bot->GetPositionZ() < item.z - DROP_DEPTH)
++            continue;
++        Player* down = nullptr;
++        for (GroupReference* ref = group->GetFirstMember(); ref && !down; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (member && member != bot && member->IsAlive() && member->IsInWorld() &&
++                member->GetMapId() == bot->GetMapId() && member->GetPositionZ() < item.z - DROP_DEPTH)
++                down = member;
++        }
++        if (!down)
++            continue;
++        MotionMaster* mm = bot->GetMotionMaster();
++        if (mm->GetMotionSlotType(MOTION_SLOT_CONTROLLED) != NULL_MOTION_TYPE)
++            return true;  // its walk, jump or fall is under way
++        if (bot->IsNonMeleeSpellCast(false))
++            return false;
++        if (bot->GetExactDist2d(item.x, item.y) <= OVER_HOLE)
++        {
++            // The floor under the one already down, not the first one under the hole: a web strand hangs across the
++            // shaft at z 380 and caught a member falling onto it (run 1958).
++            float const ground = bot->GetMap()->GetHeight(bot->GetPhaseMask(), item.x, item.y,
++                                                          down->GetPositionZ() + 10.0f, true, MAX_FALL_DISTANCE);
++            if (ground <= INVALID_HEIGHT)
++                return false;
++            LiquidData const liquid = bot->GetMap()->GetLiquidData(bot->GetPhaseMask(), item.x, item.y, ground + 1.0f,
++                                                                   bot->GetCollisionHeight(), {});
++            float const land =
++                liquid.Status != LIQUID_MAP_NO_WATER && liquid.Level > ground ? liquid.Level : ground;
++            LOG_DEBUG("playerbots", "route-drop bot={} falls from z={:.1f} to z={:.1f} at ({:.1f},{:.1f})",
++                      bot->GetName(), bot->GetPositionZ(), land, item.x, item.y);
++            mm->MoveJump(item.x, item.y, land, FALL_SPEED, 0.1f);
++        }
++        else if (bot->GetExactDist(item.rimX, item.rimY, item.rimZ) > AT_RIM)
++        {
++            PathGenerator path(bot);
++            path.CalculatePath(item.rimX, item.rimY, item.rimZ);
++            if (!(path.GetPathType() & PATHFIND_NORMAL) || (path.GetPathType() & (PATHFIND_INCOMPLETE | PATHFIND_NOPATH)))
++            {
++                LOG_DEBUG("playerbots", "route-drop bot={} no path to the rim from ({:.1f},{:.1f},{:.1f}) type={}",
++                          bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++                          uint32(path.GetPathType()));
++                return false;
++            }
++            LOG_DEBUG("playerbots", "route-drop bot={} to the rim from ({:.1f},{:.1f},{:.1f}) {:.0f} yd",
++                      bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(),
++                      bot->GetExactDist(item.rimX, item.rimY, item.rimZ));
++            mm->MovePoint(0, item.rimX, item.rimY, item.rimZ, FORCED_MOVEMENT_NONE, 0.0f, 0.0f, true, true,
++                          MOTION_SLOT_CONTROLLED);
++        }
++        else
++        {
++            LOG_DEBUG("playerbots", "route-drop bot={} jumps over the rim", bot->GetName());
++            mm->MoveJump(item.x, item.y, item.z + 2.0f, 7.0f, 8.0f);
++        }
++        return true;
++    }
++    return false;
++}
++
+ void PlayerbotAI::UpdateGravity(uint32 elapsed)
+ {
+     static constexpr uint32 GRAVITY_CHECK_MS = 500;
+@@ -497,6 +579,9 @@ void PlayerbotAI::UpdateAI(uint32 elapsed, bool minimal)
+     if (sPlayerbotAIConfig.EmulateGravity)
+         UpdateGravity(elapsed);
+ 
++    if (UpdateRouteDrop())
++        return;
++
+     // Handle cheat options (set bot health and power if cheats are enabled)
+     if (bot->IsAlive() &&
+         (static_cast<uint32>(GetCheat()) > 0 || static_cast<uint32>(sPlayerbotAIConfig.BotCheatMask) > 0))
+diff --git a/src/Bot/PlayerbotAI.h b/src/Bot/PlayerbotAI.h
+index 5a39cde0..124bb97e 100644
+--- a/src/Bot/PlayerbotAI.h
++++ b/src/Bot/PlayerbotAI.h
+@@ -682,6 +682,7 @@ private:
+     uint32 _lastAreaTrigger = 0;  // the trigger the bot stands in, reported once on entry
+     // AiPlayerbot.EmulateGravity: fall to the ground when a server-driven move (a jump or pull) ends in mid-air.
+     void UpdateGravity(uint32 elapsed);
++    bool UpdateRouteDrop();
+     uint32 _gravityCheckMs = 0;
+     uint8 _airborneChecks = 0;  // consecutive checks found standing in mid-air
+ protected:

@@ -112,10 +112,11 @@ def load_route(path):
 def load_nav(mmaps, map_id, box, zlo, zhi):
     """Floor plan from the navmesh tiles of one map, cut to box=(minx,miny,maxx,maxy) and heights [zlo, zhi].
 
-    Returns {"polys": [n, x1,y1,z1, ..., n, ...]} in tenths of a yard. Detour stores vertices as (y, z, x) in world
-    terms.
+    Returns {"polys": [n, x1,y1,z1, ..., n, ...]} in tenths of a yard, and "edges": one mask per poly, bit k set when
+    its edge k (vertex k to k+1) has no neighbour (a wall or a drop), bit 6+k when the neighbour is in another tile.
+    Detour stores vertices as (y, z, x) in world terms.
     """
-    polys = []
+    polys, edges = [], []
     minx, miny, maxx, maxy = box
     q = lambda v: int(round(v * 10))
     for path in sorted(glob.glob(f"{mmaps}/{map_id:03d}????.mmtile")):
@@ -142,7 +143,9 @@ def load_nav(mmaps, map_id, box, zlo, zhi):
             polys.append(vc)
             for x, y, z in pts:
                 polys += [q(x), q(y), q(z)]
-    return {"polys": polys}
+            neis = rec[7:7 + vc]
+            edges.append(sum((1 << k) if n == 0 else (1 << (6 + k)) if n & 0x8000 else 0 for k, n in enumerate(neis)))
+    return {"polys": polys, "edges": edges}
 
 
 def _vmap_spawn(b, o):

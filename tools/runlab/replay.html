@@ -21,6 +21,7 @@
   #legend { position: absolute; left: 10px; bottom: 10px; background: #181b22e6; padding: 6px 10px; border-radius: 6px; color: #aab0bd; font-size: 12px; line-height: 1.7; }
   #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 3px; }
   #toggles { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+  #inset { position: absolute; right: 10px; top: 46px; width: 380px; height: 520px; background: #12151be8; border: 1px solid #3a3f4c; border-radius: 6px; display: none; }
   aside { width: 440px; border-left: 1px solid #2a2e38; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
   h3 { margin: 0; padding: 6px 10px 2px; font-size: 12px; color: #7f8696; font-weight: 600; }
   #cards { padding: 0 10px 6px; }
@@ -78,7 +79,12 @@
       <button id="tNames" class="on" title="怪的名字">怪名</button>
       <button id="t3d" class="on" title="斜着看，能看出高低、台阶和楼层；右键拖动（或 Shift+拖动）转视角，Q/E 旋转">2.5D</button>
       <button id="north" title="把视角转回北朝上">北↑</button>
+      <button id="tXray" class="on" title="队员（和选中的怪）周围挡住视线的模型挖空，能看到脚下">透视</button>
+      <button id="tTerrain" class="on" title="选中队员时，右上角画她周围 40 码的可走地面（按高度上色）、到坦克的导航路径和高度剖面">地形</button>
+      <button id="tGround" title="只显示可走地面（导航网格），隐藏副本模型">只看地面</button>
+      <label title="副本模型的不透明度" style="font-size:12px;color:#aab">模型 <input id="alpha" type="range" min="0" max="100" value="100" style="width:80px;vertical-align:middle"></label>
     </div>
+    <canvas id="inset"></canvas>
     <div id="legend"></div>
   </div>
   <aside>
@@ -196,7 +202,7 @@ const evT = D.events.map(e => e[0]);
 const evIndex = t => { let lo = 0, hi = evT.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (evT[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
 
 // ---------- state
-let now = 0, playing = false, speed = 1, follow = true, showRoute = false, showNames = true;
+let now = 0, playing = false, speed = 1, follow = true, showRoute = false, showNames = true, xray = true, modelAlpha = 1, terrain = true;
 const TILT = 0.95, PLAN_TILT = 0.3; // pitch from straight down; the plan view keeps a little, or walls vanish
 const cam = { u: 0, v: 0, scale: 7, yaw: 0, tilt: TILT, zc: 0 };
 const map = document.getElementById("map"), ctx = map.getContext("2d");
@@ -208,7 +214,7 @@ $("legend").innerHTML = (hasUnits ? "" : "<span style='color:#ffab66'>这份归�
   "　<i style='background:#e53935'></i>敌人（外圈=血量，红线=它正在打谁，<b style='color:#ff9800'>粗橙线=在打非坦克</b>）<br>" +
   "<i style='background:#ef6c00'></i>开怪编号（红=叠怪）　<i style='background:rgba(255,40,40,.5)'></i>敌方地面技能　<i style='background:rgba(80,160,255,.4)'></i>己方地面技能<br>" +
   "<i style='background:#7a2a2a'></i>附近还没进战斗的怪　<i style='background:#43a047'></i>友方 NPC　✕ 尸体" +
-  "<br>建筑=副本本身的模型和贴图（缺客户端文件时用服务端碰撞模型，灰色），深灰（无模型时蓝灰）=可走地面；队伍头顶 6 码以上已切掉，下层变暗" +
+  "<br>建筑=副本本身的模型和贴图（缺客户端文件时用服务端碰撞模型，灰色），深灰（无模型时蓝灰）=可走地面；头顶 6 码以上已切掉、下层变暗（选中队员或怪时按它的高度，否则按队伍）；透视：队员周围 12 码内高过脚下 2 码的模型切掉，镜头和队员之间的模型挖空" +
   "<br><span style='color:#ffe08a'>点一下队员或怪（或右侧卡片）只看它的事件，再点一下取消</span>";
 
 // world (x north, y west) -> ground (u east, v south) -> turned by yaw -> tilted: screen y also carries height.
@@ -245,9 +251,25 @@ if (gl) {
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
     precision highp float;
     in vec3 vPos; in vec2 vUV; in vec4 vCol;
-    uniform sampler2D uTex; uniform vec3 uEye, uLight; uniform float uCut, uRef, uTextured, uMode; out vec4 o;
+    uniform sampler2D uTex; uniform vec3 uEye, uLight; uniform float uCut, uRef, uTextured, uMode, uAlpha, uNav;
+    uniform int uNX; uniform vec4 uX[12]; uniform vec4 uW[12]; out vec4 o;
+    const float B[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.);
     void main() {
       if (vPos.z > uCut) discard;
+      if (uNav < 0.5) { // models only; the walkable ground always stays
+        ivec2 q = ivec2(gl_FragCoord.xy) & 3;
+        float keep = uAlpha;
+        for (int i = 0; i < 12; i++) { // x-ray: what lies between the viewer and a unit is thinned out around it
+          if (i >= uNX) break;
+          vec4 m = uX[i];
+          float d = distance(gl_FragCoord.xy, m.xy);
+          if (d < m.w && gl_FragCoord.z < m.z) keep = min(keep, smoothstep(0.6 * m.w, m.w, d));
+          vec4 w = uW[i]; // and a local roof cut: within w.w yards of the unit, nothing higher than its feet + 2
+          float dw = distance(vPos.xy, w.xy);
+          if (dw < w.w && vPos.z > w.z + 2.0) keep = min(keep, smoothstep(0.75 * w.w, w.w, dw));
+        }
+        if ((B[q.y * 4 + q.x] + 0.5) / 16.0 > keep) discard;
+      }
       vec4 t = uTextured > 0.5 ? texture(uTex, vUV) : vec4(1.0);
       if (uMode > 0.5 && uMode < 1.5 && t.a < 0.5) discard; // alpha-tested: leaves, grilles, glyphs
       float below = clamp((uRef - ${FLOOR_DZ}.0 - vPos.z) / 20.0, 0.0, 0.75); // floors under the group fade out
@@ -264,7 +286,8 @@ if (gl) {
   gl.linkProgram(prog);
   const loc = n => gl.getUniformLocation(prog, n);
   scene.u = { M: loc("uM"), drop: loc("uDrop"), eye: loc("uEye"), cut: loc("uCut"), ref: loc("uRef"), light: loc("uLight"),
-              tex: loc("uTex"), textured: loc("uTextured"), mode: loc("uMode") };
+              tex: loc("uTex"), textured: loc("uTextured"), mode: loc("uMode"), alpha: loc("uAlpha"), nav: loc("uNav"),
+              nx: loc("uNX"), x: loc("uX"), w: loc("uW") };
   scene.a = { pos: gl.getAttribLocation(prog, "aPos"), uv: gl.getAttribLocation(prog, "aUV"), col: gl.getAttribLocation(prog, "aCol") };
   scene.prog = prog;
   const buf = (target, data) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
@@ -306,11 +329,11 @@ if (gl) {
     attr(scene.a.pos, new Float32Array(np), 3, gl.FLOAT, false);
     buf(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ni));
     // first: blended floors (glowing tiles over see-through grilles) are drawn over it
-    scene.parts.unshift({ vao, drop: S && S.tris ? 2 : 0, col: S && S.tris ? [0.3, 0.29, 0.28] : [0.4, 0.47, 0.6], draws: [[null, 0, ni.length, 0]] });
+    scene.parts.unshift({ nav: true, vao, drop: S && S.tris ? 2 : 0, col: S && S.tris ? [0.3, 0.29, 0.28] : [0.4, 0.47, 0.6], draws: [[null, 0, ni.length, 0]] });
   }
   scene.ok = scene.parts.length > 0;
 }
-function drawScene(zRef, W, H) {
+function drawScene(zRef, W, H, [xray, xw]) {
   const cv = $("gl");
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   gl.viewport(0, 0, W, H); gl.clearColor(0.047, 0.055, 0.07, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -328,7 +351,10 @@ function drawScene(zRef, W, H) {
   gl.uniform3fv(scene.u.light, L.map(v => v / ln));
   gl.uniform1f(scene.u.cut, zRef + CUT); gl.uniform1f(scene.u.ref, zRef);
   gl.uniform1i(scene.u.tex, 0); gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1f(scene.u.alpha, modelAlpha); gl.uniform1i(scene.u.nx, xray.length / 4);
+  if (xray.length) { gl.uniform4fv(scene.u.x, new Float32Array(xray)); gl.uniform4fv(scene.u.w, new Float32Array(xw)); }
   for (const p of scene.parts) {
+    gl.uniform1f(scene.u.nav, p.nav ? 1 : 0);
     gl.uniform1f(scene.u.drop, p.drop); gl.bindVertexArray(p.vao);
     if (p.col) { gl.vertexAttrib2f(scene.a.uv, 0, 0); gl.vertexAttrib4f(scene.a.col, ...p.col, 1); } // constant, no arrays
     for (const [t, first, n, mode] of p.draws) { // the page's scene lists opaque draws first, glows last
@@ -348,6 +374,198 @@ function shadow(x, y, z, k) {
   ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(gx, gy, 6 * k, 6 * k * Math.cos(cam.tilt), 0, 0, 7); ctx.fill();
   ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = k; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, my); ctx.stroke();
 }
+// the selected member's or unit's height, or null: the cut and the floor dimming then follow it, not the group
+function focusZ(t) {
+  if (!focus) return null;
+  if (isMember.has(focus)) { const p = posAt(focus, t); return p ? p[2] : null; }
+  const a = units[focus] && unitAt(units[focus], t);
+  return a && !a.dead ? a.z : null;
+}
+// x-ray holes: [x, y in GL pixels (origin bottom left), window depth of the unit, radius] per living member and the
+// selected unit; depth as drawScene's matrix gives it, so a fragment with a smaller value lies in front of the unit
+function xrayPoints(H, dpr) {
+  const out = [], world = [], add = (x, y, z) => {
+    const [sx, sy] = toScreen(x, y, z + LIFT), d = proj(x, y, z + LIFT)[2];
+    out.push(sx, H - sy, ((camP[2] - d) / DEPTH + 1) / 2 - 1.5 / (2 * DEPTH), Math.max(30 * dpr, 5 * cam.scale));
+    world.push(x, y, z, 12);
+  };
+  members.forEach(g => { const p = posAt(g, now), r = resAt(g, now); if (p && (!r || r[6])) add(p[0], p[1], p[2]); });
+  if (focus && !isMember.has(focus) && units[focus]) { const a = unitAt(units[focus], now); if (a && !a.dead) add(a.x, a.y, a.z); }
+  return [out.slice(0, 48), world.slice(0, 48)];
+}
+// ---------- terrain inset: for the selected member, a north-up map of the walkable ground (navmesh) within 40 yd,
+// coloured by height against its feet, walls and drops as heavy lines, the navmesh path to the tank (or, for the tank,
+// to the farthest member) and below it the height profile along that path and along the straight line.
+let NAVG = null;
+function navGraph() {
+  if (NAVG) return NAVG;
+  const P = (D.nav || {}).polys || [], E = (D.nav || {}).edges || [], polys = [], grid = new Map(), G = 4;
+  const shared = new Map(), border = new Map();
+  const cell = (x, y) => Math.floor(x / G) + "," + Math.floor(y / G);
+  for (let i = 0, id = 0; i < P.length; id++) {
+    const n = P[i], v = [];
+    for (let k = 0; k < n; k++) v.push([P[i + 1 + k * 3] / 10, P[i + 2 + k * 3] / 10, P[i + 3 + k * 3] / 10]);
+    i += 1 + n * 3;
+    const c = [0, 1, 2].map(j => v.reduce((a, p) => a + p[j], 0) / n), m = E[id] || 0;
+    const poly = { v, c, nb: new Set(), wall: [] };
+    polys.push(poly);
+    for (let k = 0; k < n; k++) {
+      const a = v[k], b = v[(k + 1) % n];
+      if (m & (1 << k)) { poly.wall.push([a, b]); continue; }
+      if (m & (1 << (6 + k))) { // tile border: the other side's edge need not share vertices; match it on the line
+        const ax = Math.abs(a[0] - b[0]) < 0.15, key = ax ? "x" + Math.round(a[0] * 2) : "y" + Math.round(a[1] * 2);
+        const lo = ax ? Math.min(a[1], b[1]) : Math.min(a[0], b[0]), hi = ax ? Math.max(a[1], b[1]) : Math.max(a[0], b[0]);
+        (border.get(key) || border.set(key, []).get(key)).push([id, lo, hi, (a[2] + b[2]) / 2]);
+        continue;
+      }
+      const ka = a.join(), kb = b.join(), key = ka < kb ? ka + "|" + kb : kb + "|" + ka;
+      const o = shared.get(key);
+      if (o !== undefined) { poly.nb.add(o); polys[o].nb.add(id); } else shared.set(key, id);
+    }
+    const xs = v.map(p => p[0]), ys = v.map(p => p[1]);
+    for (let gx = Math.floor(Math.min(...xs) / G); gx <= Math.floor(Math.max(...xs) / G); gx++)
+      for (let gy = Math.floor(Math.min(...ys) / G); gy <= Math.floor(Math.max(...ys) / G); gy++) {
+        const k = gx + "," + gy; (grid.get(k) || grid.set(k, []).get(k)).push(id);
+      }
+  }
+  for (const list of border.values())
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const [a, alo, ahi, az] = list[i], [b, blo, bhi, bz] = list[j];
+      if (a !== b && Math.min(ahi, bhi) - Math.max(alo, blo) > 0.3 && Math.abs(az - bz) < 3) { polys[a].nb.add(b); polys[b].nb.add(a); }
+    }
+  return NAVG = { polys, grid, G, cell };
+}
+function inPoly(v, x, y) {
+  let r = false;
+  for (let i = 0, j = v.length - 1; i < v.length; j = i++)
+    if ((v[i][1] > y) !== (v[j][1] > y) && x < (v[j][0] - v[i][0]) * (y - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0]) r = !r;
+  return r;
+}
+function polyZ(p, x, y) { // height of the poly's plane at (x, y)
+  const [a, b, c] = p.v, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+  const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+  return Math.abs(nz) < 1e-6 ? p.c[2] : a[2] - (nx * (x - a[0]) + ny * (y - a[1])) / nz;
+}
+function floorsAt(x, y) { // [[polyId, z], ...] every walkable floor over (x, y)
+  const N = navGraph(), out = [];
+  for (const id of N.grid.get(N.cell(x, y)) || []) if (inPoly(N.polys[id].v, x, y)) out.push([id, polyZ(N.polys[id], x, y)]);
+  return out;
+}
+function polyAt(x, y, z) {
+  let best = null, bd = 6;
+  for (const [id, pz] of floorsAt(x, y)) if (Math.abs(pz - z) < bd) { bd = Math.abs(pz - z); best = id; }
+  if (best !== null) return best;
+  const N = navGraph(); // off the mesh: the nearest poly centre within 5 yd
+  for (let gx = -2; gx <= 2; gx++) for (let gy = -2; gy <= 2; gy++)
+    for (const id of N.grid.get((Math.floor(x / N.G) + gx) + "," + (Math.floor(y / N.G) + gy)) || []) {
+      const c = N.polys[id].c, d = Math.hypot(c[0] - x, c[1] - y, (c[2] - z) * 2);
+      if (d < bd + 5) { bd = d - 5; best = id; }
+    }
+  return best;
+}
+function navPath(from, to) { // A* over poly centres; null when not connected
+  const N = navGraph(), P = N.polys, goal = P[to].c, h = id => Math.hypot(P[id].c[0] - goal[0], P[id].c[1] - goal[1], P[id].c[2] - goal[2]);
+  const g = new Map([[from, 0]]), prev = new Map(), open = [[h(from), from]], done = new Set();
+  while (open.length && done.size < 40000) {
+    let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0]) bi = i;
+    const [, cur] = open.splice(bi, 1)[0];
+    if (cur === to) { const out = [cur]; let c = cur; while (prev.has(c)) out.push(c = prev.get(c)); return out.reverse(); }
+    if (done.has(cur)) continue; done.add(cur);
+    for (const nb of P[cur].nb) {
+      const a = P[cur].c, b = P[nb].c, ng = g.get(cur) + Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      if (ng < (g.has(nb) ? g.get(nb) : Infinity)) { g.set(nb, ng); prev.set(nb, cur); open.push([ng + h(nb), nb]); }
+    }
+  }
+  return null;
+}
+let insetKey = "", insetPath = null;
+function drawInset() {
+  const cv = $("inset"), on = terrain && focus && isMember.has(focus) && D.nav && D.nav.edges;
+  cv.style.display = on ? "block" : "none";
+  if (!on) return;
+  const me = posAt(focus, now); if (!me) { cv.style.display = "none"; return; }
+  const dpr = devicePixelRatio, W = cv.width = cv.clientWidth * dpr, H = cv.height = cv.clientHeight * dpr, g = cv.getContext("2d");
+  const N = navGraph(), R = 40, MH = W, k = MH / (2 * R), [cx, cy, cz] = me;
+  const sx = y => (cy - y) * k + W / 2, sy = x => (cx - x) * k + MH / 2; // north up, east right
+  // target: the tank, or for the tank the member farthest from it
+  let target = members.find(m => tanks.has(m) && m !== focus);
+  if (!target || tanks.has(focus)) target = members.filter(m => m !== focus && posAt(m, now)).sort((a, b) => {
+    const pa = posAt(a, now), pb = posAt(b, now); return Math.hypot(pb[0] - cx, pb[1] - cy) - Math.hypot(pa[0] - cx, pa[1] - cy); })[0];
+  const tp = target && posAt(target, now);
+  const p0 = polyAt(cx, cy, cz), p1 = tp && polyAt(tp[0], tp[1], tp[2]);
+  const key = `${p0},${p1}`;
+  if (key !== insetKey) { insetKey = key; insetPath = p0 !== null && p1 !== null && p1 !== undefined ? navPath(p0, p1) : null; }
+  // ground within R, the floors farthest from the member's height first so its own floor ends on top
+  const ids = new Set();
+  for (let gx = Math.floor((cx - R) / N.G); gx <= Math.floor((cx + R) / N.G); gx++)
+    for (let gy = Math.floor((cy - R) / N.G); gy <= Math.floor((cy + R) / N.G); gy++)
+      for (const id of N.grid.get(gx + "," + gy) || []) ids.add(id);
+  const list = [...ids].map(id => N.polys[id]).sort((a, b) => Math.abs(b.c[2] - cz) - Math.abs(a.c[2] - cz));
+  const col = dz => { // below: blue, level: grey-green, above: orange; beyond 20 yd faint
+    const t = Math.max(-1, Math.min(1, dz / 20)), a = dz > 6 ? 0.12 : dz < -20 ? 0.35 : 1; // overhead floors are roofs: faint
+    const c = t < 0 ? [90 + 40 * (1 + t), 130 + 30 * (1 + t), 230 - 60 * (1 + t)] : [130 + 125 * t, 160 - 40 * t, 110 - 70 * t];
+    return `rgba(${c.map(Math.round).join(",")},${a})`;
+  };
+  g.save(); g.beginPath(); g.rect(0, 0, W, MH); g.clip();
+  for (const p of list) {
+    g.fillStyle = col(p.c[2] - cz); g.beginPath();
+    p.v.forEach((q, i) => i ? g.lineTo(sx(q[1]), sy(q[0])) : g.moveTo(sx(q[1]), sy(q[0]))); g.closePath(); g.fill();
+  }
+  for (const p of list) { // walls and drops: heavy on the member's floor
+    const near = Math.abs(p.c[2] - cz) < 6;
+    g.strokeStyle = near ? "#000" : "rgba(0,0,0,.35)"; g.lineWidth = (near ? 2.5 : 1) * dpr;
+    for (const [a, b] of p.wall) { g.beginPath(); g.moveTo(sx(a[1]), sy(a[0])); g.lineTo(sx(b[1]), sy(b[0])); g.stroke(); }
+  }
+  if (insetPath) {
+    g.strokeStyle = "#ffeb3b"; g.lineWidth = 2.5 * dpr; g.setLineDash([6 * dpr, 4 * dpr]); g.beginPath();
+    [me, ...insetPath.map(id => N.polys[id].c), tp].forEach((q, i) => i ? g.lineTo(sx(q[1]), sy(q[0])) : g.moveTo(sx(q[1]), sy(q[0])));
+    g.stroke(); g.setLineDash([]);
+  }
+  members.forEach(m => { // every member in range: dot, height difference
+    const q = posAt(m, now); if (!q || Math.hypot(q[0] - cx, q[1] - cy) > R * 1.2) return;
+    const x = sx(q[1]), y = sy(q[0]);
+    g.fillStyle = info[m].color; g.strokeStyle = m === focus ? "#ffeb3b" : "#fff"; g.lineWidth = (m === focus ? 3 : 1.5) * dpr;
+    g.beginPath(); g.arc(x, y, 6 * dpr, 0, 7); g.fill(); g.stroke();
+    const dz = q[2] - cz;
+    g.fillStyle = "#fff"; g.font = `${11 * dpr}px sans-serif`;
+    g.fillText(info[m].name + (m === focus ? "" : ` ${dz >= 0 ? "+" : ""}${dz.toFixed(1)}`), x + 8 * dpr, y + 4 * dpr);
+  });
+  g.restore();
+  // frame text: scale, north, colour key, path verdict
+  g.fillStyle = "#12151bd8"; g.fillRect(0, 0, W, 34 * dpr);
+  g.fillStyle = "#dde1e8"; g.font = `${11 * dpr}px sans-serif`;
+  g.fillText("北↑ 40 码 · 头顶的层画淡", 6 * dpr, 14 * dpr);
+  const pathLen = insetPath ? insetPath.reduce((s, id, i) => i ? s + Math.hypot(...[0, 1, 2].map(j => N.polys[id].c[j] - N.polys[insetPath[i - 1]].c[j])) : s, 0) : 0;
+  const direct = tp ? Math.hypot(tp[0] - cx, tp[1] - cy) : 0;
+  const verdict = !tp ? "" : p0 === null ? "脚下没有导航网格" : !insetPath ? `到 ${info[target].name} 无导航路径（不连通）` :
+    `到 ${info[target].name} 路径 ${pathLen.toFixed(0)} 码（直线 ${direct.toFixed(0)} 码，高差 ${(tp[2] - cz).toFixed(1)}）`;
+  g.fillStyle = insetPath ? "#ffeb3b" : "#ff8a80"; g.fillText(verdict, 6 * dpr, 28 * dpr);
+  // height profile under the map: along the path (yellow) and every floor on the straight line (grey dots)
+  const top = MH + 8 * dpr, ph = H - top - 22 * dpr;
+  g.fillStyle = "#0c0e12"; g.fillRect(0, top - 4 * dpr, W, H - top + 4 * dpr);
+  const pts = [];
+  if (insetPath) {
+    let d = 0, last = me; pts.push([0, cz]);
+    for (const q of [...insetPath.map(id => N.polys[id].c), tp]) { d += Math.hypot(q[0] - last[0], q[1] - last[1]); pts.push([d, q[2]]); last = q; }
+  }
+  const line = [];
+  if (tp) for (let s = 0; s <= direct; s += 1) {
+    const x = cx + (tp[0] - cx) * s / Math.max(direct, 1), y = cy + (tp[1] - cy) * s / Math.max(direct, 1);
+    floorsAt(x, y).forEach(([, z]) => line.push([s, z]));
+  }
+  const all = [...pts, ...line, [0, cz]].concat(tp ? [[direct, tp[2]]] : []);
+  const dmax = Math.max(10, ...all.map(p => p[0])), zlo = Math.min(...all.map(p => p[1])) - 2, zhi = Math.max(...all.map(p => p[1])) + 2;
+  const px = d => 30 * dpr + d / dmax * (W - 40 * dpr), py = z => top + ph - (z - zlo) / (zhi - zlo) * ph;
+  g.fillStyle = "#9e9e9e"; line.forEach(([s, z]) => { g.fillRect(px(s) - dpr, py(z) - dpr, 2 * dpr, 2 * dpr); });
+  if (pts.length) { g.strokeStyle = "#ffeb3b"; g.lineWidth = 2 * dpr; g.beginPath(); pts.forEach(([d, z], i) => i ? g.lineTo(px(d), py(z)) : g.moveTo(px(d), py(z))); g.stroke(); }
+  g.fillStyle = "#aab0bd"; g.font = `${10 * dpr}px sans-serif`;
+  g.fillText(`${zhi.toFixed(0)}`, 2 * dpr, top + 10 * dpr); g.fillText(`${zlo.toFixed(0)}`, 2 * dpr, top + ph);
+  g.fillText(`高度剖面：黄=沿路径，灰点=直线上每一层地面；横轴 0–${dmax.toFixed(0)} 码`, 30 * dpr, H - 6 * dpr);
+  g.fillStyle = "rgb(110,145,200)"; g.fillRect(W - 150 * dpr, 6 * dpr, 12 * dpr, 10 * dpr);
+  g.fillStyle = "rgb(130,160,110)"; g.fillRect(W - 100 * dpr, 6 * dpr, 12 * dpr, 10 * dpr);
+  g.fillStyle = "rgb(255,120,40)"; g.fillRect(W - 50 * dpr, 6 * dpr, 12 * dpr, 10 * dpr);
+  g.fillStyle = "#dde1e8"; g.fillText("低", W - 135 * dpr, 15 * dpr); g.fillText("同高", W - 85 * dpr, 15 * dpr); g.fillText("高", W - 35 * dpr, 15 * dpr);
+}
 function hpColor(f) { return f > .5 ? "#4caf50" : f > .25 ? "#ffb300" : "#f44336"; }
 function drawMap() {
   const dpr = devicePixelRatio, W = map.width = map.clientWidth * dpr, H = map.height = map.clientHeight * dpr, s = cam.scale;
@@ -355,10 +573,10 @@ function drawMap() {
   if (!scene.ok) { ctx.fillStyle = "#0c0e12"; ctx.fillRect(0, 0, W, H); }
   const c = partyCenter(now);
   if (follow && c) { cam.u = c[0]; cam.v = c[1]; }
-  const zRef = c ? c[2] : 0, sameFloor = z => Math.abs(z - zRef) <= FLOOR_DZ;
-  if (follow && c) cam.zc = zRef;
+  const fz = focusZ(now), zRef = fz !== null ? fz : c ? c[2] : 0, sameFloor = z => Math.abs(z - zRef) <= FLOOR_DZ;
+  if (follow && c) cam.zc = c[2];
   camP = proj(-cam.v, -cam.u, cam.zc);
-  if (scene.ok) drawScene(zRef, W, H);
+  if (scene.ok) drawScene(zRef, W, H, xray ? xrayPoints(H, dpr) : [[], []]);
   // scale bar
   ctx.fillStyle = "#181b22d0"; ctx.fillRect(W - 28 * dpr - 10 * s, H - 38 * dpr, 10 * s + 16 * dpr, 28 * dpr);
   ctx.fillStyle = "#dde1e8"; ctx.font = `${11 * dpr}px sans-serif`;
@@ -804,6 +1022,14 @@ toggle("tRoute", () => showRoute, v => showRoute = v);
 toggle("tNames", () => showNames, v => showNames = v);
 toggle("t3d", () => cam.tilt > PLAN_TILT + 0.05, v => cam.tilt = v ? TILT : PLAN_TILT);
 $("north").onclick = () => { cam.yaw = 0; };
+toggle("tXray", () => xray, v => xray = v);
+toggle("tTerrain", () => terrain, v => terrain = v);
+let alphaBefore = 1;
+$("alpha").oninput = e => { modelAlpha = e.target.value / 100; $("tGround").classList.toggle("on", modelAlpha === 0); };
+$("tGround").onclick = () => {
+  if (modelAlpha > 0) { alphaBefore = modelAlpha; modelAlpha = 0; } else modelAlpha = alphaBefore || 1;
+  $("alpha").value = Math.round(modelAlpha * 100); $("tGround").classList.toggle("on", modelAlpha === 0);
+};
 const ws = $("wipes");
 ws.innerHTML = (D.wipes.length ? `<option value="">团灭 ${D.wipes.length} 次：选一个跳到崩盘前 10 秒</option>` : `<option value="">这场没有团灭</option>`) +
   D.wipes.map(([c, l], i) => `<option value="${c}">第 ${i + 1} 次团灭：${fmt(c)} 开始崩，${fmt(l)} 全灭</option>`).join("");
@@ -863,7 +1089,7 @@ function frame(ts) {
   prev = ts;
   $("play").textContent = playing ? "⏸ 暂停" : "▶ 播放";
   $("clock").textContent = `${fmt(now)} / ${fmt(END)}`;
-  drawMap(); drawTimeline();
+  drawMap(); drawInset(); drawTimeline();
   if (ts - lastSide > 100) { drawLog(); drawCards(); drawStatus(); drawRecap(); drawWipeCard(); lastSide = ts; }
   requestAnimationFrame(frame);
 }
