@@ -1,0 +1,399 @@
+diff --git a/data/dungeon-routes/575-utgarde-pinnacle.route b/data/dungeon-routes/575-utgarde-pinnacle.route
+index 628b80ad..4582f800 100644
+--- a/data/dungeon-routes/575-utgarde-pinnacle.route
++++ b/data/dungeon-routes/575-utgarde-pinnacle.route
+@@ -69,7 +69,7 @@ boss 777 320.8 -453.1 104.8 radius=0.0 entry=26687 spawns=126102 # 1xGortok Pale
+ node 789 311.4 -479.7 104.7
+ node 805 313.1 -495.6 104.7
+ node 821 326.0 -505.1 104.4
+-boss 838 343.0 -507.3 104.6 radius=0.0 entry=26693 spawns=126103 hold=330.9,-508.4,104.3 from=330.9,-508.4,104.3 # 1xSkadi the Ruthless
++boss 838 343.0 -507.3 104.6 radius=0.0 entry=26693 spawns=126103 hold=482.3,-514.1,104.7 from=330.9,-508.4,104.3 # 1xSkadi the Ruthless
+ node 838 342.0 -508.2 104.4
+ node 854 358.0 -508.5 104.7
+ node 870 374.0 -508.7 104.8
+diff --git a/src/Ai/Dungeon/UP/UPActionContext.h b/src/Ai/Dungeon/UP/UPActionContext.h
+index dc352262..2e3c0e71 100644
+--- a/src/Ai/Dungeon/UP/UPActionContext.h
++++ b/src/Ai/Dungeon/UP/UPActionContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["avoid freezing cloud"] = &WotlkDungeonUPActionContext::avoid_freezing_cloud;
+         creators["avoid skadi whirlwind"] = &WotlkDungeonUPActionContext::avoid_whirlwind;
+         creators["ymiron bane stop attack"] = &WotlkDungeonUPActionContext::ymiron_bane_stop_attack;
++        creators["ymiron bane step out"] = &WotlkDungeonUPActionContext::ymiron_bane_step_out;
+         creators["skadi tank pull next"] = &WotlkDungeonUPActionContext::skadi_tank_pull_next;
+         creators["skadi tank landed"] = &WotlkDungeonUPActionContext::skadi_tank_landed;
+         creators["skadi harpoon pickup"] = &WotlkDungeonUPActionContext::skadi_harpoon_pickup;
+@@ -33,6 +34,7 @@ private:
+     static Action* avoid_freezing_cloud(PlayerbotAI* botAI) { return new AvoidFreezingCloudAction(botAI); }
+     static Action* avoid_whirlwind(PlayerbotAI* botAI) { return new AvoidSkadiWhirlwindAction(botAI); }
+     static Action* ymiron_bane_stop_attack(PlayerbotAI* botAI) { return new YmironBaneStopAttackAction(botAI); }
++    static Action* ymiron_bane_step_out(PlayerbotAI* botAI) { return new YmironBaneStepOutAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/UP/UPActions.cpp b/src/Ai/Dungeon/UP/UPActions.cpp
+index 0f452bf1..8f5700a5 100644
+--- a/src/Ai/Dungeon/UP/UPActions.cpp
++++ b/src/Ai/Dungeon/UP/UPActions.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "UPActions.h"
++#include "EncounterHelpers.h"
+ #include "GameObject.h"
+ #include "WorldPacket.h"
+ #include "WorldSession.h"
+@@ -46,36 +47,66 @@ bool YmironBaneStopAttackAction::Execute(Event /*event*/)
+     return true;
+ }
+ 
+-bool AvoidFreezingCloudAction::Execute(Event /*event*/)
++bool YmironBaneStepOutAction::Execute(Event /*event*/)
+ {
+-    Unit* closestTrigger = nullptr;
+-    GuidVector objects = AI_VALUE(GuidVector, "nearest hostile npcs");
++    Unit* boss = YmironBaneUp(bot);
++    if (!boss)
++        return false;
+ 
+-    for (auto i = objects.begin(); i != objects.end(); ++i)
++    // Straight out from Ymiron first, then turning off that line, to 2 yd past the edge of Bane.
++    float const out = boss->GetAngle(bot);
++    for (float turn : { 0.0f, 0.785f, -0.785f, 1.571f, -1.571f })
+     {
+-        Unit* unit = botAI->GetUnit(*i);
+-        if (unit && unit->GetEntry() == NPC_BREATH_TRIGGER)
+-        {
+-            if (!closestTrigger || bot->GetExactDist2d(unit) < bot->GetExactDist2d(closestTrigger))
+-            {
+-                closestTrigger = unit;
+-            }
+-        }
++        float const x = boss->GetPositionX() + (YMIRON_BANE_CLEAR + 2.0f) * std::cos(out + turn);
++        float const y = boss->GetPositionY() + (YMIRON_BANE_CLEAR + 2.0f) * std::sin(out + turn);
++        float stepX, stepY, stepZ;
++        if (!EncounterHelpers::CanTakeStepTowards(bot, x, y, 2.0f * YMIRON_BANE_CLEAR + 4.0f, stepX, stepY, stepZ))
++            continue;
++        return MoveTo(bot->GetMapId(), stepX, stepY, stepZ, false, false, false, true,
++                      MovementPriority::MOVEMENT_FORCED);
+     }
++    return false;
++}
+ 
+-    if (!closestTrigger) { return false; }
++bool AvoidFreezingCloudAction::Execute(Event /*event*/)
++{
++    // Only a trigger with a cloud on it hurts (60020: 3 yd persistent area). Stepping away from the nearest trigger
++    // whatever it held pushed bots off a clean trigger of one row into the cloud of the other (12-11 b4 realm8: a
++    // rogue hit 7 times in 10 s swinging between y -511.7 and -516).
++    std::vector<Unit*> clouds;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "nearest hostile npcs"))
++        if (Unit* unit = botAI->GetUnit(guid))
++            if (unit->GetEntry() == NPC_BREATH_TRIGGER && unit->HasAura(SPELL_FREEZING_CLOUD))
++                clouds.push_back(unit);
++
++    constexpr float safe = 5.0f;
++    auto clear = [&clouds](float x, float y)
++    {
++        for (Unit* cloud : clouds)
++            if (cloud->GetExactDist2d(x, y) < safe)
++                return false;
++        return true;
++    };
++    if (clear(bot->GetPositionX(), bot->GetPositionY()))
++        return false;
+ 
+-    float distance = bot->GetExactDist2d(closestTrigger->GetPosition());
+-    float radius = 3.0f;
+-    // Large buffer for this - the radius of the breath is a lot smaller than the graphic, but it looks dumb
+-    // if the bot stands just outside the hitbox but still visibly in the cloud patches.
+-    float distanceExtra = 3.0f;
++    Unit* nearest = nullptr;
++    for (Unit* cloud : clouds)
++        if (!nearest || bot->GetExactDist2d(cloud) < bot->GetExactDist2d(nearest))
++            nearest = cloud;
+ 
+-    if (distance < radius + distanceExtra - 1.0f)
++    // Straight away from the nearest cloud first, then turning further off it, to a spot clear of every cloud.
++    float const away = nearest->GetAngle(bot);
++    for (float turn : { 0.0f, 0.785f, -0.785f, 1.571f, -1.571f, 2.356f, -2.356f, 3.142f })
+     {
+-        return MoveAway(closestTrigger, radius + distanceExtra - distance);
++        float const x = nearest->GetPositionX() + (safe + 1.0f) * std::cos(away + turn);
++        float const y = nearest->GetPositionY() + (safe + 1.0f) * std::sin(away + turn);
++        float stepX, stepY, stepZ;
++        if (!clear(x, y) || !EncounterHelpers::CanTakeStepTowards(bot, x, y, 2.0f * safe + 2.0f, stepX, stepY, stepZ))
++            continue;
++        return MoveTo(bot->GetMapId(), stepX, stepY, stepZ, false, false, false, true,
++                      MovementPriority::MOVEMENT_FORCED);
+     }
+-
+     return false;
+ }
+ 
+@@ -109,6 +140,9 @@ bool SkadiTankPullNextAction::Execute(Event /*event*/)
+     if (!sPlayerbotAIConfig.LogInGroupOnly)
+         LOG_DEBUG("playerbots", "skadi-pull bot={} add={} dist={:.1f} x={:.1f}", bot->GetName(), add->GetEntry(),
+                   bot->GetExactDist2d(add), add->GetPositionX());
++    // A pack: Avenger's Shield hits three of it from range, so they come to the tank, not past it.
++    if (SkadiGauntletAddsNear(add, bot, 8.0f) >= 2 && botAI->CanCastSpell("avenger's shield", add))
++        botAI->CastSpell("avenger's shield", add);
+     return Attack(add);
+ }
+ 
+@@ -164,12 +198,8 @@ bool SkadiHarpoonLaunchAction::Execute(Event /*event*/)
+     if (!item || !grauf)
+         return false;
+ 
+-    GameObject* launcher = nullptr;
+-    for (uint32 entry : { GO_HARPOON_LAUNCHER_1, GO_HARPOON_LAUNCHER_2, GO_HARPOON_LAUNCHER_3 })
+-        if (GameObject* go = bot->FindNearestGameObject(entry, 250.0f))
+-            if (!launcher || bot->GetDistance(go) < bot->GetDistance(launcher))
+-                launcher = go;
+-    if (!launcher)
++    GameObject* launcher = SkadiNearestLauncher(bot);
++    if (!launcher || SkadiCarrierWaitsForTank(bot))
+         return false;
+ 
+     if (bot->GetDistance(launcher) > INTERACTION_DISTANCE - 1.0f)
+diff --git a/src/Ai/Dungeon/UP/UPActions.h b/src/Ai/Dungeon/UP/UPActions.h
+index 31300ddc..062b686a 100644
+--- a/src/Ai/Dungeon/UP/UPActions.h
++++ b/src/Ai/Dungeon/UP/UPActions.h
+@@ -63,6 +63,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class YmironBaneStepOutAction : public MovementAction
++{
++public:
++    YmironBaneStepOutAction(PlayerbotAI* ai) : MovementAction(ai, "ymiron bane step out") {}
++    bool Execute(Event event) override;
++};
++
+ class YmironBaneStopAttackAction : public Action
+ {
+ public:
+diff --git a/src/Ai/Dungeon/UP/UPMultipliers.cpp b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+index 710e1107..f5601f75 100644
+--- a/src/Ai/Dungeon/UP/UPMultipliers.cpp
++++ b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+@@ -17,11 +17,17 @@
+ 
+ float SkadiMultiplier::GetValue(Action* action)
+ {
+-    // A bot carrying a harpoon stays at the launcher until it fires; only the freezing cloud may move it.
++    // A bot carrying a harpoon stays at the launcher until it fires; only the freezing cloud may move it. While it
++    // waits for the tank to reach the launchers it moves with the group as usual.
+     if (bot->HasItemCount(ITEM_HARPOON, 1) && dynamic_cast<MovementAction*>(action) &&
+         !dynamic_cast<SkadiHarpoonLaunchAction*>(action) && !dynamic_cast<AvoidFreezingCloudAction*>(action) &&
+         !dynamic_cast<SkadiBreathSideAction*>(action) &&
+-        bot->FindNearestCreature(NPC_GRAUF, 250.0f, true))
++        bot->FindNearestCreature(NPC_GRAUF, 250.0f, true) && !SkadiCarrierWaitsForTank(bot))
++        return 0.0f;
++
++    // Divine Plea took the tank's first global cooldown as a pack arrived (12-11 b7 realm1, healer dead 1.2 s later).
++    if (botAI->IsTank(bot) && action->getName() == "divine plea" && bot->FindNearestCreature(NPC_GRAUF, 250.0f, true) &&
++        SkadiGauntletAddsNear(bot, bot, 30.0f) > 0)
+         return 0.0f;
+ 
+     Unit* boss = FindThreatTarget(bot, "skadi the ruthless");
+@@ -110,6 +116,12 @@ float YmironMultiplier::GetValue(Action* action)
+         {
+             return 0.0f;
+         }
++        // Out of Bane's reach the rest stay put until it ends: following or chasing would walk them back in.
++        if (!botAI->IsTank(bot) && dynamic_cast<MovementAction*>(action) &&
++            !dynamic_cast<YmironBaneStepOutAction*>(action))
++        {
++            return 0.0f;
++        }
+         // Nor what hits him without being aimed at him: in the 1.5 s before each Bane reflect the tank's Consecration
+         // (22 of 51), Holy Shield and Seal of Vengeance, the shaman's Flame Shock, the mage's Living Bomb and
+         // Flamestrike, the priest's wand and the rogue's poison - three full-group wipes at Ymiron (my-mac runs 100220,
+diff --git a/src/Ai/Dungeon/UP/UPStrategy.cpp b/src/Ai/Dungeon/UP/UPStrategy.cpp
+index b60fab21..6008c18b 100644
+--- a/src/Ai/Dungeon/UP/UPStrategy.cpp
++++ b/src/Ai/Dungeon/UP/UPStrategy.cpp
+@@ -19,6 +19,8 @@ void WotlkDungeonUPStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         { NextAction("skadi harpoon pickup", ACTION_RAID + 2) }));
+     triggers.push_back(new TriggerNode("skadi harpoon launch",
+         { NextAction("skadi harpoon launch", ACTION_RAID + 3) }));
++    triggers.push_back(new TriggerNode("skadi tank pack",
++        { NextAction("consecration", ACTION_RAID + 2) }));
+     triggers.push_back(new TriggerNode("skadi breath side",
+         { NextAction("skadi breath side", ACTION_RAID + 6) }));
+     triggers.push_back(new TriggerNode("freezing cloud",
+@@ -29,6 +31,8 @@ void WotlkDungeonUPStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     // King Ymiron
+     triggers.push_back(new TriggerNode("ymiron bane",
+         { NextAction("ymiron bane stop attack", ACTION_RAID + 5) }));
++    triggers.push_back(new TriggerNode("ymiron bane step out",
++        { NextAction("ymiron bane step out", ACTION_RAID + 4) }));
+ }
+ 
+ void WotlkDungeonUPStrategy::InitMultipliers(std::vector<Multiplier*>& multipliers)
+diff --git a/src/Ai/Dungeon/UP/UPTriggerContext.h b/src/Ai/Dungeon/UP/UPTriggerContext.h
+index 0f24c3c1..5d564e56 100644
+--- a/src/Ai/Dungeon/UP/UPTriggerContext.h
++++ b/src/Ai/Dungeon/UP/UPTriggerContext.h
+@@ -19,6 +19,8 @@ public:
+         creators["freezing cloud"] = &WotlkDungeonUPTriggerContext::freezing_cloud;
+         creators["skadi whirlwind"] = &WotlkDungeonUPTriggerContext::whirlwind;
+         creators["ymiron bane"] = &WotlkDungeonUPTriggerContext::bane;
++        creators["ymiron bane step out"] = &WotlkDungeonUPTriggerContext::bane_step_out;
++        creators["skadi tank pack"] = &WotlkDungeonUPTriggerContext::skadi_tank_pack;
+         creators["skadi tank pull next"] = &WotlkDungeonUPTriggerContext::skadi_tank_pull_next;
+         creators["skadi landed"] = &WotlkDungeonUPTriggerContext::skadi_landed;
+         creators["skadi harpoon pickup"] = &WotlkDungeonUPTriggerContext::skadi_harpoon_pickup;
+@@ -33,6 +35,8 @@ private:
+     static Trigger* freezing_cloud(PlayerbotAI* botAI) { return new SkadiFreezingCloudTrigger(botAI); }
+     static Trigger* whirlwind(PlayerbotAI* botAI) { return new SkadiWhirlwindTrigger(botAI); }
+     static Trigger* bane(PlayerbotAI* botAI) { return new YmironBaneTrigger(botAI); }
++    static Trigger* bane_step_out(PlayerbotAI* botAI) { return new YmironBaneStepOutTrigger(botAI); }
++    static Trigger* skadi_tank_pack(PlayerbotAI* botAI) { return new SkadiTankPackTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.cpp b/src/Ai/Dungeon/UP/UPTriggers.cpp
+index de3e956c..510d78ed 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.cpp
++++ b/src/Ai/Dungeon/UP/UPTriggers.cpp
+@@ -5,12 +5,15 @@
+  */
+ 
+ #include "UPTriggers.h"
++#include "EncounterHelpers.h"
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
+ bool SkadiFreezingCloudTrigger::IsActive()
+ {
+-    Unit* bossMount = FindThreatTarget(bot, "grauf");
++    // Not FindThreatTarget: between gauntlet packs the group drops out of combat and a healer sat drinking in the
++    // cloud until it died (12-11 b1 realm1, b2 realm6, b3 realm1, each followed by a wipe).
++    Unit* bossMount = bot->FindNearestCreature(NPC_GRAUF, 250.0f, true);
+     if (!bossMount) { return false; }
+ 
+     // Need to check two conditions here - the persistent ground effect doesn't
+@@ -84,6 +87,41 @@ bool YmironBaneTrigger::IsActive()
+     return boss->FindCurrentSpellBySpellId(SPELL_BANE) || boss->HasAura(SPELL_BANE);
+ }
+ 
++Unit* YmironBaneUp(Player* bot)
++{
++    Unit* boss = FindThreatTarget(bot, "king ymiron");
++    if (!boss || !(boss->FindCurrentSpellBySpellId(SPELL_BANE) || boss->HasAura(SPELL_BANE)))
++        return nullptr;
++    return boss;
++}
++
++bool YmironBaneStepOutTrigger::IsActive()
++{
++    if (botAI->IsTank(bot))
++        return false;
++    Unit* boss = YmironBaneUp(bot);
++    return boss && bot->GetExactDist2d(boss) < YMIRON_BANE_CLEAR;
++}
++
++GameObject* SkadiNearestLauncher(Player* bot)
++{
++    GameObject* launcher = nullptr;
++    for (uint32 entry : { GO_HARPOON_LAUNCHER_1, GO_HARPOON_LAUNCHER_2, GO_HARPOON_LAUNCHER_3 })
++        if (GameObject* go = bot->FindNearestGameObject(entry, 250.0f))
++            if (!launcher || bot->GetDistance(go) < bot->GetDistance(launcher))
++                launcher = go;
++    return launcher;
++}
++
++bool SkadiCarrierWaitsForTank(Player* bot)
++{
++    GameObject* launcher = SkadiNearestLauncher(bot);
++    if (!launcher || bot->GetDistance(launcher) <= INTERACTION_DISTANCE - 1.0f)
++        return false;
++    Player* tank = EncounterHelpers::GetGroupMainTank(bot);
++    return tank && tank != bot && tank->IsAlive() && tank->GetDistance(launcher) > 25.0f;
++}
++
+ Unit* SkadiNextGauntletAdd(Player* bot)
+ {
+     Unit* nearest = nullptr;
+@@ -102,6 +140,26 @@ Unit* SkadiNextGauntletAdd(Player* bot)
+     return nearest;
+ }
+ 
++uint32 SkadiGauntletAddsNear(Unit* center, Player* bot, float range)
++{
++    uint32 count = 0;
++    for (uint32 entry : { NPC_YMIRJAR_WARRIOR, NPC_YMIRJAR_WITCH_DOCTOR, NPC_YMIRJAR_HARPOONER })
++    {
++        std::list<Creature*> adds;
++        center->GetCreatureListWithEntryInGrid(adds, entry, range);
++        for (Creature* add : adds)
++            if (add->IsAlive() && add->IsHostileTo(bot) && add->isTargetableForAttack(true, bot))
++                ++count;
++    }
++    return count;
++}
++
++bool SkadiTankPackTrigger::IsActive()
++{
++    return botAI->IsTank(bot) && bot->FindNearestCreature(NPC_GRAUF, 250.0f, true) &&
++           SkadiGauntletAddsNear(bot, bot, 8.0f) >= 2;
++}
++
+ Unit* SkadiOnGround(Player* bot)
+ {
+     Creature* skadi = bot->FindNearestCreature(NPC_SKADI_THE_RUTHLESS, 150.0f, true);
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.h b/src/Ai/Dungeon/UP/UPTriggers.h
+index 33e0e263..eb568c12 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.h
++++ b/src/Ai/Dungeon/UP/UPTriggers.h
+@@ -72,11 +72,29 @@ public:
+ // Grauf's hover point at the east end of the gauntlet, inside all three launchers' 60 yd cone.
+ const Position GRAUF_HOVER_POSITION = Position(521.9f, -545.3f, 117.4f);
+ 
++// The launchers stand where the gauntlet adds spawn: a carrier who walks there ahead of the tank dies alone
++// (12-11 b1 8/8 runs, b2 5/8, 40-86 yd from the tank). It stays with the group until the tank is near its launcher.
++GameObject* SkadiNearestLauncher(Player* bot);
++bool SkadiCarrierWaitsForTank(Player* bot);
++
+ // Gauntlet: the first wave stands spread along the whole corridor and walking through it pulls several packs onto
+ // whoever is behind the tank (baseline run1401-1405: someone dies to 4-5 warriors at once ~10 s in). While nothing
+ // attacks the group, the tank pulls the nearest gauntlet add and the others follow its target.
+ Unit* SkadiNextGauntletAdd(Player* bot);
+ 
++// Periodic adds walk the corridor in packs of 4-6. Pulled one at a time, the rest of a pack went for the healer or
++// a damage dealer 15-18 yd away and killed it in 1.2 s, before any single taunt landed (12-11 b4 realm4, b6 realm7,
++// b7 realm1; Consecration 0.1-4.7 s and Avenger's Shield 6 s after the pack engaged). The tank opens on a pack with
++// Avenger's Shield, keeps Consecration down while two or more stand on it, and saves Divine Plea for after.
++uint32 SkadiGauntletAddsNear(Unit* center, Player* bot, float range);
++
++class SkadiTankPackTrigger : public Trigger
++{
++public:
++    SkadiTankPackTrigger(PlayerbotAI* ai) : Trigger(ai, "skadi tank pack") {}
++    bool IsActive() override;
++};
++
+ class SkadiTankPullNextTrigger : public Trigger
+ {
+ public:
+@@ -115,4 +133,17 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Bane (59302) hits every enemy within 10 yd of Ymiron each time he is struck, and the DoTs already on him keep
++// striking him through it (Living Bomb, Ignite, Consecration, Flame Shock, poisons, the wand: 12-11 b1-b5, 8 deaths
++// in 40 runs, all but one melee). Everyone but the tank steps out of it while Bane is up.
++Unit* YmironBaneUp(Player* bot);
++constexpr float YMIRON_BANE_CLEAR = 11.0f;
++
++class YmironBaneStepOutTrigger : public Trigger
++{
++public:
++    YmironBaneStepOutTrigger(PlayerbotAI* botAI) : Trigger(botAI, "ymiron bane step out") {}
++    bool IsActive() override;
++};
++
+ #endif

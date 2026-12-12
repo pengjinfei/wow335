@@ -1,0 +1,321 @@
+{"app_name":"ws-up-1212d","timestamp":"2026-12-12 02:31:09.00 +0800","app_version":"","slice_uuid":"32c63363-6586-3bdc-8b6c-1db1b9deba09","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.6 (25G72)","roots_installed":0,"incident_id":"F9B42632-7029-421F-8202-B0789F86EF13","name":"ws-up-1212d"}
+{
+  "uptime" : 1200000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,9",
+  "coalitionID" : 265378,
+  "osVersion" : {
+    "train" : "macOS 26.6",
+    "build" : "25G72",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-12-12 02:31:07.1964 +0800",
+  "codeSigningMonitor" : 2,
+  "incident" : "F9B42632-7029-421F-8202-B0789F86EF13",
+  "pid" : 83307,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-12-12 02:24:45.4927 +0800",
+  "procStartAbsTime" : 28990696970011,
+  "procExitAbsTime" : 28999857063225,
+  "procName" : "ws-up-1212d",
+  "procPath" : "\/Users\/USER\/*\/ws-up-1212d",
+  "parentProc" : "Python",
+  "parentPid" : 82575,
+  "coalitionName" : "dev.herdr.core.30819.1796696255189072000",
+  "crashReporterKey" : "4B4F4A67-6C9A-E20C-83A3-F1457330024E",
+  "appleIntelligenceStatus" : {"state":"unavailable","reasons":["regionIneligible"]},
+  "developerMode" : 1,
+  "responsiblePid" : 50738,
+  "responsibleProc" : "herdr-core",
+  "codeSigningID" : "worldserver",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"4AMTqki1GZT\/gwHR9E8Eqf17Ban9QwGRCLBAeT8ACGviAABUCCBA+Q==","atPC":"AFlhuP17Ran0T0Sp\/4MBkcADX9bzAwCqAgCAUs8EAJRoAkD5CT1A+Q=="},
+  "bootSessionUUID" : "74910F70-0599-4EA7-ACFE-E61C4B3A7369",
+  "wakeTime" : 18882,
+  "sleepWakeUUID" : "82E37CC9-84AB-4D9B-8C7F-AEAC487BCDD3",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0xc is not in any region.  Bytes before following region: 4342857716\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102dac000-104ab8000    [ 29.0M] r-x\/r-x SM=COW  \/Users\/USER\/*\/ws-up-1212d",
+  "exception" : {"codes":"0x0000000000000001, 0x000000000000000c","rawCodes":[1,12],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x000000000000000c"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":83307},
+  "vmregioninfo" : "0xc is not in any region.  Bytes before following region: 4342857716\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102dac000-104ab8000    [ 29.0M] r-x\/r-x SM=COW  \/Users\/USER\/*\/ws-up-1212d",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":304},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 8,
+  "threads" : [{"id":95779122,"threadState":{"x":[{"value":260},{"value":0},{"value":64049152},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6124017048},{"value":0},{"value":65792},{"value":282574488404226},{"value":282574488404226},{"value":65792},{"value":0},{"value":282574488404224},{"value":305},{"value":8346301368},{"value":0},{"value":4377619880,"symbolLocation":416,"symbol":"_MergedGlobals"},{"value":4377619944,"symbolLocation":480,"symbol":"_MergedGlobals"},{"value":8322966112,"symbolLocation":224,"symbol":"_main_thread"},{"value":0},{"value":0},{"value":64049152},{"value":64049153},{"value":64049408},{"value":4377663452,"symbolLocation":0,"symbol":"World::m_worldLoopCounter"},{"value":381571}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6124017168},"sp":{"value":6124017024},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":26712,"symbol":"std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)","symbolLocation":32,"imageIndex":20},{"imageOffset":21888228,"symbol":"MapUpdater::wait()","symbolLocation":64,"imageIndex":0},{"imageOffset":21884260,"symbol":"MapMgr::Update(unsigned int)","symbolLocation":472,"imageIndex":0},{"imageOffset":24245728,"symbol":"World::Update(unsigned int)","symbolLocation":1240,"imageIndex":0},{"imageOffset":41036,"symbol":"WorldUpdateLoop()","symbolLocation":392,"imageIndex":0},{"imageOffset":25652,"symbol":"main","symbolLocation":5020,"imageIndex":0},{"imageOffset":132324,"symbol":"start","symbolLocation":6992,"imageIndex":21}]},{"id":95779148,"frames":[{"imageOffset":28612,"symbol":"kevent","symbolLocation":8,"imageIndex":18},{"imageOffset":70380,"symbol":"boost::asio::detail::kqueue_reactor::run(long, boost::asio::detail::op_queue<boost::asio::detail::scheduler_operation>&)","symbolLocation":292,"imageIndex":0},{"imageOffset":80712,"symbol":"boost::asio::detail::scheduler::do_run_one(boost::asio::detail::conditionally_enabled_mutex<boost::asio::detail::posix_mutex>::scoped_lock&, boost::asio::detail::scheduler_thread_info&, boost::system::error_code const&)","symbolLocation":544,"imageIndex":0},{"imageOffset":79580,"symbol":"boost::asio::detail::scheduler::run(boost::system::error_code&)","symbolLocation":224,"imageIndex":0},{"imageOffset":124684,"symbol":"boost::asio::io_context::run()","symbolLocation":36,"imageIndex":0},{"imageOffset":124340,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, main::$_5>>(void*)","symbolLocation":52,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6124575008},{"value":128},{"value":6124574976},{"value":0},{"value":0},{"value":46687715520},{"value":0},{"value":1000},{"value":2},{"value":0},{"value":0},{"value":0},{"value":0},{"value":363},{"value":0},{"value":0},{"value":6124580512},{"value":6124580648},{"value":0},{"value":6124580384},{"value":4402914024},{"value":1},{"value":4835703278458516699},{"value":1000000},{"value":1000},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4342928108},"cpsr":{"value":1610612736},"fp":{"value":6124580224},"sp":{"value":6124574928},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500032452},"far":{"value":0}}},{"id":95779149,"frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":80580,"symbol":"boost::asio::detail::scheduler::do_run_one(boost::asio::detail::conditionally_enabled_mutex<boost::asio::detail::posix_mutex>::scoped_lock&, boost::asio::detail::scheduler_thread_info&, boost::system::error_code const&)","symbolLocation":412,"imageIndex":0},{"imageOffset":79580,"symbol":"boost::asio::detail::scheduler::run(boost::system::error_code&)","symbolLocation":224,"imageIndex":0},{"imageOffset":124684,"symbol":"boost::asio::io_context::run()","symbolLocation":36,"imageIndex":0},{"imageOffset":124340,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, main::$_5>>(void*)","symbolLocation":52,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6125153544},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":8346301368},{"value":0},{"value":4402913872},{"value":4402913952},{"value":6125154528},{"value":0},{"value":0},{"value":0},{"value":1},{"value":256},{"value":1000},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6125153664},"sp":{"value":6125153520},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}}},{"id":95779152,"frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":26712,"symbol":"std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)","symbolLocation":32,"imageIndex":20},{"imageOffset":21888964,"symbol":"<deduplicated_symbol>","symbolLocation":84,"imageIndex":0},{"imageOffset":24761320,"symbol":"DatabaseWorker::WorkerThread()","symbolLocation":52,"imageIndex":0},{"imageOffset":24761932,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (DatabaseWorker::*)(), DatabaseWorker*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":260},{"value":0},{"value":1792},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6125727400},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":8346301368},{"value":0},{"value":4402912352},{"value":4402912464},{"value":6125727968},{"value":0},{"value":0},{"value":1792},{"value":1793},{"value":2048},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6125727520},"sp":{"value":6125727376},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}}},{"id":95779162,"frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":26712,"symbol":"std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)","symbolLocation":32,"imageIndex":20},{"imageOffset":21888964,"symbol":"<deduplicated_symbol>","symbolLocation":84,"imageIndex":0},{"imageOffset":24761320,"symbol":"DatabaseWorker::WorkerThread()","symbolLocation":52,"imageIndex":0},{"imageOffset":24761932,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (DatabaseWorker::*)(), DatabaseWorker*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":260},{"value":0},{"value":104704},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6126300840},{"value":0},{"value":6144},{"value":26388279072770},{"value":26388279072770},{"value":6144},{"value":0},{"value":26388279072768},{"value":305},{"value":8346301368},{"value":0},{"value":4402912160},{"value":4402912272},{"value":6126301408},{"value":0},{"value":0},{"value":104704},{"value":104705},{"value":104960},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6126300960},"sp":{"value":6126300816},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}}},{"id":95779166,"frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":26712,"symbol":"std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)","symbolLocation":32,"imageIndex":20},{"imageOffset":21888964,"symbol":"<deduplicated_symbol>","symbolLocation":84,"imageIndex":0},{"imageOffset":24761320,"symbol":"DatabaseWorker::WorkerThread()","symbolLocation":52,"imageIndex":0},{"imageOffset":24761932,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (DatabaseWorker::*)(), DatabaseWorker*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":260},{"value":0},{"value":256},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6126874280},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":8346301368},{"value":0},{"value":4402911968},{"value":4402912080},{"value":6126874848},{"value":0},{"value":0},{"value":256},{"value":257},{"value":512},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6126874400},"sp":{"value":6126874256},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}}},{"id":95779172,"frames":[{"imageOffset":17676,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":18},{"imageOffset":28968,"symbol":"_pthread_cond_wait","symbolLocation":980,"imageIndex":19},{"imageOffset":26712,"symbol":"std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)","symbolLocation":32,"imageIndex":20},{"imageOffset":21888964,"symbol":"<deduplicated_symbol>","symbolLocation":84,"imageIndex":0},{"imageOffset":24761320,"symbol":"DatabaseWorker::WorkerThread()","symbolLocation":52,"imageIndex":0},{"imageOffset":24761932,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (DatabaseWorker::*)(), DatabaseWorker*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":260},{"value":0},{"value":1536},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6127447720},{"value":0},{"value":0},{"value":2},{"value":2},{"value":0},{"value":0},{"value":0},{"value":305},{"value":8346301368},{"value":0},{"value":4402881104},{"value":4402881216},{"value":6127448288},{"value":0},{"value":0},{"value":1536},{"value":1537},{"value":1792},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500286760},"cpsr":{"value":1610612736},"fp":{"value":6127447840},"sp":{"value":6127447696},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021516},"far":{"value":0}}},{"id":95779315,"frames":[{"imageOffset":17160,"symbol":"__semwait_signal","symbolLocation":8,"imageIndex":18},{"imageOffset":56512,"symbol":"nanosleep","symbolLocation":220,"imageIndex":23},{"imageOffset":36628,"symbol":"std::__1::this_thread::sleep_for(std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>> const&)","symbolLocation":84,"imageIndex":20},{"imageOffset":17723092,"symbol":"AuctionHouseWorkerThread::Run()","symbolLocation":52,"imageIndex":0},{"imageOffset":17745172,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (AuctionHouseWorkerThread::*)(), AuctionHouseWorkerThread*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":4},{"value":0},{"value":1},{"value":1},{"value":0},{"value":25000000},{"value":52},{"value":0},{"value":8323007704,"symbolLocation":0,"symbol":"clock_sem"},{"value":16387},{"value":17},{"value":2},{"value":0},{"value":0},{"value":0},{"value":0},{"value":334},{"value":8346301488},{"value":0},{"value":6128021328},{"value":6128021328},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6498823360},"cpsr":{"value":1610612736},"fp":{"value":6128021312},"sp":{"value":6128021264},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500021000},"far":{"value":0}}},{"triggered":true,"id":95779332,"threadState":{"x":[{"value":49395449856},{"value":3},{"value":46329720032},{"value":18446744073709551600},{"value":53},{"value":49},{"value":6499900456,"symbolLocation":0,"symbol":"__cxxabiv1::__class_type_info::search_below_dst(__cxxabiv1::__dynamic_cast_info*, void const*, int, bool) const"},{"value":1232},{"value":0},{"value":0},{"value":397},{"value":46323902368},{"value":73},{"value":43776804628900743},{"value":12288},{"value":11},{"value":6500329264,"symbolLocation":0,"symbol":"_platform_strcmp$VARIANT$Base"},{"value":8346297648},{"value":0},{"value":46686601216},{"value":46328429616},{"value":49118023936},{"value":4373405728,"symbolLocation":16,"symbol":"vtable for ByteBuffer"},{"value":4373414200,"symbolLocation":16,"symbol":"vtable for Event"},{"value":49281751376},{"value":46329198528},{"value":6128591888},{"value":0},{"value":381573}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4347799284},"cpsr":{"value":2147483648},"fp":{"value":6128591376},"sp":{"value":6128591296},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":4362010764,"matchesCrashFrame":1},"far":{"value":12}},"frames":[{"imageOffset":19153036,"symbol":"Object::GetUInt32Value(unsigned short) const","symbolLocation":32,"imageIndex":0},{"imageOffset":4941556,"symbol":"SvalaChannelerAimedAt(Player*, PlayerbotAI*)","symbolLocation":284,"imageIndex":0},{"imageOffset":9173652,"symbol":"SvalaChannelerNoCoverTrigger::IsActive()","symbolLocation":28,"imageIndex":0},{"imageOffset":9449120,"symbol":"Trigger::Check()","symbolLocation":36,"imageIndex":0},{"imageOffset":9388876,"symbol":"Engine::ProcessTriggers(bool)","symbolLocation":496,"imageIndex":0},{"imageOffset":9383096,"symbol":"Engine::DoNextAction(Unit*, unsigned int, bool)","symbolLocation":128,"imageIndex":0},{"imageOffset":7552448,"symbol":"PlayerbotAI::DoNextAction(bool)","symbolLocation":1952,"imageIndex":0},{"imageOffset":7549964,"symbol":"PlayerbotAI::UpdateAIInternal(unsigned int, bool)","symbolLocation":976,"imageIndex":0},{"imageOffset":7539364,"symbol":"PlayerbotAI::UpdateAI(unsigned int, bool)","symbolLocation":1928,"imageIndex":0},{"imageOffset":10266980,"symbol":"PlayerbotsPlayerScript::OnPlayerAfterUpdate(Player*, unsigned int)","symbolLocation":80,"imageIndex":0},{"imageOffset":22522728,"symbol":"ScriptMgr::OnPlayerAfterUpdate(Player*, unsigned int)","symbolLocation":72,"imageIndex":0},{"imageOffset":19892500,"symbol":"Player::Update(unsigned int)","symbolLocation":3916,"imageIndex":0},{"imageOffset":21789872,"symbol":"Map::Update(unsigned int, unsigned int, bool)","symbolLocation":204,"imageIndex":0},{"imageOffset":21824548,"symbol":"InstanceMap::Update(unsigned int, unsigned int, bool)","symbolLocation":24,"imageIndex":0},{"imageOffset":21889204,"symbol":"MapUpdateRequest::call()","symbolLocation":80,"imageIndex":0},{"imageOffset":21887972,"symbol":"MapUpdater::WorkerThread()","symbolLocation":112,"imageIndex":0},{"imageOffset":21891192,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (MapUpdater::*)(), MapUpdater*>>(void*)","symbolLocation":72,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}]},{"id":95779862,"frames":[{"imageOffset":28612,"symbol":"kevent","symbolLocation":8,"imageIndex":18},{"imageOffset":70380,"symbol":"boost::asio::detail::kqueue_reactor::run(long, boost::asio::detail::op_queue<boost::asio::detail::scheduler_operation>&)","symbolLocation":292,"imageIndex":0},{"imageOffset":80712,"symbol":"boost::asio::detail::scheduler::do_run_one(boost::asio::detail::conditionally_enabled_mutex<boost::asio::detail::posix_mutex>::scoped_lock&, boost::asio::detail::scheduler_thread_info&, boost::system::error_code const&)","symbolLocation":544,"imageIndex":0},{"imageOffset":79580,"symbol":"boost::asio::detail::scheduler::run(boost::system::error_code&)","symbolLocation":224,"imageIndex":0},{"imageOffset":124684,"symbol":"boost::asio::io_context::run()","symbolLocation":36,"imageIndex":0},{"imageOffset":22730604,"symbol":"NetworkThread<WorldSocket>::Run()","symbolLocation":388,"imageIndex":0},{"imageOffset":22730148,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, NetworkThread<WorldSocket>::Start()::'lambda'()>>(void*)","symbolLocation":52,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6129162432},{"value":128},{"value":6129162400},{"value":18446744072631617535},{"value":18446726482597246976},{"value":46354529856},{"value":998000},{"value":1000},{"value":2},{"value":0},{"value":0},{"value":4491136064},{"value":46599618560},{"value":363},{"value":8346303120},{"value":0},{"value":6129167936},{"value":6129168072},{"value":0},{"value":6129167808},{"value":46340612760},{"value":1},{"value":4835703278458516699},{"value":1000000},{"value":1000},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4342928108},"cpsr":{"value":1610612736},"fp":{"value":6129167648},"sp":{"value":6129162352},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500032452},"far":{"value":0}}},{"id":95779863,"frames":[{"imageOffset":29008,"symbol":"__pselect","symbolLocation":8,"imageIndex":18},{"imageOffset":112892,"symbol":"pselect","symbolLocation":112,"imageIndex":18},{"imageOffset":111948,"symbol":"_rl_timeout_select","symbolLocation":276,"imageIndex":1},{"imageOffset":113624,"symbol":"rl_read_key","symbolLocation":460,"imageIndex":1},{"imageOffset":7124,"symbol":"readline_internal_char","symbolLocation":236,"imageIndex":1},{"imageOffset":5072,"symbol":"readline","symbolLocation":96,"imageIndex":1},{"imageOffset":172516,"symbol":"CliThread()","symbolLocation":356,"imageIndex":0},{"imageOffset":132900,"symbol":"void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (*)()>>(void*)","symbolLocation":52,"imageIndex":0},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":19},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":19}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6129741104},{"value":6129740976},{"value":0},{"value":4},{"value":0},{"value":0},{"value":100000000},{"value":1000},{"value":4294967293},{"value":0},{"value":0},{"value":0},{"value":0},{"value":394},{"value":8346301136},{"value":0},{"value":6129741104},{"value":0},{"value":6129741232},{"value":1},{"value":0},{"value":6129741088},{"value":6129740976},{"value":0},{"value":6129741608},{"value":4398455440,"symbolLocation":0,"symbol":"_rl_caught_signal"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6500116732},"cpsr":{"value":2684354560},"fp":{"value":6129740928},"sp":{"value":6129740816},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6500032848},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4342857728,
+    "size" : 30457856,
+    "uuid" : "32c63363-6586-3bdc-8b6c-1db1b9deba09",
+    "path" : "\/Users\/USER\/*\/ws-up-1212d",
+    "name" : "ws-up-1212d"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4398235648,
+    "size" : 180224,
+    "uuid" : "3056cc2b-36f7-39f6-aa81-02c34c21b719",
+    "path" : "\/opt\/homebrew\/*\/libreadline.8.3.dylib",
+    "name" : "libreadline.8.3.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4407099392,
+    "size" : 3407872,
+    "uuid" : "9ce11a2a-abbb-3710-bf3b-cfe3d28a6ab3",
+    "path" : "\/opt\/homebrew\/*\/libmysqlclient.24.dylib",
+    "name" : "libmysqlclient.24.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4398563328,
+    "size" : 98304,
+    "uuid" : "f41f7168-a3bd-31ed-a0e8-b5fca9b74b73",
+    "path" : "\/opt\/homebrew\/*\/libboost_filesystem.dylib",
+    "name" : "libboost_filesystem.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4399202304,
+    "size" : 196608,
+    "uuid" : "e0611a34-cb36-3a0d-a0f9-4acb6ad4ca4e",
+    "path" : "\/opt\/homebrew\/*\/libboost_program_options.dylib",
+    "name" : "libboost_program_options.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4398039040,
+    "size" : 49152,
+    "uuid" : "abebb894-582a-3350-a358-76de6fd3ce90",
+    "path" : "\/opt\/homebrew\/*\/libboost_iostreams.dylib",
+    "name" : "libboost_iostreams.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4397973504,
+    "size" : 16384,
+    "uuid" : "3661b40e-21e1-349c-8ade-67ef1acff009",
+    "path" : "\/opt\/homebrew\/*\/libboost_random.dylib",
+    "name" : "libboost_random.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4398923776,
+    "size" : 49152,
+    "uuid" : "240a605d-f476-3090-8271-964dae74dde1",
+    "path" : "\/opt\/homebrew\/*\/libboost_thread.dylib",
+    "name" : "libboost_thread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4399071232,
+    "size" : 16384,
+    "uuid" : "84755124-3141-3281-90ba-bdcf0e618ddb",
+    "path" : "\/opt\/homebrew\/*\/libboost_atomic.dylib",
+    "name" : "libboost_atomic.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4398170112,
+    "size" : 16384,
+    "uuid" : "6af6a11f-d283-3d63-9050-9d351d5b7451",
+    "path" : "\/opt\/homebrew\/*\/libboost_chrono.dylib",
+    "name" : "libboost_chrono.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4397940736,
+    "size" : 16384,
+    "uuid" : "bfa31a1a-9240-359d-851f-f0fbcac7528d",
+    "path" : "\/opt\/homebrew\/*\/libboost_date_time.dylib",
+    "name" : "libboost_date_time.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4399628288,
+    "size" : 49152,
+    "uuid" : "a7abb632-d0a9-30d7-bca1-366681814a25",
+    "path" : "\/opt\/homebrew\/*\/libboost_container.dylib",
+    "name" : "libboost_container.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4401152000,
+    "size" : 606208,
+    "uuid" : "9bcd1e53-2cc0-3f12-9b58-a4c619a1cead",
+    "path" : "\/opt\/homebrew\/*\/libssl.3.dylib",
+    "name" : "libssl.3.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4413964288,
+    "size" : 3424256,
+    "uuid" : "bdb15996-04fb-3066-8811-2fe6c8ae45ce",
+    "path" : "\/opt\/homebrew\/*\/libcrypto.3.dylib",
+    "name" : "libcrypto.3.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4400250880,
+    "size" : 98304,
+    "uuid" : "b178b32d-7b23-32f4-b017-fded09e83c85",
+    "path" : "\/opt\/homebrew\/*\/libz.1.3.1.zlib-ng.dylib",
+    "name" : "libz.1.3.1.zlib-ng.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4402069504,
+    "size" : 557056,
+    "uuid" : "dacb053d-f62b-353f-a767-ed728bea6a42",
+    "path" : "\/opt\/homebrew\/*\/libzstd.1.5.7.dylib",
+    "name" : "libzstd.1.5.7.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4400611328,
+    "size" : 131072,
+    "uuid" : "57936b02-c7c3-3f09-b4c2-9cc839371091",
+    "path" : "\/opt\/homebrew\/*\/liblzma.5.dylib",
+    "name" : "liblzma.5.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4400807936,
+    "size" : 65536,
+    "uuid" : "49042fa1-306a-34ec-b173-b458966a0332",
+    "path" : "\/opt\/homebrew\/*\/legacy.dylib",
+    "name" : "legacy.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6500003840,
+    "size" : 250600,
+    "uuid" : "7cfb3a10-adb2-32c4-99b5-922a111b3224",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6500257792,
+    "size" : 52028,
+    "uuid" : "12342372-0084-37a5-9ea6-2e4dc940c685",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6499299328,
+    "size" : 592616,
+    "uuid" : "c6dc2145-7b94-3e01-ade5-96a6c2d078bc",
+    "path" : "\/usr\/lib\/libc++.1.dylib",
+    "name" : "libc++.1.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6496174080,
+    "size" : 734464,
+    "uuid" : "df42dd9d-ad11-33a7-8849-9ad5df30a274",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6498766848,
+    "size" : 528872,
+    "uuid" : "fdc4e366-5c14-3a1e-bc35-d933d28cdcf3",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6499893248,
+    "size" : 108384,
+    "uuid" : "dde77b06-5e25-380b-85b7-ba1a27d09021",
+    "path" : "\/usr\/lib\/libc++abi.dylib",
+    "name" : "libc++abi.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6500311040,
+    "size" : 35172,
+    "uuid" : "4c6bd0fe-25f2-38d8-be5c-24dac1dedcfb",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 6495043584,
+  "size" : 6010716160,
+  "uuid" : "d64a142b-8533-3e09-968a-6ad3e176e3f6"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=920.2M resident=0K(0%) swapped_out_or_unallocated=920.2M(100%)\nWritable regions: Total=3.5G written=2179K(0%) resident=2163K(0%) swapped_out=16K(0%) unallocated=3.5G(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                             3.4G      848 \nMALLOC guard page                 3552K        4 \nMemory Tag 22                     64.0M        1 \nSTACK GUARD                       56.2M       11 \nStack                             13.3M       11 \n__AUTH                            1321K      150 \n__AUTH_CONST                      17.7M      341 \n__CTF                               824        1 \n__DATA                            9015K      314 \n__DATA_CONST                      19.8M      356 \n__DATA_DIRTY                      1321K      285 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       593.8M       19 \n__OBJC_RO                         79.2M        1 \n__OBJC_RW                         2599K        1 \n__TEXT                           326.4M      366 \n__TPRO_CONST                       128K        2 \ndyld private memory                160K        2 \nmapped file                         80K        1 \npage table in kernel              2163K        1 \nshared memory                       48K        2 \n===========                     =======  ======= \nTOTAL                              4.6G     2720 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+
+  }
+},
+  "logWritingSignature" : "a68e28f712ded92c377f155f14f280d2e8720572",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "644114de41e7236e6177f9bd",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000013
+    },
+    {
+      "rolloutId" : "639124e81d92412bfb4880b3",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000012
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

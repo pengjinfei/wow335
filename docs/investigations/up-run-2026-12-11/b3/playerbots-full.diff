@@ -1,0 +1,105 @@
+diff --git a/data/dungeon-routes/575-utgarde-pinnacle.route b/data/dungeon-routes/575-utgarde-pinnacle.route
+index 628b80ad..4582f800 100644
+--- a/data/dungeon-routes/575-utgarde-pinnacle.route
++++ b/data/dungeon-routes/575-utgarde-pinnacle.route
+@@ -69,7 +69,7 @@ boss 777 320.8 -453.1 104.8 radius=0.0 entry=26687 spawns=126102 # 1xGortok Pale
+ node 789 311.4 -479.7 104.7
+ node 805 313.1 -495.6 104.7
+ node 821 326.0 -505.1 104.4
+-boss 838 343.0 -507.3 104.6 radius=0.0 entry=26693 spawns=126103 hold=330.9,-508.4,104.3 from=330.9,-508.4,104.3 # 1xSkadi the Ruthless
++boss 838 343.0 -507.3 104.6 radius=0.0 entry=26693 spawns=126103 hold=482.3,-514.1,104.7 from=330.9,-508.4,104.3 # 1xSkadi the Ruthless
+ node 838 342.0 -508.2 104.4
+ node 854 358.0 -508.5 104.7
+ node 870 374.0 -508.7 104.8
+diff --git a/src/Ai/Dungeon/UP/UPActions.cpp b/src/Ai/Dungeon/UP/UPActions.cpp
+index 0f452bf1..bc02d718 100644
+--- a/src/Ai/Dungeon/UP/UPActions.cpp
++++ b/src/Ai/Dungeon/UP/UPActions.cpp
+@@ -164,12 +164,8 @@ bool SkadiHarpoonLaunchAction::Execute(Event /*event*/)
+     if (!item || !grauf)
+         return false;
+ 
+-    GameObject* launcher = nullptr;
+-    for (uint32 entry : { GO_HARPOON_LAUNCHER_1, GO_HARPOON_LAUNCHER_2, GO_HARPOON_LAUNCHER_3 })
+-        if (GameObject* go = bot->FindNearestGameObject(entry, 250.0f))
+-            if (!launcher || bot->GetDistance(go) < bot->GetDistance(launcher))
+-                launcher = go;
+-    if (!launcher)
++    GameObject* launcher = SkadiNearestLauncher(bot);
++    if (!launcher || SkadiCarrierWaitsForTank(bot))
+         return false;
+ 
+     if (bot->GetDistance(launcher) > INTERACTION_DISTANCE - 1.0f)
+diff --git a/src/Ai/Dungeon/UP/UPMultipliers.cpp b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+index 710e1107..72bb6439 100644
+--- a/src/Ai/Dungeon/UP/UPMultipliers.cpp
++++ b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+@@ -17,11 +17,12 @@
+ 
+ float SkadiMultiplier::GetValue(Action* action)
+ {
+-    // A bot carrying a harpoon stays at the launcher until it fires; only the freezing cloud may move it.
++    // A bot carrying a harpoon stays at the launcher until it fires; only the freezing cloud may move it. While it
++    // waits for the tank to reach the launchers it moves with the group as usual.
+     if (bot->HasItemCount(ITEM_HARPOON, 1) && dynamic_cast<MovementAction*>(action) &&
+         !dynamic_cast<SkadiHarpoonLaunchAction*>(action) && !dynamic_cast<AvoidFreezingCloudAction*>(action) &&
+         !dynamic_cast<SkadiBreathSideAction*>(action) &&
+-        bot->FindNearestCreature(NPC_GRAUF, 250.0f, true))
++        bot->FindNearestCreature(NPC_GRAUF, 250.0f, true) && !SkadiCarrierWaitsForTank(bot))
+         return 0.0f;
+ 
+     Unit* boss = FindThreatTarget(bot, "skadi the ruthless");
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.cpp b/src/Ai/Dungeon/UP/UPTriggers.cpp
+index de3e956c..80a7c7d1 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.cpp
++++ b/src/Ai/Dungeon/UP/UPTriggers.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "UPTriggers.h"
++#include "EncounterHelpers.h"
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
+@@ -84,6 +85,25 @@ bool YmironBaneTrigger::IsActive()
+     return boss->FindCurrentSpellBySpellId(SPELL_BANE) || boss->HasAura(SPELL_BANE);
+ }
+ 
++GameObject* SkadiNearestLauncher(Player* bot)
++{
++    GameObject* launcher = nullptr;
++    for (uint32 entry : { GO_HARPOON_LAUNCHER_1, GO_HARPOON_LAUNCHER_2, GO_HARPOON_LAUNCHER_3 })
++        if (GameObject* go = bot->FindNearestGameObject(entry, 250.0f))
++            if (!launcher || bot->GetDistance(go) < bot->GetDistance(launcher))
++                launcher = go;
++    return launcher;
++}
++
++bool SkadiCarrierWaitsForTank(Player* bot)
++{
++    GameObject* launcher = SkadiNearestLauncher(bot);
++    if (!launcher || bot->GetDistance(launcher) <= INTERACTION_DISTANCE - 1.0f)
++        return false;
++    Player* tank = EncounterHelpers::GetGroupMainTank(bot);
++    return tank && tank != bot && tank->IsAlive() && tank->GetDistance(launcher) > 25.0f;
++}
++
+ Unit* SkadiNextGauntletAdd(Player* bot)
+ {
+     Unit* nearest = nullptr;
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.h b/src/Ai/Dungeon/UP/UPTriggers.h
+index 33e0e263..03d9bd98 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.h
++++ b/src/Ai/Dungeon/UP/UPTriggers.h
+@@ -72,6 +72,11 @@ public:
+ // Grauf's hover point at the east end of the gauntlet, inside all three launchers' 60 yd cone.
+ const Position GRAUF_HOVER_POSITION = Position(521.9f, -545.3f, 117.4f);
+ 
++// The launchers stand where the gauntlet adds spawn: a carrier who walks there ahead of the tank dies alone
++// (12-11 b1 8/8 runs, b2 5/8, 40-86 yd from the tank). It stays with the group until the tank is near its launcher.
++GameObject* SkadiNearestLauncher(Player* bot);
++bool SkadiCarrierWaitsForTank(Player* bot);
++
+ // Gauntlet: the first wave stands spread along the whole corridor and walking through it pulls several packs onto
+ // whoever is behind the tank (baseline run1401-1405: someone dies to 4-5 warriors at once ~10 s in). While nothing
+ // attacks the group, the tank pulls the nearest gauntlet add and the others follow its target.
