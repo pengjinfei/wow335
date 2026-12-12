@@ -1,0 +1,110 @@
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.cpp b/src/Ai/Base/Actions/GenericSpellActions.cpp
+index 694dd833..041a6291 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.cpp
++++ b/src/Ai/Base/Actions/GenericSpellActions.cpp
+@@ -646,25 +646,6 @@ bool CastEveryManForHimselfAction::isPossible()
+     return spellId && !HasSpellOrCategoryCooldown(bot, spellId);
+ }
+ 
+-// Creatures pass over a victim that is confused or in a stun damage breaks (ThreatReference::ShouldBeSuppressed) and
+-// stay on their top threat only when every victim is. With the tank held too, breaking out alone makes this bot the
+-// only target: two mobs left the webbed tank for the mage who had broken out (Watcher Narjil's Blinding Webs,
+-// Azjol-Nerub an_merge realm 7, dead in 2 s).
+-static bool SuppressedForCreatures(Unit* unit)
+-{
+-    return unit->HasAuraType(SPELL_AURA_MOD_CONFUSE) || unit->HasBreakableByDamageAuraType(SPELL_AURA_MOD_STUN);
+-}
+-
+-bool CastEveryManForHimselfAction::isUseful()
+-{
+-    if (!CastSpellAction::isUseful())
+-        return false;
+-    if (!bot->GetGroup() || PlayerbotAI::IsTank(bot) || !SuppressedForCreatures(bot))
+-        return true;
+-    Unit* tank = AI_VALUE(Unit*, "main tank");
+-    return !tank || tank == bot || !tank->IsAlive() || !SuppressedForCreatures(tank);
+-}
+-
+ bool CastWillOfTheForsakenAction::isPossible()
+ {
+     uint32 spellId = AI_VALUE2(uint32, "spell id", spell);
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.h b/src/Ai/Base/Actions/GenericSpellActions.h
+index 70e5fa43..d268c2b6 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.h
++++ b/src/Ai/Base/Actions/GenericSpellActions.h
+@@ -340,7 +340,6 @@ public:
+ 
+     std::string const GetTargetName() override { return "self target"; }
+     bool isPossible() override;
+-    bool isUseful() override;
+ };
+ 
+ class CastWillOfTheForsakenAction : public CastSpellAction
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.cpp b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+index a2d226ce..e7f5dd1c 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.cpp
++++ b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+@@ -140,3 +140,20 @@ float HadronoxWalkMultiplier::GetValue(Action* action)
+     Creature* boss = bot->FindNearestCreature(kHadronox, 30.0f);
+     return boss && boss->HasReactState(REACT_PASSIVE) ? 0.0f : 1.0f;
+ }
++
++static bool HasBlindingWebs(Unit* unit)
++{
++    return unit->HasAura(SPELL_BLINDING_WEBS_N) || unit->HasAura(SPELL_BLINDING_WEBS_H);
++}
++
++float BlindingWebsMultiplier::GetValue(Action* action)
++{
++    if (!dynamic_cast<CastEveryManForHimselfAction*>(action) || !HasBlindingWebs(bot))
++        return 1.0f;
++
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!tank || tank == bot || !tank->IsAlive() || !HasBlindingWebs(tank))
++        return 1.0f;
++
++    return 0.0f;
++}
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.h b/src/Ai/Dungeon/AN/ANMultipliers.h
+index 2ad38d79..87d54816 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.h
++++ b/src/Ai/Dungeon/AN/ANMultipliers.h
+@@ -50,4 +50,15 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// Watcher Narjil's Blinding Webs disorients everyone within 30 yd, the tank too. Creatures pass over a confused victim
++// (ThreatReference::ShouldBeSuppressed) and stay on their top threat only when every victim is, so the one bot that
++// broke out with Every Man for Himself became the only target: two mobs left the webbed tank for the mage, dead in 2 s
++// (an_merge realm 7). Not while this bot and the main tank are both webbed.
++class BlindingWebsMultiplier : public Multiplier
++{
++public:
++    BlindingWebsMultiplier(PlayerbotAI* ai) : Multiplier(ai, "blinding webs") {}
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/AN/ANStrategy.cpp b/src/Ai/Dungeon/AN/ANStrategy.cpp
+index 3b5c8c52..ff3710fc 100644
+--- a/src/Ai/Dungeon/AN/ANStrategy.cpp
++++ b/src/Ai/Dungeon/AN/ANStrategy.cpp
+@@ -79,4 +79,5 @@ void WotlkDungeonANStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new AnubarakMageManaMultiplier(botAI));
+     multipliers.push_back(new AnubarakHeroismMultiplier(botAI));
+     multipliers.push_back(new HadronoxWalkMultiplier(botAI));
++    multipliers.push_back(new BlindingWebsMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/AN/ANTriggers.h b/src/Ai/Dungeon/AN/ANTriggers.h
+index 140c26bf..2b8cfa51 100644
+--- a/src/Ai/Dungeon/AN/ANTriggers.h
++++ b/src/Ai/Dungeon/AN/ANTriggers.h
+@@ -21,6 +21,8 @@ enum AzjolNerubIDs
+     NPC_WATCHER_SHADOWCASTER        = 28733,
+     NPC_WATCHER_WARRIOR             = 28732,
+     DEBUFF_WEB_WRAP                 = 52086,
++    SPELL_BLINDING_WEBS_N           = 52524,
++    SPELL_BLINDING_WEBS_H           = 59365,
+     NPC_WEB_WRAP                    = 28619,
+ 
+     // Anub'arak
