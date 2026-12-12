@@ -52,6 +52,19 @@
 - 2026-12-11 home-mbp 萨隆矿坑**稳定通关**：最终配置 pos_lowatk + pos_lowatk2 **连续 16 场全击杀、零死亡、无中止**（ilvl 200 档 h5g）。本轮改动：路线 pack 1441/1352/1586 定点打、第一波伏击集合点进触发圈 5578 且避开 Forge 圆柱物件（静态 LOS 探针看不到）；Rimefang Icy Blast 出圈不往 Fallen Warrior 走；共享层：PullEnd 遇站桩施法怪、治疗走近死区与近距离无视线直接走向目标、开场 4 s 内非坦克 AoE/DoT 只打已进战斗的怪、低血（<45%）且被打时盗贼斗篷/法师冰箱、圣骑 RD trace 扩到 658。跨副本回归 xd9/xd10 13 本 12 击杀，AN 补 8 场新旧二进制都是 6/8（老问题，见 [xd_anb](investigations/pos-run-2026-12-08/xd_anb/FINDINGS.md)）。playerbots `eb8c2ce0`（共享层）、`ce0eeea2`（PoS）、`cb3c4e21`（撤掉 658 的正义防御 trace），raidtest `5bab135`，12-11 已合并 main/dev 并推送 fork。见 [pos_lowatk2](investigations/pos-run-2026-12-08/pos_lowatk2/FINDINGS.md)。
 - 2026-12-12 home-mbp 艾卓-尼鲁布**稳定通关**：ws-an-1211o 连续 16 场全击杀、零死亡、无中止（前一版再 8 场零死亡）。改动：哈多诺克斯走到第三点前不打、盗贼消失规则、阿努巴拉克保距扫满圈、散兵锁定先打散兵、守望者先打纳尔伊（路线/AN 层）；共享层：队员自己跳洞、领队接回掉队者并先走向够不着的在战斗队员、坦克提前嘲讽盯住仇恨被反超的怪、法师闪现只在被打时朝坦克、吃喝前走到坦克身边并喊话（领队等）、伤害区不吃喝；AN 层另有：自己和坦克都中致盲蛛网时不放人人为己（核心跳过被控目标，单独解控=唯一目标）。提交版本 ws-an-1212a 再 8 场 8/8、1 死（唯一没中网的牧师被集火）。跨副本回归（1211m）26/26 击杀，HoR 因 home-mbp 新角色缺任务中止 2 场。见 [an-run-2026-12-11](investigations/an-run-2026-12-11/FINDINGS.md)。
 - 2026-12-12 home-mbp 魔环**稳定通关**：ws-oc-1212p 入口整本连续 16 场全击杀、零死亡、无中止（oc_full8g + oc_full8h）。龙技能只能打 Ring Captain/Guardian、Ley-Whelp、Eregos，构造体/Ring-Lord/Varos/Urom 都下龙步行打；共享层新增路线 `fly` 条目（上龙、直飞、下龙）和 `fight=` 字段（坦克在集合点前方接怪），Pull() 对已在战斗的目标直接开打，副本里拾取目标太远放弃。提交版本 ws-oc-1212q 确认批 7/8；遗留：Eregos 战中组长偶发丢龙（约 3/100，采样里没有龙单位，翡翠龙低血保护试过无效已撤）。跨副本回归 25/26（DTK 尸鬼区团灭判既有，复查 4/4）。见 [oc-run-2026-12-12](investigations/oc-run-2026-12-12/FINDINGS.md)、[regress-oc-2026-12-12](investigations/regress-oc-2026-12-12/FINDINGS.md)。
+- 2026-12-12 本机古达克共享层改动的跨副本回归（ws-gd-1212e，14 本各 2 场）：26/28 击杀。FoS 团灭 1 场：牧师自己走进噬魂者的溅射。PoS 中止 2 场：本机部署的场景配置还是旧的 `KillOnBossState`，两场泰兰努斯其实都已死亡，0 死；配置已按 raidtest HEAD 重新部署。死亡共 11 人次（基线 15）；有死亡的场次里，水下上浮、水面停留、出水放行一次都没触发，判定都和这次改动无关。见 [regress-gd-2026-12-12](investigations/regress-gd-2026-12-12/FINDINGS.md)。
+- 2026-12-12/13 本机古达克**稳定通关**：g11、g13、g14、g15 连续 31 场全击杀、零死亡、无中止（ilvl 200 档 h5g）。
+  - **共享层**：
+    - 水下停留与上浮（重力模拟）；
+    - 楼层保护在水里放行近处上岸；
+    - 游泳时跟随不再下沉到 z 0（`MoveAheadFormation`，只对游泳中的 bot，经独立审查）。
+  - **路线**：
+    - 过桥条目按真人走法直线走过石像平台；
+    - 入口池眼镜蛇从干岸拉（pack 419 from=），旁边那只主动拉（pack 377）；
+    - 878 组的鱼跳过；
+    - Frenzy 1130 在水面打，巡逻 418 排在 419 前。
+  - **最终二进制 ws-gd-1212f 跨副本回归**：16 场 15 击杀；AK 卡在 697 码导航孤岛边，中止 1 场，与改动无关；死亡 3 人次（UK 1、FoS 2），所在场次护栏和水下兜底都没触发。
+  - 见 [gd-run-2026-12-12](investigations/gd-run-2026-12-12/FINDINGS.md)、[regress-gd-2026-12-12b](investigations/regress-gd-2026-12-12b/FINDINGS.md)。
 - 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。四库未提交。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
 
 ## 下一步（待用户定）
