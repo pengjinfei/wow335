@@ -21,7 +21,7 @@
 | 魔枢 | **4/5、0 团灭**（nexus644-1120） | 入口 Azure Magus 缠住牧师卡死 1/20；pack 407 远程怪来回（无害） | [魔枢](testing/bosses/heroic-nexus-run/README.md) |
 | 闪电大厅 | 2/5（hol1230-1204；之前三批各 3/5） | pack 627 拉怪点无视线等满 120 s 后连带 655；1230 先锋 Charge 击退坦克进 1249 | [HoL](testing/bosses/heroic-hol-run/README.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
-| 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；未提交） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
+| 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
 | 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
 | 乌特加德之巅 | **16/16 击杀、0 死亡**（b18+b19，`ws-up-1212g`，12-12 本机；已合并 main） | 核心已补 47574 左侧冰云目标条件（未跑批）；遗留：狼锁定+远程猎手偶发死人（32 场 3 次）、Gortok 法师没人奶（1 次） | [UP](testing/bosses/heroic-up-run/README.md)、[up-run](investigations/up-run-2026-12-11/FINDINGS.md) |
 | 映像大厅（219 档） | **8/8+8/8 零死亡两次**（aj219/aj219b、al219/al219b）；最终二进制 6/6 零死亡（regress r7，12-11） | 逃亡两墙之间顺劈斩打到远程 3–7 次/批（遗留） | [hor-run](investigations/hor-run-2026-12-09/FINDINGS.md) |
@@ -65,7 +65,7 @@
     - Frenzy 1130 在水面打，巡逻 418 排在 419 前。
   - **最终二进制 ws-gd-1212f 跨副本回归**：16 场 15 击杀；AK 卡在 697 码导航孤岛边，中止 1 场，与改动无关；死亡 3 人次（UK 1、FoS 2），所在场次护栏和水下兜底都没触发。
   - 见 [gd-run-2026-12-12](investigations/gd-run-2026-12-12/FINDINGS.md)、[regress-gd-2026-12-12b](investigations/regress-gd-2026-12-12b/FINDINGS.md)。
-- 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。四库未提交。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
+- 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。playerbots （main ），12-13 已合并推送 fork。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
 
 ## 下一步（待用户定）
 
