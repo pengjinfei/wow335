@@ -38,7 +38,7 @@ python3 tools/runlab/routecheck.py --route $R --map <id> --defaults <ro.cnf>  # 
 
 - 拉出事件时间线（`realmN/events.tsv.gz`：t、type、src、dst、spell、src_entry、amount、extra；state 行有 resource、pos、heal_actions、heal_strategies、tank_actions、team_stage、creature_engage、combat_holder、route_progress）。
 - **任何"X 与死亡有关"的结论都要和基准比**：Tribunal 里牧师有 46% 的战斗时间停在脱战引擎，看起来像死因；但首次死亡前 10 s 的占比是 48%，队友挨打时的基准是 49%，二者没有关联。
-- 先想真人怎么打（站位、拉法、击杀顺序、节奏、等什么信号），再看代码（PLAYBOOK 第 1 节）。
+- 先想真人怎么打（站位、拉法、击杀顺序、节奏、等什么信号），再看代码（PLAYBOOK 第 1 节）。想不清就查攻略（Wowhead、Warcraft Wiki、Icy Veins、NGA，见 PLAYBOOK 第 1 节"查攻略"），但数值和规则一律以服务端脚本、Spell.dbc、核心源码为准；攻略没有的写明"按机制推断"。
 - **每次团灭先倒推首个死者，再做聚合**：`python3 tools/runlab/wipe_trace.py <realmN> --names <ro.cnf>`（`--at 秒` 指定某次死亡），回答三件事：谁走向了谁（间距被谁拉近）、伤害是 TARGETED 还是 SPLASH、坦克那几秒执行了什么动作；再按 1 秒步进看回放崩盘前 15 秒的移动。先查我们自己的站位/移动规则有没有把人送进伤害范围，再查仇恨和输出。非坦克承伤要分"怪在打他"和"溅射/AoE"两类统计，只按怪的目标统计会漏掉顺劈（HoR 2026-12-10：三个改动白做，用户看回放才发现是坦克 keep up 往回走，把憎恶带到牧师身上）。
 - 拿不准原因、或连续两个改动都撤回时，起一个子 agent 做独立判读：只给 `wipe_trace.py` 输出和回放地址，不给自己的假设。
 - **少见的团灭先扫全部批次找前兆**（PLAYBOOK 第 0 节）：同一现象多数时候不致命，列出全部出现次数和条件才看得出规律。boss 战中突然回血先看 `anomalies.py` 的 `creature_evade`（核心判"够不着"，映像大厅曾为此团灭）。

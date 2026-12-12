@@ -1,0 +1,126 @@
+diff --git a/src/Ai/Base/Actions/FoodActions.cpp b/src/Ai/Base/Actions/FoodActions.cpp
+index 3baa0c6c..905d7908 100644
+--- a/src/Ai/Base/Actions/FoodActions.cpp
++++ b/src/Ai/Base/Actions/FoodActions.cpp
+@@ -128,11 +128,21 @@ bool DrinkAction::Execute(Event event)
+     return UseItemAction::Execute(event);
+ }
+ 
++// Not inside a damaging ground effect: sitting holds the bot there till it gets up, and a shaman drank 15 s in the acid
++// cloud Hadronox left behind and died (Azjol-Nerub an_merge realm 6). "avoid aoe" takes it out first.
++static bool InDamagingArea(PlayerbotAI* botAI)
++{
++    return botAI->GetAiObjectContext()->GetValue<Aura*>("area debuff")->Get() != nullptr;
++}
++
+ bool DrinkAction::isUseful()
+ {
+     if (!bot->GetMaxPower(POWER_MANA)) // no mana pool to refill
+         return false;
+ 
++    if (InDamagingArea(botAI))
++        return false;
++
+     return !IsFullMana(bot) || (botAI->HasCheat(BotCheatMask::food) && !bot->IsFullHealth());
+ }
+ 
+@@ -169,6 +179,9 @@ bool EatAction::Execute(Event event)
+ 
+ bool EatAction::isUseful()
+ {
++    if (InDamagingArea(botAI))
++        return false;
++
+     return !bot->IsFullHealth() || (botAI->HasCheat(BotCheatMask::food) && !IsFullMana(bot));
+ }
+ 
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.cpp b/src/Ai/Base/Actions/GenericSpellActions.cpp
+index 041a6291..694dd833 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.cpp
++++ b/src/Ai/Base/Actions/GenericSpellActions.cpp
+@@ -646,6 +646,25 @@ bool CastEveryManForHimselfAction::isPossible()
+     return spellId && !HasSpellOrCategoryCooldown(bot, spellId);
+ }
+ 
++// Creatures pass over a victim that is confused or in a stun damage breaks (ThreatReference::ShouldBeSuppressed) and
++// stay on their top threat only when every victim is. With the tank held too, breaking out alone makes this bot the
++// only target: two mobs left the webbed tank for the mage who had broken out (Watcher Narjil's Blinding Webs,
++// Azjol-Nerub an_merge realm 7, dead in 2 s).
++static bool SuppressedForCreatures(Unit* unit)
++{
++    return unit->HasAuraType(SPELL_AURA_MOD_CONFUSE) || unit->HasBreakableByDamageAuraType(SPELL_AURA_MOD_STUN);
++}
++
++bool CastEveryManForHimselfAction::isUseful()
++{
++    if (!CastSpellAction::isUseful())
++        return false;
++    if (!bot->GetGroup() || PlayerbotAI::IsTank(bot) || !SuppressedForCreatures(bot))
++        return true;
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    return !tank || tank == bot || !tank->IsAlive() || !SuppressedForCreatures(tank);
++}
++
+ bool CastWillOfTheForsakenAction::isPossible()
+ {
+     uint32 spellId = AI_VALUE2(uint32, "spell id", spell);
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.h b/src/Ai/Base/Actions/GenericSpellActions.h
+index d268c2b6..70e5fa43 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.h
++++ b/src/Ai/Base/Actions/GenericSpellActions.h
+@@ -340,6 +340,7 @@ public:
+ 
+     std::string const GetTargetName() override { return "self target"; }
+     bool isPossible() override;
++    bool isUseful() override;
+ };
+ 
+ class CastWillOfTheForsakenAction : public CastSpellAction
+diff --git a/src/Ai/Dungeon/AN/ANActions.cpp b/src/Ai/Dungeon/AN/ANActions.cpp
+index 9b2b92ab..af82b1cc 100644
+--- a/src/Ai/Dungeon/AN/ANActions.cpp
++++ b/src/Ai/Dungeon/AN/ANActions.cpp
+@@ -104,7 +104,7 @@ bool WatchersTargetAction::Execute(Event /*event*/)
+     // There are many adds we don't want to aggro in close proximity,
+     // only check in-combat adds now.
+     GuidVector attackers = AI_VALUE(GuidVector, "attackers");
+-    Unit* priorityTargets[4] = {nullptr, nullptr, nullptr, nullptr};
++    Unit* priorityTargets[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
+ 
+     // A skirmisher fixated on this bot (its Fixate Trigger makes a random player cast Fixate 52537 on it) backstabs
+     // it from behind every 7 s while the bot faces its own target: 13.6k on heroic, one hit off a full rogue. The
+@@ -128,23 +128,27 @@ bool WatchersTargetAction::Execute(Event /*event*/)
+         }
+         switch (npc->GetEntry())
+         {
+-            // Shadowcasters first, as players kill them: shadow bolt and shadow nova do the group's damage, and
++            // Narjil before anything: her Blinding Webs (every 30-40 s, uninterruptible, undispellable) disorients
++            // everyone within 30 yd for 5 s, and whoever breaks out alone takes her pack (an_merge realm 7).
++            case NPC_WATCHER_NARJIL:
++                priorityTargets[0] = npc;
++                break;
++            // Shadowcasters next, as players kill them: shadow bolt and shadow nova do the group's damage, and
+             // they stand back casting. Then the skirmishers that charge and backstab the casters.
+             case NPC_WATCHER_SHADOWCASTER:
+-                priorityTargets[0] = npc;
++                priorityTargets[1] = npc;
+                 break;
+             case NPC_WATCHER_SKIRMISHER:
+-                priorityTargets[1] = npc;
++                priorityTargets[2] = npc;
+                 break;
+-            // Named watcher next
++            // The other named watchers next
+             case NPC_WATCHER_SILTHIK:
+             case NPC_WATCHER_GASHRA:
+-            case NPC_WATCHER_NARJIL:
+-                priorityTargets[2] = npc;
++                priorityTargets[3] = npc;
+                 break;
+             // Warrior last
+             case NPC_WATCHER_WARRIOR:
+-                priorityTargets[3] = npc;
++                priorityTargets[4] = npc;
+                 break;
+         }
+     }
