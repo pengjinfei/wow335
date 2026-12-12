@@ -1,0 +1,37 @@
+# Hand fixes for the Oculus route draft (routegen.py --skeleton skeletons/578-the-oculus.txt --overrides).
+# 2026-12-12: the rings' Centrifuge Constructs and Varos are fought on foot - the drakes' spells only take the
+# flying adds and Eregos (conditions 17 on 49840/49592/50328/50341/50232) - and the drakes carry the group from one
+# platform to the next ("fly": the leader mounts, the others mount after it, it lands at the point, all get off).
+# Urom (next stage) is left off for now.
+pack 100220 boss=0 side=1
+fly 313 1151.7 1050.7 434.4 # inner ring, east side
+fly 748 1072.5 917.3 438.9 # outer ring, south platform
+fly 1084 1056.9 1181.3 438.9 # outer ring, north platform
+fly 1412 1251.6 1041.4 438.9 # Varos's platform
+# Inner ring south-west group (four elites spread over 30 yd): fought at a hold on the C->D path, 33 yd east of its
+# nearest member. Pulled back to the node 20 yd behind, the tank stood 40 yd from the damage dealers, who had walked
+# on into the pack (oc_varos8 realm 4, a caster dead); a member walking ahead opened it (realm 7, dead).
+pack 101895 hold=1121.4,993.5,432.6
+# The south platform pack: the healer followed the tank's approach to 15 yd of a construct and was killed by the
+# four in 3 s (oc_full8 realm 7). The group waits where it landed, and stays there through the pull: released
+# when it began, the healer followed the tank to the pull spot, 15 yd from a construct (oc_full8d realms 1, 7, 8).
+# fight=, 12 yd ahead toward the pack: fought on the hold the pack stood on the healer (oc_full8e realm 8).
+pack 101916 hold=1072.5,917.3,438.9 stay=1 fight=1062.9,910.1,438.9
+# Urom (boss_urom.cpp): engaged on each outer platform he casts Summon Menagerie (four phantasms in combat with
+# the zone) and teleports to the next; the summoned item is done once he is gone from it. Fought on the centre one.
+# Eregos is not on the route: once Urom is dead the dungeon strategy mounts everyone and flies at him.
+# Mount for Urom from the middle of Varos's platform: summoned from its west edge, a drake fell to the floor below
+# and its ride took the healer down with it (oc_full8b realm 8).
+wait 1460 1268.6 1055.9 439.0 ms=3000
+fly 1632 1190.1 953.3 527.4 # P0 Urom outer platform south-east
+summoned 1652 1177.5 937.7 527.4 radius=20 entry=27655 # Urom on P0: pulled, he summons four phantasms and teleports on
+fly 1871 982.0 1035.8 527.3 # P1 Urom outer platform west
+summoned 1886 968.7 1042.5 527.3 radius=20 entry=27655 # Urom on P1: pulled, he summons four phantasms and teleports on
+fly 2104 1151.4 1162.6 527.3 # P2 Urom outer platform north
+summoned 2119 1164.0 1170.8 527.3 radius=20 entry=27655 # Urom on P2: pulled, he summons four phantasms and teleports on
+fly 2208 1125.1 1093.8 508.4 # P3 Urom's centre platform
+boss 2223 1118.3 1080.4 508.4 radius=0.0 entry=27655 spawns=100220 # Mage-Lord Urom, fought on the centre platform
+
+# North platform pack: no hold, the healer followed the tank's approach to 15 yd of a construct and died (oc_full8f
+# realm 1). As pack 793: wait where the drakes land, fight 12 yd ahead toward the pack.
+pack 101902 hold=1056.9,1181.3,438.9 stay=1 fight=1046.3,1186.9,438.9

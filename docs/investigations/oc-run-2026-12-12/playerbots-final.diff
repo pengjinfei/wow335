@@ -1,0 +1,547 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 03701baa..2187ebdb 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -94,6 +94,14 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+             return false;
+         _dropItem = UINT32_MAX;
+     }
++    // On the way to a landing point: the group is strung out in the air, so nothing else until all are down.
++    if (_flyItem < route->items.size())
++    {
++        if (!FlyOver(route->items[_flyItem], _flyItem))
++            return true;
++        _fliesDone.insert(_flyItem);
++        _flyItem = UINT32_MAX;
++    }
+     // Over a walkway ahead of the group: bring everyone over before anything else (on the far side the navmesh has no
+     // way back to them).
+     if (_crossItem < route->items.size())
+@@ -491,7 +499,8 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                       index);
+         return false;
+     }
+-    if (!item || (!target && !item->object && !item->drop && !item->cross && !item->waitMs && !item->gossipEntry &&
++    if (!item || (!target && !item->object && !item->drop && !item->cross && !item->fly && !item->waitMs &&
++                  !item->gossipEntry &&
+                   item->summonEntries.empty()))
+     {
+         if (TraceDue())
+@@ -699,6 +708,18 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         return false;
+     }
+ 
++    // Platforms with no way between them on foot: the Oculus rings, where the Centrifuge Constructs and Varos are
++    // fought on foot (the drakes' spells only take the flying adds and Eregos - conditions) and the drakes carry the
++    // group from one to the next.
++    if (item->fly)
++    {
++        if (!FlyOver(*item, index))
++            return true;
++        _fliesDone.insert(index);
++        _flyItem = UINT32_MAX;
++        return false;
++    }
++
+     // A pack the encounter sends by itself: stand and wait for it. Krik'thir sends his watchers one at a time once
+     // the first is engaged; the leader pulling the next one as well brought two groups at once and wiped (run 1856).
+     if (item->sent)
+@@ -1217,6 +1238,68 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+     return across;
+ }
+ 
++bool DungeonRunAdvanceAction::FlyOver(DungeonRouteItem const& item, uint32 index)
++{
++    uint32 const now = getMSTime();
++    if (_flyItem != index)
++    {
++        _flyItem = index;
++        _flySinceMs = now;
++        _flyArrivedMs = 0;
++        _flyWanted = true;
++        LOG_DEBUG("playerbots", "dungeon-run bot={} fly item={} along={:.0f} to ({:.1f},{:.1f},{:.1f})",
++                  bot->GetName(), index, item.along, item.x, item.y, item.z);
++    }
++    bool allUp = true, allThere = true, anyUp = false;
++    if (Group* group = bot->GetGroup())
++        for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (!member || member == bot || !member->IsAlive() || member->GetMapId() != bot->GetMapId() ||
++                !GET_PLAYERBOT_AI(member))
++                continue;
++            Unit* mount = member->GetVehicleBase();
++            anyUp = anyUp || mount;
++            allUp = allUp && mount;
++            allThere = allThere && (mount ? mount : member)->GetExactDist(item.x, item.y, item.z) <= FLY_GATHER;
++        }
++    Unit* mount = bot->GetVehicleBase();
++    if (_flyWanted && bot->GetExactDist(item.x, item.y, item.z) > FLY_ARRIVED)
++    {
++        // Mounting is the dungeon strategy's (it sees WantsToFly); the others mount after the leader.
++        if (!mount || (!allUp && getMSTimeDiff(_flySinceMs, now) < FLY_MOUNT_WAIT_MS))
++            return false;
++        // Straight through the air: MoveTo paths only for a mount that cannot fly.
++        if (!mount->CanFly())
++        {
++            mount->SetCanFly(true);
++            mount->SendMovementFlagUpdate();
++        }
++        MoveTo(bot->GetMapId(), item.x, item.y, item.z, false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
++        return false;
++    }
++    if (_flyWanted)
++    {
++        _flyWanted = false;
++        _flyArrivedMs = now;
++    }
++    bool const late = getMSTimeDiff(_flyArrivedMs, now) >= FLY_GATHER_WAIT_MS;
++    if (mount)
++    {
++        // Off first once the others are round: they get off after the leader (Landing()).
++        if (!allThere && !late)
++            return false;
++        LOG_DEBUG("playerbots", "dungeon-run bot={} fly item={} landed, getting off (all there={})", bot->GetName(),
++                  index, allThere);
++        bot->ExitVehicle();
++        return false;
++    }
++    if (anyUp && getMSTimeDiff(_flyArrivedMs, now) < 2 * FLY_GATHER_WAIT_MS)
++        return false;
++    LOG_DEBUG("playerbots", "dungeon-run bot={} fly item={} group down (still up={})", bot->GetName(), index, anyUp);
++    return true;
++}
++
+ // A member out of range that stands still with nothing hitting it is walked over to the leader. One whose combat
+ // flag outlives its fight stays in the combat engine, which has no follow, and the leader waited for it until the run
+ // stalled: Azjol-Nerub an_ncaoe realm 4, the priest 38 yd off and 13 yd up the ramp with a path of 58 yd to the
+@@ -1337,7 +1420,9 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+     if (!item.stay)
+         ReleaseGroup();
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+-    if (!strategy || strategy->HasPullStarted() || !strategy->CanDoPullAction(target))
++    // A target already fighting is never pulled (PullAction gives up on it) and the pull stays pending, its multiplier
++    // holding every other tank action: Urom's phantasms killed the healer next to the tank in 3 s (oc_eregos8 realm 1).
++    if (!strategy || strategy->HasPullStarted() || target->IsInCombat() || !strategy->CanDoPullAction(target))
+         return Attack(target);
+     // Already at the tank and not fighting: there is nothing to pull it to. Cyanigosa lands on the Violet Hold centre
+     // where the group waits; the pull ended at once as arrived, she never aggroes on sight, and both stood there until
+@@ -1359,7 +1444,11 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+     PositionInfo pullPosition = positions["pull"];
+     // A pack with a hold point is fought there, as players do: Krik'thir's watchers are pulled back up the entrance
+     // ramp, round the corner, so the casters have to come into melee and the groups he sends arrive one at a time.
+-    if (item.hold)
++    // Ahead of the group, as a tank stands: fought on the hold, the pack stood on the healer and went for him with a
++    // 110% threshold and no step to taunt in (Oculus pack 793, oc_full8e realm 8).
++    if (item.fight)
++        pullPosition.Set(item.fightX, item.fightY, item.fightZ, bot->GetMapId());
++    else if (item.hold)
+         pullPosition.Set(item.holdX, item.holdY, item.holdZ, bot->GetMapId());
+     else if (back)
+         pullPosition.Set(back->x, back->y, back->z, bot->GetMapId());
+@@ -1836,9 +1925,9 @@ DungeonRouteItem const* DungeonRunAdvanceAction::NextItem(DungeonRoute const& ro
+             index = i;
+             return &item;
+         }
+-        if (item.cross)
++        if (item.cross || item.fly)
+         {
+-            if (_crossesDone.count(i))
++            if (_crossesDone.count(i) || _fliesDone.count(i))
+                 continue;
+             target = nullptr;
+             index = i;
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index c5b367d8..af2c4d10 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -31,6 +31,10 @@ public:
+     bool isUseful() override;
+ 
+     bool HoldsGroup() const { return !_held.empty() || _backtracking || _backtrackWaitSinceMs; }
++    // A fly item: the leader wants its flying mount (the dungeon strategy mounts it; the others mount after it)...
++    bool WantsToFly() const { return _flyWanted; }
++    // ...and is over the landing point: the others fly their mounts to it and get off.
++    bool Landing() const { return _flyItem != UINT32_MAX && !_flyWanted; }
+     void ReleaseGroup();  // the members waiting at a hold point follow again
+ 
+ private:
+@@ -88,6 +92,10 @@ private:
+     static constexpr float STOP_REACHED = 3.0f;           // this close to the stop short of a pack, walk on at it
+     static constexpr float CROSS_AT_START = 4.0f;         // this close to a walkway's start, walk over it
+     static constexpr float CROSS_ARRIVED = 6.0f;          // this close to its end, across
++    static constexpr float FLY_ARRIVED = 5.0f;            // this close to a fly item's point, landed
++    static constexpr float FLY_GATHER = 20.0f;            // the others' mounts this close to it before getting off
++    static constexpr uint32 FLY_MOUNT_WAIT_MS = 30000;    // longest wait for the others to mount before flying
++    static constexpr uint32 FLY_GATHER_WAIT_MS = 30000;   // ...and for them to come round the landing point
+     static constexpr float DROP_LEDGE_HEIGHT = 20.0f;     // a member this far above the leader below a drop is stuck
+     static constexpr float DROP_LEDGE_RADIUS = 15.0f;     // ... when over the hole within this
+     static constexpr float DROP_JUMP_HEIGHT = 2.0f;       // the jump lands this far above the hole's centre...
+@@ -108,6 +116,7 @@ private:
+     bool PushOverDrop(DungeonRouteItem const& item);
+     void FetchStillStragglers();
+     bool CrossOver(DungeonRouteItem const& item, uint32 index);  // true once the whole group is across
++    bool FlyOver(DungeonRouteItem const& item, uint32 index);    // true once the whole group has landed there
+     void StepOverDrop(DungeonRouteItem const& item);  // the leader itself, over the rim
+     // Every path refused: step straight towards (x, y) and re-path from there - what WASD gives a player and the
+     // path search alone does not. Only onto ground at the leader's own height, so this never steps off a ledge.
+@@ -149,6 +158,11 @@ private:
+     mutable std::unordered_set<uint32> _summonedDone;  // summoned packs seen cleared
+     mutable std::unordered_set<uint32> _summonedSeen;  // sent summoned packs seen alive at least once
+     std::unordered_set<uint32> _crossesDone;           // walkways the group is over
++    std::unordered_set<uint32> _fliesDone;             // fly items the group has landed at
++    uint32 _flyItem = UINT32_MAX;                      // fly item under way, since when, and arrived since when
++    uint32 _flySinceMs = 0;
++    uint32 _flyArrivedMs = 0;
++    bool _flyWanted = false;
+     mutable std::unordered_set<uint32> _objectsDone;   // objects seen used
+     std::unordered_set<uint32> _waitsDone;             // waits stood out
+     std::unordered_set<uint32> _gossipsDone;           // event starters talked to
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 1fd5a544..5f207873 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -3154,8 +3154,11 @@ bool MoveToLootAction::Execute(Event /*event*/)
+     lootWatchLastEvalMs = nowMs;
+ 
+     // Drop a target the bot is not getting closer to (blocked path, pulled elsewhere), so the next
+-    // pickup chooses a closer reachable one.
+-    if (distance > sPlayerbotAIConfig.ContactDistance + reachedMargin && nowMs - lootWatchMs >= noProgressMs)
++    // pickup chooses a closer reachable one. In a dungeon, also one left far behind: chosen within LootDistance on one
++    // Oculus platform and kept on a drake, it walked the healer off the next one towards it (oc_eregos8 realm 3).
++    bool const leftBehind = bot->GetMap()->IsDungeon() && distance > 2.0f * sPlayerbotAIConfig.LootDistance;
++    if (leftBehind ||
++        (distance > sPlayerbotAIConfig.ContactDistance + reachedMargin && nowMs - lootWatchMs >= noProgressMs))
+     {
+         availableLoot->DeferLoot(loot.guid);
+         if (AI_VALUE(LootObject, "loot target").guid == loot.guid)
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index 9194942f..071c9c17 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -59,7 +59,10 @@ bool PullEndTrigger::IsActive()
+     }
+ 
+     float distanceToPullTarget = bot->GetDistance(target);
+-    if (distanceToPullTarget > ATTACK_DISTANCE && !target->IsNonMeleeSpellCast(false, false, true) &&
++    // Casting counts only in a fight: Mage-Lord Urom channels Evocation on his platforms until engaged, and the pull ended
++    // the tick it began, 20 yd off, every time for 90 s (oc_urom_smoke).
++    if (distanceToPullTarget > ATTACK_DISTANCE &&
++        !(target->IsInCombat() && target->IsNonMeleeSpellCast(false, false, true)) &&
+         (!PlayerbotAI::IsRanged(bot) || distanceToPullTarget > botAI->GetRange("spell")))
+         return false;
+ 
+diff --git a/src/Ai/Dungeon/OC/OCActions.cpp b/src/Ai/Dungeon/OC/OCActions.cpp
+index 056b4915..94a7fc83 100644
+--- a/src/Ai/Dungeon/OC/OCActions.cpp
++++ b/src/Ai/Dungeon/OC/OCActions.cpp
+@@ -43,6 +43,14 @@ bool AvoidUnstableSphereAction::Execute(Event /*event*/)
+ bool MountDrakeAction::isPossible() { return bot->GetMapId() == OCULUS_MAP_ID; }
+ bool MountDrakeAction::Execute(Event /*event*/)
+ {
++    // On a ground mount the essence fails (SPELL_FAILED_NOT_MOUNTED) and the mounting multiplier blocks check mount
++    // state, which would get it off: off first, as a player does (oc_smoke2: the leader stood mounted for 300 s).
++    if (bot->IsMounted() && !bot->GetVehicleBase())
++    {
++        WorldPacket emptyPacket;
++        bot->GetSession()->HandleCancelMountAuraOpcode(emptyPacket);
++        return true;
++    }
+     std::map<int32, int32> drakeAssignments;
+     // Composition can be adjusted - both 3/1/1 and 2/2/1 are good default comps
+     std::vector<uint8> composition = {2, 2, 1};
+@@ -127,6 +135,22 @@ bool MountDrakeAction::Execute(Event /*event*/)
+ 
+ bool DismountDrakeAction::Execute(Event /*event*/)
+ {
++    // Masterless, the leader got off at a landing point on the ground: fly over to it first, not off in mid-air.
++    // Not over ground either: oc_smoke3 dropped two members 200 yd through the inner ring's hole 1 s after the leader
++    // got off, 12 yd from it.
++    Unit* vehicleBase = bot->GetVehicleBase();
++    // The raidtest members' master is the leader bot: the same goes for a master.
++    Player* anchor = botAI->GetMaster() ? botAI->GetMaster() : OccMasterlessDrakeAnchor(bot);
++    float const ground = bot->GetMapHeight(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ() + 2.0f);
++    bool const overGround = bot->GetPositionZ() - ground < 6.0f;
++    if (vehicleBase && anchor && (vehicleBase->GetExactDist(anchor) > 5.0f || !overGround))
++    {
++        if (!vehicleBase->CanFly())
++            vehicleBase->SetCanFly(true);
++        vehicleBase->GetMotionMaster()->MovePoint(0, anchor->GetPositionX(), anchor->GetPositionY(),
++                                                  anchor->GetPositionZ(), FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false);
++        return true;
++    }
+     if (bot->GetVehicle())
+     {
+         bot->ExitVehicle();
+@@ -149,6 +173,15 @@ bool OccFlyDrakeAction::Execute(Event /*event*/)
+     Unit* boss = FindThreatTarget(bot, "ley-guardian eregos");
+     if (!boss && !botAI->GetMaster())
+         boss = OccMasterlessDrakeTarget(bot);
++    // The masterless leader goes up only with everyone on a drake: pulled, Eregos puts the whole platform in combat and
++    // the essence does not work in combat - the one not mounted yet was left under his volleys (oc_full8 realms 3, 4).
++    if (boss && !boss->IsInCombat() && !botAI->GetMaster() && !OccMasterlessDrakeAnchor(bot))
++        if (Group* group = bot->GetGroup())
++            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++                if (Player* member = ref->GetSource();
++                    member && member != bot && member->IsAlive() && member->IsInMap(bot) && !member->GetVehicleBase())
++                    return false;
++
+     if (boss && !boss->HasAura(SPELL_PLANAR_SHIFT))
+     {
+         // Handle as boss encounter instead of formation flight. Drake spells reach 60 yd; Eregos wanders 50 yd,
+@@ -159,9 +192,13 @@ bool OccFlyDrakeAction::Execute(Event /*event*/)
+         {
+             // MoveForwards(target, dist) ends dist yards from the target on our side; the old "range - distance" was
+             // negative here and put the end point on the far side of Eregos.
++            // In a straight line, as a player flies: MoveForwards checks the ground path and from Urom's centre platform
++            // refused every time - the drake hung there 300 s, the action reporting success (oc_urom_smoke2, 3).
++            float const angle = boss->GetAngle(vehicleBase);
+             mm->Clear(false);
+             vehicleBase->SetCanFly(true);
+-            mm->MoveForwards(boss, range);
++            mm->MovePoint(0, boss->GetPositionX() + range * std::cos(angle), boss->GetPositionY() + range * std::sin(angle),
++                          boss->GetPositionZ(), FORCED_MOVEMENT_NONE, 0.0f, 0.0f, false);
+             vehicleBase->SendMovementFlagUpdate();
+             return true;
+         }
+@@ -172,7 +209,8 @@ bool OccFlyDrakeAction::Execute(Event /*event*/)
+         return false;
+     }
+ 
+-    Player* master = botAI->GetMaster();
++    // Masterless: with the group leader's drake, which flies the dungeon route.
++    Player* master = botAI->GetMaster() ? botAI->GetMaster() : OccMasterlessDrakeAnchor(bot);
+     Unit* masterVehicle = master ? master->GetVehicleBase() : nullptr;
+     if (!masterVehicle) { return false; }
+ 
+@@ -245,6 +283,10 @@ bool OccDrakeAttackAction::Execute(Event /*event*/)
+     if (!vehicleBase) { return false; }
+ 
+     Unit* target = AI_VALUE(Unit*, "current target");
++    // On a drake nothing drops a dead target (the flying multiplier holds drop target): Urom's corpse stayed the target
++    // 300 s and no drake spell went out at Eregos (oc_urom_smoke5).
++    if (target && !target->IsAlive())
++        target = nullptr;
+ 
+     if (!target)
+     {
+diff --git a/src/Ai/Dungeon/OC/OCMultipliers.cpp b/src/Ai/Dungeon/OC/OCMultipliers.cpp
+index 464546cf..dd770f59 100644
+--- a/src/Ai/Dungeon/OC/OCMultipliers.cpp
++++ b/src/Ai/Dungeon/OC/OCMultipliers.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "OCMultipliers.h"
+ #include "ChooseTargetActions.h"
++#include "DungeonRunActions.h"
+ #include "FollowActions.h"
+ #include "GenericSpellActions.h"
+ #include "MovementActions.h"
+@@ -25,7 +26,7 @@ float MountingDrakeMultiplier::GetValue(Action* action)
+     if (bot->GetMapId() != OCULUS_MAP_ID || bot->GetVehicleBase()) { return 1.0f; }
+ 
+     Player* master = botAI->GetMaster();
+-    bool const mounting = master ? master->GetVehicleBase() != nullptr : OccMasterlessDrakeTarget(bot) != nullptr;
++    bool const mounting = master ? master->GetVehicleBase() != nullptr : OccMasterlessWantsDrake(bot);
+     if (!mounting) { return 1.0f; }
+ 
+     if (!dynamic_cast<MountDrakeAction*>(action))
+@@ -39,8 +40,9 @@ float OccFlyingMultiplier::GetValue(Action* action)
+     if (bot->GetMapId() != OCULUS_MAP_ID || !bot->GetVehicleBase()) { return 1.0f; }
+ 
+     // Suppresses FollowAction as well as some attack-based movements
++    // The leader of a masterless dungeon run flies the route with its advance action.
+     if (dynamic_cast<MovementAction*>(action) && !dynamic_cast<OccFlyDrakeAction*>(action) &&
+-        !dynamic_cast<AvoidPlanarAnomalyAction*>(action))
++        !dynamic_cast<AvoidPlanarAnomalyAction*>(action) && !dynamic_cast<DungeonRunAdvanceAction*>(action))
+         return 0.0f;
+ 
+     return 1.0f;
+@@ -51,7 +53,9 @@ float UromMultiplier::GetValue(Action* action)
+     if (GetPhaseByCurrentPosition(bot) < 3)
+     {
+         Unit* target = action->GetTarget();
+-        if (target && target->GetEntry() == NPC_MAGE_LORD_UROM)
++        // The pull still goes out: nothing else engages him there, and the route waits on each platform until he has
++        // summoned and gone (oc_urom_smoke2: the leader's pulls were all made useless here).
++        if (target && target->GetEntry() == NPC_MAGE_LORD_UROM && action->getName() != "pull action")
+             return 0.0f;
+     }
+ 
+diff --git a/src/Ai/Dungeon/OC/OCTriggers.cpp b/src/Ai/Dungeon/OC/OCTriggers.cpp
+index b76f3f9c..9538a01c 100644
+--- a/src/Ai/Dungeon/OC/OCTriggers.cpp
++++ b/src/Ai/Dungeon/OC/OCTriggers.cpp
+@@ -5,6 +5,9 @@
+  */
+ 
+ #include "OCTriggers.h"
++#include "DungeonRunActions.h"
++#include "Group.h"
++#include "ObjectAccessor.h"
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
+@@ -38,19 +41,80 @@ Unit* OccMasterlessDrakeTarget(Player* bot)
+     return eregos;
+ }
+ 
++Player* OccMasterlessDrakeAnchor(Player* bot)
++{
++    Group* group = bot->GetGroup();
++    Player* leader = group ? ObjectAccessor::GetPlayer(*bot, group->GetLeaderGUID()) : nullptr;
++    return leader != bot ? leader : nullptr;
++}
++
++static DungeonRunAdvanceAction* OccDungeonRun(Player* player)
++{
++    PlayerbotAI* ai = player ? GET_PLAYERBOT_AI(player) : nullptr;
++    return ai ? dynamic_cast<DungeonRunAdvanceAction*>(ai->GetAiObjectContext()->GetAction("dungeon run advance"))
++              : nullptr;
++}
++
++// Anyone still fighting or under Urom's Frostbomb: the essence does not work in combat (SPELL_FAILED_AFFECTING_COMBAT),
++// and once the rest flew up and pulled Eregos the one left on Urom's platform never got off it.
++static bool OccGroupNotReadyToMount(Player* bot)
++{
++    Group* group = bot->GetGroup();
++    if (!group)
++        return bot->IsInCombat() || bot->HasAura(SPELL_FROSTBOMB_UROM);
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++        if (Player* member = ref->GetSource(); member && member->IsAlive() && member->IsInMap(bot) &&
++                                               (member->IsInCombat() || member->HasAura(SPELL_FROSTBOMB_UROM)))
++            return true;
++    return false;
++}
++
++bool OccMasterlessWantsDrake(Player* bot)
++{
++    if (bot->GetMapId() != OCULUS_MAP_ID)
++        return false;
++    // Not while Urom's Frostbomb still ticks on anyone: nobody heals on a drake, and a member mounted at half health
++    // with it died in 15 s, the group after him (oc_eregos8 realm 6). Nor while anyone fights: left in combat, he cannot
++    // mount and dies on the platform under Eregos's volleys (oc_eregos8b realms 1, 2).
++    if (OccMasterlessDrakeTarget(bot) && !OccGroupNotReadyToMount(bot))
++        return true;
++
++    if (Player* anchor = OccMasterlessDrakeAnchor(bot))
++        return anchor->GetVehicleBase() != nullptr;
++
++    DungeonRunAdvanceAction* run = OccDungeonRun(bot);
++    return run && run->WantsToFly();
++}
++
++bool OccMasterlessLanding(Player* bot)
++{
++    Player* anchor = OccMasterlessDrakeAnchor(bot);
++    if (!anchor || anchor->GetVehicleBase())
++        return false;
++
++    DungeonRunAdvanceAction* run = OccDungeonRun(anchor);
++    return run && run->Landing();
++}
++
+ bool DrakeMountTrigger::IsActive()
+ {
+     Player* master = botAI->GetMaster();
+     if (!master)
+-        return !bot->GetVehicleBase() && OccMasterlessDrakeTarget(bot);
++        return !bot->GetVehicleBase() && OccMasterlessWantsDrake(bot);
+ 
+     return master->GetVehicleBase() && !bot->GetVehicleBase();
+ }
+ 
+ bool DrakeDismountTrigger::IsActive()
+ {
++    // Not during Eregos: when the leader lost his drake there, the others followed him down onto the cache platform
++    // and were killed there by his volleys, on foot (oc_eregos8c realm 6).
++    if (Unit* eregos = OccMasterlessDrakeTarget(bot); eregos && eregos->IsInCombat())
++        return false;
++
+     Player* master = botAI->GetMaster();
+-    if (!master) { return false; }
++    if (!master)
++        return bot->GetVehicleBase() && OccMasterlessLanding(bot);
+ 
+     return !master->GetVehicleBase() && bot->GetVehicleBase();
+ }
+diff --git a/src/Ai/Dungeon/OC/OCTriggers.h b/src/Ai/Dungeon/OC/OCTriggers.h
+index 4d75be74..f70f03e9 100644
+--- a/src/Ai/Dungeon/OC/OCTriggers.h
++++ b/src/Ai/Dungeon/OC/OCTriggers.h
+@@ -49,6 +49,7 @@ enum OculusIDs
+ 
+     // Mage-Lord Urom
+     NPC_MAGE_LORD_UROM              = 27655,
++    SPELL_FROSTBOMB_UROM            = 51103,  // the heroic one logs as 51103 too (oc_eregos8)
+     SPELL_TIME_BOMB_N               = 51121,
+     SPELL_TIME_BOMB_H               = 59376,
+     SPELL_EMPOWERED_ARCANE_EXPLOSION_N = 51110,
+@@ -73,6 +74,13 @@ const uint32 NPC_LEY_GUARDIAN_EREGOS = 27656;
+ // With no human master there is no master's drake to mount after or to follow. Masterless bots take a drake and
+ // fly at Eregos once he is attackable (Urom DONE clears his NON_ATTACKABLE). Returns him, or nullptr.
+ Unit* OccMasterlessDrakeTarget(Player* bot);
++// Who a masterless bot's drake flies with: the group leader, who flies the dungeon route; null for the leader itself.
++Player* OccMasterlessDrakeAnchor(Player* bot);
++// Masterless and off a drake: whether to take one - Eregos is up, or the dungeon route flies (the leader at a fly
++// item, the others once the leader is up).
++bool OccMasterlessWantsDrake(Player* bot);
++// Masterless and on a drake: the leader has landed at a fly item and got off; get off by it.
++bool OccMasterlessLanding(Player* bot);
+ 
+ // const float uromCoords[4][4] =
+ // {
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.cpp b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+index 3829b0b0..4b339bf5 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.cpp
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.cpp
+@@ -129,7 +129,8 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
+             continue;
+         }
+         if (tokens[0] != "pack" && tokens[0] != "boss" && tokens[0] != "object" && tokens[0] != "summoned" &&
+-            tokens[0] != "drop" && tokens[0] != "cross" && tokens[0] != "wait" && tokens[0] != "gossip")
++            tokens[0] != "drop" && tokens[0] != "cross" && tokens[0] != "wait" && tokens[0] != "gossip" &&
++            tokens[0] != "fly")
+         {
+             LOG_ERROR("server.loading", "Dungeon routes: '{}' line {}: unknown kind '{}'", path, lineNumber, tokens[0]);
+             return false;
+@@ -179,7 +180,9 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
+         }
+         item.hold = ParsePoint(Field(tokens, "hold"), item.holdX, item.holdY, item.holdZ);
+         item.from = ParsePoint(Field(tokens, "from"), item.fromX, item.fromY, item.fromZ);
++        item.fight = ParsePoint(Field(tokens, "fight"), item.fightX, item.fightY, item.fightZ);
+         item.cross = tokens[0] == "cross";
++        item.fly = tokens[0] == "fly";
+         if (std::string_view const until = Field(tokens, "until"); !until.empty())
+         {
+             size_t const colon = until.find(':');
+@@ -241,7 +244,7 @@ bool DungeonRouteMgr::LoadFile(std::string const& path, DungeonRoute& route)
+         item.awaitEntries = ParseIdList(Field(tokens, "await"));
+         if (summoned && item.radius <= 0.0f)
+             item.radius = 20.0f;
+-        if (!item.drop && !item.cross && !item.waitMs && item.spawnIds.empty() && item.bossEntries.empty() &&
++        if (!item.drop && !item.cross && !item.fly && !item.waitMs && item.spawnIds.empty() && item.bossEntries.empty() &&
+             item.objectEntries.empty() && item.summonEntries.empty())
+         {
+             LOG_ERROR("server.loading", "Dungeon routes: '{}' line {}: pack without spawns= / boss or object without "
+diff --git a/src/Mgr/Dungeon/DungeonRouteMgr.h b/src/Mgr/Dungeon/DungeonRouteMgr.h
+index a1341fc9..b2b6fecb 100644
+--- a/src/Mgr/Dungeon/DungeonRouteMgr.h
++++ b/src/Mgr/Dungeon/DungeonRouteMgr.h
+@@ -40,6 +40,7 @@ struct DungeonRouteItem
+     bool drop = false;                 // a hole to jump down: the group walks to its rim and steps over (x, y, z)
+     float rimX = 0.0f, rimY = 0.0f, rimZ = 0.0f;  // drop: a point on the floor at the hole's edge, walked to first
+     bool cross = false;                // a walkway the navmesh lacks (a game object floor): from= to (x, y, z) straight
++    bool fly = false;                  // fly: on the dungeon's flying mounts (the Oculus drakes) to (x, y, z), off there
+     uint32 gossipEntry = 0;            // gossip: the creature the leader talks to once (an event's starter)...
+     uint32 gossipMenu = 0;             // ...menu=<id> and...
+     uint32 gossipOption = 0;           // ...option=<n> it picks
+@@ -61,6 +62,8 @@ struct DungeonRouteItem
+     float fromX = 0.0f, fromY = 0.0f, fromZ = 0.0f;
+     bool hold = false;                 // sent: where to wait for the pack (hold=<x>,<y>,<z>); else where the leader is
+     float holdX = 0.0f, holdY = 0.0f, holdZ = 0.0f;
++    bool fight = false;                // fight=<x>,<y>,<z>: the leader fights the pack there, ahead of the group at hold=
++    float fightX = 0.0f, fightY = 0.0f, fightZ = 0.0f;
+     std::vector<uint32> spawnIds;      // creature spawn ids (packs)
+     std::vector<uint32> bossEntries;   // creature entries (boss encounters)
+     std::vector<uint32> objectEntries; // game object entries (objects)

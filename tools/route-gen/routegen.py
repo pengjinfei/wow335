@@ -45,7 +45,7 @@ def main():
             fields = line.split('#', 1)[0].split()
             if len(fields) >= 2 and fields[0] == 'pack':
                 overrides[int(fields[1])] = dict(f.split('=', 1) for f in fields[2:])
-            elif fields and fields[0] in ('object', 'summoned', 'drop', 'boss', 'pass', 'wait', 'cross', 'gossip'):
+            elif fields and fields[0] in ('object', 'summoned', 'drop', 'boss', 'pass', 'wait', 'cross', 'gossip', 'fly'):
                 objects.append(line.split('#', 1)[0].strip() + ('  # ' + line.split('#', 1)[1].strip() if '#' in line else ''))
             elif len(fields) >= 2 and fields[0] == 'ignore-entry':
                 ignored.add(int(fields[1]))
@@ -150,6 +150,8 @@ def main():
         clear = ''
         away = ''
         spotwait = ''
+        stay = False
+        fight = ''
         for s in members:
             fix = overrides.get(s['guid'])
             if fix:
@@ -166,7 +168,9 @@ def main():
                 clear = fix.get('clear', clear)
                 away = fix.get('away', away)
                 spotwait = fix.get('spotwait', spotwait)
-        items.append((along, off, c, radius, members, bosses, sent, hold, pull, frm, nocc, clear, away, spotwait))
+                stay = stay or fix.get('stay') == '1'
+                fight = fix.get('fight', fight)
+        items.append((along, off, c, radius, members, bosses, sent, hold, pull, frm, nocc, clear, away, spotwait, stay, fight))
     items.sort(key=lambda it: it[0])
 
     with open(a.out, 'w') as out:
@@ -176,10 +180,11 @@ def main():
         out.write("# node <along_yd> <x> <y> <z>\n# pack <along_yd> <x> <y> <z> radius=<yd> side=<0|1> elite=<n> "
                   "spawns=<guid,...> # names\n# boss <along_yd> <x> <y> <z> radius=<yd> entry=<entry,...> spawns=<guid,...> # names\n")
         def write_item(item):
-            along, off, c, radius, members, bosses, sent, hold, pull, frm, nocc, clear, away, spotwait = item
+            along, off, c, radius, members, bosses, sent, hold, pull, frm, nocc, clear, away, spotwait, stay, fight = item
             extra = ((' sent=1' if sent else '') + (f' hold={hold}' if hold else '') + (f' pull={pull}' if pull else '')
                      + (f' from={frm}' if frm else '') + (' cc=0' if nocc else '') + (f' clear={clear}' if clear else '')
-                     + (f' away={away}' if away else '') + (f' spotwait={spotwait}' if spotwait else ''))
+                     + (f' away={away}' if away else '') + (f' spotwait={spotwait}' if spotwait else '')
+                     + (' stay=1' if stay else '') + (f' fight={fight}' if fight else ''))
             label = ', '.join(f"{v}x{k}" for k, v in collections.Counter(s['name'] for s in members).items())
             if bosses:
                 out.write(f"boss {along:.0f} {c[0]:.1f} {c[1]:.1f} {c[2]:.1f} radius={radius:.1f} "
