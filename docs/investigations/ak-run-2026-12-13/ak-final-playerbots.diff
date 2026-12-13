@@ -1,0 +1,1055 @@
+diff --git a/data/dungeon-routes/619-ahnkahet.route b/data/dungeon-routes/619-ahnkahet.route
+index 6be0ced6..a961a07f 100644
+--- a/data/dungeon-routes/619-ahnkahet.route
++++ b/data/dungeon-routes/619-ahnkahet.route
+@@ -17,16 +17,16 @@ node 159 459.8 -1035.7 31.0
+ node 175 474.4 -1029.1 31.0
+ node 191 489.0 -1022.6 30.9
+ pack 199 485.2 -995.7 30.6 radius=0.0 side=0 elite=1 spawns=131894 hold=466.4,-1027.0,30.3 pull=30 # 1xDeep Crawler
+-pack 199 507.1 -1037.6 30.4 radius=6.9 side=0 elite=3 spawns=131895,131896,131897 hold=466.4,-1027.0,30.3 pull=30 # 3xDeep Crawler
++pack 199 507.1 -1037.6 30.4 radius=6.9 side=0 elite=3 spawns=131895,131896,131897 hold=466.4,-1027.0,30.3 pull=30 cc=0 # 3xDeep Crawler
+ node 209 503.6 -1016.0 37.0
+-pack 221 493.4 -972.8 30.4 radius=8.1 side=0 elite=4 spawns=131889,131890,131891,131893 hold=466.4,-1027.0,30.3 pull=30 # 4xDeep Crawler
++pack 221 493.4 -972.8 30.4 radius=8.1 side=0 elite=4 spawns=131889,131890,131891,131893 hold=466.4,-1027.0,30.3 pull=30 cc=0 # 4xDeep Crawler
+ pack 229 528.4 -963.8 38.2 radius=7.7 side=1 elite=0 spawns=131972,131973,131974,131975,131976,131977 # 6xAhn'kahar Swarmer
+ node 229 522.5 -1011.5 38.6
+ node 245 538.5 -1012.1 38.6
+-pack 245 550.1 -1000.5 38.0 radius=3.7 side=0 elite=3 spawns=131865,131881,131901 hold=490.0,-1032.0,30.3 pull=15 from=522.5,-1011.5,37.9 cc=0 # 1xAhn'kahar Web Winder, 1xAhn'kahar Spell Flinger, 1xPlague Walker
+-pack 262 550.8 -972.3 38.0 radius=5.2 side=0 elite=4 spawns=131867,131874,131883,131892 hold=512.0,-1013.0,37.9 pull=35 from=538.0,-1002.0,37.9 # 1xAhn'kahar Web Winder, 1xAhn'kahar Slasher, 1xAhn'kahar Spell Flinger, 1xDeep Crawler
++pack 245 550.1 -1000.5 38.0 radius=3.7 side=0 elite=3 spawns=131865,131881,131901 hold=490.0,-1032.0,30.3 pull=15 from=522.5,-1011.5,37.9 fight=512.0,-1013.0,37.9 cc=0 # 1xAhn'kahar Web Winder, 1xAhn'kahar Spell Flinger, 1xPlague Walker
++pack 262 550.8 -972.3 38.0 radius=5.2 side=0 elite=4 spawns=131867,131874,131883,131892 hold=512.0,-1013.0,37.9 pull=35 from=538.0,-1002.0,37.9 fight=538.0,-1002.0,37.9 # 1xAhn'kahar Web Winder, 1xAhn'kahar Slasher, 1xAhn'kahar Spell Flinger, 1xDeep Crawler
+ node 265 558.3 -1014.9 38.6
+-pack 273 569.9 -1013.6 38.0 radius=5.7 side=0 elite=4 spawns=131872,131879,131888,131899 hold=512.0,-1013.0,37.9 pull=35 from=538.0,-1002.0,37.9 # 1xAhn'kahar Web Winder, 1xAhn'kahar Slasher, 1xAhn'kahar Spell Flinger, 1xDeep Crawler
++pack 273 569.9 -1013.6 38.0 radius=5.7 side=0 elite=4 spawns=131872,131879,131888,131899 hold=512.0,-1013.0,37.9 pull=35 from=538.0,-1002.0,37.9 fight=538.0,-1002.0,37.9 # 1xAhn'kahar Web Winder, 1xAhn'kahar Slasher, 1xAhn'kahar Spell Flinger, 1xDeep Crawler
+ pack 273 565.9 -1040.7 38.0 radius=10.8 side=0 elite=0 spawns=131966,131967,131968,131969,131970,131971 # 6xAhn'kahar Swarmer
+ node 281 574.1 -1017.6 38.7
+ node 297 589.9 -1020.2 38.7
+@@ -102,16 +102,16 @@ node 1122 506.9 -818.9 -23.8
+ node 1138 497.3 -806.1 -23.5
+ node 1154 487.7 -793.3 -23.2
+ node 1173 478.0 -780.6 -29.5
+-pack 1180 453.1 -792.7 -31.6 radius=1.5 side=0 elite=2 spawns=131939,132052 hold=497.3,-806.1,-23.5 pull=28 from=470.0,-800.0,-25.1 # 1xTwilight Darkcaster, 1xTwilight Apostle
+-pack 1182 462.7 -765.8 -31.6 radius=3.7 side=0 elite=3 spawns=131943,131995,132057 hold=497.3,-806.1,-23.5 pull=32 from=483.0,-787.0,-24.2 # 1xTwilight Darkcaster, 1xTwilight Worshipper, 1xTwilight Apostle
+-pack 1185 504.8 -765.2 -31.6 radius=5.7 side=0 elite=3 spawns=131944,131996,132060 hold=497.3,-806.1,-23.5 pull=30 from=486.0,-780.0,-30.5 # 1xTwilight Darkcaster, 1xTwilight Worshipper, 1xTwilight Apostle
++pack 1180 453.1 -792.7 -31.6 radius=1.5 side=0 elite=2 spawns=131939,132052 hold=497.3,-806.1,-23.5 pull=24 from=468.0,-812.0,-23.4 fight=468.0,-812.0,-23.4 spotwait=120 # 1xTwilight Darkcaster, 1xTwilight Apostle
++pack 1182 462.7 -765.8 -31.6 radius=3.7 side=0 elite=3 spawns=131943,131995,132057 hold=497.3,-806.1,-23.5 pull=32 from=483.0,-787.0,-24.2 stay=1 # 1xTwilight Darkcaster, 1xTwilight Worshipper, 1xTwilight Apostle
++pack 1185 504.8 -765.2 -31.6 radius=5.7 side=0 elite=3 spawns=131944,131996,132060 hold=497.3,-806.1,-23.5 pull=30 from=486.0,-780.0,-30.5 fight=486.0,-780.0,-30.5 # 1xTwilight Darkcaster, 1xTwilight Worshipper, 1xTwilight Apostle
+ node 1193 474.6 -761.4 -31.0
+ node 1209 473.5 -745.4 -30.5
+ node 1230 468.0 -756.4 -30.5
+ node 1246 462.7 -771.5 -30.6
+ node 1262 458.9 -787.1 -30.9
+ node 1278 455.2 -802.6 -30.8
+-pack 1280 468.1 -743.3 -31.6 radius=6.8 side=0 elite=4 spawns=131940,131990,131991,132053 hold=497.3,-806.1,-23.5 pull=30 # 1xTwilight Darkcaster, 2xTwilight Worshipper, 1xTwilight Apostle
++pack 1280 468.1 -743.3 -31.6 radius=6.8 side=0 elite=4 spawns=131940,131990,131991,132053 hold=497.3,-806.1,-23.5 pull=30 stay=1 # 1xTwilight Darkcaster, 2xTwilight Worshipper, 1xTwilight Apostle
+ node 1298 453.9 -822.2 -31.0
+ node 1314 457.0 -837.9 -31.3
+ node 1330 460.1 -853.6 -34.2
+@@ -155,7 +155,7 @@ node 1818 388.1 -724.6 -15.3
+ node 1840 399.8 -705.8 -15.3
+ node 1860 418.0 -708.3 -17.5
+ node 1876 433.1 -713.4 -17.4
+-pack 1897 448.8 -719.9 -30.6 radius=8.2 side=0 elite=4 spawns=132014,132019,132024,132054 # 1xBound Fire Elemental, 1xBound Air Elemental, 1xBound Water Elemental, 1xTwilight Apostle
++pack 1897 448.8 -719.9 -30.6 radius=8.2 side=0 elite=4 spawns=132014,132019,132024,132054 cc=0 # 1xBound Fire Elemental, 1xBound Air Elemental, 1xBound Water Elemental, 1xTwilight Apostle
+ node 1897 448.3 -718.5 -29.4
+ node 1917 467.3 -724.8 -31.0
+ node 1933 482.8 -728.5 -30.6
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 87f4d59c..7646dfd7 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -160,6 +160,26 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         _backtrackWaitSinceMs = 0;
+         _backtrackItem = UINT32_MAX;
+     };
++    // Waiting stops the walk already under way, whatever is waited for, not only a wave (below): a path issued while
++    // the group was ready runs on for up to a node's length. The leader walked 110 yd off a platform to the next
++    // packs while the priest stayed behind looting and drinking, and died there alone (Ahn'kahet, ak-run-2026-12-13
++    // b2 realms 5 and 8). Only this action's own walk: looting or going to drink while waiting is left alone, or the
++    // two would undo each other every tick. The stopped move is over, so the next walk is not held by its timer.
++    // A point move with nothing controlled under way: a fall, a lift to the water surface or a return to the navmesh
++    // keeps the issuer of the walk before it and must not be frozen in the air. Clearing the destination too lets the
++    // same walk be issued again at once, not refused as a duplicate into the stuck fallbacks.
++    auto const stopWalk = [this]()
++    {
++        LastMovement& lastMove = *context->GetValue<LastMovement&>("last movement");
++        MotionMaster* motion = bot->GetMotionMaster();
++        if (!bot->isMoving() || lastMove.issuer != getName() ||
++            motion->GetCurrentMovementGeneratorType() != POINT_MOTION_TYPE ||
++            motion->GetMotionSlotType(MOTION_SLOT_CONTROLLED) != NULL_MOTION_TYPE)
++            return;
++        bot->StopMoving();
++        lastMove.lastdelayTime = 0;
++        lastMove.lastMoveShort = WorldPosition();
++    };
+     bool const distanceWaiting = !ready && waitReason.ends_with(" yd away");
+     if (distanceWaiting && bot->GetGroup())
+         FetchStillStragglers();
+@@ -212,7 +232,10 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         else
+         {
+             if (!resourcesReady)
++            {
++                stopWalk();
+                 return false;
++            }
+             uint32 const now = getMSTime();
+             if (!_backtracking)
+             {
+@@ -378,8 +401,8 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         }
+         // Waiting for a wave also stops the walk to it: sent 192 yd to Salramm a tick before the priest sat down to
+         // drink, the leader walked on "waiting" and pulled him with her 127 yd behind (Culling, cos-1207f realm 1).
+-        if (waveWaiting && !dead && !fighting && bot->isMoving())
+-            bot->StopMoving();
++        if (!dead && !fighting)
++            stopWalk();
+         uint32 const now = getMSTime();
+         if (getMSTimeDiff(_lastWaitLogMs, now) >= WAIT_LOG_INTERVAL_MS)
+         {
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 40fe5a4e..43a3f67c 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -16,6 +16,7 @@
+ #include "LootObjectStack.h"
+ #include "Map.h"
+ #include "MotionMaster.h"
++#include "MoveSpline.h"
+ #include "MoveSplineInitArgs.h"
+ #include "MovementGenerator.h"
+ #include "ObjectDefines.h"
+@@ -338,6 +339,31 @@ void MovementAction::SnapFloatingDestination(float x, float y, float& z)
+     z = closest[1];
+ }
+ 
++// The core searches its own path for the point move, and where the navmesh has no polygon near the requested point it
++// ends that path on the nearest one below: beside and under Ahn'kahet's ramp up to the Eyes of Taldaram, a follow to a
++// spot 5-11 yd away on the ramp or the ledge at z -8..3 went off to the floor at z -32, the bot walked off the ledge
++// and could not get back up (ak-run-2026-12-13 b15 realm 4, two followers; b5 realm 8). Our own path search had ended
++// at the requested point. A short path ending far below both the requested point and the bot is a drop, not a way
++// there: stop and leave the move undone; the next tick asks again for a spot further on.
++bool MovementAction::SplineIntoPit(float z)
++{
++    // On a transport the spline is in the transport's coordinates.
++    if (bot->movespline->Finalized() || bot->GetTransport())
++        return false;
++    G3D::Vector3 const end = bot->movespline->FinalDestination();
++    if (end.z >= z - SPLINE_PIT_DEPTH || end.z >= bot->GetPositionZ() - SPLINE_PIT_DEPTH ||
++        bot->GetExactDist2d(end.x, end.y) >= 30.0f)
++        return false;
++    if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && botAI->HasGameClientMaster()))
++        LOG_DEBUG("playerbots", "floor-guard bot={} action={} spline into pit refused dest z {:.1f} spline end "
++                  "({:.1f},{:.1f},{:.1f}) from z {:.1f}", bot->GetName(), getName(), z, end.x, end.y, end.z,
++                  bot->GetPositionZ());
++    // The point generator stays behind a bare stop and relaunches its path on the next speed change.
++    bot->GetMotionMaster()->Clear();
++    bot->StopMoving();
++    return true;
++}
++
+ // A destination z borrowed from a unit that stands inside the floor (Maexxna sits 3 yd under her web) sends the
+ // core's ground search below the surface: GetMapHeight starts only a collision height above z, misses the web
+ // at 302 and returns the pit floor 140 yd down, and the spline walks through the floor at run speed. When the
+@@ -663,6 +689,8 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+             // bot->CastStop();
+ 
+             DoMovePoint(bot, x, y, modifiedZ, generatePath, backwards);
++            if (SplineIntoPit(modifiedZ))
++                return reject("spline_into_pit");
+             float delay = IN_MILLISECONDS * MoveDelay(distance, backwards);
+             if (lessDelay)
+             {
+diff --git a/src/Ai/Base/Actions/MovementActions.h b/src/Ai/Base/Actions/MovementActions.h
+index 1894420e..b0e183d0 100644
+--- a/src/Ai/Base/Actions/MovementActions.h
++++ b/src/Ai/Base/Actions/MovementActions.h
+@@ -30,6 +30,7 @@ class MovementAction : public Action
+     static constexpr float OFF_NAVMESH_STEP = 6.0f;          // off the navmesh, a straight step this long...
+     static constexpr float OFF_NAVMESH_STEP_HEIGHT = 4.0f;   // ...onto ground within this of the bot's height
+     static constexpr float OFF_NAVMESH_SEARCH = 40.0f;       // the nearest navmesh this far round is walked to first
++    static constexpr float SPLINE_PIT_DEPTH = 8.0f;        // a launched short path ending this far below both ends drops into a pit
+     static constexpr float NAVMESH_SNAP_HEIGHT = 15.0f;     // a floating destination is put on navmesh this near the bot's height
+     static constexpr float OFF_NAVMESH_DROP = 10.0f;         // ...or dropped down to from no higher than this
+ 
+@@ -106,6 +107,7 @@ private:
+     void DoMovePoint(Unit* unit, float x, float y, float z, bool generatePath, bool backwards);
+     void LiftSunkenDestination(float x, float y, float& z);
+     void SnapFloatingDestination(float x, float y, float& z);
++    bool SplineIntoPit(float z);
+ };
+ 
+ class FleeAction : public MovementAction
+diff --git a/src/Ai/Base/Actions/PullActions.cpp b/src/Ai/Base/Actions/PullActions.cpp
+index d5e17401..6a36af8e 100644
+--- a/src/Ai/Base/Actions/PullActions.cpp
++++ b/src/Ai/Base/Actions/PullActions.cpp
+@@ -169,7 +169,10 @@ std::vector<NextAction> PullAction::getPrerequisites()
+ {
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     Unit* target = strategy ? strategy->GetTarget() : nullptr;
+-    if (!strategy || !target)
++    // Thrown (or pulled by someone else): Execute refuses a target in combat, so walking to it only turns the tank
++    // around on its way back to the pull position - a 5 s move that blocked the walk back until the 15 s cap
++    // (Utgarde Keep pack 114, uk-run-2026-12-13 b5 pullback-move diagnostics).
++    if (!strategy || !target || target->IsInCombat())
+         return {};
+ 
+     return IsWithinPullRange(bot, target, strategy) ? std::vector<NextAction>{}
+diff --git a/src/Ai/Base/Actions/ReachTargetActions.cpp b/src/Ai/Base/Actions/ReachTargetActions.cpp
+index 7d438ab0..14021c62 100644
+--- a/src/Ai/Base/Actions/ReachTargetActions.cpp
++++ b/src/Ai/Base/Actions/ReachTargetActions.cpp
+@@ -174,12 +174,62 @@ bool ReachPartyMemberToHealAction::Execute(Event /*event*/)
+     // the tank died (Pit of Saron pack 1586, pos_fw realm 8).
+     float const reach = bot->GetCombatReach() + target->GetCombatReach();
+     if (bot->GetExactDist(target) > 10.0f + reach)
+-        return ReachCombatTo(target, 8.0f);
++    {
++        if (ReachCombatTo(target, 8.0f))
++            return true;
++    }
+     // Close and still out of sight: walk onto the target itself. ReachCombatTo stops 2 yd + both reaches short, which from
+     // 5.6 yd was a 0.6 yd step still behind what was in the way; the priest stood 5-9 yd from the tank 20 s, the tank at
+     // 6%, and it died (Pit of Saron first ambush by the Forge, pos_hold1441 realm 5). Sight back, the trigger goes out.
+-    return MoveTo(target->GetMapId(), target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(), false, false,
+-                  false, false, MovementPriority::MOVEMENT_COMBAT);
++    else if (MoveTo(target->GetMapId(), target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(), false,
++                    false, false, false, MovementPriority::MOVEMENT_COMBAT))
++        return true;
++    return StepIntoSight(target);
++}
++
++// The walk got nowhere: what is in the way is a game object, which the navmesh does not know; the walk toward the
++// target is cut short against it and the same end point is then refused as a duplicate, tick after tick. Step round it
++// to floor that sees the target, as a player would. The Ancient Nerubian Device stood between the priest and the tank
++// 14-18 yd off; the priest stood behind it 20 s healing nobody and the tank died (Ahn'kahet, ak-run-2026-12-13 b2 realm
++// 2 trace, b3 realm 6; 8 of the 9 tank deaths on those platforms, in 18 runs out of 89).
++// Not while a walk is under way or movement is barred (no search then), and only within healing range: farther off,
++// the walk there is the job, not a detour round a corner.
++bool ReachPartyMemberToHealAction::StepIntoSight(Unit* target)
++{
++    if (!IsMovingAllowed() || IsWaitingForLastMove(MovementPriority::MOVEMENT_COMBAT) ||
++        bot->GetExactDist(target) > distance)
++        return false;
++    Map* map = bot->GetMap();
++    float const tz = target->GetPositionZ();
++    float bestDistance = 0.0f, bestX = 0.0f, bestY = 0.0f, bestZ = 0.0f;
++    bool found = false;
++    for (float const radius : {6.0f, 10.0f, 14.0f})
++        for (uint32 i = 0; i < 16; ++i)
++        {
++            float const angle = target->GetAngle(bot) + float(i) * float(M_PI) / 8.0f;
++            float const x = target->GetPositionX() + radius * std::cos(angle);
++            float const y = target->GetPositionY() + radius * std::sin(angle);
++            float const floor = map->GetHeight(bot->GetPhaseMask(), x, y, tz + 3.0f, true, 6.0f);
++            // The target's floor only: not off the edge of a platform or a ledge onto the floor below.
++            if (floor <= INVALID_HEIGHT || std::fabs(floor - tz) > 3.0f)
++                continue;
++            float const away = bot->GetExactDist(x, y, floor);
++            // Not where it stands: that is out of sight already (the trigger's own check, M2 models included).
++            if (away < 1.0f || (found && away >= bestDistance))
++                continue;
++            if (!map->isInLineOfSight(x, y, floor + 2.0f, target->GetPositionX(), target->GetPositionY(), tz + 2.0f,
++                                      bot->GetPhaseMask(), LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
++                continue;
++            found = true;
++            bestDistance = away;
++            bestX = x;
++            bestY = y;
++            bestZ = floor;
++        }
++    if (!found)
++        return false;
++    return MoveTo(target->GetMapId(), bestX, bestY, bestZ, false, false, false, false,
++                  MovementPriority::MOVEMENT_COMBAT);
+ }
+ 
+ ReachPartyMemberToResurrectAction::ReachPartyMemberToResurrectAction(PlayerbotAI* botAI)
+diff --git a/src/Ai/Base/Actions/ReachTargetActions.h b/src/Ai/Base/Actions/ReachTargetActions.h
+index 52a5aaf4..9ca82419 100644
+--- a/src/Ai/Base/Actions/ReachTargetActions.h
++++ b/src/Ai/Base/Actions/ReachTargetActions.h
+@@ -77,6 +77,9 @@ public:
+     bool ChasesEnemy() const override { return false; }
+     bool isUseful() override;
+     bool Execute(Event event) override;
++
++private:
++    bool StepIntoSight(Unit* target);
+ };
+ 
+ class ReachPartyMemberToResurrectAction : public ReachTargetAction
+diff --git a/src/Ai/Base/Strategy/PullStrategy.cpp b/src/Ai/Base/Strategy/PullStrategy.cpp
+index d705db57..9bb4d65c 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.cpp
++++ b/src/Ai/Base/Strategy/PullStrategy.cpp
+@@ -159,7 +159,10 @@ void PullStrategy::RequestPull(Unit* target, bool resetTime)
+     SetTarget(target);
+     pendingToStart = true;
+     if (resetTime)
++    {
+         pullStartTime = time(nullptr);
++        engageMs = 0;
++    }
+ }
+ 
+ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+@@ -167,6 +170,7 @@ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+ void PullStrategy::OnPullEnded()
+ {
+     pullStartTime = 0;
++    engageMs = 0;
+     pendingToStart = false;
+     SetTarget(nullptr);
+ }
+diff --git a/src/Ai/Base/Strategy/PullStrategy.h b/src/Ai/Base/Strategy/PullStrategy.h
+index 56737685..500e6b9d 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.h
++++ b/src/Ai/Base/Strategy/PullStrategy.h
+@@ -17,6 +17,9 @@
+ #define PLAYERBOTS_PULLSTRATEGY_H
+ 
+ #include "Strategy.h"
++#include "Timer.h"
++
++#include <algorithm>
+ 
+ class Action;
+ class Multiplier;
+@@ -44,6 +47,16 @@ public:
+     time_t GetPullStartTime() const { return pullStartTime; }
+     bool IsPullPendingToStart() const { return pendingToStart; }
+     bool HasPullStarted() const { return pullStartTime > 0; }
++    // The pull target was first seen in combat less than this long ago: it has not had time to pick a victim or take
++    // its first step. Counted from the hit, not the cast: an Avenger's Shield in flight leaves the mob out of combat.
++    static uint32 GetEngageGraceMs() { return 1500; }
++    void NoteEngaged()
++    {
++        if (!engageMs)
++            engageMs = std::max<uint32>(getMSTime(), 1);
++    }
++    uint32 GetEngagedForMs() const { return engageMs ? getMSTimeDiff(engageMs, getMSTime()) : 0; }
++    bool IsJustEngaged() const { return engageMs && GetEngagedForMs() < GetEngageGraceMs(); }
+ 
+     bool CanDoPullAction(Unit* target);
+     Unit* GetTarget() const;
+@@ -69,6 +82,7 @@ private:
+     std::string const preAction;
+     bool pendingToStart = false;
+     time_t pullStartTime = 0;
++    uint32 engageMs = 0;
+     ReactStates petReactState = REACT_DEFENSIVE;
+ };
+ 
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index 071c9c17..e6f6c3f0 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -26,36 +26,63 @@ bool PullStartTrigger::IsActive()
+     return strategy && strategy->IsPullPendingToStart();
+ }
+ 
++// Back at the pull position: the same reach ReturnToPullPosition stops at. The "follow" range is 0 unless set, so a
++// tank 1.5-3 yd from the spot neither walked back nor counted as there, and waited out the 15 s cap while the drake of
++// the pack it pulled killed the mage (Utgarde Keep, uk-run-2026-12-13 b3 realm 4).
++static float PullPositionReach(PlayerbotAI* botAI)
++{
++    return std::max(botAI->GetRange("follow"), sPlayerbotAIConfig.FollowDistance);
++}
++
+ bool PullEndTrigger::IsActive()
+ {
+-    PullStrategy const* strategy = PullStrategy::Get(botAI);
++    PullStrategy* strategy = PullStrategy::Get(botAI);
+ 
+     if (!strategy || !strategy->HasPullStarted())
+         return false;
+ 
+     Unit* target = strategy->GetTarget();
+-    if (!target || !target->IsInWorld() || !target->IsAlive())
++    // Each end logged with its rule: which one ends a pull cannot be told from the action list (uk-run-2026-12-13).
++    auto const end = [&](char const* reason)
++    {
++        LOG_DEBUG("playerbots", "pull end bot={} target={} reason={} engaged_ms={} dist={:.1f}", bot->GetName(),
++                  target ? target->GetName() : "none", reason, strategy->GetEngagedForMs(),
++                  target ? bot->GetDistance(target) : 0.0f);
+         return true;
++    };
++
++    if (!target || !target->IsInWorld() || !target->IsAlive())
++        return end("gone");
++
++    if (target->IsInCombat())
++        strategy->NoteEngaged();
+ 
+     // Fighting someone else, the pull is over: the tank on top of a Portal Keeper that hit the priest held every other
+     // action until the 15 s cap, while the keeper and its adds killed her (Violet Hold, home-mbp vh_tankfirst2 realm 1).
+-    if (target->IsInCombat() && target->GetVictim() != bot)
+-        return true;
++    // No victim yet counts only after the grace: on the tick the hit lands the mob is in combat before it has picked
++    // anyone; later a mob with none (passive, between victims) still ends the pull as before.
++    Unit* const victim = target->GetVictim();
++    if (target->IsInCombat() && victim != bot && (victim || !strategy->IsJustEngaged()))
++        return end(victim ? "other-victim" : "no-victim");
+ 
+     time_t const secondsSincePullStarted = time(nullptr) - strategy->GetPullStartTime();
+     if (secondsSincePullStarted >= PullStrategy::GetMaxPullTime())
+-        return true;
++        return end("cap");
+ 
+     // It fights me from where it stands and I am back where the pull ends: it is not coming, the pull is over. A Ymirjar
+     // Deathbringer casts from its spot; waiting for it to walk up held the tank 12 s, melee and judgements off, going
+     // back and forth while the two Ymirjar already on it went over to the healer and the shaman, who died (Pit of
+     // Saron first ambush, pos_drk2 realm 2).
+-    if (target->IsInCombat() && !target->isMoving() && botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
++    // Not before it has had time to take its first step: the Utgarde Keep Forge Master pulled from 28 yd ended the pull
++    // on the tick the shield landed, and the tank walked round the whole forge ring to meet it, into two more packs
++    // (uk-run-2026-12-13 b2 realms 1 and 8).
++    if (target->IsInCombat() && !target->isMoving() && !strategy->IsJustEngaged() &&
++        botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+     {
+         PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+         if (pullPosition.isSet() && pullPosition.mapId == bot->GetMapId() &&
+-            bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= botAI->GetRange("follow"))
+-            return true;
++            bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= PullPositionReach(botAI))
++            return end("not-coming");
+     }
+ 
+     float distanceToPullTarget = bot->GetDistance(target);
+@@ -67,17 +94,19 @@ bool PullEndTrigger::IsActive()
+         return false;
+ 
+     if (!botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+-        return true;
++        return end("reached");
+ 
+     PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+     if (!pullPosition.isSet() || pullPosition.mapId != bot->GetMapId())
+-        return true;
++        return end("reached");
+ 
+     // Once it fights, beyond PULL_BACK_MAX_DISTANCE there is no return to it (ReturnToPullPositionTrigger): waiting for it
+     // held the pull to the cap - the Violet Hold balcony portals are 87 yd from the node behind. Not before: next to big
+     // Zuramat the pull ended before the shield went out and he was never pulled (vh_pullend realms 2, 4, 5).
+     float const distance = bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z);
+-    return distance <= botAI->GetRange("follow") || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat());
++    if (distance <= PullPositionReach(botAI) || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat()))
++        return end("reached");
++    return false;
+ }
+ 
+ bool ReturnToPullPositionTrigger::IsActive()
+diff --git a/src/Ai/Base/Value/LastMovementValue.h b/src/Ai/Base/Value/LastMovementValue.h
+index a3e1ab83..d8593ea6 100644
+--- a/src/Ai/Base/Value/LastMovementValue.h
++++ b/src/Ai/Base/Value/LastMovementValue.h
+@@ -79,7 +79,7 @@ public:
+     uint32 msTime;
+     MovementPriority priority;
+     MovementIntent intent;
+-    std::string issuer;  // name of the action that issued the movement; for diagnostics only
++    std::string issuer;  // name of the action that issued the movement (diagnostics; dungeon run advance stops its own)
+     TravelPath lastPath;
+     time_t nextTeleport;
+     std::future<TravelPath> future;
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.h b/src/Ai/Class/Rogue/Action/RogueActions.h
+index 996d3bdf..9749a8f3 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.h
++++ b/src/Ai/Class/Rogue/Action/RogueActions.h
+@@ -76,10 +76,14 @@ public:
+     CastKickAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "kick") {}
+ };
+ 
+-class CastFeintAction : public CastBuffSpellAction
++// Feint's threat drop needs an enemy in melee range (its first effect targets one); cast as a self buff it never went
++// off, and with it went its 50% cut of area damage (ak-run-2026-12-13 b14: 0 casts in 16 runs).
++class CastFeintAction : public CastMeleeSpellAction
+ {
+ public:
+-    CastFeintAction(PlayerbotAI* botAI) : CastBuffSpellAction(botAI, "feint") {}
++    CastFeintAction(PlayerbotAI* botAI) : CastMeleeSpellAction(botAI, "feint") {}
++    // It breaks stealth, and with it a Vanish taken while it was cooling down.
++    bool isUseful() override { return !bot->HasStealthAura() && CastMeleeSpellAction::isUseful(); }
+ };
+ 
+ class CastColdBloodAction : public CastBuffSpellAction
+diff --git a/src/Ai/Class/Rogue/Strategy/GenericRogueStrategy.cpp b/src/Ai/Class/Rogue/Strategy/GenericRogueStrategy.cpp
+index bf002629..991e3c2b 100644
+--- a/src/Ai/Class/Rogue/Strategy/GenericRogueStrategy.cpp
++++ b/src/Ai/Class/Rogue/Strategy/GenericRogueStrategy.cpp
+@@ -85,6 +85,10 @@ void GenericRogueStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         new TriggerNode(
+             "low health",
+             {
++                // Whatever hits it: "low health attacked" opens the Cloak first already, and with nothing on it the damage
++                // is spells or splash. Opening Evasion there, the rogue died a second later to the second Shadowfury of
++                // two Eyes of Taldaram (Ahn'kahet, ak-run-2026-12-13 b4 realm 8 and b5 realm 6).
++                NextAction("cloak of shadows", ACTION_HIGH + 10),
+                 NextAction("evasion", ACTION_HIGH + 9),
+                 NextAction("feint", ACTION_HIGH + 8)
+             }
+diff --git a/src/Ai/Dungeon/AK/AKActionContext.h b/src/Ai/Dungeon/AK/AKActionContext.h
+index cb6fbb23..90a08546 100644
+--- a/src/Ai/Dungeon/AK/AKActionContext.h
++++ b/src/Ai/Dungeon/AK/AKActionContext.h
+@@ -20,7 +20,9 @@ public:
+         creators["attack jedoga worshipper"] = &WotlkDungeonOKActionContext::attack_jedoga_worshipper;
+         creators["attack taldaram embracing"] = &WotlkDungeonOKActionContext::attack_taldaram_embracing;
+         creators["avoid shadow crash"] = &WotlkDungeonOKActionContext::avoid_shadow_crash;
++        creators["ak dodge area cast"] = &WotlkDungeonOKActionContext::ak_dodge_area_cast;
+         creators["avoid flame sphere"] = &WotlkDungeonOKActionContext::avoid_flame_sphere;
++        creators["twilight back to hold"] = &WotlkDungeonOKActionContext::twilight_back_to_hold;
+     }
+ private:
+     static Action* attack_nadox_guardian(PlayerbotAI* botAI) { return new AttackNadoxGuardianAction(botAI); }
+@@ -28,7 +30,9 @@ private:
+     static Action* attack_jedoga_worshipper(PlayerbotAI* botAI) { return new AttackJedogaWorshipperAction(botAI); }
+     static Action* attack_taldaram_embracing(PlayerbotAI* botAI) { return new AttackTaldaramEmbracingAction(botAI); }
+     static Action* avoid_shadow_crash(PlayerbotAI* botAI) { return new AvoidShadowCrashAction(botAI); }
++    static Action* ak_dodge_area_cast(PlayerbotAI* botAI) { return new AkDodgeAreaCastAction(botAI); }
+     static Action* avoid_flame_sphere(PlayerbotAI* botAI) { return new AvoidFlameSphereAction(botAI); }
++    static Action* twilight_back_to_hold(PlayerbotAI* botAI) { return new TwilightBackToHoldAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/AK/AKActions.cpp b/src/Ai/Dungeon/AK/AKActions.cpp
+index e3457885..bcfccfa0 100644
+--- a/src/Ai/Dungeon/AK/AKActions.cpp
++++ b/src/Ai/Dungeon/AK/AKActions.cpp
+@@ -9,6 +9,8 @@
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
++#include <cmath>
++
+ bool AttackNadoxGuardianAction::Execute(Event /*event*/)
+ {
+     Unit* target = FindThreatTarget(bot, "ahn'kahar guardian");
+@@ -80,32 +82,51 @@ bool AvoidFlameSphereAction::Execute(Event /*event*/)
+     return true;
+ }
+ 
++// Straight out of an area cast's reach, or along the wall when a wall is in the way. Moving off the Forgotten One's
++// target instead (its victim, the tank) left the priest 3 yd inside two crashes aimed at her (ak-run-2026-12-13 a1
++// realm4: 8.9k + 10.5k, dead); the rogue stood 3 yd off Jedoga through her Cyclone Strike, 21.7k (a1 realm5, dead).
++bool AkDodgeAreaCastAction::Execute(Event /*event*/)
++{
++    Position centre;
++    float clear;
++    if (!AkAreaCastToDodge(bot, botAI, centre, clear))
++        return false;
++    float const away = bot->GetExactDist2d(centre.GetPositionX(), centre.GetPositionY()) > 0.1f
++                           ? centre.GetAbsoluteAngle(bot->GetPositionX(), bot->GetPositionY())
++                           : bot->GetOrientation();
++    for (float const turn : {0.0f, float(M_PI) / 4, -float(M_PI) / 4, float(M_PI) / 2, -float(M_PI) / 2})
++    {
++        float x = centre.GetPositionX() + std::cos(away + turn) * (clear + 1.0f);
++        float y = centre.GetPositionY() + std::sin(away + turn) * (clear + 1.0f);
++        float z = bot->GetPositionZ();
++        if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                            bot->GetPositionZ(), x, y, z) ||
++            centre.GetExactDist2d(x, y) < clear)
++            continue;
++        LOG_DEBUG("playerbots", "ak-dodge bot={} from=({:.1f},{:.1f}) centre=({:.1f},{:.1f}) to=({:.1f},{:.1f})",
++                  bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), centre.GetPositionX(),
++                  centre.GetPositionY(), x, y);
++        return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_FORCED);
++    }
++    return false;
++}
++
++bool TwilightBackToHoldAction::Execute(Event /*event*/)
++{
++    LOG_DEBUG("playerbots", "ak-darkcaster-standoff bot={} from=({:.1f},{:.1f}) back to the hold", bot->GetName(),
++              bot->GetPositionX(), bot->GetPositionY());
++    return MoveTo(bot->GetMapId(), TWILIGHT_HOLD_X, TWILIGHT_HOLD_Y, TWILIGHT_HOLD_Z, false, false, false, false,
++                  MovementPriority::MOVEMENT_COMBAT);
++}
++
+ bool AvoidShadowCrashAction::Execute(Event /*event*/)
+ {
+-    // Could check all enemy units in range as it's possible to pull multiple of these mobs.
+-    // They should really be killed 1 by 1, multipulls are messy so we just handle singles for now
+-    Unit* unit = FindThreatTarget(bot, "forgotten one");
+-    if (!unit) { return false; }
++    // Dodging the crashes themselves is "ak dodge area cast". Ranged members passively spread, to avoid AoE overlap.
++    if (!FindThreatTarget(bot, "forgotten one")) { return false; }
+ 
+-    Unit* victim = nullptr;
+     float radius = 10.0f;
+     float targetDist = radius + 2.0f;
+ 
+-    // Actively move if targeted by a shadow crash.
+-    // Spell check not needed, they don't have any other non-instant casts
+-    if (unit->HasUnitState(UNIT_STATE_CASTING))
+-    {
+-        // This doesn't seem to avoid casts very well, perhaps because this isn't checked while allies are casting.
+-        victim = botAI->GetUnit(unit->GetTarget());
+-        float distance = bot->GetExactDist2d(victim->GetPosition());
+-
+-        if (victim && distance < radius)
+-        {
+-            return MoveAway(victim, targetDist - distance);
+-        }
+-    }
+-
+-    // Otherwise ranged members passively spread, to avoid AoE overlap
+     if (PlayerbotAI::IsMelee(bot)) { return false; }
+ 
+     GuidVector members = AI_VALUE(GuidVector, "group members");
+diff --git a/src/Ai/Dungeon/AK/AKActions.h b/src/Ai/Dungeon/AK/AKActions.h
+index 17affeef..1ce60486 100644
+--- a/src/Ai/Dungeon/AK/AKActions.h
++++ b/src/Ai/Dungeon/AK/AKActions.h
+@@ -45,6 +45,20 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class AkDodgeAreaCastAction : public MovementAction
++{
++public:
++    AkDodgeAreaCastAction(PlayerbotAI* botAI) : MovementAction(botAI, "ak dodge area cast") {}
++    bool Execute(Event event) override;
++};
++
++class TwilightBackToHoldAction : public MovementAction
++{
++public:
++    TwilightBackToHoldAction(PlayerbotAI* botAI) : MovementAction(botAI, "twilight back to hold") {}
++    bool Execute(Event event) override;
++};
++
+ class AvoidShadowCrashAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/AK/AKMultipliers.cpp b/src/Ai/Dungeon/AK/AKMultipliers.cpp
+index 636dcd9b..61b9ec7f 100644
+--- a/src/Ai/Dungeon/AK/AKMultipliers.cpp
++++ b/src/Ai/Dungeon/AK/AKMultipliers.cpp
+@@ -69,6 +69,34 @@ float TwilightLedgeMultiplier::GetValue(Action* action)
+     return 0.0f;
+ }
+ 
++// An Eye of Taldaram counterspells the one it is attacking as soon as that one casts (smart_scripts 30285 event 13:
++// victim casting, Dark Counterspell 59111 - interrupt and 8 s school lockout). Healing threat turned an Eye on the
++// priest, the next cast was cut, and the tank died under the four elites before the lockout ended (ak-run-2026-12-13
++// b1 realms 1 and 7; 7 of 9 deaths at these packs came in the 35 of 141 fights with a counterspell). As players do:
++// with an Eye on you, instants only (shield, renew, mending) until the tank has it back.
++float EyeCounterspellMultiplier::GetValue(Action* action)
++{
++    CastSpellAction* cast = dynamic_cast<CastSpellAction*>(action);
++    if (!cast)
++        return 1.0f;
++    bool watched = false;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (unit && unit->GetEntry() == NPC_EYE_OF_TALDARAM && unit->IsAlive() && unit->GetVictim() == bot)
++        {
++            watched = true;
++            break;
++        }
++    }
++    if (!watched)
++        return 1.0f;
++    SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(AI_VALUE2(uint32, "spell id", cast->getSpell()));
++    if (!spellInfo || (spellInfo->CalcCastTime(bot) == 0 && !spellInfo->IsChanneled()))
++        return 1.0f;
++    return 0.0f;
++}
++
+ float JedogaShadowseekerMultiplier::GetValue(Action* action)
+ {
+     if (!FindThreatTarget(bot, "jedoga shadowseeker")) { return 1.0f; }
+diff --git a/src/Ai/Dungeon/AK/AKMultipliers.h b/src/Ai/Dungeon/AK/AKMultipliers.h
+index 9fef9ed7..a71bdc6d 100644
+--- a/src/Ai/Dungeon/AK/AKMultipliers.h
++++ b/src/Ai/Dungeon/AK/AKMultipliers.h
+@@ -41,6 +41,13 @@ class TwilightLedgeMultiplier : public Multiplier
+         float GetValue(Action* action) override;
+ };
+ 
++class EyeCounterspellMultiplier : public Multiplier
++{
++public:
++    EyeCounterspellMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "eye counterspell") {}
++    float GetValue(Action* action) override;
++};
++
+ class ForgottenOneMultiplier : public Multiplier
+ {
+ public:
+diff --git a/src/Ai/Dungeon/AK/AKStrategy.cpp b/src/Ai/Dungeon/AK/AKStrategy.cpp
+index aec8897b..bb028b87 100644
+--- a/src/Ai/Dungeon/AK/AKStrategy.cpp
++++ b/src/Ai/Dungeon/AK/AKStrategy.cpp
+@@ -19,12 +19,16 @@ void WotlkDungeonOKStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ 
+     // Prince Taldaram
+     // Flame spheres spawn on him and move out 25 yd in three directions; on heroic three of them killed four of five
+-    // standing in them (runs 1970/1971). Step out of their way.
++    // standing in them (runs 1970/1971). Step out of their way, before anything else: at ACTION_MOVE + 5, flee (too
++    // close for spells) and reach-to-heal took the priest's moves tick by tick and held her in the burn (gd r2 realm4).
+     triggers.push_back(new TriggerNode("taldaram flame sphere",
+-        { NextAction("avoid flame sphere", ACTION_MOVE + 5) }));
++        { NextAction("avoid flame sphere", ACTION_EMERGENCY + 1) }));
+     // His Embrace of the Vampyr breaks after enough damage: everyone back on him the moment he starts it.
+     triggers.push_back(new TriggerNode("taldaram embrace",
+         { NextAction("attack taldaram embracing", ACTION_RAID + 4) }));
++    // As players do before an Eye dies next to them: Cloak, or Feint (half the area damage) while Cloak is cooling down.
++    triggers.push_back(new TriggerNode("eye of taldaram dying",
++        { NextAction("cloak of shadows", ACTION_EMERGENCY + 2), NextAction("feint", ACTION_EMERGENCY + 1) }));
+ 
+     // Jedoga Shadowseeker
+     triggers.push_back(new TriggerNode("jedoga volunteer",
+@@ -33,6 +37,14 @@ void WotlkDungeonOKStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("jedoga worshipper",
+         { NextAction("attack jedoga worshipper", ACTION_RAID + 3) }));
+ 
++    // Shadow Crash and Cyclone Strike: out of where they land, before healing or attacking (as the flame spheres).
++    triggers.push_back(new TriggerNode("ak area cast",
++        { NextAction("ak dodge area cast", ACTION_EMERGENCY + 1) }));
++
++    // Twilight hall: a Darkcaster left casting from its place - the tank backs out of its sight to the hold point.
++    triggers.push_back(new TriggerNode("twilight darkcaster standoff",
++        { NextAction("twilight back to hold", ACTION_MOVE + 6) }));
++
+     // Herald Volazj
+     // Trash mobs before him have a big telegraphed shadow crash spell,
+     // this can be avoided and is intended to be dodged
+@@ -48,4 +60,5 @@ void WotlkDungeonOKStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new JedogaKneelingWorshippersMultiplier(botAI));
+     multipliers.push_back(new TwilightLedgeMultiplier(botAI));
+     multipliers.push_back(new ForgottenOneMultiplier(botAI));
++    multipliers.push_back(new EyeCounterspellMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/AK/AKTriggerContext.h b/src/Ai/Dungeon/AK/AKTriggerContext.h
+index 13cec2e4..e7b28791 100644
+--- a/src/Ai/Dungeon/AK/AKTriggerContext.h
++++ b/src/Ai/Dungeon/AK/AKTriggerContext.h
+@@ -19,7 +19,10 @@ public:
+         creators["jedoga volunteer"] = &WotlkDungeonOKTriggerContext::jedoga_volunteer;
+         creators["jedoga worshipper"] = &WotlkDungeonOKTriggerContext::jedoga_worshipper;
+         creators["taldaram embrace"] = &WotlkDungeonOKTriggerContext::taldaram_embrace;
++        creators["eye of taldaram dying"] = &WotlkDungeonOKTriggerContext::eye_of_taldaram_dying;
+         creators["shadow crash"] = &WotlkDungeonOKTriggerContext::shadow_crash;
++        creators["ak area cast"] = &WotlkDungeonOKTriggerContext::ak_area_cast;
++        creators["twilight darkcaster standoff"] = &WotlkDungeonOKTriggerContext::twilight_darkcaster_standoff;
+         creators["taldaram flame sphere"] = &WotlkDungeonOKTriggerContext::taldaram_flame_sphere;
+     }
+ private:
+@@ -27,7 +30,10 @@ private:
+     static Trigger* jedoga_volunteer(PlayerbotAI* botAI) { return new JedogaVolunteerTrigger(botAI); }
+     static Trigger* jedoga_worshipper(PlayerbotAI* botAI) { return new JedogaWorshipperTrigger(botAI); }
+     static Trigger* taldaram_embrace(PlayerbotAI* botAI) { return new TaldaramEmbraceTrigger(botAI); }
++    static Trigger* eye_of_taldaram_dying(PlayerbotAI* botAI) { return new EyeOfTaldaramDyingTrigger(botAI); }
+     static Trigger* shadow_crash(PlayerbotAI* botAI) { return new ShadowCrashTrigger(botAI); }
++    static Trigger* ak_area_cast(PlayerbotAI* botAI) { return new AkDodgeAreaCastTrigger(botAI); }
++    static Trigger* twilight_darkcaster_standoff(PlayerbotAI* botAI) { return new TwilightDarkcasterStandoffTrigger(botAI); }
+     static Trigger* taldaram_flame_sphere(PlayerbotAI* botAI) { return new TaldaramFlameSphereTrigger(botAI); }
+ };
+ 
+diff --git a/src/Ai/Dungeon/AK/AKTriggers.cpp b/src/Ai/Dungeon/AK/AKTriggers.cpp
+index 8bfe1dd8..a4afbba3 100644
+--- a/src/Ai/Dungeon/AK/AKTriggers.cpp
++++ b/src/Ai/Dungeon/AK/AKTriggers.cpp
+@@ -15,6 +15,8 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <mutex>
++#include <unordered_map>
+ #include <cmath>
+ #include <limits>
+ #include "ThreatHelpers.h"
+@@ -120,10 +122,31 @@ static bool FlameSphereStillAway(Player* bot, float& x, float& y)
+     return true;
+ }
+ 
++// While he casts Conjure Flame Sphere (3 s): they will spawn on him, and the first walks to where his victim stood as
++// the cast began. Players move on the cast bar; waiting for the spheres left 3 s to cross up to 22 yd, and a priest
++// and a mage still inside 18 yd (Sear Beam's radius) when the burn began died in 2 s (regress-gd-2026-12-12 r2 realm4,
++// regress-2026-12-11 r6 realm6).
++static bool FlameSphereCastLayout(Player* bot, float& startX, float& startY, float& way)
++{
++    Creature* taldaram = bot->FindNearestCreature(NPC_TALDARAM_OK, TALDARAM_SPHERE_SIGHT);
++    if (!taldaram)
++        return false;
++    Spell* const spell = taldaram->GetCurrentSpell(CURRENT_GENERIC_SPELL);
++    if (!spell || spell->m_spellInfo->Id != SPELL_CONJURE_FLAME_SPHERE_OK ||
++        lastSphereCast.instanceId != taldaram->GetInstanceId() || lastSphereCast.taldaram != taldaram->GetGUID() ||
++        getMSTimeDiff(lastSphereCast.atMs, getMSTime()) > TALDARAM_SPHERE_CAST_SAME_MS)
++        return false;
++    startX = taldaram->GetPositionX();
++    startY = taldaram->GetPositionY();
++    way = taldaram->GetAngle(lastSphereCast.x, lastSphereCast.y);
++    return true;
++}
++
+ bool FlameSphereSafePoint(Player* bot, float& x, float& y, float& z)
+ {
+     float startX, startY, way;
+-    if (!FlameSphereLayout(bot, startX, startY, way) && !FlameSphereStillLayout(bot, startX, startY, way))
++    if (!FlameSphereLayout(bot, startX, startY, way) && !FlameSphereStillLayout(bot, startX, startY, way) &&
++        !FlameSphereCastLayout(bot, startX, startY, way))
+     {
+         if (!FlameSphereStillAway(bot, x, y))
+             return false;
+@@ -142,6 +165,31 @@ bool FlameSphereSafePoint(Player* bot, float& x, float& y, float& z)
+     static constexpr std::array<Spot, 3> spots = {{{float(M_PI), TALDARAM_SPHERE_SAFE_DISTANCE},
+                                                    {float(M_PI) / 4.0f, TALDARAM_SPHERE_DIAGONAL_DISTANCE},
+                                                    {-float(M_PI) / 4.0f, TALDARAM_SPHERE_DIAGONAL_DISTANCE}}};
++    // The side Taldaram's target goes to, not each one's nearest: he follows the tank, and the one who took another side
++    // was 40 yd from the others when his Embrace of the Vampyr came; nobody reached him, the shaman and the mage were
++    // drained to death (ak-run-2026-12-13 b9 realms 8 and 3: four went one way, the fifth the other).
++    Unit* toward = bot;
++    if (Creature* taldaram = bot->FindNearestCreature(NPC_TALDARAM_OK, TALDARAM_SPHERE_SIGHT))
++        if (Player* victim = taldaram->GetVictim() ? taldaram->GetVictim()->ToPlayer() : nullptr)
++            if (victim != bot && victim->IsAlive() && bot->IsInSameRaidWith(victim))
++                toward = victim;
++    // Kept once picked: with the tank on the move the nearest side to it changed tick by tick, the others turned back
++    // and forth 9 yd from the spawn point and three were burnt together (ak-run-2026-12-13 b12 realm 4).
++    struct Picked
++    {
++        float x, y;
++        uint32 ms;
++    };
++    static std::mutex pickedLock;
++    static std::unordered_map<ObjectGuid::LowType, Picked> picked;
++    uint32 const now = getMSTime();
++    Picked previous{0.0f, 0.0f, 0};
++    {
++        std::lock_guard<std::mutex> lock(pickedLock);
++        auto const it = picked.find(bot->GetGUID().GetCounter());
++        if (it != picked.end() && getMSTimeDiff(it->second.ms, now) < TALDARAM_SPHERE_KEEP_MS)
++            previous = it->second;
++    }
+     float best = std::numeric_limits<float>::max();
+     float bestZ = bot->GetPositionZ();
+     for (Spot const& spot : spots)
+@@ -161,8 +209,10 @@ bool FlameSphereSafePoint(Player* bot, float& x, float& y, float& z)
+                                  : 0.0f;
+         t = std::clamp(t, 0.0f, 1.0f);
+         float const pass = std::hypot(bot->GetPositionX() + t * dx - startX, bot->GetPositionY() + t * dy - startY);
+-        float const cost = std::sqrt(length2) + (pass < TALDARAM_SPHERE_SPAWN_CLEARANCE ? 1000.0f : 0.0f) +
+-                           (onFloor ? 0.0f : 2000.0f);
++        float cost = toward->GetExactDist2d(sx, sy) + (pass < TALDARAM_SPHERE_SPAWN_CLEARANCE ? 1000.0f : 0.0f) +
++                     (onFloor ? 0.0f : 2000.0f);
++        if (previous.ms && std::hypot(sx - previous.x, sy - previous.y) < TALDARAM_SPHERE_KEEP_DISTANCE)
++            cost -= 500.0f;
+         if (cost < best)
+         {
+             best = cost;
+@@ -172,6 +222,10 @@ bool FlameSphereSafePoint(Player* bot, float& x, float& y, float& z)
+         }
+     }
+     z = bestZ;
++    {
++        std::lock_guard<std::mutex> lock(pickedLock);
++        picked[bot->GetGUID().GetCounter()] = Picked{x, y, now};
++    }
+     return true;
+ }
+ 
+@@ -217,7 +271,10 @@ bool TaldaramFlameSphereTrigger::IsActive()
+ // the group were drained to death (run 2066). As players do: everyone on him at once.
+ Unit* TaldaramEmbracing(Player* bot)
+ {
+-    Creature* taldaram = bot->FindNearestCreature(NPC_TALDARAM_OK, TALDARAM_SPHERE_SIGHT);
++    // As far as he can go for it: he shadowsteps to a random target within 100 yd (boss_prince_taldaram SelectTarget).
++    // At 40 yd the tank and the rogue, 45 yd off after dodging a sphere, never saw it; the shaman was drained the full
++    // 20 s and died (ak-run-2026-12-13 a1 realm3).
++    Creature* taldaram = bot->FindNearestCreature(NPC_TALDARAM_OK, TALDARAM_EMBRACE_SIGHT);
+     if (!taldaram || !taldaram->IsAlive())
+         return nullptr;
+     Spell* const channel = taldaram->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
+@@ -229,6 +286,21 @@ Unit* TaldaramEmbracing(Player* bot)
+     return nullptr;
+ }
+ 
++bool EyeOfTaldaramDyingTrigger::IsActive()
++{
++    if (bot->getClass() != CLASS_ROGUE)
++        return false;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        // Shadowfury reaches 10 yd round the eye; 25% leaves a tick or two before it dies to the group's damage.
++        if (unit && unit->GetEntry() == NPC_EYE_OF_TALDARAM && unit->IsAlive() && unit->GetHealthPct() < 25.0f &&
++            bot->GetExactDist(unit) < 12.0f)
++            return true;
++    }
++    return false;
++}
++
+ bool TaldaramEmbraceTrigger::IsActive()
+ {
+     if (botAI->IsHeal(bot))
+@@ -296,6 +368,83 @@ bool JedogaVolunteerTrigger::IsActive()
+     return false;
+ }
+ 
++bool AkAreaCastToDodge(Player* bot, PlayerbotAI* botAI, Position& centre, float& clear)
++{
++    if (botAI->IsTank(bot))
++        return false;
++    for (ObjectGuid const& guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get())
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        Spell* const spell = unit ? unit->GetCurrentSpell(CURRENT_GENERIC_SPELL) : nullptr;
++        if (!spell)
++            continue;
++        uint32 const id = spell->m_spellInfo->Id;
++        if (unit->GetEntry() == NPC_FORGOTTEN_ONE && (id == SPELL_SHADOW_CRASH_N || id == SPELL_SHADOW_CRASH_H))
++        {
++            // Aimed at a player's place when launched; before that, stepping away is followed by the aim.
++            if (!spell->m_targets.HasDst())
++                continue;
++            centre = spell->m_targets.GetDstPos()->GetPosition();
++            clear = SHADOW_CRASH_CLEAR;
++        }
++        else if (unit->GetEntry() == NPC_JEDOGA && (id == SPELL_CYCLONE_STRIKE_N || id == SPELL_CYCLONE_STRIKE_H))
++        {
++            centre = unit->GetPosition();
++            clear = CYCLONE_STRIKE_CLEAR;
++        }
++        // A Twilight Worshipper's Flamestrike lands where its random target stood at the cast (about 2 s): two on the
++        // priest 0.3 s apart and the fire under her did 13k, dead (ak-run-2026-12-13 b12 realm 1, pack 1721).
++        else if (unit->GetEntry() == NPC_TWILIGHT_WORSHIPPER_OK &&
++                 (id == SPELL_FLAMESTRIKE_N || id == SPELL_FLAMESTRIKE_H))
++        {
++            if (spell->m_targets.HasDst())
++                centre = spell->m_targets.GetDstPos()->GetPosition();
++            else if (Unit* aimed = spell->m_targets.GetUnitTarget())
++                centre = aimed->GetPosition();
++            else
++                continue;
++            clear = FLAMESTRIKE_CLEAR;
++        }
++        else
++            continue;
++        if (bot->GetExactDist2d(centre.GetPositionX(), centre.GetPositionY()) < clear)
++            return true;
++    }
++    return false;
++}
++
++bool AkDodgeAreaCastTrigger::IsActive()
++{
++    Position centre;
++    float clear;
++    return AkAreaCastToDodge(bot, botAI, centre, clear);
++}
++
++// A Darkcaster pulled from the Twilight hall's ledge casts from where it stands as long as it sees the tank. The tank
++// stepped out from the hold point to meet the melee of the pack, back into its sight, and once they were dead it stood
++// 37 yd from the Darkcaster: too far from the healer at the hold to chase it, and the ranged on the ledge do not go
++// down to it, so it cast at the tank for 300 s (ak-run-2026-12-13 b16 realms 1 and 5; 9 of 39 runs it stayed put, in
++// 7 a mage happened to be in range). As players do with a caster that will not come: back out of its sight.
++bool TwilightDarkcasterStandoffTrigger::IsActive()
++{
++    if (!botAI->IsTank(bot) || !bot->IsInCombat() ||
++        bot->GetExactDist2d(TWILIGHT_HOLD_X, TWILIGHT_HOLD_Y) > TWILIGHT_HOLD_NEAR ||
++        bot->GetExactDist2d(TWILIGHT_HOLD_X, TWILIGHT_HOLD_Y) < 2.0f)
++        return false;
++    bool darkcaster = false;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || !unit->IsAlive())
++            continue;
++        if (unit->GetEntry() != NPC_TWILIGHT_DARKCASTER || unit->isMoving() ||
++            bot->GetExactDist2d(unit) < DARKCASTER_STANDOFF)
++            return false;
++        darkcaster = true;
++    }
++    return darkcaster;
++}
++
+ bool ShadowCrashTrigger::IsActive()
+ {
+     return FindThreatTarget(bot, "forgotten one") && !PlayerbotAI::IsMelee(bot);
+diff --git a/src/Ai/Dungeon/AK/AKTriggers.h b/src/Ai/Dungeon/AK/AKTriggers.h
+index 58148843..d53686fa 100644
+--- a/src/Ai/Dungeon/AK/AKTriggers.h
++++ b/src/Ai/Dungeon/AK/AKTriggers.h
+@@ -28,6 +28,15 @@ enum OldKingdomIDs
+     // Forgotten One(s)
+     SPELL_SHADOW_CRASH_N               = 60833,
+     SPELL_SHADOW_CRASH_H               = 60848,
++    NPC_FORGOTTEN_ONE                  = 30414,
++
++    NPC_JEDOGA                         = 29310,
++    NPC_EYE_OF_TALDARAM                = 30285,
++    NPC_TWILIGHT_DARKCASTER            = 30319,
++    SPELL_CYCLONE_STRIKE_N             = 56855,
++    SPELL_CYCLONE_STRIKE_H             = 60030,
++    SPELL_FLAMESTRIKE_N                = 56858,  // Twilight Worshipper (smart_scripts 30111)
++    SPELL_FLAMESTRIKE_H                = 61568,
+ };
+ 
+ #define SPELL_SHADOW_CRASH             DUNGEON_MODE(bot, SPELL_SHADOW_CRASH_N, SPELL_SHADOW_CRASH_H)
+@@ -51,6 +60,12 @@ public:
+ // stepping away from the nearest one did not hold, melee walked straight back to the boss. The side opposite the
+ // first sphere's way is clear: everyone waits there until they are gone.
+ constexpr float TALDARAM_SPHERE_SIGHT = 40.0f;
++// Flamestrike's 8 yd and a yard of margin.
++constexpr float FLAMESTRIKE_CLEAR = 9.0f;
++// A side picked for the spheres is kept while a candidate stays this close to it, for as long as one cast lasts.
++constexpr float TALDARAM_SPHERE_KEEP_DISTANCE = 8.0f;
++constexpr uint32 TALDARAM_SPHERE_KEEP_MS = 12000;
++constexpr float TALDARAM_EMBRACE_SIGHT = 100.0f; // his Embrace target is picked within 100 yd
+ constexpr uint32 SPELL_EMBRACE_OF_THE_VAMPYR_OK = 55959;
+ constexpr uint32 SPELL_CONJURE_FLAME_SPHERE_OK = 55931;
+ constexpr uint32 TALDARAM_SPHERE_CAST_SAME_MS = 5000;   // looks at his cast within this long are the same cast
+@@ -91,6 +106,15 @@ public:
+     bool IsActive() override;
+ };
+ 
++// A rogue beside an Eye of Taldaram about to die: it casts Shadowfury as it dies (smart_scripts 30285 event 6, 61463),
++// two dying together did 15k to the rogue in one go, four times (ak-run-2026-12-13 b4 r8, b5 r6, b10 r2, b11 r8).
++class EyeOfTaldaramDyingTrigger : public Trigger
++{
++public:
++    EyeOfTaldaramDyingTrigger(PlayerbotAI* ai) : Trigger(ai, "eye of taldaram dying") {}
++    bool IsActive() override;
++};
++
+ Unit* TaldaramEmbracing(Player* bot);
+ 
+ class JedogaWorshipperTrigger : public Trigger
+@@ -100,6 +124,32 @@ public:
+     bool IsActive() override;
+ };
+ 
++// An area cast on its way that will land where a non-tank stands: a Forgotten One's Shadow Crash (missile 60849,
++// 10 yd round the spot it was launched at, ~4 s before it lands) or Jedoga's Cyclone Strike (6 yd round her, 1.5 s
++// cast on heroic). Gives the centre and how far from it is clear; the hit reaches a target whose edge is in range.
++constexpr float SHADOW_CRASH_CLEAR = 13.0f;
++constexpr float CYCLONE_STRIKE_CLEAR = 10.0f;
++bool AkAreaCastToDodge(Player* bot, PlayerbotAI* botAI, Position& centre, float& clear);
++
++class AkDodgeAreaCastTrigger : public Trigger
++{
++public:
++    AkDodgeAreaCastTrigger(PlayerbotAI* botAI) : Trigger(botAI, "ak area cast") {}
++    bool IsActive() override;
++};
++
++// The Twilight hall's hold point on the ledge above the casters (route 619 packs 1180-1280).
++constexpr float TWILIGHT_HOLD_X = 497.3f, TWILIGHT_HOLD_Y = -806.1f, TWILIGHT_HOLD_Z = -24.2f;
++constexpr float TWILIGHT_HOLD_NEAR = 25.0f;     // the tank fights its pulls within this of the hold point
++constexpr float DARKCASTER_STANDOFF = 30.0f;    // a Darkcaster this far that stands still is casting from its place
++
++class TwilightDarkcasterStandoffTrigger : public Trigger
++{
++public:
++    TwilightDarkcasterStandoffTrigger(PlayerbotAI* botAI) : Trigger(botAI, "twilight darkcaster standoff") {}
++    bool IsActive() override;
++};
++
+ class ShadowCrashTrigger : public Trigger
+ {
+ public:

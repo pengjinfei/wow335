@@ -65,6 +65,12 @@
     - Frenzy 1130 在水面打，巡逻 418 排在 419 前。
   - **最终二进制 ws-gd-1212f 跨副本回归**：16 场 15 击杀；AK 卡在 697 码导航孤岛边，中止 1 场，与改动无关；死亡 3 人次（UK 1、FoS 2），所在场次护栏和水下兜底都没触发。
   - 见 [gd-run-2026-12-12](investigations/gd-run-2026-12-12/FINDINGS.md)、[regress-gd-2026-12-12b](investigations/regress-gd-2026-12-12b/FINDINGS.md)。
+- 2026-12-13 本机英雄安卡赫特整本**稳定通关**（分支 ak-2026-12-13，已合并 fork main 并推送）：
+  - **结项**：b18+b19（ws-ak-1213r）连续 16 场全击杀、零死亡、零中止。
+  - 修过的机制：1180 巡逻拉怪点、塔达拉姆之眼反制与死亡 Shadowfury（盗贼佯攻在潜行时不用）、火焰球选边、烈焰风暴躲避、暮光 Darkcaster 对峙、697 崖边样条落坑（共享层 `SplineIntoPit`）、245 和 1897 改在怪身边打。
+  - 拉怪层与 UK F5/F8/F9 逐字相同；已接到 fork main 2165996f（UK+HoL，无冲突），b20（ws-ak-1213s）8/8 死 1（1897，已改路线）。
+  - 跨副本回归（ws-ak-1213s，32 场）31/32，唯一未击杀为 HoS Tribunal 团灭；5 人次死亡都在各本已知段，倒推不经过 AK 共享层改动，见 [regress-ak-2026-12-13](investigations/regress-ak-2026-12-13/FINDINGS.md)；过程见 [ak-run-2026-12-13](investigations/ak-run-2026-12-13/FINDINGS.md)。
+  - 合并 fork main e9344565（魔枢拉怪点等待修法）后只编译确认，用户定不再回归。
 
 ## 下一步（待用户定）
 
