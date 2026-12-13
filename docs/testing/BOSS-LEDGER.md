@@ -21,7 +21,7 @@
 | [乌特加德城堡](bosses/heroic-uk/MECHANICS-AUDIT.md) | [凯雷塞斯](bosses/heroic-uk-keleseth/README.md) | 完整遭遇战，run322 4 kill、0 wipe、零死亡；冰墓实际被全队转火。 | **完成** |
 | 同上 | [斯卡瓦尔德&达隆](bosses/heroic-uk-skarvald-dalronn/README.md) | 完整遭遇战（10 前置 + 双 boss），run323 5/5、零死亡。 | **完成** |
 | 同上 | [因格瓦尔](bosses/heroic-uk-ingvar/README.md) | 隔离 boss 战当前构建累计 22/30 kill（73%，CI 56–86%）；不能等同完整副本。 **ilvl 200 档：10/10 kill**（上游同步前 5/5、后 5/5）。 | **完成（ilvl 200 档口径，2026-09-25 用户确认）；normal5 73%** |
-| 同上 | [整本通关](bosses/heroic-uk-run/README.md) | **整本通关 8/11**（复活修正后 1811–1813 连续 3 击杀，约 32 分钟；此前 1798 团灭、1806/1810 卡住均已修）：全 bot 队伍由坦克的 `dungeon run` 沿路线自行推进、开怪。 | **进行中（阶段 2）** |
+| 同上 | [整本通关](bosses/heroic-uk-run/README.md) | **2026-12-13 稳定通关**：ws-uk-1213j 入口整本 b12+b13 连续 16 场全击杀、零死亡、无中止（ilvl 200 档 h5g）；跨副本回归 15/16（HoR 中止为环境）。见 [uk-run-2026-12-13](../investigations/uk-run-2026-12-13/FINDINGS.md)。 | **完成** |
 | 英雄魔枢 | [整本通关](bosses/heroic-nexus-run/README.md) | **2026-11-20 本机整本 4/5、0 团灭**（nexus644-1120；11-17 回归 0/5 后四处拉怪/路线修复，见记录）。历史：**整本通关**：2026-10-02 按真人打法稳定后 1935、1938、1941、1945–1947 击杀（46–53 分钟），v14 后 4 场 3 击杀；早期 4/6（1831、1832、1834、1855）：同一套领队逻辑换到第二个 5 人本；路线由生成器 + overrides（封印球体、裂隙组、去掉磨损者）。 | **进行中（阶段 2）** |
 | 英雄艾卓-尼鲁布 | [整本通关](bosses/heroic-an-run/README.md) | **稳定通关**（2026-12-12 home-mbp）：ws-an-1211o 连续 16 场全击杀、零死亡、无中止；证据 [an-run-2026-12-11](../investigations/an-run-2026-12-11/FINDINGS.md)。 | **稳定通关（ilvl 200 档）** |
 | 英雄灵魂洪炉 | [整本通关](bosses/heroic-fos-run/README.md) | **稳定通关**（2026-12-13 home-mbp ws-fos-1212t）：入口整本连续 16 场全击杀、零死亡、无中止；见 [fos-run](../investigations/fos-run-2026-12-12/FINDINGS.md)。 | **稳定通关** |

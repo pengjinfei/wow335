@@ -1,0 +1,37 @@
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 40fe5a4e..28bb724f 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -493,8 +493,24 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+                             bool exact_waypoint, MovementPriority priority, bool lessDelay, bool backwards)
+ {
+     LogTribunalMove(botAI, bot, getName(), "begin", mapId, x, y, z, priority);
++    // DIAG uk-run-2026-12-13 b5: why "return to pull position" fails in melee (remove after b5).
++    auto const diagPullBack = [&](char const* outcome)
++    {
++        if (getName() != "return to pull position")
++            return;
++        LastMovement const& last = AI_VALUE(LastMovement&, "last movement");
++        LOG_DEBUG("playerbots", "pullback-move bot={} outcome={} pos={:.2f},{:.2f},{:.2f} dest={:.2f},{:.2f},{:.2f} "
++                  "exact={:.2f} moving={} canmove={} last={:.2f},{:.2f},{:.2f} last_age_ms={} last_delay_ms={:.0f} "
++                  "prio={} last_prio={} issuer={}",
++                  bot->GetName(), outcome, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), x, y, z,
++                  bot->GetExactDist(x, y, z), !bot->movespline->Finalized(), botAI->CanMove(),
++                  last.lastMoveShort.GetPositionX(), last.lastMoveShort.GetPositionY(),
++                  last.lastMoveShort.GetPositionZ(), getMSTimeDiff(last.msTime, getMSTime()), last.lastdelayTime,
++                  uint32(priority), uint32(last.priority), last.issuer);
++    };
+     auto const reject = [&](char const* reason)
+     {
++        diagPullBack(reason);
+         LogTribunalMove(botAI, bot, getName(), reason, mapId, x, y, z, priority);
+         if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
+             sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+@@ -513,6 +529,7 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+     };
+     auto const accept = [&](char const* route, float endZ)
+     {
++        diagPullBack(route);
+         LogTribunalMove(botAI, bot, getName(), route, mapId, x, y, endZ, priority);
+         return true;
+     };

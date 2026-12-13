@@ -1,0 +1,201 @@
+diff --git a/src/Ai/Base/Trigger/CureTriggers.cpp b/src/Ai/Base/Trigger/CureTriggers.cpp
+index a520384c..07706701 100644
+--- a/src/Ai/Base/Trigger/CureTriggers.cpp
++++ b/src/Ai/Base/Trigger/CureTriggers.cpp
+@@ -14,6 +14,11 @@ bool NeedCureTrigger::IsActive()
+     return target && target->IsInWorld() && botAI->HasAuraToDispel(target, dispelType);
+ }
+ 
++Value<Unit*>* AttackerAuraDispelTrigger::GetTargetValue()
++{
++    return context->GetValue<Unit*>("attacker to dispel", dispelType);
++}
++
+ Value<Unit*>* PartyMemberNeedCureTrigger::GetTargetValue()
+ {
+     return context->GetValue<Unit*>("party member to dispel", dispelType);
+diff --git a/src/Ai/Base/Trigger/CureTriggers.h b/src/Ai/Base/Trigger/CureTriggers.h
+index 20238a1a..ed31d34a 100644
+--- a/src/Ai/Base/Trigger/CureTriggers.h
++++ b/src/Ai/Base/Trigger/CureTriggers.h
+@@ -38,6 +38,18 @@ public:
+     std::string const GetTargetName() override { return "current target"; }
+ };
+ 
++// An enemy buff worth taking off, on the current target or another attacker ("attacker to dispel").
++class AttackerAuraDispelTrigger : public NeedCureTrigger
++{
++public:
++    AttackerAuraDispelTrigger(PlayerbotAI* botAI, std::string const spell, uint32 dispelType)
++        : NeedCureTrigger(botAI, spell, dispelType)
++    {
++    }
++
++    Value<Unit*>* GetTargetValue() override;
++};
++
+ class PartyMemberNeedCureTrigger : public NeedCureTrigger
+ {
+ public:
+diff --git a/src/Ai/Base/Value/EnemyHealerTargetValue.cpp b/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
+index 2b0a6662..dfbba6ad 100644
+--- a/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
++++ b/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
+@@ -37,3 +37,32 @@ Unit* EnemyHealerTargetValue::Calculate()
+ 
+     return nullptr;
+ }
++
++Unit* AttackerToDispelValue::Calculate()
++{
++    uint32 const dispelType = atoi(qualifier.c_str());
++    float const range = botAI->GetRange("spell");
++
++    Unit* target = botAI->GetAiObjectContext()->GetValue<Unit*>("current target")->Get();
++    if (target && botAI->HasAuraToDispel(target, dispelType))
++        return target;
++
++    Unit* best = nullptr;
++    float bestDist = range;
++    GuidVector attackers = botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get();
++    for (ObjectGuid const guid : attackers)
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || unit == target)
++            continue;
++
++        float const dist = ServerFacade::instance().GetDistance2d(bot, unit);
++        if (dist > bestDist || !bot->IsWithinLOSInMap(unit) || !botAI->HasAuraToDispel(unit, dispelType))
++            continue;
++
++        best = unit;
++        bestDist = dist;
++    }
++
++    return best;
++}
+diff --git a/src/Ai/Base/Value/EnemyHealerTargetValue.h b/src/Ai/Base/Value/EnemyHealerTargetValue.h
+index 4e5d5596..24ac5f36 100644
+--- a/src/Ai/Base/Value/EnemyHealerTargetValue.h
++++ b/src/Ai/Base/Value/EnemyHealerTargetValue.h
+@@ -22,4 +22,16 @@ protected:
+     Unit* Calculate() override;
+ };
+ 
++// The enemy to take a dispellable buff off (qualifier: dispel type): the current target if it has one, else the
++// nearest attacker in spell range and sight that has one - a player purges every Runecaster's Rune of Flame in a
++// pull, not only the one the group is killing.
++class AttackerToDispelValue : public UnitCalculatedValue, public Qualified
++{
++public:
++    AttackerToDispelValue(PlayerbotAI* botAI) : UnitCalculatedValue(botAI, "attacker to dispel") {}
++
++protected:
++    Unit* Calculate() override;
++};
++
+ #endif
+diff --git a/src/Ai/Base/ValueContext.h b/src/Ai/Base/ValueContext.h
+index 28ebbfc6..104348c6 100644
+--- a/src/Ai/Base/ValueContext.h
++++ b/src/Ai/Base/ValueContext.h
+@@ -226,6 +226,7 @@ public:
+         creators["repair cost"] = &ValueContext::repair_cost;
+         creators["train cost"] = &ValueContext::train_cost;
+         creators["enemy healer target"] = &ValueContext::enemy_healer_target;
++        creators["attacker to dispel"] = &ValueContext::attacker_to_dispel;
+         creators["snare target"] = &ValueContext::snare_target;
+         creators["formation"] = &ValueContext::formation;
+         creators["stance"] = &ValueContext::stance;
+@@ -497,6 +498,7 @@ private:
+     static UntypedValue* repair_cost(PlayerbotAI* botAI) { return new RepairCostValue(botAI); }
+     static UntypedValue* train_cost(PlayerbotAI* botAI) { return new TrainCostValue(botAI); }
+     static UntypedValue* enemy_healer_target(PlayerbotAI* botAI) { return new EnemyHealerTargetValue(botAI); }
++    static UntypedValue* attacker_to_dispel(PlayerbotAI* botAI) { return new AttackerToDispelValue(botAI); }
+     static UntypedValue* snare_target(PlayerbotAI* botAI) { return new SnareTargetValue(botAI); }
+     static UntypedValue* speed(PlayerbotAI* botAI) { return new SpeedValue(botAI); }
+     static UntypedValue* last_said(PlayerbotAI* botAI) { return new LastSaidValue(botAI); }
+diff --git a/src/Ai/Class/Mage/MageActions.cpp b/src/Ai/Class/Mage/MageActions.cpp
+index 6a938574..e4ea478f 100644
+--- a/src/Ai/Class/Mage/MageActions.cpp
++++ b/src/Ai/Class/Mage/MageActions.cpp
+@@ -173,3 +173,8 @@ bool CastBlinkBackAction::Execute(Event event)
+         bot->SetOrientation(bot->GetAngle(target) + M_PI);
+     return CastSpellAction::Execute(event);
+ }
++
++Value<Unit*>* CastSpellstealAction::GetTargetValue()
++{
++    return context->GetValue<Unit*>("attacker to dispel", DISPEL_MAGIC);
++}
+diff --git a/src/Ai/Class/Mage/MageActions.h b/src/Ai/Class/Mage/MageActions.h
+index fc5effed..d2677506 100644
+--- a/src/Ai/Class/Mage/MageActions.h
++++ b/src/Ai/Class/Mage/MageActions.h
+@@ -230,6 +230,7 @@ class CastSpellstealAction : public CastSpellAction
+ {
+ public:
+     CastSpellstealAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "spellsteal") {}
++    Value<Unit*>* GetTargetValue() override;
+ };
+ 
+ class CastCounterspellAction : public CastSpellAction
+diff --git a/src/Ai/Class/Mage/MageTriggers.h b/src/Ai/Class/Mage/MageTriggers.h
+index c75304ba..566518dc 100644
+--- a/src/Ai/Class/Mage/MageTriggers.h
++++ b/src/Ai/Class/Mage/MageTriggers.h
+@@ -179,10 +179,10 @@ public:
+         : PartyMemberNeedCureTrigger(botAI, "remove curse", DISPEL_CURSE) {}
+ };
+ 
+-class SpellstealTrigger : public TargetAuraDispelTrigger
++class SpellstealTrigger : public AttackerAuraDispelTrigger
+ {
+ public:
+-    SpellstealTrigger(PlayerbotAI* botAI) : TargetAuraDispelTrigger(botAI, "spellsteal", DISPEL_MAGIC) {}
++    SpellstealTrigger(PlayerbotAI* botAI) : AttackerAuraDispelTrigger(botAI, "spellsteal", DISPEL_MAGIC) {}
+ };
+ 
+ class CounterspellEnemyHealerTrigger : public InterruptEnemyHealerTrigger
+diff --git a/src/Ai/Class/Shaman/ShamanActions.cpp b/src/Ai/Class/Shaman/ShamanActions.cpp
+index 8a699fef..91b207a0 100644
+--- a/src/Ai/Class/Shaman/ShamanActions.cpp
++++ b/src/Ai/Class/Shaman/ShamanActions.cpp
+@@ -149,3 +149,8 @@ bool SetTotemAction::Execute(Event /*event*/)
+     bot->addActionButton(actionButtonId, totemSpell, ACTION_BUTTON_SPELL);
+     return true;
+ }
++
++Value<Unit*>* CastPurgeAction::GetTargetValue()
++{
++    return context->GetValue<Unit*>("attacker to dispel", DISPEL_MAGIC);
++}
+diff --git a/src/Ai/Class/Shaman/ShamanActions.h b/src/Ai/Class/Shaman/ShamanActions.h
+index 26f8cb5f..b8abbf7a 100644
+--- a/src/Ai/Class/Shaman/ShamanActions.h
++++ b/src/Ai/Class/Shaman/ShamanActions.h
+@@ -171,6 +171,7 @@ class CastPurgeAction : public CastSpellAction
+ {
+ public:
+     CastPurgeAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "purge") {}
++    Value<Unit*>* GetTargetValue() override;
+ };
+ 
+ class CastCleanseSpiritAction : public CastCureSpellAction
+diff --git a/src/Ai/Class/Shaman/ShamanTriggers.h b/src/Ai/Class/Shaman/ShamanTriggers.h
+index 932991f0..acdcdb04 100644
+--- a/src/Ai/Class/Shaman/ShamanTriggers.h
++++ b/src/Ai/Class/Shaman/ShamanTriggers.h
+@@ -152,10 +152,10 @@ public:
+     WindShearInterruptEnemyHealerSpellTrigger(PlayerbotAI* botAI) : InterruptEnemyHealerTrigger(botAI, "wind shear") {}
+ };
+ 
+-class PurgeTrigger : public TargetAuraDispelTrigger
++class PurgeTrigger : public AttackerAuraDispelTrigger
+ {
+ public:
+-    PurgeTrigger(PlayerbotAI* botAI) : TargetAuraDispelTrigger(botAI, "purge", DISPEL_MAGIC) {}
++    PurgeTrigger(PlayerbotAI* botAI) : AttackerAuraDispelTrigger(botAI, "purge", DISPEL_MAGIC) {}
+ };
+ 
+ class CleanseSpiritPoisonTrigger : public NeedCureTrigger

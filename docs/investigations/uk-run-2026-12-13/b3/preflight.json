@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-13T09:57:57+08:00",
+  "problems": [],
+  "binary": {
+    "path": "azerothcore-wotlk/var/bin/ws-uk-1213b",
+    "sha256": "6e7b201dd7baa694a6d882f61f216a00f5b9e3db1e6fd384de440573ccf628b0"
+  },
+  "routes": {
+    "574-utgarde-keep.route": "c40146236198aeb0bede371a1cc32efe6de78b3d960b44132d00a6bc4ad430f8",
+    "575-utgarde-pinnacle.route": "fa860d1b505eddb48b348dbbba74be1894b993732f41f779e5c624a191ba2460",
+    "576-the-nexus.route": "9df4b38b9eaa04d91bd16e5099df7efc0e87fbc3bdc17944a491b384c6fa3872",
+    "578-the-oculus.route": "a2636dc4f349d2ab6e68cf8e93c259a6c1ab1858b15c78140e10db56f6e1f363",
+    "595-culling-of-stratholme.route": "3b371bf2366b5b9e0608d7faacaa52860a6d80fc312d9defa500552a27f00d77",
+    "599-halls-of-stone.route": "866d93a4f942b4ab7b9889c6e56e8263f425b1757940d5c863edbb01b2bc815b",
+    "600-drak-tharon-keep.route": "6d590dc2fc35621ef7ad59f2d09175282795d6402075b3ca9c0ffb3e540a21ee",
+    "601-azjol-nerub.route": "39fcb60b373c7bd2b20403ce10a6134e58233db9813058e41b0dac4f24e3506a",
+    "602-halls-of-lightning.route": "6ba6bfa300d4ddccb2002c5360ecf4fbe756d19cdd58168959bf1d49b95d8cf8",
+    "604-gundrak.route": "a83c4cf5b54112c2d6f6605b09331a78f4345876e102ea27f0433693d3271cb1",
+    "608-violet-hold.route": "fff754f98955c3262583b740860eeacab615aa536ff65f4ccc171817a34f4c96",
+    "619-ahnkahet.route": "0b7f0b1505f33a77b9eea79fb111efc9f615cc46d32153321a772d4385eb3e2b",
+    "632-forge-of-souls.route": "7d92216f0d34664184d413d95b4bcc2bc5eb096249d98f5192fedb9cc589b495",
+    "650-trial-of-the-champion.route": "5577770b53cf173c6e172d8d9878fa9d6b617aa1083832e99ce3720622ada0bd",
+    "658-pit-of-saron.route": "44361f5af0af3fdd478daa565c65c0a16eb64fef02e0f8005384cb6678d43ac6",
+    "668-halls-of-reflection.route": "183707f1df74b3d8f9294482ebeed6f6e97f181335282f8c7c5a2067ad76320c"
+  },
+  "heads": {
+    "management": "15b80299a13d051e617564420b51223061043c11",
+    "core": "b852136f6c8ecf3612e17c97f250fe6b2c75424f",
+    "playerbots": "24acf90e2eee530bc930447bc13e7a3fe7f4b8b6",
+    "raidtest": "557d7a30ad0c94511339e0f730ee46d63a59c1b0"
+  },
+  "worktrees": {
+    "core": [],
+    "playerbots": [
+      " M data/dungeon-routes/574-utgarde-keep.route",
+      " M src/Ai/Base/Strategy/PullStrategy.cpp",
+      " M src/Ai/Base/Strategy/PullStrategy.h",
+      " M src/Ai/Base/Trigger/PullTriggers.cpp"
+    ],
+    "raidtest": []
+  },
+  "playerbots_diff_sha256": "22cd15b0d408143880da0c3687d3d57ef3c94692cab95232887dea35a2b194fd",
+  "core_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scenario_sha256": {
+    "1": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "2": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "3": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "4": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "5": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "6": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "7": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "8": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c"
+  },
+  "lane_conf_sha256": {
+    "1": "506a6689001512a3a07780f26cf93b931710f623591b0afde3e39756ae6956ea",
+    "2": "9377036fd8f3b64dac5fe8eabcb50ca17ef3064357a15f4a010c3ab376bb43c1",
+    "3": "9c13ef56d7451d214a84ecd80047ebb210ae7a8f1adf961925482ba00408f634",
+    "4": "1f0e718ed6938923d8544a6a7620071d433f44ad7dfbb22ebc17c252a24db786",
+    "5": "9d74aefc5af70372874e865f5da08c5f0437a87bddfd14db48977847aabaed8a",
+    "6": "45a49b13d7e2470d3a3287c49af3c4fdcca522bb511d449b2a2735ea08700e85",
+    "7": "19db5faf3f38b7100d0b0a281c773454e5b3e1e1e4aa2610874f8ceb302c7039",
+    "8": "286197937a5fd1713589babe358739b3c5f18e57d6b971f225efa81b109c8c52"
+  },
+  "resets": {
+    "1": {
+      "realm": 1,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "2": {
+      "realm": 2,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "3": {
+      "realm": 3,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "4": {
+      "realm": 4,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "5": {
+      "realm": 5,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "6": {
+      "realm": 6,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "7": {
+      "realm": 7,
+      "remaining_seconds": 31533004,
+      "reset_at": "2027-12-13 09:08:01"
+    },
+    "8": {
+      "realm": 8,
+      "remaining_seconds": 31535599,
+      "reset_at": "2027-12-13 09:51:16"
+    }
+  },
+  "open_runs": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  }
+}

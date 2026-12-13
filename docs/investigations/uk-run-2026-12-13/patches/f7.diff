@@ -1,0 +1,170 @@
+diff --git a/src/Ai/Base/Strategy/PullStrategy.cpp b/src/Ai/Base/Strategy/PullStrategy.cpp
+index d705db57..9bb4d65c 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.cpp
++++ b/src/Ai/Base/Strategy/PullStrategy.cpp
+@@ -159,7 +159,10 @@ void PullStrategy::RequestPull(Unit* target, bool resetTime)
+     SetTarget(target);
+     pendingToStart = true;
+     if (resetTime)
++    {
+         pullStartTime = time(nullptr);
++        engageMs = 0;
++    }
+ }
+ 
+ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+@@ -167,6 +170,7 @@ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+ void PullStrategy::OnPullEnded()
+ {
+     pullStartTime = 0;
++    engageMs = 0;
+     pendingToStart = false;
+     SetTarget(nullptr);
+ }
+diff --git a/src/Ai/Base/Strategy/PullStrategy.h b/src/Ai/Base/Strategy/PullStrategy.h
+index 56737685..500e6b9d 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.h
++++ b/src/Ai/Base/Strategy/PullStrategy.h
+@@ -17,6 +17,9 @@
+ #define PLAYERBOTS_PULLSTRATEGY_H
+ 
+ #include "Strategy.h"
++#include "Timer.h"
++
++#include <algorithm>
+ 
+ class Action;
+ class Multiplier;
+@@ -44,6 +47,16 @@ public:
+     time_t GetPullStartTime() const { return pullStartTime; }
+     bool IsPullPendingToStart() const { return pendingToStart; }
+     bool HasPullStarted() const { return pullStartTime > 0; }
++    // The pull target was first seen in combat less than this long ago: it has not had time to pick a victim or take
++    // its first step. Counted from the hit, not the cast: an Avenger's Shield in flight leaves the mob out of combat.
++    static uint32 GetEngageGraceMs() { return 1500; }
++    void NoteEngaged()
++    {
++        if (!engageMs)
++            engageMs = std::max<uint32>(getMSTime(), 1);
++    }
++    uint32 GetEngagedForMs() const { return engageMs ? getMSTimeDiff(engageMs, getMSTime()) : 0; }
++    bool IsJustEngaged() const { return engageMs && GetEngagedForMs() < GetEngageGraceMs(); }
+ 
+     bool CanDoPullAction(Unit* target);
+     Unit* GetTarget() const;
+@@ -69,6 +82,7 @@ private:
+     std::string const preAction;
+     bool pendingToStart = false;
+     time_t pullStartTime = 0;
++    uint32 engageMs = 0;
+     ReactStates petReactState = REACT_DEFENSIVE;
+ };
+ 
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index 071c9c17..a085dc23 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -14,6 +14,7 @@
+  */
+ 
+ #include "PullTriggers.h"
++#include "Group.h"
+ #include "Player.h"
+ #include "PlayerbotAI.h"
+ #include "Playerbots.h"
+@@ -28,34 +29,65 @@ bool PullStartTrigger::IsActive()
+ 
+ bool PullEndTrigger::IsActive()
+ {
+-    PullStrategy const* strategy = PullStrategy::Get(botAI);
++    PullStrategy* strategy = PullStrategy::Get(botAI);
+ 
+     if (!strategy || !strategy->HasPullStarted())
+         return false;
+ 
+     Unit* target = strategy->GetTarget();
+-    if (!target || !target->IsInWorld() || !target->IsAlive())
++    // Each end logged with its rule: which one ends a pull cannot be told from the action list (uk-run-2026-12-13).
++    auto const end = [&](char const* reason)
++    {
++        LOG_DEBUG("playerbots", "pull end bot={} target={} reason={} engaged_ms={} dist={:.1f}", bot->GetName(),
++                  target ? target->GetName() : "none", reason, strategy->GetEngagedForMs(),
++                  target ? bot->GetDistance(target) : 0.0f);
+         return true;
++    };
++
++    if (!target || !target->IsInWorld() || !target->IsAlive())
++        return end("gone");
++
++    if (target->IsInCombat())
++        strategy->NoteEngaged();
+ 
+     // Fighting someone else, the pull is over: the tank on top of a Portal Keeper that hit the priest held every other
+     // action until the 15 s cap, while the keeper and its adds killed her (Violet Hold, home-mbp vh_tankfirst2 realm 1).
+-    if (target->IsInCombat() && target->GetVictim() != bot)
+-        return true;
++    // No victim yet counts only after the grace: on the tick the hit lands the mob is in combat before it has picked
++    // anyone; later a mob with none (passive, between victims) still ends the pull as before.
++    Unit* const victim = target->GetVictim();
++    if (target->IsInCombat() && victim != bot && (victim || !strategy->IsJustEngaged()))
++        return end(victim ? "other-victim" : "no-victim");
++
++    // Any other mob on a party member nearby, the pull is over too: a Proto-Drake Handler pulled to the corner stopped
++    // 16 yd short and the tank waited for it, every other action zeroed, while the drake of the same pack killed the mage
++    // (Utgarde Keep, uk-run-2026-12-13 b3 realm 4).
++    if (Group* group = bot->GetGroup())
++        for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (member && member != bot && member->IsAlive() && !member->getAttackers().empty() &&
++                member->IsWithinDistInMap(bot, PULL_BACK_MAX_DISTANCE))
++                return end("member-hit");
++        }
+ 
+     time_t const secondsSincePullStarted = time(nullptr) - strategy->GetPullStartTime();
+     if (secondsSincePullStarted >= PullStrategy::GetMaxPullTime())
+-        return true;
++        return end("cap");
+ 
+     // It fights me from where it stands and I am back where the pull ends: it is not coming, the pull is over. A Ymirjar
+     // Deathbringer casts from its spot; waiting for it to walk up held the tank 12 s, melee and judgements off, going
+     // back and forth while the two Ymirjar already on it went over to the healer and the shaman, who died (Pit of
+     // Saron first ambush, pos_drk2 realm 2).
+-    if (target->IsInCombat() && !target->isMoving() && botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
++    // Not before it has had time to take its first step: the Utgarde Keep Forge Master pulled from 28 yd ended the pull
++    // on the tick the shield landed, and the tank walked round the whole forge ring to meet it, into two more packs
++    // (uk-run-2026-12-13 b2 realms 1 and 8).
++    if (target->IsInCombat() && !target->isMoving() && !strategy->IsJustEngaged() &&
++        botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+     {
+         PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+         if (pullPosition.isSet() && pullPosition.mapId == bot->GetMapId() &&
+             bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= botAI->GetRange("follow"))
+-            return true;
++            return end("not-coming");
+     }
+ 
+     float distanceToPullTarget = bot->GetDistance(target);
+@@ -67,17 +99,19 @@ bool PullEndTrigger::IsActive()
+         return false;
+ 
+     if (!botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+-        return true;
++        return end("reached");
+ 
+     PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+     if (!pullPosition.isSet() || pullPosition.mapId != bot->GetMapId())
+-        return true;
++        return end("reached");
+ 
+     // Once it fights, beyond PULL_BACK_MAX_DISTANCE there is no return to it (ReturnToPullPositionTrigger): waiting for it
+     // held the pull to the cap - the Violet Hold balcony portals are 87 yd from the node behind. Not before: next to big
+     // Zuramat the pull ended before the shield went out and he was never pulled (vh_pullend realms 2, 4, 5).
+     float const distance = bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z);
+-    return distance <= botAI->GetRange("follow") || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat());
++    if (distance <= botAI->GetRange("follow") || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat()))
++        return end("reached");
++    return false;
+ }
+ 
+ bool ReturnToPullPositionTrigger::IsActive()

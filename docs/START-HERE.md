@@ -66,6 +66,7 @@
   - **最终二进制 ws-gd-1212f 跨副本回归**：16 场 15 击杀；AK 卡在 697 码导航孤岛边，中止 1 场，与改动无关；死亡 3 人次（UK 1、FoS 2），所在场次护栏和水下兜底都没触发。
   - 见 [gd-run-2026-12-12](investigations/gd-run-2026-12-12/FINDINGS.md)、[regress-gd-2026-12-12b](investigations/regress-gd-2026-12-12b/FINDINGS.md)。
 - 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。playerbots `8e54799f`（main `24acf90e`），12-13 已合并推送 fork。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
+- 2026-12-13 home-mbp 乌特加德城堡**稳定通关**：ws-uk-1213j 入口整本 b12+b13 连续 16 场全击杀、零死亡、无中止（首次达到结项标准）。路线 F1–F4/F6（熔炉房拉怪点）；共享层：拉怪结束判据 F5/F8/F9、盗贼闷棍按真人接近（警觉半径、从背后、扰乱转身、等待点）F12、萨满净化攻击者增益 F13；UK 层：灾祸打击治疗门 F10、黑暗粉碎避让 F11、原始幼龙非坦克站侧后且查地面 F14b。12-13 已合并推送 fork（playerbots `e4031b7d`）。最终二进制跨副本回归 16 场 15 击杀；HoR 中止 1 场是 realm 6 角色缺准入任务 24710/24712（环境）；死亡 4 人次（VH 传送门刷在牧师旁、HoL 坦克副目标仇恨、AK 塔达拉姆拥抱、HoL 艾欧纳尔火花），都不在改动路径上。遗留：1729 幼龙先打非坦克、加怪时坦克换目标、闷棍成功率低等，见 [uk-run-2026-12-13](investigations/uk-run-2026-12-13/FINDINGS.md)、[regress-uk-2026-12-13](investigations/regress-uk-2026-12-13/FINDINGS.md)。
 
 ## 下一步（待用户定）
 
