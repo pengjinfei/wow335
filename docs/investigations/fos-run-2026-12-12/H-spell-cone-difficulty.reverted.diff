@@ -1,0 +1,54 @@
+diff --git a/src/server/game/Spells/SpellMgr.cpp b/src/server/game/Spells/SpellMgr.cpp
+index dce130daf..d2fb93953 100644
+--- a/src/server/game/Spells/SpellMgr.cpp
++++ b/src/server/game/Spells/SpellMgr.cpp
+@@ -1705,6 +1705,49 @@ void SpellMgr::LoadSpellCones()
+         }
+     } while (result->NextRow());
+ 
++    // `spell_cone` lists one id per spell, but heroic and 25-man versions are separate ids tied together only by
++    // SpellDifficulty, so they fell back to the target-type default. Heroic Wailing Souls (70324) became a 104
++    // degree cone while its normal version (68873) is a 5 degree beam. A variant with a cone target takes the
++    // value of the listed one. Back cones (negative values) are left alone: what -82 means is unsettled, and
++    // copying it would widen 25-man Tail Sweep (71370) from 24 degrees behind to everything outside 82 in front.
++    auto hasConeTarget = [](SpellInfo const* info)
++    {
++        for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
++            if (info->Effects[i].TargetA.GetSelectionCategory() == TARGET_SELECT_CATEGORY_CONE ||
++                info->Effects[i].TargetB.GetSelectionCategory() == TARGET_SELECT_CATEGORY_CONE)
++                return true;
++        return false;
++    };
++
++    std::vector<std::pair<uint32, SpellCone>> variants;
++    for (SpellDifficultyEntry const* difficulty : sSpellDifficultyStore)
++    {
++        SpellCone const* listed = nullptr;
++        for (int32 id : difficulty->SpellID)
++            if (id > 0)
++                if (SpellCone const* cone = GetSpellCone(id))
++                {
++                    if (!listed)
++                        listed = cone;
++                    else if (cone->cone_degrees != listed->cone_degrees)
++                        LOG_ERROR("sql.sql", "`spell_cone` lists spell {} with {} degrees but another difficulty of it "
++                            "with {}; its unlisted difficulties take the first.", id, cone->cone_degrees, listed->cone_degrees);
++                }
++
++        if (!listed || listed->cone_degrees < 0)
++            continue;
++
++        for (int32 id : difficulty->SpellID)
++            if (id > 0 && !GetSpellCone(id))
++                if (SpellInfo const* info = GetSpellInfo(id); info && hasConeTarget(info))
++                    variants.emplace_back(GetFirstSpellInChain(id), *listed);
++    }
++
++    // Insert after the scan so that no variant picks up a value copied from another group.
++    for (auto const& [id, cone] : variants)
++        if (mSpellCones.emplace(id, cone).second)
++            ++count;
++
+     LOG_INFO("server.loading", ">> Loaded {} Spell Cone definitions in {} ms", count, GetMSTimeDiffToNow(oldMSTime));
+     LOG_INFO("server.loading", " ");
+ }

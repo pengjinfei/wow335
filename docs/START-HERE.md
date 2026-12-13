@@ -18,10 +18,10 @@
 | 副本 | 最近一批 | 主要剩余 | 记录 |
 |---|---|---|---|
 | 岩石大厅 | T1 4/5（11-16；11-14–16 共 17 批 2/5–5/5） | Tribunal 护卫先杀法师 | [HoS](testing/bosses/heroic-hos-run/README.md) |
-| 魔枢 | **4/5、0 团灭**（nexus644-1120） | 入口 Azure Magus 缠住牧师卡死 1/20；pack 407 远程怪来回（无害） | [魔枢](testing/bosses/heroic-nexus-run/README.md) |
-| 闪电大厅 | 2/5（hol1230-1204；之前三批各 3/5） | pack 627 拉怪点无视线等满 120 s 后连带 655；1230 先锋 Charge 击退坦克进 1249 | [HoL](testing/bosses/heroic-hol-run/README.md) |
+| 魔枢 | **6/6 击杀、0 死亡**（nx_spike，`ws-nexus-1213d`，12-13 Windows WSL；本地提交未推送） | 1640 Crystalline Protector 偶被 90 秒无进展跳过（不伤人） | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md) |
+| 闪电大厅 | **12/12 击杀、0 死亡**（hol_579 + hol_spotover，`ws-hol-1212l/m`，12-13 Windows WSL；已合并推送） | 艾欧纳火花电到人次数每批 10–400 波动；627 打完前 655 进场 0–2/6 | [HoL](testing/bosses/heroic-hol-run/README.md)、[hol-run](investigations/hol-run-2026-12-12/FINDINGS.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
-| 灵魂洪炉 | 5/5（pullmargin-fos-1118） | — | [FoS](testing/bosses/heroic-fos-run/README.md) |
+| 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
 | 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
 | 乌特加德之巅 | **16/16 击杀、0 死亡**（b18+b19，`ws-up-1212g`，12-12 本机；已合并 main） | 核心已补 47574 左侧冰云目标条件（未跑批）；遗留：狼锁定+远程猎手偶发死人（32 场 3 次）、Gortok 法师没人奶（1 次） | [UP](testing/bosses/heroic-up-run/README.md)、[up-run](investigations/up-run-2026-12-11/FINDINGS.md) |
 | 映像大厅（219 档） | **8/8+8/8 零死亡两次**（aj219/aj219b、al219/al219b）；最终二进制 6/6 零死亡（regress r7，12-11） | 逃亡两墙之间顺劈斩打到远程 3–7 次/批（遗留） | [hor-run](investigations/hor-run-2026-12-09/FINDINGS.md) |
@@ -65,6 +65,10 @@
     - Frenzy 1130 在水面打，巡逻 418 排在 419 前。
   - **最终二进制 ws-gd-1212f 跨副本回归**：16 场 15 击杀；AK 卡在 697 码导航孤岛边，中止 1 场，与改动无关；死亡 3 人次（UK 1、FoS 2），所在场次护栏和水下兜底都没触发。
   - 见 [gd-run-2026-12-12](investigations/gd-run-2026-12-12/FINDINGS.md)、[regress-gd-2026-12-12b](investigations/regress-gd-2026-12-12b/FINDINGS.md)。
+- 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。playerbots `8e54799f`（main `24acf90e`），12-13 已合并推送 fork。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
+- 2026-12-13 home-mbp 乌特加德城堡**稳定通关**：ws-uk-1213j 入口整本 b12+b13 连续 16 场全击杀、零死亡、无中止（首次达到结项标准）。路线 F1–F4/F6（熔炉房拉怪点）；共享层：拉怪结束判据 F5/F8/F9、盗贼闷棍按真人接近（警觉半径、从背后、扰乱转身、等待点）F12、萨满净化攻击者增益 F13；UK 层：灾祸打击治疗门 F10、黑暗粉碎避让 F11、原始幼龙非坦克站侧后且查地面 F14b。12-13 已合并推送 fork（playerbots `e4031b7d`）。最终二进制跨副本回归 16 场 15 击杀；HoR 中止 1 场是 realm 6 角色缺准入任务 24710/24712（环境）；死亡 4 人次（VH 传送门刷在牧师旁、HoL 坦克副目标仇恨、AK 塔达拉姆拥抱、HoL 艾欧纳尔火花），都不在改动路径上。遗留：1729 幼龙先打非坦克、加怪时坦克换目标、闷棍成功率低等，见 [uk-run-2026-12-13](investigations/uk-run-2026-12-13/FINDINGS.md)、[regress-uk-2026-12-13](investigations/regress-uk-2026-12-13/FINDINGS.md)。
+- 2026-12-13 Windows WSL 闪电大厅**稳定通关**：hol_579 + hol_spotover 连续 12 场全击杀、零死亡、无中止（用户定的判据：一批 6/6 零死亡）。路线：坡底等待、1160/627/579 拉怪点按视线和游走范围重选、655 挂在 627 后；HoL 层：洛肯新星逃离先验路径、艾欧纳火花在治疗射程内风筝。共享层：pass 段被打的掉队者算在战斗（只有 HoL 路线有 pass）、队伍被打时不吃喝、拉怪点等满后走过去拉（领队打架 >10 s 才重新计时）。跨副本回归 reg_a/b/c 15/18：魔枢 1181 卡死（10–11 月已有）、AK 暮光厅团灭（已知）、魔枢 1676 卡死（1212m 引入，1212n 修正后 3/3）。playerbots `eeea9fd6`（合并 fork main 后 `2165996f`）。见 [hol-run](investigations/hol-run-2026-12-12/FINDINGS.md)。
+- 2026-12-13 Windows WSL 魔枢**通关**：nx_spike 6/6 击杀、零死亡、无中止（`ws-nexus-1213d`）。魔枢层：裂隙目标只在阿诺玛鲁斯战生效（1181 卡死根因：路边裂隙与 dps assist 每刻互抢目标）、奥莫洛克尖刺立着时只从尖刺里走出。共享层：拉怪点等待只在领队离开 40 码后回来或死亡后重新计时（修正 HoL 线 2165996f 在魔枢 1640 的卡死）。回归 6 本有拉怪点的副本 6/6 击杀、2 死（与改动无关）。见 [nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md)。
 - 2026-12-13 本机英雄安卡赫特整本**稳定通关**（分支 ak-2026-12-13，已合并 fork main 并推送）：
   - **结项**：b18+b19（ws-ak-1213r）连续 16 场全击杀、零死亡、零中止。
   - 修过的机制：1180 巡逻拉怪点、塔达拉姆之眼反制与死亡 Shadowfury（盗贼佯攻在潜行时不用）、火焰球选边、烈焰风暴躲避、暮光 Darkcaster 对峙、697 崖边样条落坑（共享层 `SplineIntoPit`）、245 和 1897 改在怪身边打。
