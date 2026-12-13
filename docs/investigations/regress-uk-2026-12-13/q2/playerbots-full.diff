@@ -1,0 +1,1043 @@
+diff --git a/data/dungeon-routes/574-utgarde-keep.route b/data/dungeon-routes/574-utgarde-keep.route
+index 35a1cb4b..35d05209 100644
+--- a/data/dungeon-routes/574-utgarde-keep.route
++++ b/data/dungeon-routes/574-utgarde-keep.route
+@@ -12,7 +12,7 @@ node 74 218.4 -59.5 25.3
+ node 90 233.0 -53.0 25.3
+ node 106 247.6 -46.4 25.3
+ pack 114 268.9 -73.5 24.8 radius=0.0 side=1 elite=1 spawns=125899 # 1xDragonflayer Metalworker
+-pack 114 263.9 -60.3 24.7 radius=8.9 side=0 elite=3 spawns=125900,125906,125907 # 1xDragonflayer Metalworker, 2xDragonflayer Weaponsmith
++pack 114 263.9 -60.3 24.7 radius=8.9 side=0 elite=3 spawns=125900,125906,125907 pull=28 from=240.0,-64.0,24.7 # 1xDragonflayer Metalworker, 2xDragonflayer Weaponsmith
+ pack 118 260.6 -41.4 24.7 radius=4.6 side=0 elite=2 spawns=125894,125908 # 1xDragonflayer Metalworker, 1xDragonflayer Weaponsmith
+ pack 118 254.0 -27.7 24.8 radius=0.0 side=0 elite=1 spawns=125895 # 1xDragonflayer Metalworker
+ node 126 266.3 -39.7 25.3
+@@ -24,9 +24,9 @@ node 178 311.8 -17.5 23.6
+ pack 186 362.3 -52.6 22.8 radius=0.0 side=1 elite=1 spawns=125898 # 1xDragonflayer Metalworker
+ node 194 323.0 -6.0 23.4
+ pack 196 349.6 -39.3 24.8 radius=0.0 side=0 elite=1 spawns=125904 # 1xDragonflayer Forge Master
+-pack 205 385.8 -16.2 24.8 radius=0.0 side=0 elite=1 spawns=125905 pull=25 from=375.0,-28.0,24.7 # 1xDragonflayer Forge Master
+-pack 206 331.6 0.8 22.8 radius=0.0 side=0 elite=1 spawns=125897 # 1xDragonflayer Metalworker
+-pack 214 347.6 4.6 24.7 radius=0.0 side=0 elite=1 spawns=125903 # 1xDragonflayer Forge Master
++pack 205 385.8 -16.2 24.8 radius=0.0 side=0 elite=1 spawns=125905 pull=28 from=382.0,-44.0,22.75 fight=378.0,-48.0,22.75 # 1xDragonflayer Forge Master
++pack 206 331.6 0.8 22.8 radius=0.0 side=0 elite=1 spawns=125897 pull=28 from=326.0,-24.0,22.75 # 1xDragonflayer Metalworker
++pack 214 347.6 4.6 24.7 radius=0.0 side=0 elite=1 spawns=125903 pull=28 from=323.0,-6.0,22.75 # 1xDragonflayer Forge Master
+ node 214 336.3 8.9 23.3
+ pack 222 334.3 18.6 22.8 radius=0.0 side=0 elite=1 spawns=125896 # 1xDragonflayer Metalworker
+ node 230 346.1 21.5 23.3
+@@ -47,10 +47,10 @@ pack 391 377.7 183.2 30.9 radius=0.0 side=1 elite=1 spawns=1971383 # 1xProto-Dra
+ pack 403 316.4 170.3 30.9 radius=0.0 side=0 elite=1 spawns=125949 # 1xEnslaved Proto-Drake
+ node 403 339.6 178.4 31.3
+ node 419 336.2 194.0 31.4
+-pack 435 335.7 206.5 30.9 radius=7.9 side=0 elite=3 spawns=125948,1971384,1971385 # 1xEnslaved Proto-Drake, 2xProto-Drake Handler
++pack 435 335.7 206.5 30.9 radius=7.9 side=0 elite=3 spawns=125948,1971384,1971385 cc=0 # 1xEnslaved Proto-Drake, 2xProto-Drake Handler
+ node 435 332.7 209.6 31.4
+ node 451 329.2 225.2 31.3
+-pack 466 328.1 254.2 30.8 radius=4.9 side=0 elite=3 spawns=126030,126031,126040 # 2xDragonflayer Strategist, 1xDragonflayer Runecaster
++pack 466 328.1 254.2 30.8 radius=4.9 side=0 elite=3 spawns=126030,126031,126040 cc=0 # 2xDragonflayer Strategist, 1xDragonflayer Runecaster
+ node 466 320.0 234.7 30.8
+ node 482 304.3 237.0 32.4
+ node 503 284.4 235.3 38.9
+@@ -88,9 +88,9 @@ node 849 98.3 121.7 66.2
+ node 865 102.1 106.2 66.0
+ pack 881 108.8 88.2 65.9 radius=0.0 side=0 elite=1 spawns=125976 # 1xDragonflayer Overseer
+ node 881 105.9 90.6 66.2
+-pack 897 132.5 79.7 65.8 radius=4.1 side=0 elite=3 spawns=126027,126034,126043 # 1xDragonflayer Strategist, 1xDragonflayer Runecaster, 1xDragonflayer Ironhelm
++pack 897 132.5 79.7 65.8 radius=4.1 side=0 elite=3 spawns=126027,126034,126043 cc=0 # 1xDragonflayer Strategist, 1xDragonflayer Runecaster, 1xDragonflayer Ironhelm
+ node 897 109.8 75.1 66.2
+-pack 909 113.3 49.0 65.8 radius=12.3 side=0 elite=3 spawns=125875,125876,125995,126028,126035,126044 # 2xFrenzied Geist, 1xSavage Worg, 1xDragonflayer Strategist, 1xDragonflayer Runecaster, 1xDragonflayer Ironhelm
++pack 909 113.3 49.0 65.8 radius=12.3 side=0 elite=3 spawns=125875,125876,125995,126028,126035,126044 cc=0 # 2xFrenzied Geist, 1xSavage Worg, 1xDragonflayer Strategist, 1xDragonflayer Runecaster, 1xDragonflayer Ironhelm
+ node 917 101.0 69.7 67.8
+ node 937 98.0 85.5 78.9
+ pack 952 88.3 96.9 86.8 radius=1.9 side=0 elite=1 spawns=125998,126033 pull=25 from=99.9,109.6,87.3 # 1xSavage Worg, 1xDragonflayer Strategist
+@@ -153,7 +153,7 @@ node 1713 212.2 -161.5 191.1
+ pack 1729 209.1 -187.9 200.0 radius=0.0 side=0 elite=1 spawns=1971380 # 1xEnslaved Proto-Drake
+ node 1729 197.5 -167.8 189.9
+ node 1746 182.8 -174.0 184.5
+-pack 1758 157.2 -177.2 180.6 radius=7.3 side=0 elite=2 spawns=125886,125993,125994,126051 # 1xDragonflayer Bonecrusher, 2xSavage Worg, 1xDragonflayer Spiritualist
++pack 1758 157.2 -177.2 180.6 radius=7.3 side=0 elite=2 spawns=125886,125993,125994,126051 cc=0 # 1xDragonflayer Bonecrusher, 2xSavage Worg, 1xDragonflayer Spiritualist
+ node 1766 169.5 -185.5 181.0
+ pack 1770 103.3 -203.6 174.5 radius=0.0 side=1 elite=1 spawns=125978 # 1xDragonflayer Worker
+ pack 1770 91.9 -190.1 174.2 radius=0.0 side=1 elite=1 spawns=125979 # 1xDragonflayer Worker
+diff --git a/src/Ai/Base/Actions/PullActions.cpp b/src/Ai/Base/Actions/PullActions.cpp
+index d5e17401..6a36af8e 100644
+--- a/src/Ai/Base/Actions/PullActions.cpp
++++ b/src/Ai/Base/Actions/PullActions.cpp
+@@ -169,7 +169,10 @@ std::vector<NextAction> PullAction::getPrerequisites()
+ {
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     Unit* target = strategy ? strategy->GetTarget() : nullptr;
+-    if (!strategy || !target)
++    // Thrown (or pulled by someone else): Execute refuses a target in combat, so walking to it only turns the tank
++    // around on its way back to the pull position - a 5 s move that blocked the walk back until the 15 s cap
++    // (Utgarde Keep pack 114, uk-run-2026-12-13 b5 pullback-move diagnostics).
++    if (!strategy || !target || target->IsInCombat())
+         return {};
+ 
+     return IsWithinPullRange(bot, target, strategy) ? std::vector<NextAction>{}
+diff --git a/src/Ai/Base/Actions/RtiAction.cpp b/src/Ai/Base/Actions/RtiAction.cpp
+index a219c7ad..2e3f75a0 100644
+--- a/src/Ai/Base/Actions/RtiAction.cpp
++++ b/src/Ai/Base/Actions/RtiAction.cpp
+@@ -5,6 +5,10 @@
+  */
+ 
+ #include "RtiAction.h"
++#include "CellImpl.h"
++#include "GridNotifiers.h"
++#include "GridNotifiersImpl.h"
++#include "LastMovementValue.h"
+ #include "Event.h"
+ #include "Group.h"
+ #include "Log.h"
+@@ -15,6 +19,9 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <list>
++#include <string>
++#include <vector>
+ #include <set>
+ 
+ bool RtiAction::Execute(Event event)
+@@ -397,6 +404,150 @@ bool TrashCcSapAction::isUseful()
+     return role && TrashCcCastTarget(botAI, bot, *role) != nullptr;
+ }
+ 
++namespace
++{
++constexpr float kSapAlertMargin = 2.0f;  // facing drift and the overshoot of a move
++constexpr float kSapPathStep = 1.5f;
++constexpr float kSapFoeRangeTarget = 40.0f;
++constexpr float kSapFoeRangeBot = 30.0f;
++constexpr float kSapStageDist = 19.0f;   // waiting spot short of the pack: Distract (29 yd) still lands 9 yd past the target
++constexpr float kDistractRange = 29.0f;
++constexpr float kDistractRadius = 10.0f;            // Spell.dbc 1725 effect radius
++constexpr uint32 kDistractMs = 10 * IN_MILLISECONDS;  // Spell.dbc 1725 effect 69 base points
++constexpr uint32 kDistractSlackMs = 1500;
++
++// A creature notices a stealthed player in its front half out to this distance (core CanDetectStealthOf with
++// checkAlert, from the live stealth and detection values); behind it, only inside its combat reach. The alert turns
++// it to face the player (CreatureAI::TriggerAlert), which puts the player in its front: about 11 yd for a level 81
++// mob against a level 80 rogue, detection itself about 9 yd.
++float SapAlertRadius(Unit* foe, Player* bot)
++{
++    // Sees through stealth at any range, but only goes for what is within its attack distance.
++    if (foe->HasAuraTypeWithMiscvalue(SPELL_AURA_DETECT_STEALTH, STEALTH_GENERAL))
++        return foe->ToCreature() ? foe->ToCreature()->GetAttackDistance(bot) + foe->GetCombatReach() : 30.0f;
++
++    int32 const detection = 30 + int32(foe->getLevelForTarget(bot) - 1) * 5 +
++                            foe->m_stealthDetect.GetValue(STEALTH_GENERAL) - bot->m_stealth.GetValue(STEALTH_GENERAL);
++    float const radius = float(detection) * 0.3f + foe->GetCombatReach();
++    return radius + radius * 0.08f + 1.5f;
++}
++
++struct SapFoe
++{
++    Unit* unit;
++    float x, y, reach, radius, facing, homeFacing;
++    bool moving, distracted;
++};
++
++std::vector<SapFoe> SapFoes(Player* bot, Unit* target)
++{
++    std::list<Unit*> units;
++    for (std::pair<WorldObject*, float> const around : { std::pair<WorldObject*, float>(target, kSapFoeRangeTarget),
++                                                         std::pair<WorldObject*, float>(bot, kSapFoeRangeBot) })
++    {
++        Acore::AnyUnfriendlyUnitInObjectRangeCheck check(around.first, bot, around.second);
++        Acore::UnitListSearcher<Acore::AnyUnfriendlyUnitInObjectRangeCheck> searcher(around.first, units, check);
++        Cell::VisitObjects(around.first, searcher, around.second);
++    }
++
++    // The same creatures TriggerAlert would turn: hostile, out of combat, not civilian, passive or immune to players.
++    std::set<Unit*> seen;
++    std::vector<SapFoe> foes;
++    for (Unit* unit : units)
++    {
++        Creature* creature = unit->ToCreature();
++        if (!creature || !seen.insert(unit).second || creature->IsInCombat() || creature->IsCivilian() ||
++            creature->HasReactState(REACT_PASSIVE) || creature->IsImmuneToPC() || !creature->IsHostileTo(bot))
++            continue;
++        foes.push_back({ unit, unit->GetPositionX(), unit->GetPositionY(), unit->GetCombatReach(),
++                         SapAlertRadius(unit, bot), unit->GetOrientation(), creature->GetHomePosition().GetOrientation(),
++                         unit->isMoving(), unit->HasUnitState(UNIT_STATE_DISTRACTED) });
++    }
++    return foes;
++}
++
++// Same test as Position::HasInArc(M_PI, spot).
++bool SapFacesSpot(SapFoe const& foe, float facing, float x, float y)
++{
++    float const angle = Position::NormalizeOrientation(std::atan2(y - foe.y, x - foe.x) - facing);
++    return angle <= float(M_PI) / 2.0f || angle >= 3.0f * float(M_PI) / 2.0f;
++}
++
++// trustDistract: the distracted facings last for the whole walk (our own Distract, inside its time budget). Otherwise a
++// distracted creature (someone else's Distract, an alert, ours running out) may turn back to its home facing any moment.
++bool SapSpotHidden(std::vector<SapFoe> const& foes, float x, float y, bool trustDistract)
++{
++    for (SapFoe const& foe : foes)
++    {
++        float const dist = std::hypot(x - foe.x, y - foe.y);
++        if (dist <= foe.reach + 0.5f)
++            return false;
++        if (dist >= foe.radius + kSapAlertMargin)
++            continue;
++        // A walking creature turns on its way: count it as facing everywhere.
++        if (foe.moving || SapFacesSpot(foe, foe.facing, x, y))
++            return false;
++        if (foe.distracted && !trustDistract && SapFacesSpot(foe, foe.homeFacing, x, y))
++            return false;
++    }
++    return true;
++}
++
++// shortcut: samples the straight line, while MoveTo follows the navmesh path; good enough on the open floors packs
++// stand on, sample the real path if a rogue is still spotted on the way in.
++bool SapPathHidden(std::vector<SapFoe> const& foes, float fromX, float fromY, float toX, float toY, bool trustDistract)
++{
++    float const dx = toX - fromX;
++    float const dy = toY - fromY;
++    int const steps = std::max(1, int(std::ceil(std::hypot(dx, dy) / kSapPathStep)));
++    for (int i = 1; i <= steps; ++i)
++    {
++        float const f = float(i) / float(steps);
++        if (!SapSpotHidden(foes, fromX + dx * f, fromY + dy * f, trustDistract))
++            return false;
++    }
++    return true;
++}
++
++// A spot behind the target in melee range, hidden, reached by a hidden walk. msLeft (0: none) is what is left of a
++// Distract: distracted creatures turn back to their home facing when it ends (DistractMovementGenerator::Finalize),
++// so the walk in and the walk back out (the rogue follows the group after the sap) both fit in it.
++bool SapBackSpot(Player* bot, Unit* target, std::vector<SapFoe> const& foes, float targetFacing, uint32 msLeft,
++                 float& x, float& y, float& z)
++{
++    float const backDist = target->GetCombatReach() + 1.0f;
++    for (float const turn : { 0.0f, 0.5f, -0.5f, 1.0f, -1.0f })
++    {
++        float const angle = Position::NormalizeOrientation(targetFacing + float(M_PI) + turn);
++        x = target->GetPositionX() + backDist * std::cos(angle);
++        y = target->GetPositionY() + backDist * std::sin(angle);
++        z = target->GetPositionZ();
++        if (!bot->GetMap()->CheckCollisionAndGetValidCoords(target, target->GetPositionX(), target->GetPositionY(),
++                                                             target->GetPositionZ(), x, y, z))
++            continue;
++        if (target->GetExactDist2d(x, y) < backDist - 0.5f)
++            continue;
++        if (!SapSpotHidden(foes, x, y, msLeft != 0) ||
++            !SapPathHidden(foes, bot->GetPositionX(), bot->GetPositionY(), x, y, msLeft != 0))
++            continue;
++        if (msLeft)
++        {
++            float const speed = std::max(bot->GetSpeed(MOVE_RUN), 1.0f);
++            if (2.0f * bot->GetExactDist2d(x, y) / speed * IN_MILLISECONDS + kDistractSlackMs > msLeft)
++                continue;
++        }
++        return true;
++    }
++    return false;
++}
++}  // namespace
++
++// Sap is a melee spell (Spell.dbc range index 2: 5 yd plus combat reach). A rogue saps from behind: in front the
++// target notices the rogue long before melee range. So, like a player: Distract the pack so it faces away (all
++// creatures within 10 yd of the spot turn to it for 10 s, no threat, stealth kept), walk in from behind outside
++// every creature's front alert radius, sap. With no hidden way in, no sap: the pack is pulled with the target awake.
++// Replaces a straight walk to 11 yd that never reached melee range (b1-b7: 5 saps in 109 assignments) and stood
++// in the front of whatever faced it (2026-12-13 UK b7 realm 2 death).
+ bool TrashCcSapAction::Execute(Event /*event*/)
+ {
+     TrashCcRole const* role = TrashCcRoleForClass(CLASS_ROGUE);
+@@ -407,15 +558,132 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+     if (!bot->HasStealthAura())
+         return botAI->CastSpell("stealth", bot);
+ 
+-    // 闷棍射程 10 码，核心 CheckRange 还会加上双方的 combat reach（约 +3 码）；同级怪正面约 10.5 码
+-    // 就能看穿潜行，所以停在 11 码。曾试过「绕到目标背后 10 码」（run412/413 共 4 场闷棍 0 次落地，
+-    // 此前径直走是 5 场 4 次），绕行路线反而穿过怪堆，已退回径直接近。
+-    if (bot->GetExactDist2d(target) > 11.5f)
+-        return MoveNear(target, 11.0f);
++    auto trace = [&](char const* step, size_t foes, std::string const& extra = "")
++    {
++        LOG_DEBUG("playerbots", "trash cc sap: {} {} on {} ({}) dist={:.1f} foes={} distracted={}{}", bot->GetName(),
++                  step, target->GetName(), target->GetGUID().GetCounter(), bot->GetExactDist2d(target), foes,
++                  target->HasUnitState(UNIT_STATE_DISTRACTED), extra);
++    };
+ 
+-    // 先走 CanCastSpell：失败原因会进 Playerbots.log（LogInGroupOnly = 0 时），直接 CastSpell 失败是静默的。
+-    if (!botAI->CanCastSpell("sap", target))
+-        return false;
++    // Waiting (out of energy, Distract cooling down, no hidden way yet) holds the rogue where it is: a false return
++    // hands the tick to follow / return-to-stay, which walks it back to the group and wastes the Distract window.
++    // Only before the pull, and only on a spot no creature can see.
++    bool const beforePull = !target->IsInCombat() && !TrashCcGroupInCombat(bot);
++
++    // In melee range the target sees the rogue unless its back is turned; sap either way, it is the last chance.
++    if (bot->IsWithinMeleeRange(target))
++    {
++        trace("sap", 0);
++        // 先走 CanCastSpell：失败原因会进 Playerbots.log（LogInGroupOnly = 0 时），直接 CastSpell 失败是静默的。
++        if (botAI->CanCastSpell("sap", target))
++            return botAI->CastSpell("sap", target);
++        return beforePull;
++    }
++
++    std::vector<SapFoe> const foes = SapFoes(bot, target);
++
++    uint32 const now = getMSTime();
++    uint32 const sinceDistract = distractMs ? getMSTimeDiff(distractMs, now) : kDistractMs;
++    bool const ownDistract = sinceDistract < kDistractMs && target->HasUnitState(UNIT_STATE_DISTRACTED);
++
++    // A walk under way that is no longer hidden (Distract wore off, a creature turned) stops before it gets seen.
++    if (bot->isMoving())
++    {
++        LastMovement const& last = AI_VALUE(LastMovement&, "last movement");
++        if (!SapPathHidden(foes, bot->GetPositionX(), bot->GetPositionY(), last.lastMoveToX, last.lastMoveToY,
++                           ownDistract))
++        {
++            bot->StopMoving();
++            trace("stop", foes.size());
++            return true;
++        }
++    }
++
++    float x, y, z;
++    if (SapBackSpot(bot, target, foes, target->GetOrientation(), ownDistract ? kDistractMs - sinceDistract : 0, x, y,
++                    z))
++    {
++        trace("approach", foes.size());
++        return MoveTo(bot->GetMapId(), x, y, z, false, false, false, true);
++    }
++
++    float const dx = target->GetPositionX() - bot->GetPositionX();
++    float const dy = target->GetPositionY() - bot->GetPositionY();
++    float const dist = std::max(std::hypot(dx, dy), 0.1f);
++
++    // Distract a spot past the target so the pack turns its back to us. A creature beyond the spot would turn to face
++    // us, so try spots further out until the predicted facings open a hidden way in.
++    uint32 const distractId = AI_VALUE2(uint32, "spell id", "distract");
++    if (distractId && sinceDistract >= kDistractMs && !target->HasUnitState(UNIT_STATE_DISTRACTED) &&
++        !bot->GetSpellHistory()->HasCooldown(distractId))
++    {
++        for (float const past : { 4.0f, 6.0f, 8.0f, 9.0f })
++        {
++            float const px = target->GetPositionX() + dx / dist * past;
++            float const py = target->GetPositionY() + dy / dist * past;
++            float const pz = target->GetPositionZ();
++            if (bot->GetExactDist2d(px, py) > kDistractRange)
++                break;
++            if (!bot->IsWithinLOS(px, py, pz + 1.0f))
++                continue;
++            std::vector<SapFoe> turned = foes;
++            std::string hit;
++            for (SapFoe& foe : turned)
++            {
++                if (std::hypot(px - foe.x, py - foe.y) > kDistractRadius - 0.5f)
++                    continue;
++                foe.facing = std::atan2(py - foe.y, px - foe.x);
++                foe.moving = false;  // MoveDistract stops a walker too
++                foe.distracted = true;
++                hit += " " + std::to_string(foe.unit->GetGUID().GetCounter());
++            }
++            if (!SapBackSpot(bot, target, turned, std::atan2(py - target->GetPositionY(), px - target->GetPositionX()),
++                             kDistractMs, x, y, z))
++                continue;
++            if (botAI->CanCastSpell(distractId, px, py, pz) && botAI->CastSpell(distractId, px, py, pz))
++            {
++                distractMs = now;
++                trace("distract", foes.size(), " past=" + std::to_string(int(past)) + " turned=" + hit);
++                return true;
++            }
++            break;
++        }
++    }
++
++    // Too far to Distract past the target: close in to a hidden spot short of the pack - on the line to it, or a
++    // little to either side, nearest first.
++    if (dist > kSapStageDist + 3.0f)
++    {
++        float const toBot = std::atan2(-dy, -dx);
++        for (float const stage : { kSapStageDist, kSapStageDist + 3.0f, kSapStageDist + 6.0f })
++        {
++            if (stage > dist - 1.0f)
++                break;
++            for (float const turn : { 0.0f, 0.5f, -0.5f })
++            {
++                float const sx = target->GetPositionX() + stage * std::cos(toBot + turn);
++                float const sy = target->GetPositionY() + stage * std::sin(toBot + turn);
++                x = sx;
++                y = sy;
++                z = bot->GetPositionZ();
++                // A wall cut the line short: the same clipped spot would come back every tick (clamped-move livelock).
++                if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                                     bot->GetPositionZ(), x, y, z) ||
++                    std::hypot(x - sx, y - sy) >= 1.0f || !SapSpotHidden(foes, x, y, false) ||
++                    !SapPathHidden(foes, bot->GetPositionX(), bot->GetPositionY(), x, y, false))
++                    continue;
++                trace("stage", foes.size());
++                return MoveTo(bot->GetMapId(), x, y, z, false, false, false, true);
++            }
++        }
++    }
+ 
+-    return botAI->CastSpell("sap", target);
++    if (beforePull && SapSpotHidden(foes, bot->GetPositionX(), bot->GetPositionY(), ownDistract))
++    {
++        trace("hold", foes.size());
++        return true;
++    }
++
++    trace("no-hidden-way", foes.size());
++    return false;
+ }
+diff --git a/src/Ai/Base/Actions/RtiAction.h b/src/Ai/Base/Actions/RtiAction.h
+index 0e4d4012..daacbe0d 100644
+--- a/src/Ai/Base/Actions/RtiAction.h
++++ b/src/Ai/Base/Actions/RtiAction.h
+@@ -108,6 +108,9 @@ public:
+     bool Execute(Event event) override;
+     bool isUseful() override;
+     ActionThreatType getThreatType() override { return ActionThreatType::None; }
++
++private:
++    uint32 distractMs = 0;
+ };
+ 
+ #endif
+diff --git a/src/Ai/Base/Strategy/PullStrategy.cpp b/src/Ai/Base/Strategy/PullStrategy.cpp
+index d705db57..9bb4d65c 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.cpp
++++ b/src/Ai/Base/Strategy/PullStrategy.cpp
+@@ -159,7 +159,10 @@ void PullStrategy::RequestPull(Unit* target, bool resetTime)
+     SetTarget(target);
+     pendingToStart = true;
+     if (resetTime)
++    {
+         pullStartTime = time(nullptr);
++        engageMs = 0;
++    }
+ }
+ 
+ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+@@ -167,6 +170,7 @@ void PullStrategy::OnPullStarted() { pendingToStart = false; }
+ void PullStrategy::OnPullEnded()
+ {
+     pullStartTime = 0;
++    engageMs = 0;
+     pendingToStart = false;
+     SetTarget(nullptr);
+ }
+diff --git a/src/Ai/Base/Strategy/PullStrategy.h b/src/Ai/Base/Strategy/PullStrategy.h
+index 56737685..500e6b9d 100644
+--- a/src/Ai/Base/Strategy/PullStrategy.h
++++ b/src/Ai/Base/Strategy/PullStrategy.h
+@@ -17,6 +17,9 @@
+ #define PLAYERBOTS_PULLSTRATEGY_H
+ 
+ #include "Strategy.h"
++#include "Timer.h"
++
++#include <algorithm>
+ 
+ class Action;
+ class Multiplier;
+@@ -44,6 +47,16 @@ public:
+     time_t GetPullStartTime() const { return pullStartTime; }
+     bool IsPullPendingToStart() const { return pendingToStart; }
+     bool HasPullStarted() const { return pullStartTime > 0; }
++    // The pull target was first seen in combat less than this long ago: it has not had time to pick a victim or take
++    // its first step. Counted from the hit, not the cast: an Avenger's Shield in flight leaves the mob out of combat.
++    static uint32 GetEngageGraceMs() { return 1500; }
++    void NoteEngaged()
++    {
++        if (!engageMs)
++            engageMs = std::max<uint32>(getMSTime(), 1);
++    }
++    uint32 GetEngagedForMs() const { return engageMs ? getMSTimeDiff(engageMs, getMSTime()) : 0; }
++    bool IsJustEngaged() const { return engageMs && GetEngagedForMs() < GetEngageGraceMs(); }
+ 
+     bool CanDoPullAction(Unit* target);
+     Unit* GetTarget() const;
+@@ -69,6 +82,7 @@ private:
+     std::string const preAction;
+     bool pendingToStart = false;
+     time_t pullStartTime = 0;
++    uint32 engageMs = 0;
+     ReactStates petReactState = REACT_DEFENSIVE;
+ };
+ 
+diff --git a/src/Ai/Base/Trigger/CureTriggers.cpp b/src/Ai/Base/Trigger/CureTriggers.cpp
+index a520384c..1712b65c 100644
+--- a/src/Ai/Base/Trigger/CureTriggers.cpp
++++ b/src/Ai/Base/Trigger/CureTriggers.cpp
+@@ -14,6 +14,14 @@ bool NeedCureTrigger::IsActive()
+     return target && target->IsInWorld() && botAI->HasAuraToDispel(target, dispelType);
+ }
+ 
++Value<Unit*>* AttackerAuraDispelTrigger::GetTargetValue()
++{
++    return context->GetValue<Unit*>("attacker to dispel", std::to_string(dispelType) + " " + spell);
++}
++
++// The value already ran the core's dispel test.
++bool AttackerAuraDispelTrigger::IsActive() { return GetTarget() != nullptr; }
++
+ Value<Unit*>* PartyMemberNeedCureTrigger::GetTargetValue()
+ {
+     return context->GetValue<Unit*>("party member to dispel", dispelType);
+diff --git a/src/Ai/Base/Trigger/CureTriggers.h b/src/Ai/Base/Trigger/CureTriggers.h
+index 20238a1a..d20d537c 100644
+--- a/src/Ai/Base/Trigger/CureTriggers.h
++++ b/src/Ai/Base/Trigger/CureTriggers.h
+@@ -38,6 +38,19 @@ public:
+     std::string const GetTargetName() override { return "current target"; }
+ };
+ 
++// An enemy buff worth taking off, on the current target or another attacker ("attacker to dispel").
++class AttackerAuraDispelTrigger : public NeedCureTrigger
++{
++public:
++    AttackerAuraDispelTrigger(PlayerbotAI* botAI, std::string const spell, uint32 dispelType)
++        : NeedCureTrigger(botAI, spell, dispelType)
++    {
++    }
++
++    Value<Unit*>* GetTargetValue() override;
++    bool IsActive() override;
++};
++
+ class PartyMemberNeedCureTrigger : public NeedCureTrigger
+ {
+ public:
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index 071c9c17..e6f6c3f0 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -26,36 +26,63 @@ bool PullStartTrigger::IsActive()
+     return strategy && strategy->IsPullPendingToStart();
+ }
+ 
++// Back at the pull position: the same reach ReturnToPullPosition stops at. The "follow" range is 0 unless set, so a
++// tank 1.5-3 yd from the spot neither walked back nor counted as there, and waited out the 15 s cap while the drake of
++// the pack it pulled killed the mage (Utgarde Keep, uk-run-2026-12-13 b3 realm 4).
++static float PullPositionReach(PlayerbotAI* botAI)
++{
++    return std::max(botAI->GetRange("follow"), sPlayerbotAIConfig.FollowDistance);
++}
++
+ bool PullEndTrigger::IsActive()
+ {
+-    PullStrategy const* strategy = PullStrategy::Get(botAI);
++    PullStrategy* strategy = PullStrategy::Get(botAI);
+ 
+     if (!strategy || !strategy->HasPullStarted())
+         return false;
+ 
+     Unit* target = strategy->GetTarget();
+-    if (!target || !target->IsInWorld() || !target->IsAlive())
++    // Each end logged with its rule: which one ends a pull cannot be told from the action list (uk-run-2026-12-13).
++    auto const end = [&](char const* reason)
++    {
++        LOG_DEBUG("playerbots", "pull end bot={} target={} reason={} engaged_ms={} dist={:.1f}", bot->GetName(),
++                  target ? target->GetName() : "none", reason, strategy->GetEngagedForMs(),
++                  target ? bot->GetDistance(target) : 0.0f);
+         return true;
++    };
++
++    if (!target || !target->IsInWorld() || !target->IsAlive())
++        return end("gone");
++
++    if (target->IsInCombat())
++        strategy->NoteEngaged();
+ 
+     // Fighting someone else, the pull is over: the tank on top of a Portal Keeper that hit the priest held every other
+     // action until the 15 s cap, while the keeper and its adds killed her (Violet Hold, home-mbp vh_tankfirst2 realm 1).
+-    if (target->IsInCombat() && target->GetVictim() != bot)
+-        return true;
++    // No victim yet counts only after the grace: on the tick the hit lands the mob is in combat before it has picked
++    // anyone; later a mob with none (passive, between victims) still ends the pull as before.
++    Unit* const victim = target->GetVictim();
++    if (target->IsInCombat() && victim != bot && (victim || !strategy->IsJustEngaged()))
++        return end(victim ? "other-victim" : "no-victim");
+ 
+     time_t const secondsSincePullStarted = time(nullptr) - strategy->GetPullStartTime();
+     if (secondsSincePullStarted >= PullStrategy::GetMaxPullTime())
+-        return true;
++        return end("cap");
+ 
+     // It fights me from where it stands and I am back where the pull ends: it is not coming, the pull is over. A Ymirjar
+     // Deathbringer casts from its spot; waiting for it to walk up held the tank 12 s, melee and judgements off, going
+     // back and forth while the two Ymirjar already on it went over to the healer and the shaman, who died (Pit of
+     // Saron first ambush, pos_drk2 realm 2).
+-    if (target->IsInCombat() && !target->isMoving() && botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
++    // Not before it has had time to take its first step: the Utgarde Keep Forge Master pulled from 28 yd ended the pull
++    // on the tick the shield landed, and the tank walked round the whole forge ring to meet it, into two more packs
++    // (uk-run-2026-12-13 b2 realms 1 and 8).
++    if (target->IsInCombat() && !target->isMoving() && !strategy->IsJustEngaged() &&
++        botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+     {
+         PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+         if (pullPosition.isSet() && pullPosition.mapId == bot->GetMapId() &&
+-            bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= botAI->GetRange("follow"))
+-            return true;
++            bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= PullPositionReach(botAI))
++            return end("not-coming");
+     }
+ 
+     float distanceToPullTarget = bot->GetDistance(target);
+@@ -67,17 +94,19 @@ bool PullEndTrigger::IsActive()
+         return false;
+ 
+     if (!botAI->HasStrategy("pull back", BOT_STATE_COMBAT))
+-        return true;
++        return end("reached");
+ 
+     PositionInfo pullPosition = AI_VALUE(PositionMap&, "position")["pull"];
+     if (!pullPosition.isSet() || pullPosition.mapId != bot->GetMapId())
+-        return true;
++        return end("reached");
+ 
+     // Once it fights, beyond PULL_BACK_MAX_DISTANCE there is no return to it (ReturnToPullPositionTrigger): waiting for it
+     // held the pull to the cap - the Violet Hold balcony portals are 87 yd from the node behind. Not before: next to big
+     // Zuramat the pull ended before the shield went out and he was never pulled (vh_pullend realms 2, 4, 5).
+     float const distance = bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z);
+-    return distance <= botAI->GetRange("follow") || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat());
++    if (distance <= PullPositionReach(botAI) || (distance > PULL_BACK_MAX_DISTANCE && target->IsInCombat()))
++        return end("reached");
++    return false;
+ }
+ 
+ bool ReturnToPullPositionTrigger::IsActive()
+diff --git a/src/Ai/Base/Value/EnemyHealerTargetValue.cpp b/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
+index 2b0a6662..72d31743 100644
+--- a/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
++++ b/src/Ai/Base/Value/EnemyHealerTargetValue.cpp
+@@ -7,6 +7,7 @@
+ #include "EnemyHealerTargetValue.h"
+ #include "Playerbots.h"
+ #include "ServerFacade.h"
++#include "SpellMgr.h"
+ 
+ Unit* EnemyHealerTargetValue::Calculate()
+ {
+@@ -37,3 +38,55 @@ Unit* EnemyHealerTargetValue::Calculate()
+ 
+     return nullptr;
+ }
++
++Unit* AttackerToDispelValue::Calculate()
++{
++    // qualifier "<dispel type> <spell name>", e.g. "1 purge"
++    std::size_t const sep = qualifier.find(' ');
++    if (sep == std::string::npos)
++        return nullptr;
++    uint32 const dispelType = atoi(qualifier.c_str());
++    uint32 const spellId = AI_VALUE2(uint32, "spell id", qualifier.substr(sep + 1));
++    SpellInfo const* spellInfo = spellId ? sSpellMgr->GetSpellInfo(spellId) : nullptr;
++    if (!spellInfo)
++        return nullptr;
++
++    float const range = botAI->GetRange("spell");
++    // The core's own test (Unit::GetDispellableAuraList, as Spell::CheckCast uses it) plus range, immunity, sight.
++    auto canStrip = [&](Unit* unit)
++    {
++        if (!unit || !unit->IsAlive() || ServerFacade::instance().GetDistance2d(bot, unit) > range ||
++            unit->IsImmunedToSpell(spellInfo, bot))
++            return false;
++        DispelChargesList dispellable;
++        unit->GetDispellableAuraList(bot, 1 << dispelType, dispellable, spellInfo);
++        return !dispellable.empty() && bot->IsWithinLOSInMap(unit);
++    };
++
++    Unit* target = botAI->GetAiObjectContext()->GetValue<Unit*>("current target")->Get();
++    if (canStrip(target))
++        return target;
++
++    // A healer's global cooldowns belong to its heals: it strips only what it is attacking, as before.
++    if (PlayerbotAI::IsHeal(bot))
++        return nullptr;
++
++    Unit* best = nullptr;
++    float bestDist = range;
++    GuidVector attackers = botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get();
++    for (ObjectGuid const guid : attackers)
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || unit == target)
++            continue;
++
++        float const dist = ServerFacade::instance().GetDistance2d(bot, unit);
++        if (dist > bestDist || !canStrip(unit))
++            continue;
++
++        best = unit;
++        bestDist = dist;
++    }
++
++    return best;
++}
+diff --git a/src/Ai/Base/Value/EnemyHealerTargetValue.h b/src/Ai/Base/Value/EnemyHealerTargetValue.h
+index 4e5d5596..031f7cb3 100644
+--- a/src/Ai/Base/Value/EnemyHealerTargetValue.h
++++ b/src/Ai/Base/Value/EnemyHealerTargetValue.h
+@@ -22,4 +22,16 @@ protected:
+     Unit* Calculate() override;
+ };
+ 
++// The enemy to take a dispellable buff off (qualifier: "<dispel type> <spell>"): the current target if it has one,
++// else (not for healers) the nearest attacker in spell range and sight that has one - a player purges every Runecaster's Rune of Flame in a
++// pull, not only the one the group is killing.
++class AttackerToDispelValue : public UnitCalculatedValue, public Qualified
++{
++public:
++    AttackerToDispelValue(PlayerbotAI* botAI) : UnitCalculatedValue(botAI, "attacker to dispel") {}
++
++protected:
++    Unit* Calculate() override;
++};
++
+ #endif
+diff --git a/src/Ai/Base/ValueContext.h b/src/Ai/Base/ValueContext.h
+index 28ebbfc6..104348c6 100644
+--- a/src/Ai/Base/ValueContext.h
++++ b/src/Ai/Base/ValueContext.h
+@@ -226,6 +226,7 @@ public:
+         creators["repair cost"] = &ValueContext::repair_cost;
+         creators["train cost"] = &ValueContext::train_cost;
+         creators["enemy healer target"] = &ValueContext::enemy_healer_target;
++        creators["attacker to dispel"] = &ValueContext::attacker_to_dispel;
+         creators["snare target"] = &ValueContext::snare_target;
+         creators["formation"] = &ValueContext::formation;
+         creators["stance"] = &ValueContext::stance;
+@@ -497,6 +498,7 @@ private:
+     static UntypedValue* repair_cost(PlayerbotAI* botAI) { return new RepairCostValue(botAI); }
+     static UntypedValue* train_cost(PlayerbotAI* botAI) { return new TrainCostValue(botAI); }
+     static UntypedValue* enemy_healer_target(PlayerbotAI* botAI) { return new EnemyHealerTargetValue(botAI); }
++    static UntypedValue* attacker_to_dispel(PlayerbotAI* botAI) { return new AttackerToDispelValue(botAI); }
+     static UntypedValue* snare_target(PlayerbotAI* botAI) { return new SnareTargetValue(botAI); }
+     static UntypedValue* speed(PlayerbotAI* botAI) { return new SpeedValue(botAI); }
+     static UntypedValue* last_said(PlayerbotAI* botAI) { return new LastSaidValue(botAI); }
+diff --git a/src/Ai/Class/Shaman/ShamanActions.cpp b/src/Ai/Class/Shaman/ShamanActions.cpp
+index 8a699fef..cdb2cd12 100644
+--- a/src/Ai/Class/Shaman/ShamanActions.cpp
++++ b/src/Ai/Class/Shaman/ShamanActions.cpp
+@@ -149,3 +149,8 @@ bool SetTotemAction::Execute(Event /*event*/)
+     bot->addActionButton(actionButtonId, totemSpell, ACTION_BUTTON_SPELL);
+     return true;
+ }
++
++Value<Unit*>* CastPurgeAction::GetTargetValue()
++{
++    return context->GetValue<Unit*>("attacker to dispel", std::to_string(DISPEL_MAGIC) + " purge");
++}
+diff --git a/src/Ai/Class/Shaman/ShamanActions.h b/src/Ai/Class/Shaman/ShamanActions.h
+index 26f8cb5f..b8abbf7a 100644
+--- a/src/Ai/Class/Shaman/ShamanActions.h
++++ b/src/Ai/Class/Shaman/ShamanActions.h
+@@ -171,6 +171,7 @@ class CastPurgeAction : public CastSpellAction
+ {
+ public:
+     CastPurgeAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "purge") {}
++    Value<Unit*>* GetTargetValue() override;
+ };
+ 
+ class CastCleanseSpiritAction : public CastCureSpellAction
+diff --git a/src/Ai/Class/Shaman/ShamanTriggers.h b/src/Ai/Class/Shaman/ShamanTriggers.h
+index 932991f0..acdcdb04 100644
+--- a/src/Ai/Class/Shaman/ShamanTriggers.h
++++ b/src/Ai/Class/Shaman/ShamanTriggers.h
+@@ -152,10 +152,10 @@ public:
+     WindShearInterruptEnemyHealerSpellTrigger(PlayerbotAI* botAI) : InterruptEnemyHealerTrigger(botAI, "wind shear") {}
+ };
+ 
+-class PurgeTrigger : public TargetAuraDispelTrigger
++class PurgeTrigger : public AttackerAuraDispelTrigger
+ {
+ public:
+-    PurgeTrigger(PlayerbotAI* botAI) : TargetAuraDispelTrigger(botAI, "purge", DISPEL_MAGIC) {}
++    PurgeTrigger(PlayerbotAI* botAI) : AttackerAuraDispelTrigger(botAI, "purge", DISPEL_MAGIC) {}
+ };
+ 
+ class CleanseSpiritPoisonTrigger : public NeedCureTrigger
+diff --git a/src/Ai/Dungeon/UK/UKActionContext.h b/src/Ai/Dungeon/UK/UKActionContext.h
+index 766234e4..8a6b8951 100644
+--- a/src/Ai/Dungeon/UK/UKActionContext.h
++++ b/src/Ai/Dungeon/UK/UKActionContext.h
+@@ -26,6 +26,7 @@ public:
+         creators["ingvar spread"] = &WotlkDungeonUKActionContext::ingvar_spread;
+         creators["ingvar keep range"] = &WotlkDungeonUKActionContext::ingvar_keep_range;
+         creators["ingvar regain los"] = &WotlkDungeonUKActionContext::ingvar_regain_los;
++        creators["uk proto-drake rear flank"] = &WotlkDungeonUKActionContext::uk_proto_drake_rear_flank;
+     }
+ private:
+     static Action* attack_frost_tomb(PlayerbotAI* botAI) { return new AttackFrostTombAction(botAI); }
+@@ -39,6 +40,7 @@ private:
+     static Action* ingvar_spread(PlayerbotAI* botAI) { return new IngvarSpreadAction(botAI); }
+     static Action* ingvar_keep_range(PlayerbotAI* botAI) { return new IngvarKeepRangeAction(botAI); }
+     static Action* ingvar_regain_los(PlayerbotAI* botAI) { return new IngvarRegainLosAction(botAI); }
++    static Action* uk_proto_drake_rear_flank(PlayerbotAI* botAI) { return new UkProtoDrakeRearFlankAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/UK/UKActions.cpp b/src/Ai/Dungeon/UK/UKActions.cpp
+index d87aa43e..4a10c10d 100644
+--- a/src/Ai/Dungeon/UK/UKActions.cpp
++++ b/src/Ai/Dungeon/UK/UKActions.cpp
+@@ -163,10 +163,26 @@ bool IngvarGetBehindAction::MoveBehind(Unit* boss, MovementPriority priority, ch
+     float x = 0.0f;
+     float y = 0.0f;
+     float z = 0.0f;
+-    boss->GetNearPoint(bot, x, y, z, 0.0f, distance, angle);
+-
+-    if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
+-                                                         bot->GetPositionZ(), x, y, z))
++    // Ranged: straight out on its bearing first; a wall behind clips that point back onto the bot (b5 realm 3: the
++    // priest stood at 9.7 yd, destination = its own spot, 152 such refusals in b5, Dark Smash 33k). Then turn the
++    // bearing either way until a point clears the cone radius. Melee keeps its single rear point.
++    static constexpr float kTurns[] = {0.0f, 0.5236f, -0.5236f, 1.0472f, -1.0472f, 1.5708f, -1.5708f, 2.0944f, -2.0944f};
++    bool found = false;
++    for (float const turn : kTurns)
++    {
++        if (!keepsRange && turn != 0.0f)
++            break;
++        float const tryAngle = Position::NormalizeOrientation(angle + turn);
++        boss->GetNearPoint(bot, x, y, z, 0.0f, distance, tryAngle);
++        if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                             bot->GetPositionZ(), x, y, z))
++            continue;
++        if (keepsRange && boss->GetExactDist2d(x, y) <= kIngvarSmashConeRadius + 0.5f)
++            continue;
++        found = true;
++        break;
++    }
++    if (!found)
+     {
+         LOG_DEBUG("playerbots", "Ingvar diagnostic: get-behind rejected bot={} reason={} priority={} collision=false",
+                   bot->GetName(), reason, static_cast<uint32>(priority));
+@@ -594,3 +610,60 @@ bool IngvarAvoidShadowAxeAction::isUseful()
+ 
+     return useful;
+ }
++
++Unit* UkProtoDrakeRearFlankAction::GetTarget() { return UkEngagedProtoDrake(botAI, bot); }
++
++bool UkProtoDrakeRearFlankAction::Execute(Event /*event*/)
++{
++    Unit* drake = GetTarget();
++    if (!drake)
++        return false;
++
++    // Same radius as RearFlankAction (half the melee range, plus the Knock Away ring for ranged), but every candidate
++    // and the walk to it must stay on this floor: the 1729 drake fights on a ledge, and a random flank point past its
++    // edge dropped the shaman 60 yd (b11 realm 8, run aborted).
++    float const radius = bot->GetMeleeRange(drake) * 0.5f +
++                         (PlayerbotAI::IsMelee(bot) ? 0.0f
++                                                    : kProtoDrakeKnockRadius + drake->GetCombatReach() + kProtoDrakeMargin -
++                                                          bot->GetMeleeRange(drake) * 0.5f);
++    auto onFloor = [this](float x, float y)
++    {
++        float const z = bot->GetMapWaterOrGroundLevel(x, y, bot->GetPositionZ());
++        return z != INVALID_HEIGHT && z > -100000.0f && std::fabs(z - bot->GetPositionZ()) <= 4.0f;
++    };
++
++    float bestX = 0.0f, bestY = 0.0f, bestZ = 0.0f, bestDist = 0.0f;
++    bool found = false;
++    for (float const deg : { 90.0f, 105.0f, 120.0f, 135.0f, 150.0f })
++        for (float const side : { 1.0f, -1.0f })
++        {
++            float const angle = drake->GetOrientation() + side * deg * float(M_PI) / 180.0f;
++            float x = drake->GetPositionX() + radius * std::cos(angle);
++            float y = drake->GetPositionY() + radius * std::sin(angle);
++            float const dist = bot->GetExactDist2d(x, y);
++            if (found && dist >= bestDist)
++                continue;
++            bool clear = onFloor(x, y);
++            for (float f = 2.0f; clear && f < dist; f += 2.0f)
++                clear = onFloor(bot->GetPositionX() + (x - bot->GetPositionX()) * f / dist,
++                                bot->GetPositionY() + (y - bot->GetPositionY()) * f / dist);
++            float z = bot->GetMapWaterOrGroundLevel(x, y, bot->GetPositionZ());
++            float const wantX = x, wantY = y;
++            if (!clear ||
++                !bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                                bot->GetPositionZ(), x, y, z) ||
++                std::hypot(x - wantX, y - wantY) > 1.0f)
++                continue;
++            found = true;
++            bestX = x;
++            bestY = y;
++            bestZ = z;
++            bestDist = dist;
++        }
++
++    LOG_DEBUG("playerbots", "uk proto-drake: {} rear flank dist={:.1f} front={} radius={:.1f} found={}", bot->GetName(),
++              bot->GetExactDist2d(drake), drake->HasInArc(M_PI, bot), radius, found);
++    if (!found)
++        return false;
++    return MoveTo(bot->GetMapId(), bestX, bestY, bestZ, false, false, false, true, MovementPriority::MOVEMENT_COMBAT);
++}
+diff --git a/src/Ai/Dungeon/UK/UKActions.h b/src/Ai/Dungeon/UK/UKActions.h
+index e31e4988..80933b01 100644
+--- a/src/Ai/Dungeon/UK/UKActions.h
++++ b/src/Ai/Dungeon/UK/UKActions.h
+@@ -99,4 +99,17 @@ private:
+     ObjectGuid _lastLoggedAxe;
+ };
+ 
++// Out of the drake's breath cone (and, for members that do not need melee contact, out of its Knock Away ring): the
++// drake's flank or rear, 90-150 deg off its facing.
++class UkProtoDrakeRearFlankAction : public RearFlankAction
++{
++public:
++    UkProtoDrakeRearFlankAction(PlayerbotAI* ai)
++        : RearFlankAction(ai, 0.0f, ANGLE_90_DEG, float(M_PI) * 5.0f / 6.0f, "uk proto-drake rear flank") {}
++
++    Unit* GetTarget() override;
++    bool isUseful() override { return GetTarget() != nullptr; }
++    bool Execute(Event event) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/UK/UKMultipliers.cpp b/src/Ai/Dungeon/UK/UKMultipliers.cpp
+index cb58043b..c8f809c9 100644
+--- a/src/Ai/Dungeon/UK/UKMultipliers.cpp
++++ b/src/Ai/Dungeon/UK/UKMultipliers.cpp
+@@ -51,12 +51,24 @@ float SkarvaldAndDalronnMultiplier::GetValue(Action* action)
+     return 1.0f;
+ }
+ 
++// Below this the cursed tank is healed anyway: losing the tank costs more than the backlash.
++static constexpr float kIngvarWoeStrikeHealFloorPct = 35.0f;
++
+ float IngvarThePlundererMultiplier::GetValue(Action* action)
+ {
+     Unit* boss = FindThreatTarget(bot, "ingvar the plunderer");
+     if (!boss) { return 1.0f; }
+     bool isTank = PlayerbotAI::IsTank(bot);
+ 
++    // 悲伤打击（Woe Strike 42730/59735）：10 秒可驱散诅咒，中者每受一次治疗，治疗者自己吃 874/1749。真人等法师
++    // 几秒内驱散，期间不奶他，除非他快死。bot 照奶：每场平均反伤 13.4k、最多 28.4k，b4 realm 5 牧师 3.5 秒吃
++    // 7.4k 后被咆哮和黑暗猛击带走（uk-run-2026-12-13）。
++    if (auto* heal = dynamic_cast<CastHealingSpellAction*>(action))
++        if (Unit* healTarget = heal->GetTarget())
++            if (healTarget->GetHealthPct() > kIngvarWoeStrikeHealFloorPct &&
++                (healTarget->HasAura(SPELL_WOE_STRIKE_N) || healTarget->HasAura(SPELL_WOE_STRIKE_H)))
++                return 0.0f;
++
+     // 暗影斧落在随机成员脚下，光环 42750 每秒在 5 码内触发一次 42751。麻烦不在规避
+     // 动作本身——它被执行时是有效的——而在 `PlayerbotAI::UpdateAI`：自身施法处于
+     // `SPELL_STATE_PREPARING` 时它会在跑引擎之前直接 return，于是那几个 tick 里
+diff --git a/src/Ai/Dungeon/UK/UKStrategy.cpp b/src/Ai/Dungeon/UK/UKStrategy.cpp
+index b79e6822..56d53cbb 100644
+--- a/src/Ai/Dungeon/UK/UKStrategy.cpp
++++ b/src/Ai/Dungeon/UK/UKStrategy.cpp
+@@ -30,6 +30,10 @@ WotlkDungeonUKStrategy::WotlkDungeonUKStrategy(PlayerbotAI* ai) : TrashCcPullStr
+ void WotlkDungeonUKStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
+     TrashCcPullStrategy::InitTriggers(triggers);
++    // Enslaved Proto-Drake trash: flank or rear, out of Flame Breath (and Knock Away for ranged).
++    triggers.push_back(new TriggerNode("uk proto-drake front",
++             { NextAction("uk proto-drake rear flank", ACTION_MOVE + 5) }));
++
+     // Prince Keleseth
+     triggers.push_back(new TriggerNode("keleseth frost tomb",
+              { NextAction("attack frost tomb", ACTION_RAID + 1) }));
+diff --git a/src/Ai/Dungeon/UK/UKTriggerContext.h b/src/Ai/Dungeon/UK/UKTriggerContext.h
+index d97f30df..923fa4b3 100644
+--- a/src/Ai/Dungeon/UK/UKTriggerContext.h
++++ b/src/Ai/Dungeon/UK/UKTriggerContext.h
+@@ -26,6 +26,7 @@ public:
+         creators["ingvar spread"] = &WotlkDungeonUKTriggerContext::ingvar_spread;
+         creators["ingvar ranged clearance"] = &WotlkDungeonUKTriggerContext::ingvar_ranged_clearance;
+         creators["ingvar los lost"] = &WotlkDungeonUKTriggerContext::ingvar_los_lost;
++        creators["uk proto-drake front"] = &WotlkDungeonUKTriggerContext::uk_proto_drake_front;
+     }
+ private:
+     static Trigger* keleseth_frost_tomb(PlayerbotAI* botAI) { return new KelesethFrostTombTrigger(botAI); }
+@@ -39,6 +40,7 @@ private:
+     static Trigger* ingvar_spread(PlayerbotAI* botAI) { return new IngvarSpreadTrigger(botAI); }
+     static Trigger* ingvar_ranged_clearance(PlayerbotAI* botAI) { return new IngvarRangedClearanceTrigger(botAI); }
+     static Trigger* ingvar_los_lost(PlayerbotAI* botAI) { return new IngvarLosLostTrigger(botAI); }
++    static Trigger* uk_proto_drake_front(PlayerbotAI* botAI) { return new UkProtoDrakeFrontTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/UK/UKTriggers.cpp b/src/Ai/Dungeon/UK/UKTriggers.cpp
+index cec8d71a..0f4a302d 100644
+--- a/src/Ai/Dungeon/UK/UKTriggers.cpp
++++ b/src/Ai/Dungeon/UK/UKTriggers.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "UKTriggers.h"
++#include "Playerbots.h"
+ #include "AiObjectContext.h"
+ #include "Creature.h"
+ #include "Log.h"
+@@ -262,3 +263,38 @@ bool IngvarShadowAxeTrigger::IsActive()
+         return axe && axe->IsAlive();
+     });
+ }
++
++Unit* UkEngagedProtoDrake(PlayerbotAI* botAI, Player* bot)
++{
++    Unit* best = nullptr;
++    float bestDist = 40.0f;
++    for (ObjectGuid const guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get())
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || !unit->IsAlive() || !unit->IsInCombat() || unit->GetEntry() != NPC_ENSLAVED_PROTO_DRAKE)
++            continue;
++        float const dist = bot->GetExactDist2d(unit);
++        if (dist < bestDist)
++        {
++            best = unit;
++            bestDist = dist;
++        }
++    }
++    return best;
++}
++
++bool UkProtoDrakeFrontTrigger::IsActive()
++{
++    if (PlayerbotAI::IsTank(bot) || !bot->IsInCombat())
++        return false;
++
++    Unit* drake = UkEngagedProtoDrake(botAI, bot);
++    if (!drake)
++        return false;
++
++    float const dist = bot->GetExactDist2d(drake);
++    float const reach = drake->GetCombatReach();
++    bool const inBreath = dist < kProtoDrakeBreathRadius + reach + kProtoDrakeMargin && drake->HasInArc(M_PI, bot);
++    bool const inKnock = !PlayerbotAI::IsMelee(bot) && dist < kProtoDrakeKnockRadius + reach + kProtoDrakeMargin;
++    return inBreath || inKnock;
++}
+diff --git a/src/Ai/Dungeon/UK/UKTriggers.h b/src/Ai/Dungeon/UK/UKTriggers.h
+index 1f9dde68..60bd532d 100644
+--- a/src/Ai/Dungeon/UK/UKTriggers.h
++++ b/src/Ai/Dungeon/UK/UKTriggers.h
+@@ -167,4 +167,22 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Enslaved Proto-Drake (utgarde_keep.cpp npc_enslaved_proto_drake): Flame Breath 59692 (50653 normal) at its victim,
++// a 15 yd front cone, every 11-12 s; Knock Away 49722, 10 yd around it, every 7-8.5 s, knocks the tank back so the
++// drake turns and walks after it - towards the members stacked on the tank's side (b7-b9: 54/62 breath hits on a
++// non-tank were within 45 deg of the tank's direction). A player stands at the drake's flank or rear, ranged outside
++// the Knock Away ring.
++constexpr uint32 NPC_ENSLAVED_PROTO_DRAKE = 24083;
++constexpr float kProtoDrakeBreathRadius = 15.0f;
++constexpr float kProtoDrakeKnockRadius = 10.0f;
++constexpr float kProtoDrakeMargin = 2.0f;
++Unit* UkEngagedProtoDrake(PlayerbotAI* botAI, Player* bot);
++
++class UkProtoDrakeFrontTrigger : public Trigger
++{
++public:
++    UkProtoDrakeFrontTrigger(PlayerbotAI* ai) : Trigger(ai, "uk proto-drake front") {}
++    bool IsActive() override;
++};
++
+ #endif

@@ -1,0 +1,174 @@
+diff --git a/data/dungeon-routes/604-gundrak.route b/data/dungeon-routes/604-gundrak.route
+index 24a968c1..1c4f6935 100644
+--- a/data/dungeon-routes/604-gundrak.route
++++ b/data/dungeon-routes/604-gundrak.route
+@@ -44,7 +44,7 @@ pack 394 1668.2 588.2 113.6 radius=0.0 side=1 elite=1 spawns=127007 # 1xUnyieldi
+ pack 394 1677.7 636.9 129.5 radius=18.3 side=0 elite=2 spawns=127045,127058 hold=1735.0,638.5,129.6 pull=22 from=1716.7,635.4,129.2 cc=0 # 1xDrakkari Lancer, 1xDrakkari Fire Weaver
+ node 398 1672.6 642.3 127.7
+ pack 402 1642.8 607.8 109.0 radius=0.0 side=1 elite=1 spawns=127008 # 1xUnyielding Constrictor
+-pack 410 1676.1 670.5 116.8 radius=0.0 side=0 elite=1 spawns=127020 # 1xSpitting Cobra
++pack 410 1676.1 670.5 116.8 radius=0.0 side=0 elite=1 spawns=127020 hold=1716.7,635.4,129.2 # 1xSpitting Cobra
+ pack 418 1647.0 638.0 126.1 radius=15.9 side=0 elite=3 spawns=127013,127023,127024 hold=1716.7,635.4,129.2 pull=20 from=1692.0,637.6,127.4 # 1xUnyielding Constrictor, 2xSpitting Cobra
+ node 418 1655.6 652.7 127.8
+ pack 435 1579.8 651.0 97.0 radius=0.0 side=1 elite=1 spawns=127006 # 1xUnyielding Constrictor
+@@ -110,12 +110,12 @@ pack 988 1780.5 813.5 108.3 radius=0.0 side=0 elite=0 spawns=127092 # 1xDrakkari
+ pack 988 1812.1 747.8 108.2 radius=0.0 side=1 elite=0 spawns=127093 # 1xDrakkari Frenzy
+ pack 988 1740.3 796.2 107.9 radius=0.0 side=1 elite=0 spawns=127101 # 1xDrakkari Frenzy
+ pack 988 1827.1 770.2 107.8 radius=0.0 side=1 elite=0 spawns=127103 # 1xDrakkari Frenzy
+-pack 988 1739.5 774.7 108.0 radius=0.0 side=1 elite=0 spawns=127106 # 1xDrakkari Frenzy
+ node 988 1772.5 809.5 129.3
+ pack 1010 1708.5 927.0 116.1 radius=0.0 side=0 elite=1 spawns=127204 # 1xRuins Dweller
+ pack 1010 1701.7 951.0 116.5 radius=0.0 side=0 elite=1 spawns=127205 # 1xRuins Dweller
+ pack 1010 1717.3 935.6 117.1 radius=0.0 side=0 elite=1 spawns=127206 # 1xRuins Dweller
+ pack 1030 1646.4 938.8 107.3 radius=5.7 side=0 elite=3 spawns=127201,127202,127203 # 3xRuins Dweller
++pack 1130 1739.5 774.7 108.0 radius=0.0 side=0 elite=0 spawns=127106 hold=1752.7,758.3,109.3 pull=26 from=1747.4,757.1,113.4 # 1xDrakkari Frenzy
+ pack 1150 1865.1 742.8 136.4 radius=0.0 side=0 elite=1 spawns=127207 hold=1830.0,746.0,126.2 pull=26 from=1840.0,745.0,135.5 # 1xDrakkari Rhino
+ pack 1160 1880.7 756.7 136.2 radius=0.0 side=0 elite=1 spawns=127110 hold=1830.0,746.0,126.2 pull=33 from=1855.0,744.0,136.0 cc=0 # 1xDrakkari Rhino
+ pack 1162 1887.6 742.9 136.2 radius=0.0 side=0 elite=1 spawns=127111 hold=1830.0,746.0,126.2 pull=33 from=1855.0,744.0,136.0 cc=0 # 1xDrakkari Rhino
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 1fd5a544..3266a4a9 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -276,6 +276,25 @@ bool MovementAction::IsSameFloorDestination(float x, float y, float z, bool path
+         if ((end - G3D::Vector3(x, y, z)).length() <= 3.0f && length >= 1.2f * dz)
+             return true;
+     }
++    // Out of the water onto a bank just above: the path swims along the surface and ends with a straight step up, the
++    // way every move of 30 yd or more already climbs out. From close under the bank every move was refused, and the
++    // priest floated 10 yd under the group at the end of Gundrak's bridge until the run was stopped (gd g8 realm 5).
++    // Only onto collision ground at the destination, and no higher than a bank.
++    static constexpr float MAX_BANK_CLIMB = 12.0f;
++    static constexpr float IN_WATER_BESIDE = 0.5f;
++    if (z > bot->GetPositionZ() && dz <= MAX_BANK_CLIMB &&
++        (bot->IsInWater() || botAI->InNavmeshWater(IN_WATER_BESIDE)) && !path.GetPath().empty() &&
++        (path.GetPath().back() - G3D::Vector3(x, y, z)).length() <= 3.0f)
++    {
++        float const floor = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, z + Z_OFFSET_FIND_HEIGHT, true, 6.0f);
++        if (floor > INVALID_HEIGHT && std::fabs(floor - z) < 3.0f)
++        {
++            LOG_DEBUG("playerbots", "floor-guard bot={} action={} out of the water dest=({:.1f},{:.1f},{:.1f}) dz={:.1f} "
++                      "path type={} points={}", bot->GetName(), getName(), x, y, z, dz, uint32(path.GetPathType()),
++                      path.GetPath().size());
++            return true;
++        }
++    }
+     if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && botAI->HasGameClientMaster()))
+         LOG_DEBUG("playerbots", "floor-guard bot={} action={} refused dest=({:.1f},{:.1f},{:.1f}) from=({:.1f},{:.1f},{:.1f}) dist2d={:.1f} dz={:.1f}",
+                   bot->GetName(), getName(), x, y, z, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), dist2d, dz);
+diff --git a/src/Bot/PlayerbotAI.cpp b/src/Bot/PlayerbotAI.cpp
+index 2191946c..6170ff66 100644
+--- a/src/Bot/PlayerbotAI.cpp
++++ b/src/Bot/PlayerbotAI.cpp
+@@ -405,6 +405,31 @@ bool PlayerbotAI::UpdateRouteDrop()
+     return false;
+ }
+ 
++// Under the navmesh's water surface, horizontally within `beside` of it: paths across water run 1-2 yd under that
++// surface, and where the WMO group under the bot carries no liquid the core reports no water there (Gundrak's channel
++// before Moorabi, the pool by the entrance hold).
++bool PlayerbotAI::InNavmeshWater(float beside) const
++{
++    static constexpr float NAVMESH_WATER_ABOVE = 3.0f;  // a water surface this close above is water the bot is in
++    dtNavMeshQuery const* query = bot->GetMap()->GetMapCollisionData().GetMMapData().GetNavMeshQuery();
++    if (!query)
++        return false;
++    float const point[3] = {bot->GetPositionY(), bot->GetPositionZ(), bot->GetPositionX()};
++    float const extents[3] = {2.0f, NAVMESH_WATER_ABOVE, 2.0f};
++    float closest[3] = {0.0f, 0.0f, 0.0f};
++    dtQueryFilter water;
++    water.setIncludeFlags(NAV_WATER);
++    dtPolyRef poly = 0;
++    if (!dtStatusSucceed(query->findNearestPoly(point, extents, &water, &poly, closest)) || !poly ||
++        closest[1] < bot->GetPositionZ() || bot->GetExactDist2d(closest[2], closest[0]) >= beside)
++        return false;
++    // A floor between: the bot is under a shallow pool's floor, or under a liquid plane the navmesh has and the core
++    // ignores, not in water.
++    float const between = bot->GetMap()->GetHeight(bot->GetPhaseMask(), bot->GetPositionX(), bot->GetPositionY(),
++                                                   closest[1], true, closest[1] - bot->GetPositionZ());
++    return between <= bot->GetPositionZ() + 0.5f;
++}
++
+ void PlayerbotAI::UpdateGravity(uint32 elapsed)
+ {
+     static constexpr uint32 GRAVITY_CHECK_MS = 500;
+@@ -412,6 +437,8 @@ void PlayerbotAI::UpdateGravity(uint32 elapsed)
+     static constexpr float FALL_SPEED = 40.0f;  // yd/s for a fall that ends on water
+     static constexpr float NAVMESH_FLOOR_SEARCH = 4.0f;  // a navmesh floor this close below is ground, not air
+     static constexpr float NAVMESH_FLOOR_UNDER = 0.3f;   // and this close sideways: the polygon is under the bot
++    static constexpr float UNDERWATER_SURFACE_DEPTH = 1.0f;  // a bot surfacing stops this far under the surface
++    static constexpr uint8 UNDERWATER_DWELL_CHECKS = 20;     // 10 s under water before it surfaces
+     static constexpr float NAVMESH_FLOOR_BESIDE = 2.0f;  // sideways, where the collision model has no floor at all
+     static constexpr float NAVMESH_FLOOR_RETURN = 6.0f;  // and a polygon this far is walked back to instead of falling
+     static constexpr float NAVMESH_FLOOR_SUNK = 12.0f;   // ...this far above or below
+@@ -421,6 +448,35 @@ void PlayerbotAI::UpdateGravity(uint32 elapsed)
+         return;
+     _gravityCheckMs = 0;
+ 
++    // Standing still under water for a while with no reason to be there: swim straight up, as a player would. From
++    // the bottom every way up is a climb the navmesh has no path for, and every move is snapped to the bottom:
++    // Gundrak's mage blinked into the pool by the entrance hold and stood on its floor until he drowned (gd g3 realm
++    // 4). A point move is pathfound even when told not to be and crept up the pool's slope, a yard a try. Not a bot
++    // that breathes water, fights or follows someone under water, is under someone else's control, or has rock
++    // overhead (a submerged tunnel's water level is above its ceiling).
++    Player* leader = GetGroupLeader();
++    auto const underWater = [this](Unit const* unit)
++    { return unit && unit != bot && unit->IsInMap(bot) && unit->IsUnderWater(); };
++    MotionMaster* motion = bot->GetMotionMaster();
++    if (!bot->IsAlive() || !bot->IsUnderWater() || bot->HasAuraType(SPELL_AURA_WATER_BREATHING) ||
++        !bot->movespline->Finalized() || bot->GetTransport() || bot->GetVehicle() || bot->IsCharmed() ||
++        bot->HasUnitState(UNIT_STATE_LOST_CONTROL) || motion->GetCurrentMovementGeneratorType() == EFFECT_MOTION_TYPE ||
++        motion->GetMotionSlotType(MOTION_SLOT_CONTROLLED) != NULL_MOTION_TYPE || underWater(bot->GetVictim()) ||
++        underWater(master) || underWater(leader))
++        _underWaterChecks = 0;
++    else if (++_underWaterChecks >= UNDERWATER_DWELL_CHECKS)
++    {
++        _underWaterChecks = 0;
++        float const surface = bot->GetLiquidData().Level - UNDERWATER_SURFACE_DEPTH;
++        if (bot->IsWithinLOS(bot->GetPositionX(), bot->GetPositionY(), surface))
++        {
++            LOG_DEBUG("playerbots", "gravity bot={} under water at z={:.1f}, up to z={:.1f} at ({:.1f},{:.1f}) map={}",
++                      bot->GetName(), bot->GetPositionZ(), surface, bot->GetPositionX(), bot->GetPositionY(),
++                      bot->GetMapId());
++            motion->MoveLand(0, bot->GetPositionX(), bot->GetPositionY(), surface, bot->GetSpeed(MOVE_SWIM));
++            return;
++        }
++    }
+     // Only a bot standing still in mid-air: a jump or a knockback still in flight is left alone.
+     if (bot->IsInFlight() || bot->IsFlying() || bot->CanFly() || bot->IsInWater() || bot->GetTransport() ||
+         bot->GetVehicle() || bot->HasUnitMovementFlag(MOVEMENTFLAG_HOVER) || !bot->movespline->Finalized() ||
+@@ -482,6 +538,15 @@ void PlayerbotAI::UpdateGravity(uint32 elapsed)
+         if (dtStatusSucceed(query->findNearestPoly(point, extents, &filter, &poly, closest)) && poly &&
+             closest[1] <= bot->GetPositionZ() + 0.5f && bot->GetExactDist2d(closest[2], closest[0]) < under)
+             return;
++        // The navmesh's water surface just overhead: the bot swims in it, though the core may find no liquid there.
++        // Gundrak's channel before Moorabi and the pool by the entrance hold dropped the priest and the mage to the
++        // bottom, where every way up was a straight climb and they drowned (gd g1 realms 1 and 6).
++        if (InNavmeshWater(under))
++        {
++            LOG_DEBUG("playerbots", "gravity bot={} stays in the navmesh's water at z={:.1f} at ({:.1f},{:.1f}) map={}",
++                      bot->GetName(), bot->GetPositionZ(), bot->GetPositionX(), bot->GetPositionY(), bot->GetMapId());
++            return;
++        }
+         // Off the navmesh with no collision floor, the navmesh a few yards off at the bot's height: back onto it,
+         // not down to the terrain. A straight step away from Slad'ran's Poison Nova ended 1 yd off his dais and
+         // the hunter fell from z 128 to z 0 and followed the group under the map (Gundrak, run 2157).
+diff --git a/src/Bot/PlayerbotAI.h b/src/Bot/PlayerbotAI.h
+index 450ec78b..c70ede90 100644
+--- a/src/Bot/PlayerbotAI.h
++++ b/src/Bot/PlayerbotAI.h
+@@ -460,6 +460,7 @@ public:
+     static bool IsAssistRangedDpsOfIndex(Player* player, uint8 index, bool indexLivingOnly = false);
+     bool HasAggro(Unit* unit);
+     bool IsThreatSlipping(Unit* unit);
++    bool InNavmeshWater(float beside) const;
+     bool IsMovementImpaired(Unit* unit);
+     static int32 GetAssistTankIndex(Player* player);
+     int32 GetGroupSlotIndex(Player* player);
+@@ -690,6 +691,7 @@ private:
+     bool UpdateRouteDrop();
+     uint32 _gravityCheckMs = 0;
+     uint8 _airborneChecks = 0;  // consecutive checks found standing in mid-air
++    uint8 _underWaterChecks = 0;  // consecutive checks found standing under water for no reason
+ protected:
+     Player* bot;
+     Player* master;

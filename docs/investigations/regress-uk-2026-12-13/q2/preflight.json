@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-13T17:16:06.527754+08:00",
+  "frozen_inputs": 26,
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "uk-2026-12-13",
+      "head": "15b80299a13d051e617564420b51223061043c11",
+      "status": [
+        "?? docs/investigations/regress-uk-2026-12-13/",
+        "?? docs/investigations/uk-run-2026-12-13/"
+      ]
+    },
+    "core": {
+      "branch": "uk-2026-12-13",
+      "head": "b852136f6c8ecf3612e17c97f250fe6b2c75424f",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "uk-2026-12-13",
+      "head": "24acf90e2eee530bc930447bc13e7a3fe7f4b8b6",
+      "status": [
+        " M data/dungeon-routes/574-utgarde-keep.route",
+        " M src/Ai/Base/Actions/PullActions.cpp",
+        " M src/Ai/Base/Actions/RtiAction.cpp",
+        " M src/Ai/Base/Actions/RtiAction.h",
+        " M src/Ai/Base/Strategy/PullStrategy.cpp",
+        " M src/Ai/Base/Strategy/PullStrategy.h",
+        " M src/Ai/Base/Trigger/CureTriggers.cpp",
+        " M src/Ai/Base/Trigger/CureTriggers.h",
+        " M src/Ai/Base/Trigger/PullTriggers.cpp",
+        " M src/Ai/Base/Value/EnemyHealerTargetValue.cpp",
+        " M src/Ai/Base/Value/EnemyHealerTargetValue.h",
+        " M src/Ai/Base/ValueContext.h",
+        " M src/Ai/Class/Shaman/ShamanActions.cpp",
+        " M src/Ai/Class/Shaman/ShamanActions.h",
+        " M src/Ai/Class/Shaman/ShamanTriggers.h",
+        " M src/Ai/Dungeon/UK/UKActionContext.h",
+        " M src/Ai/Dungeon/UK/UKActions.cpp",
+        " M src/Ai/Dungeon/UK/UKActions.h",
+        " M src/Ai/Dungeon/UK/UKMultipliers.cpp",
+        " M src/Ai/Dungeon/UK/UKStrategy.cpp",
+        " M src/Ai/Dungeon/UK/UKTriggerContext.h",
+        " M src/Ai/Dungeon/UK/UKTriggers.cpp",
+        " M src/Ai/Dungeon/UK/UKTriggers.h"
+      ],
+      "diff_sha256": "44941cdcc3622a50d55e3b71374c8aaba74f2057896e0ae056fde92d58f1bde0"
+    },
+    "raidtest": {
+      "branch": "uk-2026-12-13",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "fab053a5c5b472dfdd8d867c85b082eccb06f1a0f78db5203caf79626bf05b62",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-cos-run-h5g.conf": "380d63d91ece376e1e1843164350d5aa760b0e551ac4dd473a51765c8cff9af4",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-toc5-run-h5g.conf": "764957d396cffe2d3eb300f90e3a6b23bc0ef14b111484e2c3364f0864841233",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-pos-run-h5g.conf": "5e7c60101cd0e53492771cda3309ce7941e9c932a02fe4c86a7b4b7f67bb6bdd",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-hor-run-h219.conf": "278b94c3989bb6356c24df6b45e13ac9a02ed270f42232de814b1b1556830fa3",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-ak-run-h5g.conf": "bd7aad7b1d2e3e262d42708e60ae6d27f95926ed05a2990763abe7e5d2f08256",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488"
+  }
+}
