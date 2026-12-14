@@ -1,0 +1,245 @@
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 40fe5a4e..c29fae9c 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -496,7 +496,7 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+     auto const reject = [&](char const* reason)
+     {
+         LogTribunalMove(botAI, bot, getName(), reason, mapId, x, y, z, priority);
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 600) && bot->IsInCombat() && getName() == "reach party member to heal" &&
+             sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+         {
+             LastMovement const& last = AI_VALUE(LastMovement&, "last movement");
+@@ -1211,7 +1211,7 @@ bool MovementAction::ReachCombatTo(Unit* target, float distance)
+ {
+     auto const trace = [&](bool moved, char const* stage, uint32 pathType = 0)
+     {
+-        if (bot->GetMapId() == 599 && bot->IsInCombat() && getName() == "reach party member to heal" &&
++        if ((bot->GetMapId() == 599 || bot->GetMapId() == 600) && bot->IsInCombat() && getName() == "reach party member to heal" &&
+             sLog->ShouldLog("playerbots.tribunaltaunt", LOG_LEVEL_TRACE))
+             LOG_TRACE("playerbots.tribunaltaunt",
+                       "tribunal-heal-reach app_ms={} bot={} target={} stage={} moved={} moving={} "
+@@ -3226,6 +3226,28 @@ bool SetFacingTargetAction::isPossible()
+     return true;
+ }
+ 
++bool SetBehindTargetAction::InCleaveOfMobOnOther(Player* bot, GuidVector const& attackers, Position const& pos)
++{
++    // The core's 10 yd jump reaches the unit's edge (IsWithinDist3d adds its size); a yard more for the mob turning.
++    float const chainRadius = 10.0f + bot->GetObjectSize() + 1.0f;
++    for (ObjectGuid const& guid : attackers)
++    {
++        Unit* mob = ObjectAccessor::GetUnit(*bot, guid);
++        if (!mob || !mob->IsAlive() || mob->isMoving() || mob->HasUnitState(UNIT_STATE_LOST_CONTROL))
++            continue;
++
++        // Only a mob meleeing its victim cleaves: a caster or a mob running in has a whole circle round its victim in
++        // its front half.
++        Unit* victim = mob->GetVictim();
++        if (!victim || victim == bot || !mob->IsWithinMeleeRange(victim) || victim->GetExactDist(&pos) > chainRadius)
++            continue;
++
++        if (mob->HasInArc(static_cast<float>(M_PI), &pos))
++            return true;
++    }
++    return false;
++}
++
+ bool SetBehindTargetAction::Execute(Event /*event*/)
+ {
+     Unit* target = AI_VALUE(Unit*, "current target");
+@@ -3244,43 +3266,63 @@ bool SetBehindTargetAction::Execute(Event /*event*/)
+ 
+     float tolerable = M_PI_2;
+ 
+-    if (fabs(deltaAngle) > tolerable)
++    // Behind the target is not behind the mobs beside it, all facing the tank: a rogue behind its own target took three
++    // cleaves from its neighbours in one second and died (Drak'Tharon Keep first hall, 2 of 88 runs; in front of a mob
++    // on the tank 79% of the time there).
++    GuidVector const& attackers = AI_VALUE_REF(GuidVector, "attackers");
++    bool const behind = fabs(deltaAngle) > tolerable;
++    if (behind && !InCleaveOfMobOnOther(bot, attackers, bot->GetPosition()))
+         return false;
+ 
+-    float goodAngle1 = Position::NormalizeOrientation(target->GetOrientation() + M_PI * 3 / 5);
+-    float goodAngle2 = Position::NormalizeOrientation(target->GetOrientation() - M_PI * 3 / 5);
+-
+-    float dist = std::max(bot->GetExactDist(target), bot->GetMeleeRange(target) / 2) - bot->GetCombatReach() -
+-                 target->GetCombatReach();
+-    std::vector<Position> availablePos;
+-    float x, y, z;
+-    target->GetNearPoint(bot, x, y, z, 0.0f, dist, goodAngle1);
+-    if (bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
+-                                                       bot->GetPositionZ(), x, y, z))
+-    {
+-        /// @todo: movement control now is a mess, prepare to rewrite
+-        std::list<FleeInfo>& infoList = AI_VALUE(std::list<FleeInfo>&, "recently flee info");
+-        Position pos(x, y, z);
+-        float angle = bot->GetAngle(&pos);
+-        if (CheckLastFlee(angle, infoList))
+-        {
+-            availablePos.push_back(Position(x, y, z));
+-        }
+-    }
+-    target->GetNearPoint(bot, x, y, z, 0.0f, dist, goodAngle2);
+-    if (bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
+-                                                       bot->GetPositionZ(), x, y, z))
++    float const reaches = bot->GetCombatReach() + target->GetCombatReach();
++    float dist = std::max(bot->GetExactDist(target), bot->GetMeleeRange(target) / 2) - reaches;
++    /// @todo: movement control now is a mess, prepare to rewrite
++    std::list<FleeInfo>& infoList = AI_VALUE(std::list<FleeInfo>&, "recently flee info");
++    auto const spot = [&](float angle, float distance, Position& pos)
+     {
+-        std::list<FleeInfo>& infoList = AI_VALUE(std::list<FleeInfo>&, "recently flee info");
+-        Position pos(x, y, z);
+-        float angle = bot->GetAngle(&pos);
+-        if (CheckLastFlee(angle, infoList))
+-        {
+-            availablePos.push_back(Position(x, y, z));
+-        }
+-    }
++        float x, y, z;
++        target->GetNearPoint(bot, x, y, z, 0.0f, distance, Position::NormalizeOrientation(angle));
++        if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                            bot->GetPositionZ(), x, y, z))
++            return false;
++        pos.Relocate(x, y, z);
++        return CheckLastFlee(bot->GetAngle(&pos), infoList);
++    };
++    // Spots behind the target at the bot's distance and farther out within melee range (centres 3.5 and 4.2 yd apart,
++    // under the 5 yd nominal melee range): farther from the tank than the target's neighbours is behind them too. At
++    // most 0.67 pi off its facing, short of a tail's reach (RearFlankAction). Geometry first, the collision query only
++    // for spots out of every cleave.
++    static float const offsets[] = {0.6f, -0.6f, 0.67f, -0.67f};
++    float const distances[] = {dist, std::max(dist, 3.5f - reaches), std::max(dist, 4.2f - reaches)};
++    std::vector<Position> clear;
++    for (float distance : distances)
++        for (float offset : offsets)
++        {
++            float const angle = target->GetOrientation() + offset * M_PI;
++            Position pos;
++            target->GetNearPoint2D(bot, pos.m_positionX, pos.m_positionY, distance, Position::NormalizeOrientation(angle));
++            pos.m_positionZ = target->GetPositionZ();
++            if (!InCleaveOfMobOnOther(bot, attackers, pos) && spot(angle, distance, pos))
++                clear.push_back(pos);
++        }
++    // None clear and not behind the target: the two flank spots, as before.
++    std::vector<Position> flank;
++    if (clear.empty() && !behind)
++        for (float offset : {0.6f, -0.6f})
++        {
++            Position pos;
++            if (spot(target->GetOrientation() + offset * M_PI, dist, pos))
++                flank.push_back(pos);
++        }
++    std::vector<Position> const& availablePos = !clear.empty() ? clear : flank;
+     if (availablePos.empty())
++    {
++        // Behind the target with nothing clear is the steady state round a tank inside a pack: look again after
++        // moveInterval (what isUseful waits on), not every tick.
++        if (behind)
++            lastMoveTimer = getMSTime();
+         return false;
++    }
+     Position nearest = GetNearestPosition(availablePos);
+     return MoveTo(bot->GetMapId(), nearest.GetPositionX(), nearest.GetPositionY(), nearest.GetPositionZ(), false, false,
+                   false, true, MovementPriority::MOVEMENT_COMBAT);
+diff --git a/src/Ai/Base/Actions/MovementActions.h b/src/Ai/Base/Actions/MovementActions.h
+index 1894420e..b4dd00ba 100644
+--- a/src/Ai/Base/Actions/MovementActions.h
++++ b/src/Ai/Base/Actions/MovementActions.h
+@@ -272,6 +272,11 @@ public:
+     SetBehindTargetAction(PlayerbotAI* botAI) : CombatFormationMoveAction(botAI, "set behind") {}
+ 
+     bool Execute(Event event) override;
++
++    // True if pos is open to the cleave of a mob meleeing someone else: a melee chain jumps up to 10 yd from the mob's
++    // victim to the nearest unit in the mob's front half (Spell::SearchChainTargets). Mobs on the bot, moving, or not in
++    // control of themselves are left out.
++    static bool InCleaveOfMobOnOther(Player* bot, GuidVector const& attackers, Position const& pos);
+ };
+ 
+ class MoveOutOfCollisionAction : public MovementAction
+diff --git a/src/Ai/Base/Strategy/MeleeCombatStrategy.cpp b/src/Ai/Base/Strategy/MeleeCombatStrategy.cpp
+index 7bbb5380..f7a9fd11 100644
+--- a/src/Ai/Base/Strategy/MeleeCombatStrategy.cpp
++++ b/src/Ai/Base/Strategy/MeleeCombatStrategy.cpp
+@@ -21,4 +21,8 @@ void SetBehindCombatStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ 
+     triggers.push_back(new TriggerNode("not behind target",
+                                        { NextAction("set behind", ACTION_MOVE + 7) }));
++    // Under the dungeon positioning moves (ACTION_MOVE + 4/5: flame spheres, arcane fields, spikes, stacks), which it
++    // would otherwise pre-empt for the whole of a pack fight.
++    triggers.push_back(new TriggerNode("in cleave of mob on other",
++                                       { NextAction("set behind", ACTION_MOVE + 1) }));
+ }
+diff --git a/src/Ai/Base/Trigger/GenericTriggers.cpp b/src/Ai/Base/Trigger/GenericTriggers.cpp
+index f878b058..a49680ab 100644
+--- a/src/Ai/Base/Trigger/GenericTriggers.cpp
++++ b/src/Ai/Base/Trigger/GenericTriggers.cpp
+@@ -10,6 +10,7 @@
+ #include "GenericBuffUtils.h"
+ #include "ItemVisitors.h"
+ #include "LastSpellCastValue.h"
++#include "MovementActions.h"
+ #include "Log.h"
+ #include "ObjectGuid.h"
+ #include "Player.h"
+@@ -569,6 +570,16 @@ bool IsNotBehindTargetTrigger::IsActive()
+     return target && !AI_VALUE2(bool, "behind", "current target");
+ }
+ 
++bool InCleaveOfMobOnOtherTrigger::IsActive()
++{
++    if (botAI->HasStrategy("stay", botAI->GetState()))
++        return false;
++
++    Unit* target = AI_VALUE(Unit*, "current target");
++    return target && target->GetVictim() != bot &&
++           SetBehindTargetAction::InCleaveOfMobOnOther(bot, AI_VALUE_REF(GuidVector, "attackers"), bot->GetPosition());
++}
++
+ bool IsNotFacingTargetTrigger::IsActive()
+ {
+     if (botAI->HasStrategy("stay", botAI->GetState()))
+diff --git a/src/Ai/Base/Trigger/GenericTriggers.h b/src/Ai/Base/Trigger/GenericTriggers.h
+index 8c06c025..1e2b796d 100644
+--- a/src/Ai/Base/Trigger/GenericTriggers.h
++++ b/src/Ai/Base/Trigger/GenericTriggers.h
+@@ -710,6 +710,15 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Behind its target or not, in the cleave of another mob on someone else (SetBehindTargetAction::InCleaveOfMobOnOther).
++class InCleaveOfMobOnOtherTrigger : public Trigger
++{
++public:
++    InCleaveOfMobOnOtherTrigger(PlayerbotAI* botAI) : Trigger(botAI, "in cleave of mob on other") {}
++
++    bool IsActive() override;
++};
++
+ class IsNotFacingTargetTrigger : public Trigger
+ {
+ public:
+diff --git a/src/Ai/Base/TriggerContext.h b/src/Ai/Base/TriggerContext.h
+index 09605487..64e295e4 100644
+--- a/src/Ai/Base/TriggerContext.h
++++ b/src/Ai/Base/TriggerContext.h
+@@ -154,6 +154,7 @@ public:
+ 
+         creators["behind target"] = &TriggerContext::behind_target;
+         creators["not behind target"] = &TriggerContext::not_behind_target;
++        creators["in cleave of mob on other"] = &TriggerContext::in_cleave_of_mob_on_other;
+         creators["not facing target"] = &TriggerContext::not_facing_target;
+         creators["far from master"] = &TriggerContext::far_from_master;
+         creators["far from loot target"] = &TriggerContext::far_from_loot_target;
+@@ -324,6 +325,7 @@ private:
+     static Trigger* far_from_master(PlayerbotAI* botAI) { return new FarFromMasterTrigger(botAI); }
+     static Trigger* behind_target(PlayerbotAI* botAI) { return new IsBehindTargetTrigger(botAI); }
+     static Trigger* not_behind_target(PlayerbotAI* botAI) { return new IsNotBehindTargetTrigger(botAI); }
++    static Trigger* in_cleave_of_mob_on_other(PlayerbotAI* botAI) { return new InCleaveOfMobOnOtherTrigger(botAI); }
+     static Trigger* not_facing_target(PlayerbotAI* botAI) { return new IsNotFacingTargetTrigger(botAI); }
+     static Trigger* no_drink(PlayerbotAI* botAI) { return new NoDrinkTrigger(botAI); }
+     static Trigger* no_food(PlayerbotAI* botAI) { return new NoFoodTrigger(botAI); }

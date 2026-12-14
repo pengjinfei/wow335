@@ -1,0 +1,64 @@
+diff --git a/data/dungeon-routes/600-drak-tharon-keep.route b/data/dungeon-routes/600-drak-tharon-keep.route
+index 15e26cae..4cd4a526 100644
+--- a/data/dungeon-routes/600-drak-tharon-keep.route
++++ b/data/dungeon-routes/600-drak-tharon-keep.route
+@@ -29,26 +29,26 @@ pack 284 -323.1 -575.9 11.1 radius=5.5 side=1 elite=3 spawns=127425,127434,12759
+ node 284 -357.5 -619.7 10.4
+ pack 300 -301.8 -580.4 11.1 radius=0.0 side=1 elite=1 spawns=127599 # 1xDrakkari Guardian
+ node 300 -345.3 -630.1 11.9
+-pack 301 -322.7 -647.6 11.0 radius=0.0 side=0 elite=1 spawns=127608 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 clear=127403:20 # 1xGhoul Tormentor
+-pack 302 -320.9 -646.6 11.0 radius=0.0 side=0 elite=1 spawns=127568 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 # 1xDrakkari Guardian
+-pack 303 -319.3 -648.0 11.0 radius=0.0 side=0 elite=1 spawns=127560 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 # 1xFlesheating Ghoul
+-pack 304 -317.5 -652.5 10.5 radius=0.0 side=0 elite=1 spawns=127609 hold=-345.3,-630.1,11.9 pull=40 from=-345.3,-630.1,11.9 # 1xGhoul Tormentor
+-pack 305 -315.3 -654.6 10.5 radius=0.0 side=0 elite=1 spawns=127583 hold=-345.3,-630.1,11.9 pull=40 from=-345.3,-630.1,11.9 # 1xDrakkari Guardian
+-pack 306 -318.2 -640.5 12.0 radius=0.0 side=0 elite=1 spawns=127404 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 # 1xWretched Belcher
+-pack 307 -334.1 -652.4 11.9 radius=0.0 side=0 elite=1 spawns=127429 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xRisen Drakkari Warrior
+-pack 308 -331.0 -658.2 11.0 radius=0.0 side=0 elite=1 spawns=127439 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xRisen Drakkari Soulmage
+-pack 309 -329.3 -658.4 11.0 radius=0.0 side=0 elite=1 spawns=127607 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xGhoul Tormentor
+-pack 310 -329.2 -660.2 11.0 radius=0.0 side=0 elite=1 spawns=127569 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xDrakkari Guardian
+-pack 311 -325.1 -658.9 10.5 radius=0.0 side=0 elite=1 spawns=127606 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xGhoul Tormentor
+-pack 312 -328.5 -662.7 11.0 radius=0.0 side=0 elite=1 spawns=127559 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xFlesheating Ghoul
+-pack 313 -323.6 -661.3 10.5 radius=0.0 side=0 elite=1 spawns=127571 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xDrakkari Guardian
+-pack 314 -321.2 -660.2 10.6 radius=0.0 side=0 elite=1 spawns=127403 hold=-357.5,-619.7,10.4 pull=30 from=-319.6,-638.7,11.8 # 1xWretched Belcher
+-pack 315 -304.1 -651.3 11.0 radius=0.0 side=0 elite=1 spawns=127567 hold=-357.5,-619.7,10.4 pull=35 from=-333.8,-641.2,12.4 # 1xDrakkari Guardian
++pack 301 -322.7 -647.6 11.0 radius=0.0 side=0 elite=1 spawns=127608 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 clear=127403:20 cc=0 # 1xGhoul Tormentor
++pack 302 -320.9 -646.6 11.0 radius=0.0 side=0 elite=1 spawns=127568 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 cc=0 # 1xDrakkari Guardian
++pack 303 -319.3 -648.0 11.0 radius=0.0 side=0 elite=1 spawns=127560 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 cc=0 # 1xFlesheating Ghoul
++pack 304 -317.5 -652.5 10.5 radius=0.0 side=0 elite=1 spawns=127609 hold=-345.3,-630.1,11.9 pull=40 from=-345.3,-630.1,11.9 cc=0 # 1xGhoul Tormentor
++pack 305 -315.3 -654.6 10.5 radius=0.0 side=0 elite=1 spawns=127583 hold=-345.3,-630.1,11.9 pull=40 from=-345.3,-630.1,11.9 cc=0 # 1xDrakkari Guardian
++pack 306 -318.2 -640.5 12.0 radius=0.0 side=0 elite=1 spawns=127404 hold=-345.3,-630.1,11.9 pull=35 from=-345.3,-630.1,11.9 cc=0 # 1xWretched Belcher
++pack 307 -334.1 -652.4 11.9 radius=0.0 side=0 elite=1 spawns=127429 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xRisen Drakkari Warrior
++pack 308 -331.0 -658.2 11.0 radius=0.0 side=0 elite=1 spawns=127439 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xRisen Drakkari Soulmage
++pack 309 -329.3 -658.4 11.0 radius=0.0 side=0 elite=1 spawns=127607 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xGhoul Tormentor
++pack 310 -329.2 -660.2 11.0 radius=0.0 side=0 elite=1 spawns=127569 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xDrakkari Guardian
++pack 311 -325.1 -658.9 10.5 radius=0.0 side=0 elite=1 spawns=127606 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xGhoul Tormentor
++pack 312 -328.5 -662.7 11.0 radius=0.0 side=0 elite=1 spawns=127559 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xFlesheating Ghoul
++pack 313 -323.6 -661.3 10.5 radius=0.0 side=0 elite=1 spawns=127571 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xDrakkari Guardian
++pack 314 -321.2 -660.2 10.6 radius=0.0 side=0 elite=1 spawns=127403 hold=-357.5,-619.7,10.4 pull=30 from=-318.0,-630.0,11.8 cc=0 # 1xWretched Belcher
++pack 315 -304.1 -651.3 11.0 radius=0.0 side=0 elite=1 spawns=127567 hold=-357.5,-619.7,10.4 pull=35 from=-333.8,-641.2,12.4 cc=0 # 1xDrakkari Guardian
+ pack 316 -291.7 -598.1 11.1 radius=0.0 side=1 elite=1 spawns=127586 # 1xDrakkari Guardian
+ node 316 -333.8 -641.2 12.4
+ node 336 -326.4 -654.4 11.7
+ node 352 -310.9 -658.3 11.1
+-pack 360 -303.9 -668.9 10.8 radius=4.9 side=0 elite=5 spawns=127558,127570,127584,127604,127605 # 1xFlesheating Ghoul, 2xDrakkari Guardian, 2xGhoul Tormentor
++pack 360 -303.9 -668.9 10.8 radius=4.9 side=0 elite=5 spawns=127558,127570,127584,127604,127605 cc=0 # 1xFlesheating Ghoul, 2xDrakkari Guardian, 2xGhoul Tormentor
+ node 369 -295.4 -662.2 11.9
+ pack 386 -272.3 -581.0 7.0 radius=11.9 side=1 elite=4 spawns=127573,127574,127597,127602 # 4xDrakkari Guardian
+ node 386 -279.4 -661.4 19.2
+diff --git a/src/Ai/Dungeon/DTK/DTKStrategy.cpp b/src/Ai/Dungeon/DTK/DTKStrategy.cpp
+index a7c19fa0..3c1471ac 100644
+--- a/src/Ai/Dungeon/DTK/DTKStrategy.cpp
++++ b/src/Ai/Dungeon/DTK/DTKStrategy.cpp
+@@ -37,8 +37,11 @@ void WotlkDungeonDTKStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     // Run ranged chars (who would normally stand at range) into melee, to dps in skeleton form
+     triggers.push_back(new TriggerNode("tharon'ja out of melee",
+         { NextAction("reach melee", ACTION_NORMAL + 3) }));
++    // The skeleton Taunt is registered as "tharonja taunt"; plain "taunt" is the warrior's, so a paladin tank never
++    // taunted after Tharon'ja's threat reset and he turned on the Slaying Strike users (0 skeleton Taunts in 9 fights,
++    // 2 deaths in the skeleton phase; dtk-run-2026-12-13).
+     triggers.push_back(new TriggerNode("gift of tharon'ja",
+-        { NextAction("taunt", ACTION_NORMAL + 2) }));
++        { NextAction("tharonja taunt", ACTION_NORMAL + 2) }));
+     triggers.push_back(new TriggerNode("gift of tharon'ja",
+         { NextAction("slaying strike", ACTION_NORMAL + 2) }));
+ }

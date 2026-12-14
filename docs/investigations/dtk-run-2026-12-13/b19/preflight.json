@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-14T05:31:44.448950+08:00",
+  "frozen_inputs": 18,
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "dtk-2026-12-13",
+      "head": "4d6871f722de10b5177eee773f1efdc588cd55f3",
+      "status": [
+        " M docs/testing/PLAYBOOK.md",
+        "?? docs/investigations/dtk-run-2026-12-13/",
+        "?? docs/investigations/regress-dtk-2026-12-13/"
+      ]
+    },
+    "core": {
+      "branch": "dtk-2026-12-13",
+      "head": "b852136f6c8ecf3612e17c97f250fe6b2c75424f",
+      "status": [
+        " M src/server/scripts/Spells/spell_paladin.cpp"
+      ],
+      "diff_sha256": "1c4bdb918108e349852bd568fac1272ad8a58f5b7981a4575cfe91904876e3bd"
+    },
+    "playerbots": {
+      "branch": "dtk-2026-12-13",
+      "head": "e934456527ea28b836b726ba29190980c07f7f5e",
+      "status": [
+        " M data/dungeon-routes/600-drak-tharon-keep.route",
+        " M src/Ai/Base/Actions/MovementActions.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.cpp",
+        " M src/Ai/Class/Shaman/ShamanTriggers.h",
+        " M src/Ai/Dungeon/DTK/DTKActionContext.h",
+        " M src/Ai/Dungeon/DTK/DTKActions.cpp",
+        " M src/Ai/Dungeon/DTK/DTKActions.h",
+        " M src/Ai/Dungeon/DTK/DTKMultipliers.cpp",
+        " M src/Ai/Dungeon/DTK/DTKMultipliers.h",
+        " M src/Ai/Dungeon/DTK/DTKStrategy.cpp",
+        " M src/Ai/Dungeon/DTK/DTKTriggerContext.h",
+        " M src/Ai/Dungeon/DTK/DTKTriggers.cpp",
+        " M src/Ai/Dungeon/DTK/DTKTriggers.h",
+        " M src/Bot/PlayerbotAI.cpp"
+      ],
+      "diff_sha256": "9cfbf831869327c02479987cc644c407b3d8d853e7bdce08d4a78928ba5a78bc"
+    },
+    "raidtest": {
+      "branch": "dtk-2026-12-13",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "1b42d5137e7eb4f656a9252a0fb0ee15af1d1bad39a6021e6069c6fdfaea02e2",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7"
+  }
+}
