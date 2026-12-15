@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-15T16:21:00.403528+08:00",
+  "frozen_inputs": 14,
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_ro_vh@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "vh-2026-12-15",
+      "head": "15b1993e510a45b9b877facbaa362da5c26c5013",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/bosses/heroic-vh-run/README.md",
+        "?? docs/investigations/vh-run-2026-12-15/"
+      ]
+    },
+    "core": {
+      "branch": "vh-2026-12-15",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "vh-2026-12-15",
+      "head": "a1b04cf8a24baad711f53a3c37b294c15a8c4d30",
+      "status": [
+        " M data/dungeon-routes/608-violet-hold.route",
+        " M src/Ai/Dungeon/VH/VHActions.cpp",
+        " M src/Ai/Dungeon/VH/VHActions.h",
+        " M src/Ai/Dungeon/VH/VHMultipliers.cpp",
+        " M src/Ai/Dungeon/VH/VHMultipliers.h",
+        " M src/Ai/Dungeon/VH/VHStrategy.cpp",
+        " M src/Ai/Dungeon/VH/VHTriggers.cpp",
+        " M src/Ai/Dungeon/VH/VHTriggers.h"
+      ],
+      "diff_sha256": "4b5561462c5931f4e0c5cde519c2091034e2028dfb9e05b8e572b13317a95193"
+    },
+    "raidtest": {
+      "branch": "vh-2026-12-15",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "3065dd59ec14f8aef7badbbf829e1e3bb761f6d2885dadc8e71719dc7af43023",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300"
+  }
+}

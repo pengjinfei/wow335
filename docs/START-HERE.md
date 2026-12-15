@@ -18,6 +18,7 @@
 | 副本 | 最近一批 | 主要剩余 | 记录 |
 |---|---|---|---|
 | 岩石大厅 | T1 4/5（11-16；11-14–16 共 17 批 2/5–5/5） | Tribunal 护卫先杀法师 | [HoS](testing/bosses/heroic-hos-run/README.md) |
+| 紫罗兰监狱 | **18/18 击杀、零死亡、无重开**（12-15 Windows WSL，`ws-vh-1215g`，已推送 playerbots `8e7e5287`） | 增援首秒集火、重复条目超时、Xevozz 低血 | [整本记录](testing/bosses/heroic-vh-run/README.md) |
 | 魔枢 | **6/6 击杀、0 死亡**（nx_spike，`ws-nexus-1213d`，12-13 Windows WSL；本地提交未推送） | 1640 Crystalline Protector 偶被 90 秒无进展跳过（不伤人） | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md) |
 | 闪电大厅 | **12/12 击杀、0 死亡**（hol_579 + hol_spotover，`ws-hol-1212l/m`，12-13 Windows WSL；已合并推送） | 艾欧纳火花电到人次数每批 10–400 波动；627 打完前 655 进场 0–2/6 | [HoL](testing/bosses/heroic-hol-run/README.md)、[hol-run](investigations/hol-run-2026-12-12/FINDINGS.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
@@ -77,6 +78,8 @@
   - 跨副本回归（ws-ak-1213s，32 场）31/32，唯一未击杀为 HoS Tribunal 团灭；5 人次死亡都在各本已知段，倒推不经过 AK 共享层改动，见 [regress-ak-2026-12-13](investigations/regress-ak-2026-12-13/FINDINGS.md)；过程见 [ak-run-2026-12-13](investigations/ak-run-2026-12-13/FINDINGS.md)。
   - 合并 fork main e9344565（魔枢拉怪点等待修法）后只编译确认，用户定不再回归。
 - 2026-12-14 home-mbp 达克萨隆要塞**稳定通关**：ws-dtk-1213m 入口整本 b20+b21 连续 16 场全击杀、零死亡、无中止（首次达到结项标准）。DTK 层：萨隆亚骷髅嘲讽名字错（T1）且排在骨甲后（T8）、尸体爆炸只躲带光环的尸体（T4）、德雷德咆哮前萨满放战栗图腾（T12）；路线：第一大厅两簇 cc=0 拆开、第一簇等在第二簇集合点并在拉怪点打（T11/T11d）、北侧呕吐者 pull=22（T11c）、1207/1304 拉怪点。共享层（均经独立审查）：副本里火元素图腾只对 boss（F1）、自动射击不打断移动（T10）、避地面 AoE 先打断自己的引导（T13）；核心：正义防御触发的 31980 不再把 100 码内战斗中的怪全拉来（F2）。最终二进制跨副本回归 16/16 击杀、无中止，死亡 2 人次（VH 传送门怪刷在盗贼身上、HoS 盗贼站施法者正面吃分叉闪电），都不在改动路径上。遗留：第二簇也在队伍集合点上打、诺沃斯一阶段脱战去拾取、非引导时吃满暴风雪三跳。见 [dtk-run-2026-12-13](investigations/dtk-run-2026-12-13/FINDINGS.md)、[regress-dtk-2026-12-13](investigations/regress-dtk-2026-12-13/FINDINGS.md)。
+
+- 2026-12-15 Windows WSL 紫罗兰监狱 b9–11 同版入口 18/18，零死亡、无中止、无事件重开。达标，仍需观察增援首击、集合超时和 Xevozz 低血。见 [VH 调查](investigations/vh-run-2026-12-15/FINDINGS.md)。
 
 ## 下一步（待用户定）
 
