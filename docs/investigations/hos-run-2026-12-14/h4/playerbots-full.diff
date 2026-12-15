@@ -1,0 +1,154 @@
+diff --git a/data/dungeon-routes/599-halls-of-stone.route b/data/dungeon-routes/599-halls-of-stone.route
+index 66f73ff0..9537fb14 100644
+--- a/data/dungeon-routes/599-halls-of-stone.route
++++ b/data/dungeon-routes/599-halls-of-stone.route
+@@ -160,6 +160,6 @@ boss 549 1008.6 759.9 208.7 radius=0 entry=27977 spawns=126790  # Krystallus
+ boss 1072 842.6 666.0 190.1 radius=0 entry=27975 spawns=126789  # Maiden of Grief
+ gossip 1645 1077.4 474.2 207.8 entry=28070 menu=0 option=0  # Brann: escort to the Tribunal
+ gossip 1660 939.6 375.5 207.4 entry=28070 menu=0 option=0  # Brann: start the Tribunal of Ages
+-summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 entry=27983,27984,27985  # Tribunal of Ages waves
++summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 until=2:3 hold=915.0,355.0,204.2 entry=27983,27984,27985  # Tribunal of Ages waves: met in the room, not at the doors they come from (as players do on heroic)
+ gossip 1670 897.2 331.8 203.7 entry=28070 menu=0 option=0 wait_boss_active=2  # Brann: leave the Tribunal
+ gossip 2230 1202.9 667.0 196.2 entry=28070 menu=0 option=0  # Brann at Sjonnir's door: open it
+diff --git a/src/Ai/Dungeon/HoS/HoSActions.cpp b/src/Ai/Dungeon/HoS/HoSActions.cpp
+index 116d0507..e39b93fe 100644
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -577,6 +577,26 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+     Unit* const healTank = PlayerbotAI::IsHeal(bot) ? AI_VALUE(Unit*, "main tank") : nullptr;
+     bool const keepTankInSight =
+         healTank && healTank != bot && healTank->IsAlive() && bot->IsInMap(healTank) && bot->IsWithinLOSInMap(healTank);
++    // Spread within healing range: the healer of the tank, the others of the healer. Unbounded, each step away from the
++    // nearest member took the outermost farther out; a shaman 78 yd from the priest pulled Shardlings of the pack
++    // beside the room and died alone, a mage 20 s at 10% out of the priest's reach (hos-run-2026-12-14 h2 realms 8, 2;
++    // members were 40+ yd from the priest for 60-400 member-seconds of every fight). Shatter reaches 30 yd, so four
++    // round the healer at 30-35 yd stay clear of each other. Never farther than now: a knockback may already have.
++    constexpr float SPREAD_HEAL_RANGE = 36.0f;
++    Unit* healAnchor = keepTankInSight ? healTank : nullptr;
++    if (!PlayerbotAI::IsHeal(bot))
++        for (auto const& [unit, position] : peers)
++            if (unit->IsAlive() && unit->IsPlayer() && PlayerbotAI::IsHeal(unit->ToPlayer()) &&
++                (!healAnchor || bot->GetExactDist2d(unit) < bot->GetExactDist2d(healAnchor)))
++                healAnchor = unit;
++    G3D::Vector3 healAnchorPosition(0.0f, 0.0f, 0.0f);
++    for (auto const& [unit, position] : peers)
++        if (unit == healAnchor)
++            healAnchorPosition = position;
++    float const healAnchorDistance =
++        healAnchor ? std::hypot(healAnchorPosition.x - start.x, healAnchorPosition.y - start.y) : -1.0f;
++    float const healRange = std::max(SPREAD_HEAL_RANGE, healAnchorDistance);
++    uint32 healRejected = 0;
+     float bestScore = -1.0f;
+     float bestStep = 0.0f;
+     G3D::Vector3 bestReachable(0.0f, 0.0f, 0.0f);
+@@ -660,6 +680,11 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+         ++losRejected;
+         continue;
+     }
++    if (healAnchor && std::hypot(healAnchorPosition.x - reachable.x, healAnchorPosition.y - reachable.y) > healRange)
++    {
++        ++healRejected;
++        continue;
++    }
+     float nearest = std::numeric_limits<float>::max();
+     float nearestCurrent = std::numeric_limits<float>::max();
+     for (auto const& [unit, position] : peers)
+@@ -709,13 +734,15 @@ LOG_INFO("playerbots",
+          "dest=({:.2f},{:.2f}) moved={} slammed={} speed={:.2f} can_move={} score_before={:.2f} "
+          "arc={} boss_pos=({:.2f},{:.2f},{:.2f}) path_rejected={} "
+          "request=({:.2f},{:.2f},{:.2f}) nav_z={:.2f} spline_end=({:.2f},{:.2f},{:.2f}) "
+-         "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f} los_rejected={}",
++         "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f} los_rejected={} heal_rejected={} "
++         "heal_anchor_dist={:.2f}",
+          getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bossDistance,
+          currentNearest, rangeRejected, groundRejected, bestScore, bestEnd.x, bestEnd.y, moved, slammed,
+          bot->GetSpeed(MOVE_RUN), botAI->CanMove(), currentScore, bestArc, boss->GetPositionX(),
+          boss->GetPositionY(), boss->GetPositionZ(), pathRejected, bestRequest.x, bestRequest.y, bestRequest.z,
+          bestEnd.z, splineEnd.x, splineEnd.y, splineEnd.z, window, budget, bestReachable.x, bestReachable.y,
+-         bestReachable.z, bestStep, losRejected);
++         bestReachable.z, bestStep, losRejected, healRejected,
++         healAnchorDistance);
+ return moved;
+     }
+ 
+diff --git a/src/Ai/Dungeon/HoS/HoSStrategy.cpp b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+index 0e01ec49..136c40e9 100644
+--- a/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -40,6 +40,8 @@ void WotlkDungeonHoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("tribunal searing gaze",
+         { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+ 
++    triggers.push_back(new TriggerNode("tribunal melee front", { NextAction("rear flank", ACTION_MOVE + 5) }));
++
+     // Sjonnir The Ironshaper
+     triggers.push_back(new TriggerNode("lightning ring",
+         { NextAction("avoid lightning ring", ACTION_RAID + 5) }));
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggerContext.h b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+index 4e5635f2..dd9acd22 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggerContext.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+@@ -21,6 +21,7 @@ public:
+         creators["lightning ring"] = &WotlkDungeonHoSTriggerContext::lightning_ring;
+         creators["tribunal los reacquire"] = &WotlkDungeonHoSTriggerContext::tribunal_los_reacquire;
+         creators["tribunal searing gaze"] = &WotlkDungeonHoSTriggerContext::tribunal_searing_gaze;
++        creators["tribunal melee front"] = &WotlkDungeonHoSTriggerContext::tribunal_melee_front;
+         creators["tribunal ranged los regain"] = &WotlkDungeonHoSTriggerContext::tribunal_ranged_los_regain;
+         creators["tribunal ranged idle probe"] = &WotlkDungeonHoSTriggerContext::tribunal_ranged_idle_probe;
+         creators["tribunal healer reach tank"] = &WotlkDungeonHoSTriggerContext::tribunal_healer_reach_tank;
+@@ -45,6 +46,7 @@ private:
+     static Trigger* lightning_ring(PlayerbotAI* botAI) { return new SjonnirLightningRingTrigger(botAI); }
+     static Trigger* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireTrigger(botAI); }
+     static Trigger* tribunal_searing_gaze(PlayerbotAI* botAI) { return new TribunalSearingGazeTrigger(botAI); }
++    static Trigger* tribunal_melee_front(PlayerbotAI* botAI) { return new TribunalMeleeFrontTrigger(botAI); }
+     static Trigger* tribunal_ranged_los_regain(PlayerbotAI* botAI) { return new TribunalRangedLosRegainTrigger(botAI); }
+     static Trigger* tribunal_ranged_idle_probe(PlayerbotAI* botAI) { return new TribunalRangedIdleProbeTrigger(botAI); }
+     static Trigger* tribunal_healer_reach_tank(PlayerbotAI* botAI)
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.cpp b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+index 9dfca2dc..e42d5be2 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -349,6 +349,23 @@ bool TribunalRangedIdleProbeTrigger::IsActive()
+     return false;
+ }
+ 
++bool TribunalMeleeFrontTrigger::IsActive()
++{
++    // Players stand behind what they hit; the bots stood in front of the protectors (52 of 79 Cleaves on the rogue
++    // within 60 degrees of the protector's facing, 2.8 yd off) and a rogue at full health died to one triple Cleave
++    // (hos-run-2026-12-14 h2 realm 5). Protectors cleave, custodians smash ahead of them; stormcallers cast.
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || PlayerbotAI::IsTank(bot) || !PlayerbotAI::IsMelee(bot))
++        return false;
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || !target->IsAlive())
++        return false;
++    uint32 const entry = target->GetEntry();
++    if (entry != 27983 && entry != HoSTribunal::NPC_CUSTODIAN)
++        return false;
++    Unit* victim = target->GetVictim();
++    return victim && victim != bot && bot->IsWithinMeleeRange(target) && target->HasInArc(float(M_PI), bot);
++}
++
+ bool TribunalSearingGazeTrigger::IsActive()
+ {
+     // The trigger is summoned at the selected player's location and lasts 10s.
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.h b/src/Ai/Dungeon/HoS/HoSTriggers.h
+index e5ab5947..3c4b336e 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -117,6 +117,15 @@ public:
+     bool IsActive() override;
+ };
+ 
++// A melee member in front of the Tribunal add it hits while that add hits someone else: three protectors cleave the
++// tank together and whoever stands beside him in front of them takes 22k at once.
++class TribunalMeleeFrontTrigger : public Trigger
++{
++public:
++    TribunalMeleeFrontTrigger(PlayerbotAI* ai) : Trigger(ai, "tribunal melee front") {}
++    bool IsActive() override;
++};
++
+ class TribunalHealerReachTankTrigger : public Trigger
+ {
+ public:

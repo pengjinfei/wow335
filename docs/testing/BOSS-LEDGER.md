@@ -6,7 +6,7 @@
 
 | 工作面 | 当前结果 | 状态与动作 |
 |---|---|---|
-| [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | 11-14–16 共 17 批 2/5–5/5（F1 5/5）；当前代码=T1 4/5，已提交 playerbots `49df5c76` | **进行中**；2026-12-04 起主线转魔枢/HoL 整本，见 START-HERE |
+| [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | 12-15 h40+h41 连续 16/16 零死亡（ws-hos-1215i） | **稳定通关**；playerbots `6776da09`，证据 [hos-run-2026-12-14](../investigations/hos-run-2026-12-14/FINDINGS.md) |
 
 [11-14主交接](HANDOVER-2026-11-14-HOS.md) · [代码清单/补丁/四库状态](handover/2026-11-14-hos/CODE-STATE.md)。当前源码仍C1，留存旧exe不等于工作树回退；旧运行/构建授权已用完，后续恢复须按用户新指令。
 

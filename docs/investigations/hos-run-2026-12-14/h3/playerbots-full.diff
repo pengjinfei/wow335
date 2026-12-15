@@ -1,0 +1,12 @@
+diff --git a/data/dungeon-routes/599-halls-of-stone.route b/data/dungeon-routes/599-halls-of-stone.route
+index 66f73ff0..9537fb14 100644
+--- a/data/dungeon-routes/599-halls-of-stone.route
++++ b/data/dungeon-routes/599-halls-of-stone.route
+@@ -160,6 +160,6 @@ boss 549 1008.6 759.9 208.7 radius=0 entry=27977 spawns=126790  # Krystallus
+ boss 1072 842.6 666.0 190.1 radius=0 entry=27975 spawns=126789  # Maiden of Grief
+ gossip 1645 1077.4 474.2 207.8 entry=28070 menu=0 option=0  # Brann: escort to the Tribunal
+ gossip 1660 939.6 375.5 207.4 entry=28070 menu=0 option=0  # Brann: start the Tribunal of Ages
+-summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 entry=27983,27984,27985  # Tribunal of Ages waves
++summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 until=2:3 hold=915.0,355.0,204.2 entry=27983,27984,27985  # Tribunal of Ages waves: met in the room, not at the doors they come from (as players do on heroic)
+ gossip 1670 897.2 331.8 203.7 entry=28070 menu=0 option=0 wait_boss_active=2  # Brann: leave the Tribunal
+ gossip 2230 1202.9 667.0 196.2 entry=28070 menu=0 option=0  # Brann at Sjonnir's door: open it

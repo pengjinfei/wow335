@@ -1,0 +1,97 @@
+diff --git a/src/Ai/Dungeon/HoS/HoSActions.cpp b/src/Ai/Dungeon/HoS/HoSActions.cpp
+index 116d0507..77824545 100644
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -577,6 +577,26 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+     Unit* const healTank = PlayerbotAI::IsHeal(bot) ? AI_VALUE(Unit*, "main tank") : nullptr;
+     bool const keepTankInSight =
+         healTank && healTank != bot && healTank->IsAlive() && bot->IsInMap(healTank) && bot->IsWithinLOSInMap(healTank);
++    // Spread within healing range: the healer of the tank, the others of the healer. Unbounded, each step away from the
++    // nearest member took the outermost farther out; a shaman 78 yd from the priest pulled Shardlings of the pack
++    // beside the room and died alone, a mage 20 s at 10% out of the priest's reach (hos-run-2026-12-14 h2 realms 8, 2;
++    // members were 40+ yd from the priest for 60-400 member-seconds of every fight). Shatter reaches 30 yd, so four
++    // round the healer at 30-35 yd stay clear of each other. Never farther than now: a knockback may already have.
++    constexpr float SPREAD_HEAL_RANGE = 36.0f;
++    Unit* healAnchor = keepTankInSight ? healTank : nullptr;
++    if (!PlayerbotAI::IsHeal(bot))
++        for (auto const& [unit, position] : peers)
++            if (unit->IsAlive() && unit->IsPlayer() && PlayerbotAI::IsHeal(unit->ToPlayer()) &&
++                (!healAnchor || bot->GetExactDist2d(unit) < bot->GetExactDist2d(healAnchor)))
++                healAnchor = unit;
++    G3D::Vector3 healAnchorPosition(0.0f, 0.0f, 0.0f);
++    for (auto const& [unit, position] : peers)
++        if (unit == healAnchor)
++            healAnchorPosition = position;
++    float const healAnchorDistance =
++        healAnchor ? std::hypot(healAnchorPosition.x - start.x, healAnchorPosition.y - start.y) : -1.0f;
++    float const healRange = std::max(SPREAD_HEAL_RANGE, healAnchorDistance);
++    uint32 healRejected = 0;
+     float bestScore = -1.0f;
+     float bestStep = 0.0f;
+     G3D::Vector3 bestReachable(0.0f, 0.0f, 0.0f);
+@@ -660,6 +680,11 @@ bool ShatterSpreadAction::Execute(Event /*event*/)
+         ++losRejected;
+         continue;
+     }
++    if (healAnchor && std::hypot(healAnchorPosition.x - reachable.x, healAnchorPosition.y - reachable.y) > healRange)
++    {
++        ++healRejected;
++        continue;
++    }
+     float nearest = std::numeric_limits<float>::max();
+     float nearestCurrent = std::numeric_limits<float>::max();
+     for (auto const& [unit, position] : peers)
+@@ -709,13 +734,15 @@ LOG_INFO("playerbots",
+          "dest=({:.2f},{:.2f}) moved={} slammed={} speed={:.2f} can_move={} score_before={:.2f} "
+          "arc={} boss_pos=({:.2f},{:.2f},{:.2f}) path_rejected={} "
+          "request=({:.2f},{:.2f},{:.2f}) nav_z={:.2f} spline_end=({:.2f},{:.2f},{:.2f}) "
+-         "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f} los_rejected={}",
++         "stone_ms={} budget={:.2f} reachable=({:.2f},{:.2f},{:.2f}) step={:.2f} los_rejected={} heal_rejected={} "
++         "heal_anchor_dist={:.2f}",
+          getMSTime(), bot->GetName(), bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bossDistance,
+          currentNearest, rangeRejected, groundRejected, bestScore, bestEnd.x, bestEnd.y, moved, slammed,
+          bot->GetSpeed(MOVE_RUN), botAI->CanMove(), currentScore, bestArc, boss->GetPositionX(),
+          boss->GetPositionY(), boss->GetPositionZ(), pathRejected, bestRequest.x, bestRequest.y, bestRequest.z,
+          bestEnd.z, splineEnd.x, splineEnd.y, splineEnd.z, window, budget, bestReachable.x, bestReachable.y,
+-         bestReachable.z, bestStep, losRejected);
++         bestReachable.z, bestStep, losRejected, healRejected,
++         healAnchorDistance);
+ return moved;
+     }
+ 
+@@ -914,6 +941,35 @@ bool TribunalRangedLosRegainAction::Execute(Event /*event*/)
+     return moved;
+ }
+ 
++bool TribunalFleeDarkMatterAction::Execute(Event /*event*/)
++{
++    G3D::Vector3 landing;
++    if (!HoSTribunal::DarkMatterLanding(bot, landing))
++        return false;
++    // Straight away from where it lands, on this floor; from right under it, away from where it comes from.
++    float angle = std::atan2(bot->GetPositionY() - landing.y, bot->GetPositionX() - landing.x);
++    if (bot->GetExactDist2d(landing.x, landing.y) < 1.0f)
++        if (Creature const* orb = bot->FindNearestCreature(HoSTribunal::NPC_DARK_MATTER_TARGET, 80.0f))
++            angle = orb->GetAngle(bot);
++    Map* map = bot->GetMap();
++    for (float const turn : {0.0f, 0.6f, -0.6f, 1.2f, -1.2f})
++    {
++        float const x = landing.x + HoSTribunal::DARK_MATTER_CLEAR * std::cos(angle + turn);
++        float const y = landing.y + HoSTribunal::DARK_MATTER_CLEAR * std::sin(angle + turn);
++        float const z = map->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 3.0f, true, 6.0f);
++        if (z <= INVALID_HEIGHT || std::fabs(z - bot->GetPositionZ()) > 4.0f)
++            continue;
++        if (MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_FORCED))
++        {
++            LOG_INFO("playerbots", "tribunal-dark-matter app_ms={} bot={} landing=({:.1f},{:.1f}) dist={:.1f} "
++                     "dest=({:.1f},{:.1f},{:.1f})", getMSTime(), bot->GetName(), landing.x, landing.y,
++                     bot->GetExactDist2d(landing.x, landing.y), x, y, z);
++            return true;
++        }
++    }
++    return false;
++}
++
+ bool TribunalFleeSearingGazeAction::Execute(Event /*event*/)
+ {
+     uint32 const started = getMSTime();

@@ -1,0 +1,357 @@
+diff --git a/data/dungeon-routes/599-halls-of-stone.route b/data/dungeon-routes/599-halls-of-stone.route
+index 66f73ff0..9537fb14 100644
+--- a/data/dungeon-routes/599-halls-of-stone.route
++++ b/data/dungeon-routes/599-halls-of-stone.route
+@@ -160,6 +160,6 @@ boss 549 1008.6 759.9 208.7 radius=0 entry=27977 spawns=126790  # Krystallus
+ boss 1072 842.6 666.0 190.1 radius=0 entry=27975 spawns=126789  # Maiden of Grief
+ gossip 1645 1077.4 474.2 207.8 entry=28070 menu=0 option=0  # Brann: escort to the Tribunal
+ gossip 1660 939.6 375.5 207.4 entry=28070 menu=0 option=0  # Brann: start the Tribunal of Ages
+-summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 entry=27983,27984,27985  # Tribunal of Ages waves
++summoned 1665 897.2 331.8 203.7 radius=50 repeat=1 until=2:3 hold=915.0,355.0,204.2 entry=27983,27984,27985  # Tribunal of Ages waves: met in the room, not at the doors they come from (as players do on heroic)
+ gossip 1670 897.2 331.8 203.7 entry=28070 menu=0 option=0 wait_boss_active=2  # Brann: leave the Tribunal
+ gossip 2230 1202.9 667.0 196.2 entry=28070 menu=0 option=0  # Brann at Sjonnir's door: open it
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.cpp b/src/Ai/Base/Actions/GenericSpellActions.cpp
+index 041a6291..a2ca2c8e 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.cpp
++++ b/src/Ai/Base/Actions/GenericSpellActions.cpp
+@@ -640,6 +640,39 @@ bool CastVehicleSpellAction::Execute(Event /*event*/)
+     return botAI->CastVehicleSpell(spellId, GetTarget());
+ }
+ 
++// Creatures pass over a victim that is confused or in a stun damage breaks while another one is free
++// (ThreatReference::ShouldBeSuppressed), and stay on their top threat only when every victim is. Caught in a group-wide
++// crowd control together with the main tank, the one who breaks out becomes the only target: two mobs left the webbed
++// tank for the mage, dead in 2 s (Ahn'kahet Blinding Webs, an_merge realm 7); the Maiden of Grief turned from the tank
++// to the rogue or mage after 15 of her 30 Shocks of Sorrow, each time right after Every Man for Himself, and killed two
++// (hos-run-2026-12-14 h3 realms 3, 4). A player waits it out with the tank.
++// Only what creatures pass over (a root, a fear or an unbreakable stun is no reason to wait), and not against players,
++// who pick their targets without a threat list.
++static bool PassedOverByCreatures(Unit const* unit)
++{
++    return unit->HasAuraType(SPELL_AURA_MOD_CONFUSE) || unit->HasBreakableByDamageAuraType(SPELL_AURA_MOD_STUN);
++}
++
++static bool BreakingOutDrawsTheTanksFoes(PlayerbotAI* botAI, Player* bot)
++{
++    if (!bot->IsInCombat() || PlayerbotAI::IsTank(bot) || bot->InBattleground() || bot->InArena() ||
++        !PassedOverByCreatures(bot))
++        return false;
++    Unit* tank = botAI->GetAiObjectContext()->GetValue<Unit*>("main tank")->Get();
++    return tank && tank != bot && tank->IsAlive() && tank->IsInCombat() && tank->IsInMap(bot) &&
++           PassedOverByCreatures(tank);
++}
++
++bool CastEveryManForHimselfAction::isUseful()
++{
++    return !BreakingOutDrawsTheTanksFoes(botAI, bot) && CastSpellAction::isUseful();
++}
++
++bool CastWillOfTheForsakenAction::isUseful()
++{
++    return !BreakingOutDrawsTheTanksFoes(botAI, bot) && CastSpellAction::isUseful();
++}
++
+ bool CastEveryManForHimselfAction::isPossible()
+ {
+     uint32 spellId = AI_VALUE2(uint32, "spell id", spell);
+diff --git a/src/Ai/Base/Actions/GenericSpellActions.h b/src/Ai/Base/Actions/GenericSpellActions.h
+index d268c2b6..5e14358f 100644
+--- a/src/Ai/Base/Actions/GenericSpellActions.h
++++ b/src/Ai/Base/Actions/GenericSpellActions.h
+@@ -339,6 +339,7 @@ public:
+     CastEveryManForHimselfAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "every man for himself") {}
+ 
+     std::string const GetTargetName() override { return "self target"; }
++    bool isUseful() override;
+     bool isPossible() override;
+ };
+ 
+@@ -348,6 +349,7 @@ public:
+     CastWillOfTheForsakenAction(PlayerbotAI* botAI) : CastSpellAction(botAI, "will of the forsaken") {}
+ 
+     std::string const GetTargetName() override { return "self target"; }
++    bool isUseful() override;
+     bool isPossible() override;
+ };
+ 
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.cpp b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+index e7f5dd1c..a2d226ce 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.cpp
++++ b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+@@ -140,20 +140,3 @@ float HadronoxWalkMultiplier::GetValue(Action* action)
+     Creature* boss = bot->FindNearestCreature(kHadronox, 30.0f);
+     return boss && boss->HasReactState(REACT_PASSIVE) ? 0.0f : 1.0f;
+ }
+-
+-static bool HasBlindingWebs(Unit* unit)
+-{
+-    return unit->HasAura(SPELL_BLINDING_WEBS_N) || unit->HasAura(SPELL_BLINDING_WEBS_H);
+-}
+-
+-float BlindingWebsMultiplier::GetValue(Action* action)
+-{
+-    if (!dynamic_cast<CastEveryManForHimselfAction*>(action) || !HasBlindingWebs(bot))
+-        return 1.0f;
+-
+-    Unit* tank = AI_VALUE(Unit*, "main tank");
+-    if (!tank || tank == bot || !tank->IsAlive() || !HasBlindingWebs(tank))
+-        return 1.0f;
+-
+-    return 0.0f;
+-}
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.h b/src/Ai/Dungeon/AN/ANMultipliers.h
+index 87d54816..2ad38d79 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.h
++++ b/src/Ai/Dungeon/AN/ANMultipliers.h
+@@ -50,15 +50,4 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
+-// Watcher Narjil's Blinding Webs disorients everyone within 30 yd, the tank too. Creatures pass over a confused victim
+-// (ThreatReference::ShouldBeSuppressed) and stay on their top threat only when every victim is, so the one bot that
+-// broke out with Every Man for Himself became the only target: two mobs left the webbed tank for the mage, dead in 2 s
+-// (an_merge realm 7). Not while this bot and the main tank are both webbed.
+-class BlindingWebsMultiplier : public Multiplier
+-{
+-public:
+-    BlindingWebsMultiplier(PlayerbotAI* ai) : Multiplier(ai, "blinding webs") {}
+-    float GetValue(Action* action) override;
+-};
+-
+ #endif
+diff --git a/src/Ai/Dungeon/AN/ANStrategy.cpp b/src/Ai/Dungeon/AN/ANStrategy.cpp
+index ff3710fc..3b5c8c52 100644
+--- a/src/Ai/Dungeon/AN/ANStrategy.cpp
++++ b/src/Ai/Dungeon/AN/ANStrategy.cpp
+@@ -79,5 +79,4 @@ void WotlkDungeonANStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new AnubarakMageManaMultiplier(botAI));
+     multipliers.push_back(new AnubarakHeroismMultiplier(botAI));
+     multipliers.push_back(new HadronoxWalkMultiplier(botAI));
+-    multipliers.push_back(new BlindingWebsMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/HoS/HoSActionContext.h b/src/Ai/Dungeon/HoS/HoSActionContext.h
+index 258ca2ac..8860cae7 100644
+--- a/src/Ai/Dungeon/HoS/HoSActionContext.h
++++ b/src/Ai/Dungeon/HoS/HoSActionContext.h
+@@ -23,6 +23,7 @@ public:
+         creators["tribunal los reacquire"] = &WotlkDungeonHoSActionContext::tribunal_los_reacquire;
+         creators["tribunal ranged los regain"] = &WotlkDungeonHoSActionContext::tribunal_ranged_los_regain;
+         creators["tribunal flee searing gaze"] = &WotlkDungeonHoSActionContext::tribunal_flee_searing_gaze;
++        creators["tribunal flee dark matter"] = &WotlkDungeonHoSActionContext::tribunal_flee_dark_matter;
+         creators["tribunal pickup protector"] = &WotlkDungeonHoSActionContext::pickup_protector;
+     }
+ private:
+@@ -40,6 +41,7 @@ private:
+     static Action* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireAction(botAI); }
+     static Action* tribunal_ranged_los_regain(PlayerbotAI* botAI) { return new TribunalRangedLosRegainAction(botAI); }
+     static Action* tribunal_flee_searing_gaze(PlayerbotAI* botAI) { return new TribunalFleeSearingGazeAction(botAI); }
++    static Action* tribunal_flee_dark_matter(PlayerbotAI* botAI) { return new TribunalFleeDarkMatterAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/HoS/HoSActions.cpp b/src/Ai/Dungeon/HoS/HoSActions.cpp
+index 116d0507..5e775c15 100644
+--- a/src/Ai/Dungeon/HoS/HoSActions.cpp
++++ b/src/Ai/Dungeon/HoS/HoSActions.cpp
+@@ -914,6 +914,35 @@ bool TribunalRangedLosRegainAction::Execute(Event /*event*/)
+     return moved;
+ }
+ 
++bool TribunalFleeDarkMatterAction::Execute(Event /*event*/)
++{
++    G3D::Vector3 landing;
++    if (!HoSTribunal::DarkMatterLanding(bot, landing))
++        return false;
++    // Straight away from where it lands, on this floor; from right under it, away from where it comes from.
++    float angle = std::atan2(bot->GetPositionY() - landing.y, bot->GetPositionX() - landing.x);
++    if (bot->GetExactDist2d(landing.x, landing.y) < 1.0f)
++        if (Creature const* orb = bot->FindNearestCreature(HoSTribunal::NPC_DARK_MATTER_TARGET, 80.0f))
++            angle = orb->GetAngle(bot);
++    Map* map = bot->GetMap();
++    for (float const turn : {0.0f, 0.6f, -0.6f, 1.2f, -1.2f})
++    {
++        float const x = landing.x + HoSTribunal::DARK_MATTER_CLEAR * std::cos(angle + turn);
++        float const y = landing.y + HoSTribunal::DARK_MATTER_CLEAR * std::sin(angle + turn);
++        float const z = map->GetHeight(bot->GetPhaseMask(), x, y, bot->GetPositionZ() + 3.0f, true, 6.0f);
++        if (z <= INVALID_HEIGHT || std::fabs(z - bot->GetPositionZ()) > 4.0f)
++            continue;
++        if (MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_FORCED))
++        {
++            LOG_INFO("playerbots", "tribunal-dark-matter app_ms={} bot={} landing=({:.1f},{:.1f}) dist={:.1f} "
++                     "dest=({:.1f},{:.1f},{:.1f})", getMSTime(), bot->GetName(), landing.x, landing.y,
++                     bot->GetExactDist2d(landing.x, landing.y), x, y, z);
++            return true;
++        }
++    }
++    return false;
++}
++
+ bool TribunalFleeSearingGazeAction::Execute(Event /*event*/)
+ {
+     uint32 const started = getMSTime();
+diff --git a/src/Ai/Dungeon/HoS/HoSActions.h b/src/Ai/Dungeon/HoS/HoSActions.h
+index f1a6b030..afd025d5 100644
+--- a/src/Ai/Dungeon/HoS/HoSActions.h
++++ b/src/Ai/Dungeon/HoS/HoSActions.h
+@@ -80,6 +80,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class TribunalFleeDarkMatterAction : public MovementAction
++{
++public:
++    TribunalFleeDarkMatterAction(PlayerbotAI* ai) : MovementAction(ai, "tribunal flee dark matter") {}
++    bool Execute(Event event) override;
++};
++
+ class TribunalFleeSearingGazeAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoS/HoSStrategy.cpp b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+index 0e01ec49..bb2fa069 100644
+--- a/src/Ai/Dungeon/HoS/HoSStrategy.cpp
++++ b/src/Ai/Dungeon/HoS/HoSStrategy.cpp
+@@ -40,6 +40,10 @@ void WotlkDungeonHoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("tribunal searing gaze",
+         { NextAction("tribunal flee searing gaze", ACTION_EMERGENCY + 10) }));
+ 
++    triggers.push_back(new TriggerNode("tribunal melee front", { NextAction("rear flank", ACTION_MOVE + 5) }));
++    triggers.push_back(
++        new TriggerNode("tribunal dark matter", { NextAction("tribunal flee dark matter", ACTION_EMERGENCY + 9) }));
++
+     // Sjonnir The Ironshaper
+     triggers.push_back(new TriggerNode("lightning ring",
+         { NextAction("avoid lightning ring", ACTION_RAID + 5) }));
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggerContext.h b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+index 4e5635f2..fa7a604c 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggerContext.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggerContext.h
+@@ -21,6 +21,8 @@ public:
+         creators["lightning ring"] = &WotlkDungeonHoSTriggerContext::lightning_ring;
+         creators["tribunal los reacquire"] = &WotlkDungeonHoSTriggerContext::tribunal_los_reacquire;
+         creators["tribunal searing gaze"] = &WotlkDungeonHoSTriggerContext::tribunal_searing_gaze;
++        creators["tribunal melee front"] = &WotlkDungeonHoSTriggerContext::tribunal_melee_front;
++        creators["tribunal dark matter"] = &WotlkDungeonHoSTriggerContext::tribunal_dark_matter;
+         creators["tribunal ranged los regain"] = &WotlkDungeonHoSTriggerContext::tribunal_ranged_los_regain;
+         creators["tribunal ranged idle probe"] = &WotlkDungeonHoSTriggerContext::tribunal_ranged_idle_probe;
+         creators["tribunal healer reach tank"] = &WotlkDungeonHoSTriggerContext::tribunal_healer_reach_tank;
+@@ -45,6 +47,8 @@ private:
+     static Trigger* lightning_ring(PlayerbotAI* botAI) { return new SjonnirLightningRingTrigger(botAI); }
+     static Trigger* tribunal_los_reacquire(PlayerbotAI* botAI) { return new TribunalLosReacquireTrigger(botAI); }
+     static Trigger* tribunal_searing_gaze(PlayerbotAI* botAI) { return new TribunalSearingGazeTrigger(botAI); }
++    static Trigger* tribunal_melee_front(PlayerbotAI* botAI) { return new TribunalMeleeFrontTrigger(botAI); }
++    static Trigger* tribunal_dark_matter(PlayerbotAI* botAI) { return new TribunalDarkMatterTrigger(botAI); }
+     static Trigger* tribunal_ranged_los_regain(PlayerbotAI* botAI) { return new TribunalRangedLosRegainTrigger(botAI); }
+     static Trigger* tribunal_ranged_idle_probe(PlayerbotAI* botAI) { return new TribunalRangedIdleProbeTrigger(botAI); }
+     static Trigger* tribunal_healer_reach_tank(PlayerbotAI* botAI)
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.cpp b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+index 9dfca2dc..ff63974c 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.cpp
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.cpp
+@@ -17,6 +17,7 @@
+ #include "Log.h"
+ #include "Map.h"
+ #include "MotionMaster.h"
++#include "MoveSpline.h"
+ #include "Playerbots.h"
+ #include "Spell.h"
+ #include "ThreatManager.h"
+@@ -349,6 +350,46 @@ bool TribunalRangedIdleProbeTrigger::IsActive()
+     return false;
+ }
+ 
++bool HoSTribunal::DarkMatterLanding(Player* bot, G3D::Vector3& landing)
++{
++    constexpr uint32 TRIBUNAL_BOSS_INDEX = 2;
++    InstanceScript const* instance = bot->GetInstanceScript();
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || !instance ||
++        instance->GetBossState(TRIBUNAL_BOSS_INDEX) != IN_PROGRESS)
++        return false;
++    Creature* orb = bot->FindNearestCreature(NPC_DARK_MATTER_TARGET, 80.0f);
++    if (!orb || !orb->HasAura(SPELL_DARK_MATTER_VISUAL))
++        return false;
++    landing = orb->movespline->Finalized()
++                  ? G3D::Vector3(orb->GetPositionX(), orb->GetPositionY(), orb->GetPositionZ())
++                  : orb->movespline->FinalDestination();
++    return true;
++}
++
++bool TribunalDarkMatterTrigger::IsActive()
++{
++    G3D::Vector3 landing;
++    return HoSTribunal::DarkMatterLanding(bot, landing) &&
++           bot->GetExactDist2d(landing.x, landing.y) < HoSTribunal::DARK_MATTER_DANGER;
++}
++
++bool TribunalMeleeFrontTrigger::IsActive()
++{
++    // Players stand behind what they hit; the bots stood in front of the protectors (52 of 79 Cleaves on the rogue
++    // within 60 degrees of the protector's facing, 2.8 yd off) and a rogue at full health died to one triple Cleave
++    // (hos-run-2026-12-14 h2 realm 5). Protectors cleave, custodians smash ahead of them; stormcallers cast.
++    if (bot->GetMapId() != MAP_HALLS_OF_STONE || PlayerbotAI::IsTank(bot) || !PlayerbotAI::IsMelee(bot))
++        return false;
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || !target->IsAlive())
++        return false;
++    uint32 const entry = target->GetEntry();
++    if (entry != 27983 && entry != HoSTribunal::NPC_CUSTODIAN)
++        return false;
++    Unit* victim = target->GetVictim();
++    return victim && victim != bot && bot->IsWithinMeleeRange(target) && target->HasInArc(float(M_PI), bot);
++}
++
+ bool TribunalSearingGazeTrigger::IsActive()
+ {
+     // The trigger is summoned at the selected player's location and lasts 10s.
+diff --git a/src/Ai/Dungeon/HoS/HoSTriggers.h b/src/Ai/Dungeon/HoS/HoSTriggers.h
+index e5ab5947..5db1909a 100644
+--- a/src/Ai/Dungeon/HoS/HoSTriggers.h
++++ b/src/Ai/Dungeon/HoS/HoSTriggers.h
+@@ -8,6 +8,7 @@
+ #define PLAYERBOTS_HOSTRIGGERS_H
+ 
+ #include "DungeonStrategyUtils.h"
++#include "G3D/Vector3.h"
+ #include "Trigger.h"
+ 
+ class Creature;
+@@ -40,6 +41,13 @@ constexpr float SMASH_EXPOSURE_DISTANCE = 12.0f;
+ constexpr float SMASH_CLEARANCE = 14.0f;
+ constexpr float LOCAL_SCAN_RANGE = 45.0f;
+ 
++constexpr uint32 NPC_DARK_MATTER_TARGET = 28237;
++constexpr uint32 SPELL_DARK_MATTER_VISUAL = 51000;  // on the orb from the moment it sets out for a player
++constexpr float DARK_MATTER_DANGER = 12.0f;         // its explosions hit members up to 10.7 yd off (h2, h3)
++constexpr float DARK_MATTER_CLEAR = 15.0f;
++
++// Where Marnak's Dark Matter orb, once on its way, will explode (its flight's end); false before it sets out.
++bool DarkMatterLanding(Player* bot, G3D::Vector3& landing);
+ bool IsHealerActive(PlayerbotAI* botAI);
+ bool IsSmashSource(Player const* bot, Creature const* source);
+ bool CalculateHealerSmashExposure(PlayerbotAI* botAI);
+@@ -117,6 +125,25 @@ public:
+     bool IsActive() override;
+ };
+ 
++// A melee member in front of the Tribunal add it hits while that add hits someone else: three protectors cleave the
++// tank together and whoever stands beside him in front of them takes 22k at once.
++class TribunalMeleeFrontTrigger : public Trigger
++{
++public:
++    TribunalMeleeFrontTrigger(PlayerbotAI* ai) : Trigger(ai, "tribunal melee front") {}
++    bool IsActive() override;
++};
++
++// Marnak's Dark Matter flies to where one member stood and explodes 3-4.5 s after it sets out: +100% damage taken
++// for everyone near (heroic). The group stood together waiting for the waves and it hit 1-4 of them each time (55 hits
++// in 15 runs); a shaman under it died to two Lightning Bolts, 16.5k (hos-run-2026-12-14 h3 realms 5, 7).
++class TribunalDarkMatterTrigger : public Trigger
++{
++public:
++    TribunalDarkMatterTrigger(PlayerbotAI* ai) : Trigger(ai, "tribunal dark matter") {}
++    bool IsActive() override;
++};
++
+ class TribunalHealerReachTankTrigger : public Trigger
+ {
+ public:
