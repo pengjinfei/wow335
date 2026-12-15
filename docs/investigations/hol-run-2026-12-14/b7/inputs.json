@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-14T14:10:35.045193+08:00",
+  "plan": {
+    "1": "hol",
+    "2": "hol",
+    "3": "hol",
+    "4": "hol",
+    "5": "hol",
+    "6": "hol",
+    "7": "hol",
+    "8": "hol"
+  },
+  "sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/602-halls-of-lightning.route": "a25fa5e6e4cbfef5deed2c8d4ce399853f4f8608bed733eda83ffe69f4c847d4",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "binary": "azerothcore-wotlk/var/bin/ws-hol-t1",
+  "repositories": {
+    "management": {
+      "branch": "hol-2026-12-14",
+      "head": "5e657078b52c7b2b32bf9aba685233736c07abd4",
+      "status": [
+        "?? docs/investigations/hol-run-2026-12-14/"
+      ]
+    },
+    "core": {
+      "branch": "hol-2026-12-14",
+      "head": "6bc2192ebcdb872379f8e39d76bdc33628079b8d",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "hol-2026-12-14",
+      "head": "b74f4b37166792c3ce8a6974952d2316c746c384",
+      "status": [
+        " M data/dungeon-routes/602-halls-of-lightning.route",
+        " M src/Ai/Dungeon/HoL/HoLActionContext.h",
+        " M src/Ai/Dungeon/HoL/HoLActions.cpp",
+        " M src/Ai/Dungeon/HoL/HoLActions.h",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.h",
+        " M src/Ai/Dungeon/HoL/HoLStrategy.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggerContext.h",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.h"
+      ],
+      "diff_sha256": "c9a02a3609071e0f31235529e8a69266cfe7506cb70f33bb22c3b64297f8f162"
+    },
+    "raidtest": {
+      "branch": "hol-2026-12-14",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "controller_sha256": "fd51da769683af489b687efad73e5973eb2601d12c49160c74a95ab8377a5785",
+  "plan_sha256": "278fec4dfde9dbfc665d70c31b76541f5735e36b9f3c14941f6c708c76a92df4",
+  "runtime_world_config_sha256": {
+    "1": "29a15d97851775b7674953c49a64c1114f7669e5740d4ed37fb1a07ff726c9ab",
+    "2": "d4e6b428119b06d7904a7408155195a8d64336c78cb396e2a279ae487770e2b9",
+    "3": "d49d53512fa5f5f8c8cdca2aaf41039cfa984518d204c17a9928b24ad997cffa",
+    "4": "0cf7177da0c682383136a6e5cee4e89efdc8ec2b6f8a345e343ebe1ae6408a3e",
+    "5": "b026150489065bb03309380720c8ba0f2a2032c74fe2f9ea0778f1699b6d63c9",
+    "6": "36382ddb4ef7f03d19102f9ed0a4e49498ea91784889d911f557e19629edaeb1",
+    "7": "d2b72aabfbd940b16b64aafbdda583dd18e0f3508952c7c366f02cb06f90660b",
+    "8": "668cdcf5d655f156a27edd00d5f17abb79017b37ee2c627bd8becc916bbcad61"
+  },
+  "original_pmon": {
+    "1": {
+      "exists": false,
+      "sha256": null
+    },
+    "2": {
+      "exists": false,
+      "sha256": null
+    },
+    "3": {
+      "exists": false,
+      "sha256": null
+    },
+    "4": {
+      "exists": false,
+      "sha256": null
+    },
+    "5": {
+      "exists": false,
+      "sha256": null
+    },
+    "6": {
+      "exists": false,
+      "sha256": null
+    },
+    "7": {
+      "exists": false,
+      "sha256": null
+    },
+    "8": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "private_directory": "/private/tmp/hol-ro-2XFfA64O",
+  "react": 100,
+  "playerbots_conf_sha256": {
+    "original": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "run": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a"
+  }
+}

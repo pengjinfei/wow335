@@ -1,6 +1,6 @@
 # HoL 英雄整本（home-mbp，2026-12-14）
 
-> 批次数据（b1–b24 各 realm 的 events/日志、跑批日志、旧 602 网格备份 navmesh/orig）不进 git，存放在 home-mbp `~/IdeaProjects/github/wow335-data/investigations/hol-run-2026-12-14/`，共 486M。本目录的脚本以批次目录为参数，用那里的路径运行。
+> b1–b24 只有小文件（结局、输入、diff、名单）在 git 里；events/日志、跑批日志、旧 602 网格备份 navmesh/orig 不进 git，存放在 home-mbp `~/IdeaProjects/github/wow335-data/investigations/hol-run-2026-12-14/`，共 486M。本目录的脚本以批次目录为参数，用那里的路径运行。
 > 新网格核对：`cd data/world/mmaps && ls 602* | sort | xargs shasum -a 256 | shasum -a 256` 应等于 `navmesh/ov.sha`。
 
 ## b1：ws-hol-main（fork main），8 路

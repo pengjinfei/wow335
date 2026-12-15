@@ -113,6 +113,7 @@ cp var/build/obj/src/server/apps/worldserver var/bin/<ws-名字>; shasum -a 256 
 ### 4. 跑一批
 
 - 复制上一批的 `run.py` 到新证据目录，只改：首行说明、`BINARY` 与其 sha 断言、私有目录前缀；有意改动的冻结输入要显式放行并断言只改了预期的行。未提交的核心改动（修复或诊断）列进 `CORE_DIFF_FILES`/`CORE_DIFF_SHA`，否则预检拒跑。`Server.log`（核心诊断写在这里）随批归档为 `realmN/Server.txt.gz`，下次启动会覆盖原文件。最新模板：`docs/investigations/regress-2026-12-11/run.py`（`--plan "1:vh,2:uk"` 每个 realm 跑一本）。
+- **批次数据分两处放**（2026-12-15 起）：模板 `run.py` 把整批写到管理库旁边的 `wow335-data/investigations/<证据目录名>/<批次>/`（不进 git，`WOW335_DATA` 可改根目录），并把小文件（json、tsv、diff、rosters，每批约 260K）镜像回证据目录供提交；`events.tsv.gz`、各类 `*.txt.gz`、`runtime.txt`、`pmon.json` 和跑批日志只留在数据目录，根 `.gitignore` 也挡住了它们。分析脚本对数据目录里的批次跑。旧模板复制来的 `run.py` 要先换成新的 `OUT`/`mirror()` 写法。别的机器要原始数据时按需拉：`rsync -a <机器>:IdeaProjects/github/wow335-data/investigations/<目录名>/ ../wow335-data/investigations/<目录名>/`。
 - `mktemp -d /private/tmp/<前缀>-XXXXXXXX` 放 `mysql-ro.cnf`；写 `before-state.json`（授权、私有目录、基线）和 `PLAN.md`（依据、改动、指标、风险）。
 - **PLAN 里每项的计数写成能直接运行的命令**，开跑前先对历史批次跑一遍，得到基线（例如 "g9–g13 共 40 场 13 次"）。批后一条命令出结果，不用临时拼 grep，也不会量错字段。计数在全部基线批次上都是 0，先当成脚本错了：拿一个已知发生过的实例核对（HoS 12-14 第一版 `stairs.py` 把目标 entry 和死亡者读错了列，五批全 0）。
 - **一批变差就单独撤回那一项再跑一批**，确认它是不是原因，不要在它上面继续叠新改动。
@@ -130,6 +131,7 @@ cp var/build/obj/src/server/apps/worldserver var/bin/<ws-名字>; shasum -a 256 
 ### 5. 收尾
 
 - 对新批次和上一批各跑一次 `segments.py`、`anomalies.py`，比较改动所在段的指标；写 `FINDINGS.md`（含没验证到的部分）；在 `START-HERE.md` 加一行；删除私有目录；还原临时改过的配置。
+- **副本结项后把整份数据同步到 home-mbp**（统一存放处）：`rsync -a ../wow335-data/investigations/<目录名>/ home-mbp:IdeaProjects/github/wow335-data/investigations/<目录名>/`（在 home-mbp 上跑的线不用同步）。FINDINGS 开头写明数据位置。
 - 指标除了中位数还要看尾部和时长（落后多远、持续多久）；改动变差就撤回，补丁和失败原因留在证据目录。
 - **按机制验收，不按通关验收。** PLAN 里先写明这次改动要消除哪个现象，以及怎么数它，例如"过桥时坦克落水，7/8 场降到 0/8"。批次通关、但这个现象还在，就不算修好。
 - **根因修好后，回头检查同一条链上以前加的兜底。** 逐个数它们还触发多少次、在哪里触发：

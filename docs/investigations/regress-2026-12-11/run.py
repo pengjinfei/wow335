@@ -54,8 +54,13 @@ REALMS = sorted(PLAN)
 ROSTER = "mod-raidtest-roster-heroic5gear-n5talents-v2.conf"
 # HoR heroic requires average item level 219 (dungeon_access_template); the user gave HoR its own 219 tier.
 ROSTERS = {key: "mod-raidtest-roster-heroic5gear219-n5talents-v1.conf" if key == "hor" else ROSTER for key in DUNGEONS}
-OUT = BASE / sys.argv[sys.argv.index("--batch") + 1]
-OUT.mkdir(exist_ok=True)
+BATCH = sys.argv[sys.argv.index("--batch") + 1]
+# Full batch (events, logs) goes to the untracked data dir; small files are mirrored next to this script for git.
+DATA = Path(os.environ.get("WOW335_DATA", ROOT.parent / "wow335-data")) / "investigations" / BASE.name
+OUT = DATA / BATCH
+GIT_OUT = BASE / BATCH
+BIG = ("*.gz", "runtime.txt", "pmon.json", "*.swap")
+OUT.mkdir(parents=True, exist_ok=True)
 
 
 def dungeon(n):
@@ -101,6 +106,15 @@ def save(name, value):
     tmp = dest.with_suffix(".swap")
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
     tmp.replace(dest)
+    mirror()
+
+
+def mirror():
+    for f in OUT.rglob("*"):
+        if f.is_file() and not any(f.match(p) for p in BIG):
+            d = GIT_OUT / f.relative_to(OUT)
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, d)
 
 
 def conf(n):

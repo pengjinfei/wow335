@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-15T04:19:37.826514+08:00",
+  "frozen_inputs": 18,
+  "unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "hol-2026-12-14",
+      "head": "ed96b11ed0cf37f7aef39a9fd2f247aecd801a5f",
+      "status": [
+        "?? docs/investigations/hol-run-2026-12-14/"
+      ]
+    },
+    "core": {
+      "branch": "hol-2026-12-14",
+      "head": "6bc2192ebcdb872379f8e39d76bdc33628079b8d",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "hol-2026-12-14",
+      "head": "b74f4b37166792c3ce8a6974952d2316c746c384",
+      "status": [
+        " M data/dungeon-routes/602-halls-of-lightning.route",
+        " M src/Ai/Dungeon/HoL/HoLActionContext.h",
+        " M src/Ai/Dungeon/HoL/HoLActions.cpp",
+        " M src/Ai/Dungeon/HoL/HoLActions.h",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.h",
+        " M src/Ai/Dungeon/HoL/HoLStrategy.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggerContext.h",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.h"
+      ],
+      "diff_sha256": "41ca78e5e6ca681ee1ed8ad6f9f364c3ef2cb39212cfe7c3e4aeb78978657f6b"
+    },
+    "raidtest": {
+      "branch": "hol-2026-12-14",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "96b689499c9b839f38381c9bfa34ad35ec5e66bd4bc429fbaa67c200adb4d712",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-hol-run-h5g.conf": "1aaa67e07e7d306cea825023217fb38289c54bd1699ef7a8baa2990a92cad488"
+  }
+}

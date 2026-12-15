@@ -24,3 +24,8 @@ docs/**/replay.html
 
 # Python bytecode
 __pycache__/
+
+# 批次大文件放管理库旁边的 wow335-data/investigations/<目录名>/（2026-12-15 起），证据目录只进小文件
+docs/investigations/**/*.gz
+docs/investigations/**/runtime.txt
+docs/investigations/**/pmon.json

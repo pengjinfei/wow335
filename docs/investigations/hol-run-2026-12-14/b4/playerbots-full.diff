@@ -1,0 +1,13 @@
+diff --git a/data/dungeon-routes/602-halls-of-lightning.route b/data/dungeon-routes/602-halls-of-lightning.route
+index 446208b2..8c556f36 100644
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -150,7 +150,7 @@ node 1407 1063.6 21.7 54.3
+ pack 1415 1079.4 90.4 61.2 radius=0.0 side=1 elite=1 spawns=126891 # 1xStormforged Construct
+ node 1423 1079.5 19.8 54.1
+ pack 1443 1098.0 54.1 53.7 radius=0.0 side=1 elite=1 spawns=126983 # 1xStormforged Giant
+-pack 1443 1099.0 19.6 53.6 radius=0.0 side=0 elite=1 spawns=126984 # 1xStormforged Giant
++pack 1443 1099.0 19.6 53.6 radius=0.0 side=0 elite=1 spawns=126984 fight=1056.5,21.0,54.3 # 1xStormforged Giant: patrols x 1067-1096 on the hall floor; fought on the floor in sight, not pulled back up the ramp (hol-run-2026-12-14 b1)
+ node 1443 1099.5 20.5 54.1
+ node 1459 1115.3 22.3 55.5
+ node 1476 1131.1 24.9 59.4

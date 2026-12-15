@@ -1,0 +1,239 @@
+diff --git a/data/dungeon-routes/602-halls-of-lightning.route b/data/dungeon-routes/602-halls-of-lightning.route
+index 446208b2..385c7081 100644
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -62,13 +62,13 @@ pack 549 1300.0 -214.8 23.3 radius=0.0 side=1 elite=1 spawns=126965 # 1xUnbound
+ node 549 1340.7 -212.4 30.0
+ node 567 1340.8 -228.4 38.7
+ pack 571 1299.8 -238.0 37.9 radius=7.0 side=1 elite=3 spawns=126956,126957,126966 # 2xBlistering Steamrager, 1xUnbound Firestorm
+-pack 579 1363.8 -239.0 37.9 radius=6.2 side=0 elite=3 spawns=126945,126946,126958 hold=1340.7,-212.4,30.0 pull=30 from=1332.0,-229.0,37.8 # 2xBlistering Steamrager, 1xUnbound Firestorm; the group gathers below the ramp and the tank pulls from its top: walked into at node 567 with the healer 14-48 yd behind on the ramp, the tank fell in 9 s and two of five wiped (pullmargin-hol-1118); HAND EDIT from (hol-run-2026-12-12: old spot 12 yd off had no sight, 24/78 skipped the live pack)
++pack 579 1363.8 -239.0 37.9 radius=6.2 side=0 elite=3 spawns=126945,126946,126958 hold=1340.7,-212.4,30.0 pull=30 from=1332.0,-229.0,37.8 fight=1340.8,-228.4,38.7 stay=1 # 2xBlistering Steamrager, 1xUnbound Firestorm (fight= V1: Steam Blast (59141) is a 15 yd 53-degree cone from each Steamrager at the tank; with stay=1 and no fight= the tank came back to the hold where the group stood: 57-74 Steam Blast hits on non-tanks a batch here, 15-35 before stay=1, and a mage dead (hol-run-2026-12-14 b6 realm 7). Fought at node 567, the top of the first leg, in sight of the hold 18 yd below: the pack comes from the east, its cone and knockback point west, the group north); the group gathers below the ramp and the tank pulls from its top (stay=1: released, the group followed it up and the shaman was left on the top as it walked back down, killed by a Steamrager and the Firestorm - hol-run-2026-12-14 b3 realm 1; members up there in 3 of 24 runs): walked into at node 567 with the healer 14-48 yd behind on the ramp, the tank fell in 9 s and two of five wiped (pullmargin-hol-1118); HAND EDIT from (hol-run-2026-12-12: old spot 12 yd off had no sight, 24/78 skipped the live pack)
+ node 583 1348.6 -226.0 39.6
+ node 602 1349.2 -210.0 48.8
+ node 619 1349.8 -194.0 52.7
+-pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.5,-221.0,41.7 pull=35 from=1346.0,-206.0,50.3 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12)
++pack 624 1332.8 -160.7 52.1 radius=21.6 side=0 elite=2 spawns=126954,126955 hold=1348.6,-226.0,39.6 pull=12 from=1330.0,-178.0,52.3 fight=1349.2,-210.0,48.8 spotwait=90 stay=1 # HAND EDIT hold/stay (hol-run-2026-12-12); fight= V1 as pack 627; 2xBlistering Steamrager; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3) V3 (b9 realm 6, b10 realm 8): pulled first, before pack 627 (along 624, was 655), from the west of its loop (waypoint_data 1269540): the patrol came back over the ramp top 26-36 s after 627 was pulled, as 627's fight (13-49 s) ended and a member was left looting up there, and opened on it in 9 of 80 runs, two dead. From (1330,-178), inside the loop and 33 yd from pack 787, at 12 yd it comes in reach on the leg to waypoint 3, 48 yd from 627 (waypoint 4 is 12.6 yd off).
++pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.6,-226.0,39.6 pull=35 from=1346.0,-206.0,50.3 fight=1349.2,-210.0,48.8 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone.
+ node 635 1350.3 -178.0 52.7
+-pack 655 1332.8 -160.7 52.1 radius=21.6 side=0 elite=2 spawns=126954,126955 hold=1348.5,-221.0,41.7 pull=35 from=1349.8,-194.0,52.7 stay=1 # HAND EDIT hold/stay (hol-run-2026-12-12); 2xBlistering Steamrager; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3)
+ node 655 1350.6 -158.1 52.7
+ pack 671 1366.3 -140.2 53.7 radius=6.5 side=0 elite=3 spawns=126949,126950,126960 hold=1349.2,-210.0,48.0 pull=30 from=1350.6,-158.1,52.7 # 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3)
+ node 671 1345.7 -142.8 52.9
+@@ -130,7 +130,7 @@ pack 1213 1102.6 -140.3 61.3 radius=9.8 side=1 elite=3 spawns=126912,126930,1269
+ pack 1221 1049.8 -134.0 61.3 radius=0.0 side=0 elite=1 spawns=126932 # 1xStormforged Sentinel
+ node 1221 1062.3 -131.7 61.9
+ pack 1230 1048.2 -103.6 60.3 radius=4.5 side=0 elite=2 spawns=126935,126936 hold=1062.2,-147.7,61.6 pull=14 from=1062.3,-131.7,61.9 # 2xTitanium Vanguard patrol; it aggroes whoever stands at the pull spot and both open with Poison Tipped Spear (2x~5k each), killing a non-tank in 1 s, so only the tank waits there (hol655-1120 realm2, hol579-1120 realm2)
+-pack 1237 1033.0 -115.8 61.3 radius=8.8 side=0 elite=3 spawns=126902,126920,126934 clear=126935:20 # 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xTitanium Vanguard
++pack 1237 1033.0 -115.8 61.3 radius=8.8 side=0 elite=3 spawns=126902,126920,126934 clear=126935:20 hold=1062.2,-147.7,61.6 pull=30 from=1062.3,-131.7,61.9 stay=1 # 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xTitanium Vanguard (hold/from/stay: fought back at the hold of pack 1230. Fought where it met the group in the corridor, its Vanguard's Charge (58619, a random target every 12-15 s) knocked ranged standing at x 1062-1071 10-16 yd east, into aggro of pack 1213 and pack 1237 side=1: 13 such knockbacks and 5 east pulls in 40 runs, the fire mage killed in hol-run-2026-12-14 b5 realm 3. Coming from the north-west to the hold, it knocks them south-east, away from both)
+ pack 1237 1113.8 -116.2 61.3 radius=6.2 side=1 elite=3 spawns=126909,126910,126943 # 2xStormforged Runeshaper, 1xTitanium Vanguard
+ node 1237 1062.3 -115.7 61.7
+ pack 1249 1073.4 -104.8 56.8 radius=4.9 side=0 elite=3 spawns=126903,126904,126921 clear=126935:20 # 2xStormforged Runeshaper, 1xStormforged Sentinel
+@@ -150,7 +150,7 @@ node 1407 1063.6 21.7 54.3
+ pack 1415 1079.4 90.4 61.2 radius=0.0 side=1 elite=1 spawns=126891 # 1xStormforged Construct
+ node 1423 1079.5 19.8 54.1
+ pack 1443 1098.0 54.1 53.7 radius=0.0 side=1 elite=1 spawns=126983 # 1xStormforged Giant
+-pack 1443 1099.0 19.6 53.6 radius=0.0 side=0 elite=1 spawns=126984 # 1xStormforged Giant
++pack 1443 1099.0 19.6 53.6 radius=0.0 side=0 elite=1 spawns=126984 fight=1056.5,21.0,54.3 # 1xStormforged Giant: patrols x 1067-1096 on the hall floor; fought on the floor in sight, not pulled back up the ramp (hol-run-2026-12-14 b1)
+ node 1443 1099.5 20.5 54.1
+ node 1459 1115.3 22.3 55.5
+ node 1476 1131.1 24.9 59.4
+diff --git a/src/Ai/Dungeon/HoL/HoLActionContext.h b/src/Ai/Dungeon/HoL/HoLActionContext.h
+index 19918245..c6d37293 100644
+--- a/src/Ai/Dungeon/HoL/HoLActionContext.h
++++ b/src/Ai/Dungeon/HoL/HoLActionContext.h
+@@ -24,6 +24,7 @@ public:
+         creators["disperse position"] = &WotlkDungeonHoLActionContext::disperse_position;
+         creators["loken stack"] = &WotlkDungeonHoLActionContext::loken_stack;
+         creators["avoid lightning nova"] = &WotlkDungeonHoLActionContext::avoid_lightning_nova;
++        creators["siegebreaker tremor totem"] = &WotlkDungeonHoLActionContext::siegebreaker_tremor_totem;
+     }
+ private:
+     static Action* bjarngrim_target(PlayerbotAI* botAI) { return new BjarngrimTargetAction(botAI); }
+@@ -35,6 +36,7 @@ private:
+     static Action* disperse_position(PlayerbotAI* botAI) { return new DispersePositionAction(botAI); }
+     static Action* loken_stack(PlayerbotAI* botAI) { return new LokenStackAction(botAI); }
+     static Action* avoid_lightning_nova(PlayerbotAI* botAI) { return new AvoidLightningNovaAction(botAI); }
++    static Action* siegebreaker_tremor_totem(PlayerbotAI* botAI) { return new SiegebreakerTremorTotemAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index d0c1cfd6..f933bfdb 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -390,3 +390,8 @@ private:
+ };
+ 
+ void AddSC_HoLBotScripts() { new HoLLokenNovaListenerScript(); }
++
++bool SiegebreakerTremorTotemAction::Execute(Event /*event*/)
++{
++    return botAI->CanCastSpell("tremor totem", bot) && botAI->CastSpell("tremor totem", bot);
++}
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.h b/src/Ai/Dungeon/HoL/HoLActions.h
+index d8a3d852..defac0fb 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.h
++++ b/src/Ai/Dungeon/HoL/HoLActions.h
+@@ -73,6 +73,13 @@ public:
+     bool isUseful() override;
+ };
+ 
++class SiegebreakerTremorTotemAction : public Action
++{
++public:
++    SiegebreakerTremorTotemAction(PlayerbotAI* botAI) : Action(botAI, "siegebreaker tremor totem") {}
++    bool Execute(Event event) override;
++};
++
+ class AvoidLightningNovaAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+index 347ecc36..feb76eed 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -12,6 +12,7 @@
+ #include "HoLTriggers.h"
+ #include "MovementActions.h"
+ #include "Playerbots.h"
++#include "ShamanActions.h"
+ #include "ThreatHelpers.h"
+ #include "WarriorActions.h"
+ 
+@@ -126,3 +127,15 @@ float LokenMultiplier::GetValue(Action* action)
+ 
+     return 1.0f;
+ }
++
++float SiegebreakerTremorTotemMultiplier::GetValue(Action* action)
++{
++    if (bot->getClass() != CLASS_SHAMAN || !bot->HasSpell(SPELL_HOL_TREMOR_TOTEM))
++        return 1.0f;
++
++    bool const competing = dynamic_cast<CastStrengthOfEarthTotemAction*>(action) ||
++                           dynamic_cast<CastStoneskinTotemAction*>(action) ||
++                           dynamic_cast<CastEarthbindTotemAction*>(action) ||
++                           dynamic_cast<CastCallOfTheElementsAction*>(action);
++    return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
++}
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.h b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+index 23652f4a..08aac022 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -30,6 +30,14 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// The shaman's other earth totems and Call of the Elements would put Strength of Earth back over the Tremor Totem.
++class SiegebreakerTremorTotemMultiplier : public Multiplier
++{
++public:
++    SiegebreakerTremorTotemMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "siegebreaker tremor totem") {}
++    float GetValue(Action* action) override;
++};
++
+ class LokenMultiplier : public Multiplier
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLStrategy.cpp b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+index 7b8d514e..f086fe29 100644
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -29,6 +29,10 @@ void WotlkDungeonHoLStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("ball lightning",
+         { NextAction("ball lightning spread", ACTION_MOVE + 2) }));
+ 
++    // Hall of the Watchers
++    triggers.push_back(new TriggerNode("siegebreaker tremor totem",
++        { NextAction("siegebreaker tremor totem", ACTION_HIGH + 5) }));
++
+     // Loken
+     triggers.push_back(new TriggerNode("lightning nova",
+         { NextAction("avoid lightning nova", ACTION_MOVE + 5) }));
+@@ -42,4 +46,5 @@ void WotlkDungeonHoLStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
++    multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggerContext.h b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+index 6d575e91..ee831b93 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggerContext.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+@@ -24,6 +24,7 @@ public:
+         creators["ionar disperse"] = &WotlkDungeonHoLTriggerContext::ionar_disperse;
+         creators["loken ranged"] = &WotlkDungeonHoLTriggerContext::loken_ranged;
+         creators["lightning nova"] = &WotlkDungeonHoLTriggerContext::lightning_nova;
++        creators["siegebreaker tremor totem"] = &WotlkDungeonHoLTriggerContext::siegebreaker_tremor_totem;
+     }
+ private:
+     static Trigger* stormforged_lieutenant(PlayerbotAI* botAI) { return new StormforgedLieutenantTrigger(botAI); }
+@@ -35,6 +36,7 @@ private:
+     static Trigger* ionar_disperse(PlayerbotAI* botAI) { return new IonarDisperseTrigger(botAI); }
+     static Trigger* loken_ranged(PlayerbotAI* botAI) { return new LokenRangedTrigger(botAI); }
+     static Trigger* lightning_nova(PlayerbotAI* botAI) { return new LokenLightningNovaTrigger(botAI); }
++    static Trigger* siegebreaker_tremor_totem(PlayerbotAI* botAI) { return new SiegebreakerTremorTotemTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.cpp b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+index 11e59cd1..f369e781 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+@@ -92,3 +92,23 @@ bool LokenLightningNovaTrigger::IsActive()
+ 
+     return boss->HasUnitState(UNIT_STATE_CASTING) && boss->FindCurrentSpellBySpellId(SPELL_LIGHTNING_NOVA);
+ }
++
++Creature* FindAwakeSiegebreaker(Player* bot)
++{
++    std::list<Creature*> siegebreakers;
++    bot->GetCreatureListWithEntryInGrid(siegebreakers, NPC_HOL_TITANIUM_SIEGEBREAKER, 40.0f);
++    for (Creature* siegebreaker : siegebreakers)
++        if (siegebreaker->IsAlive() && siegebreaker->IsInCombat())
++            return siegebreaker;
++    return nullptr;
++}
++
++// A feared member runs some 15 yd, and in the Hall of the Watchers onto an areatrigger not yet crossed: it wakes
++// two to four more guards that go for that member alone, 5 s later (at_hol_hall_of_watchers). The shaman was feared
++// with the first shout of a fight, ran into the next trigger and was killed there by the guards it woke
++// (hol-run-2026-12-14 b3 realm 7); no shaman cast Tremor Totem in 24 runs, 122 fears on non-tanks.
++bool SiegebreakerTremorTotemTrigger::IsActive()
++{
++    return bot->getClass() == CLASS_SHAMAN && bot->HasSpell(SPELL_HOL_TREMOR_TOTEM) && FindAwakeSiegebreaker(bot) &&
++           !AI_VALUE2(bool, "has totem", "tremor totem");
++}
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.h b/src/Ai/Dungeon/HoL/HoLTriggers.h
+index d33466ea..1a554785 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -27,6 +27,10 @@ enum HallsOfLightningIDs
+     // Loken
+     SPELL_LIGHTNING_NOVA_N          = 52960,
+     SPELL_LIGHTNING_NOVA_H          = 59835,
++
++    // Hall of the Watchers
++    NPC_HOL_TITANIUM_SIEGEBREAKER   = 28961,
++    SPELL_HOL_TREMOR_TOTEM          = 8143,
+ };
+ 
+ #define SPELL_STATIC_OVERLOAD       DUNGEON_MODE(bot, SPELL_STATIC_OVERLOAD_N, SPELL_STATIC_OVERLOAD_H)
+@@ -89,6 +93,17 @@ public:
+     bool IsActive() override;
+ };
+ 
++// An awake Titanium Siegebreaker (the frozen ones are out of combat) near the bot: its Frightening Shout fears
++// everyone around it for 6 s.
++Creature* FindAwakeSiegebreaker(Player* bot);
++
++class SiegebreakerTremorTotemTrigger : public Trigger
++{
++public:
++    SiegebreakerTremorTotemTrigger(PlayerbotAI* botAI) : Trigger(botAI, "siegebreaker tremor totem") {}
++    bool IsActive() override;
++};
++
+ class LokenLightningNovaTrigger : public Trigger
+ {
+ public:
