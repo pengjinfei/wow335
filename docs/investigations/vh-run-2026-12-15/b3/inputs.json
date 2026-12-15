@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-15T13:41:35.994841+08:00",
+  "plan": {
+    "1": "vh",
+    "2": "vh",
+    "3": "vh",
+    "4": "vh",
+    "5": "vh",
+    "6": "vh"
+  },
+  "sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/608-violet-hold.route": "15ecceafcb847139fd5ab746292dbd181c23ffdcbdf371b7f7cb20c29462aca4",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-vh-run-h5g.conf": "1a15c2f71a031a6d8824263a7f5bbf3ec7de12bf2f53417225fca207f976b300",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "binary": "azerothcore-wotlk/var/bin/ws-vh-1215c",
+  "repositories": {
+    "management": {
+      "branch": "vh-2026-12-15",
+      "head": "15b1993e510a45b9b877facbaa362da5c26c5013",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/bosses/heroic-vh-run/README.md",
+        "?? docs/investigations/vh-run-2026-12-15/"
+      ]
+    },
+    "core": {
+      "branch": "vh-2026-12-15",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "vh-2026-12-15",
+      "head": "a1b04cf8a24baad711f53a3c37b294c15a8c4d30",
+      "status": [
+        " M data/dungeon-routes/608-violet-hold.route",
+        " M src/Ai/Dungeon/VH/VHActions.cpp",
+        " M src/Ai/Dungeon/VH/VHActions.h",
+        " M src/Ai/Dungeon/VH/VHMultipliers.cpp",
+        " M src/Ai/Dungeon/VH/VHMultipliers.h",
+        " M src/Ai/Dungeon/VH/VHStrategy.cpp",
+        " M src/Ai/Dungeon/VH/VHTriggers.cpp",
+        " M src/Ai/Dungeon/VH/VHTriggers.h"
+      ],
+      "diff_sha256": "f98d317bb15002e2f643689d0d734234f2994c0822d628b19190f0a6df8dbdc2"
+    },
+    "raidtest": {
+      "branch": "vh-2026-12-15",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "controller_sha256": "61db5d8371b61f4bf1b2234dff89094f5888a5e769f01e3d35787bf238931322",
+  "plan_sha256": "865151d7e1e0fa6558cbbf08c791338087ca08316ec7f92e69ea34c9aaade4c9",
+  "runtime_world_config_sha256": {
+    "1": "0bf095624e4d2c8538d8a16716e2d1c251998715f0c6b1e30dfa3b413bb67231",
+    "2": "f916b548e8668029a8f5438c4fb05e95388b05c04205da692733fd4269514657",
+    "3": "13fcf9cae4726df201a98125147d13371956e710e08b2fb2b4f0127bb4f9e8ce",
+    "4": "423198605148011b111208c42188687f3f227b50ad7ee418d10cc1296f086560",
+    "5": "5541c1fe34b932ebee707e2f85fc5d8e4c1bb38af2bced8631f84a0f65bc47c3",
+    "6": "9d06a3ab0dde467d1b246f2dbca28d481225beba61fb087a9d349b837b31ee17"
+  },
+  "original_pmon": {
+    "1": {
+      "exists": false,
+      "sha256": null
+    },
+    "2": {
+      "exists": false,
+      "sha256": null
+    },
+    "3": {
+      "exists": false,
+      "sha256": null
+    },
+    "4": {
+      "exists": false,
+      "sha256": null
+    },
+    "5": {
+      "exists": false,
+      "sha256": null
+    },
+    "6": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "private_directory": "/tmp/vh-ro-3Kck1ewR",
+  "react": 100,
+  "playerbots_conf_sha256": {
+    "original": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60",
+    "run": "29c1acb3d607d263da5356c101e7a650972e4cce478b0be760ac6d044fe40f60"
+  }
+}

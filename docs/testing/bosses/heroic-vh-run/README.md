@@ -1,4 +1,10 @@
-# 英雄紫罗兰监狱整本通关（本机，2026-10-07）
+# 英雄紫罗兰监狱整本
+
+## 2026-12-15 Windows WSL
+
+个人 fork 的 mod-playerbots [VH 提交 374a0fc9](https://github.com/pengjinfei/mod-playerbots/commit/374a0fc9) 已合入 [main 8e7e5287](https://github.com/pengjinfei/mod-playerbots/commit/8e7e528723bc0523179c47776cbbd6ca700337d5)。跑批版本为 `ws-vh-1215g`，基于 `a1b04cf8`，合并后的 VH 补丁与跑批时一致。b9–11 同版入口 18/18，零死亡、无中止、无事件重开。达标，仍需观察增援首击、集合超时和 Xevozz 低血。见 [VH 调查](../../../investigations/vh-run-2026-12-15/FINDINGS.md)。
+
+## 历史记录（本机，2026-10-07）
 
 > 场景 `heroic-vh-run-h5g`（ilvl 200 档），路线 `608-violet-hold.route`（手写），playerbots `backlog/vh`（基于 `backlog/pos`，未合并）、raidtest `backlog/vh`（`27afade`）。
 
