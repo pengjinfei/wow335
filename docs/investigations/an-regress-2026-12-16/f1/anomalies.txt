@@ -1,0 +1,40 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+none
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 6 | 2 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 3 | 1 | 0 |
+| boss 261 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | f1/realm3 | 339 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f1/realm3 | 339 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f1/realm7 | 333 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f1/realm7 | 333 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f1/realm5 | 363 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f1/realm7 | 333 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=99% |
+| 0 | f1/realm5 | 363 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f1/realm5 | 363 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f1/realm4 | 362 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | f1/realm3 | 339 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=98% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

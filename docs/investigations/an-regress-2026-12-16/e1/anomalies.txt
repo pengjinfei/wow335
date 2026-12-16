@@ -1,0 +1,46 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+none
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 4 | 2 | 0 |
+| boss 261 | 5 | 3 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | e1/realm3 | 365 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | e1/realm4 | 342 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | e1/realm4 | 342 | Skittering Infector | boss 261 | stalled hp=50% |
+| 0 | e1/realm6 | 321 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | e1/realm5 | 345 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | e1/realm4 | 342 | Krik'thir the Gatewatcher | boss 261 | stalled hp=97% |
+| 0 | e1/realm3 | 365 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | e1/realm3 | 365 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=97% |
+| 0 | e1/realm2 | 341 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 1 | 1 | 9 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 9 | e1/realm8 | 146 | entry 28733 guid 53 | entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 14 hits, hp 48% -> 100% |

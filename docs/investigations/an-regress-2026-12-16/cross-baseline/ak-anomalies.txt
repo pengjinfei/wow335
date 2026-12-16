@@ -1,0 +1,56 @@
+runs: 2
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1185 + pack 1280 + pack 1957 | 1 | 1 | 3 |
+| pack 712 | 1 | 1 | 3 |
+| pack 1185 + pack 1957 | 1 | 1 | 2 |
+| pack 708 | 1 | 1 | 2 |
+| pack 262 + pack 439 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 3 | r2/realm8 | 913 | tank | pack 712 | hp 42% |
+| 3 | r1/realm7 | 1321 | tank | pack 1185 + pack 1280 + pack 1957 | hp 47% |
+| 2 | r2/realm8 | 1343 | tank | pack 1185 + pack 1957 | hp 41% |
+| 2 | r1/realm7 | 853 | tank | pack 708 | hp 38% |
+| 1 | r2/realm8 | 376 | tank | pack 262 + pack 439 | hp 32% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 2509 | 3 | 2 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r2/realm8 | 2306 | Herald Volazj | boss 2509 | stalled hp=4% |
+| 0 | r1/realm7 | 2233 | Twisted Visage | boss 2509 | stalled hp=46% |
+| 0 | r1/realm7 | 2233 | Herald Volazj | boss 2509 | stalled hp=11% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 30385 | 2 | 2 | 21 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 14 | r2/realm8 | 2030 | entry 29310 guid 177 | entry 30385 | 17 hits, hp 57% -> 54% |
+| 7 | r1/realm7 | 1933 | entry 29310 guid 177 | entry 30385 | 11 hits, hp 54% -> 54% |

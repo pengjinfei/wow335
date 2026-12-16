@@ -1,0 +1,49 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 1 | 1 | 1 |
+| pack 204 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 1 | f3/realm8 | 198 | tank | entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | hp 46% |
+| 1 | f3/realm3 | 56 | tank | pack 204 | hp 49% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 261 | 6 | 2 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 1 | 1 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 2 | 2 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | f3/realm8 | 343 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | f3/realm1 | 347 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | f3/realm8 | 343 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | f3/realm8 | 343 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | f3/realm5 | 361 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f3/realm4 | 327 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f3/realm2 | 354 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f3/realm1 | 347 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | f3/realm1 | 347 | Krik'thir the Gatewatcher | boss 261 | stalled hp=97% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

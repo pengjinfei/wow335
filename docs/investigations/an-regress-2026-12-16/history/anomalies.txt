@@ -1,0 +1,58 @@
+runs: 15
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 800 | 1 | 1 | 6 |
+| entry 14881 + entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 6 | an-old-5Z7AV6/realm9 | 883 | tank | boss 800 | hp 36% |
+| 1 | an-old-5Z7AV6/realm14 | 162 | tank | entry 14881 + entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | hp 47% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 261 | 10 | 4 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 3 | 1 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | an-old-5Z7AV6/realm8 | 357 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm14 | 350 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm11 | 328 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm7 | 327 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm14 | 350 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm11 | 328 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm8 | 357 | Krik'thir the Gatewatcher | boss 261 | stalled hp=98% |
+| 0 | an-old-5Z7AV6/realm8 | 357 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm7 | 327 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | an-old-5Z7AV6/realm7 | 327 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=99% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 440 | 1 | 1 | 8 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 8 | an-old-5Z7AV6/realm9 | 490 | entry 29062 guid 560 | summoned 440 | 8 hits, hp 42% -> 83% |

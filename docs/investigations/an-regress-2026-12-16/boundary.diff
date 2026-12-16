@@ -1,0 +1,15 @@
+--- a/src/Ai/Dungeon/AN/ANActions.cpp
++++ b/src/Ai/Dungeon/AN/ANActions.cpp
+@@ -229,8 +229,10 @@
+         return false;
+ 
+     // Ten yards limits target selection only. The cone hits healers out to its full radius too.
+-    return bot->GetExactDist(boss) <= kPoundConeRadius + bot->GetObjectSize() &&
+-           OffAxisAngle(boss, bot) <= kPoundConeArc / 2.0f + 15.0f * float(M_PI) / 180.0f;
++    // WorldObjectSpellConeTargetCheck also hits targets inside the boundary, even directly behind the boss.
++    return boss->IsWithinBoundaryRadius(bot) ||
++           (bot->GetExactDist(boss) <= kPoundConeRadius + bot->GetObjectSize() &&
++            OffAxisAngle(boss, bot) <= kPoundConeArc / 2.0f + 15.0f * float(M_PI) / 180.0f);
+ }
+ 
+ bool AnubarakDodgePoundAction::Execute(Event /*event*/)

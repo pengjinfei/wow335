@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-16T11:45:17.507667+08:00",
+  "frozen_inputs": 18,
+  "other_unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "interrupted_a1": {
+    "1": 2798,
+    "2": 2784,
+    "3": 2794
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_pos_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "an-2026-12-16",
+      "head": "924753ddc02cd551ce1d3adad4d85db0efdba58b",
+      "status": [
+        " M docs/testing/bosses/heroic-an-anubarak/README.md",
+        " M docs/testing/bosses/heroic-an-hadronox/README.md",
+        " M tools/route-gen/overrides/601-azjol-nerub.txt",
+        "?? azerothcore-wotlk",
+        "?? data",
+        "?? docs/investigations/an-regress-2026-12-16/"
+      ]
+    },
+    "core": {
+      "branch": "an-2026-12-16",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "an-2026-12-16",
+      "head": "5680d08751702e4a3db2542381df3a48f1b5a6a2",
+      "status": [
+        " M data/dungeon-routes/601-azjol-nerub.route",
+        " M src/Ai/Dungeon/AN/ANActionContext.h",
+        " M src/Ai/Dungeon/AN/ANActions.cpp",
+        " M src/Ai/Dungeon/AN/ANMultipliers.cpp",
+        " M src/Ai/Dungeon/AN/ANMultipliers.h",
+        " M src/Ai/Dungeon/AN/ANStrategy.cpp",
+        " M src/Ai/Dungeon/AN/ANTriggerContext.h",
+        " M src/Ai/Dungeon/AN/ANTriggers.cpp",
+        " M src/Ai/Dungeon/AN/ANTriggers.h"
+      ],
+      "diff_sha256": "9873e492e86e096e53ca18e7afc5efabd18fbc16315d7a23d991e58d4b0c03e7"
+    },
+    "raidtest": {
+      "branch": "an-2026-12-16",
+      "head": "7fc00f331a27bfbdbb822268b0fa9ab640838ac8",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "12b755beaf116f1d8d2e1163728dab11c496618d75333d19db401f8bad6c2046",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07"
+  }
+}

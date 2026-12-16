@@ -1,0 +1,48 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+none
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 261 | 6 | 2 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 6 | 2 | 0 |
+| entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 3 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | b1/realm7 | 350 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | b1/realm5 | 341 | Skittering Swarmer | entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | b1/realm7 | 350 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | b1/realm4 | 337 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=19% |
+| 0 | b1/realm2 | 317 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | b1/realm3 | 376 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | b1/realm3 | 376 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | b1/realm2 | 317 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | b1/realm7 | 350 | Krik'thir the Gatewatcher | boss 261 | stalled hp=98% |
+| 0 | b1/realm5 | 341 | Krik'thir the Gatewatcher | entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 1 | 1 | 9 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 9 | b1/realm3 | 176 | entry 28733 guid 53 | entry 28619 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 14 hits, hp 74% -> 100% |

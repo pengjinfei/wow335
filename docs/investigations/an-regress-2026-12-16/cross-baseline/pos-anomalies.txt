@@ -1,0 +1,64 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 210 | 1 | 1 | 3 |
+| summoned 1000 | 2 | 2 | 2 |
+| summoned 1680 | 2 | 2 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 3 | k2/realm7 | 547 | tank | pack 210 | hp 40% |
+| 1 | k2/realm1 | 1983 | tank | summoned 1000 | hp 40% |
+| 1 | k2/realm5 | 2016 | tank | summoned 1000 | hp 27% |
+| 1 | k2/realm4 | 2680 | tank | summoned 1680 | hp 30% |
+| 1 | k2/realm1 | 2495 | tank | summoned 1680 | hp 31% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 1680 | 4 | 2 | 0 |
+| pack 210 | 4 | 2 | 0 |
+| pack 324 | 2 | 1 | 0 |
+| boss 918 + pack 917 | 4 | 2 | 0 |
+| pack 900 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | k2/realm8 | 1289 | Plagueborn Horror | pack 900 | stalled hp=45% |
+| 0 | k2/realm5 | 2622 | Scourgelord Tyrannus | summoned 1680 | stalled hp=15% |
+| 0 | k2/realm5 | 2622 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | k2/realm5 | 1380 | Krick | boss 918 + pack 917 | stalled hp=100% |
+| 0 | k2/realm5 | 1380 | Ick | boss 918 + pack 917 | stalled hp=16% |
+| 0 | k2/realm3 | 1392 | Krick | boss 918 + pack 917 | stalled hp=100% |
+| 0 | k2/realm3 | 1392 | Ick | boss 918 + pack 917 | stalled hp=0% |
+| 0 | k2/realm3 | 727 | Ymirjar Skycaller | pack 324 | stalled hp=63% |
+| 0 | k2/realm3 | 727 | Iceborn Proto-Drake | pack 324 | stalled hp=1% |
+| 0 | k2/realm3 | 521 | Ymirjar Skycaller | pack 210 | stalled hp=99% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 56 | 1 | 1 | 3 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 3 | k2/realm3 | 42 | entry 36788 guid 10 | pack 56 | 31 hits, hp 2% -> 0% |

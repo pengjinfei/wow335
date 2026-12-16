@@ -1,0 +1,59 @@
+runs: 8
+
+## healer_nc_engine
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 1665 | 4 | 3 | 27 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 8 | h41/realm5 | 1612 | 1142 | summoned 1665 | others take 317/s |
+| 8 | h41/realm4 | 1602 | 1142 | summoned 1665 | others take 349/s |
+| 6 | h41/realm4 | 1745 | 1142 | summoned 1665 | others take 349/s |
+| 5 | h41/realm3 | 1743 | 1142 | summoned 1665 | others take 515/s |
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 427 + pack 664 | 4 | 4 | 16 |
+| boss 1072 | 1 | 1 | 4 |
+| pack 285 + pack 326 + pack 809 | 1 | 1 | 3 |
+| pack 146 + pack 96 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | h41/realm6 | 673 | tank | pack 427 + pack 664 | hp 49% |
+| 4 | h41/realm4 | 690 | tank | pack 427 + pack 664 | hp 45% |
+| 4 | h41/realm1 | 679 | tank | pack 427 + pack 664 | hp 47% |
+| 4 | h41/realm8 | 639 | tank | pack 427 + pack 664 | hp 48% |
+| 4 | h41/realm1 | 1103 | tank | boss 1072 | hp 49% |
+| 3 | h41/realm6 | 484 | tank | pack 285 + pack 326 + pack 809 | hp 49% |
+| 2 | h41/realm7 | 150 | tank | pack 146 + pack 96 | hp 49% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 200 | 1 | 1 | 0 |
+| boss 549 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | h41/realm4 | 904 | Krystallus | boss 549 | stalled hp=14% |
+| 0 | h41/realm2 | 373 | Dark Rune Theurgist | pack 200 | stalled hp=97% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

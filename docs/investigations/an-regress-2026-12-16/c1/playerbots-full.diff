@@ -1,0 +1,244 @@
+diff --git a/data/dungeon-routes/601-azjol-nerub.route b/data/dungeon-routes/601-azjol-nerub.route
+index 906c62f1..95824989 100644
+--- a/data/dungeon-routes/601-azjol-nerub.route
++++ b/data/dungeon-routes/601-azjol-nerub.route
+@@ -19,7 +19,7 @@ node 188 547.3 714.3 777.8
+ pack 204 540.3 698.7 776.4 radius=5.6 side=0 elite=3 spawns=127229,127235,127338 # 1xAnub'ar Warrior, 1xAnub'ar Skirmisher, 1xAnub'ar Webspinner
+ node 204 545.9 698.3 777.0
+ node 224 544.4 678.4 775.8
+-pack 237 547.9 665.1 776.5 radius=4.0 side=0 elite=3 spawns=12758,12761,12762 hold=537.8,738.0,786.4 pull=35 # 1xWatcher Silthik, 1xAnub'ar Shadowcaster, 1xAnub'ar Skirmisher
++pack 237 547.9 665.1 776.5 radius=4.0 side=0 elite=3 spawns=12758,12761,12762 hold=537.8,738.0,786.4 pull=35 stay=1 # 1xWatcher Silthik, 1xAnub'ar Shadowcaster, 1xAnub'ar Skirmisher
+ node 241 541.4 661.9 777.0
+ pack 253 526.5 660.4 776.1 radius=5.1 side=0 elite=3 spawns=12759,12763,12764 sent=1 hold=537.8,738.0,786.4 # 1xWatcher Gashra, 1xAnub'ar Warrior, 1xAnub'ar Skirmisher
+ pack 261 508.2 666.9 776.5 radius=3.7 side=0 elite=3 spawns=12760,12765,12766 sent=1 hold=537.8,738.0,786.4 # 1xWatcher Narjil, 1xAnub'ar Shadowcaster, 1xAnub'ar Warrior
+@@ -48,7 +48,7 @@ node 609 592.8 516.9 697.5
+ node 625 576.8 516.5 698.8
+ node 641 560.8 516.7 696.0
+ pack 646 527.7 538.1 651.3 radius=36.8 side=1 elite=35 spawns=127237,127238,127239,127240,127241,127242,127243,127244,127245,127246,127247,127248,127249,127250,127251,127252,127253,127254,127255,127256,127257,127258,127259,127260,127261,127262,127263,127264,127265,127266,127267,127268,127269,127270,127271 # 35xSkittering Swarmer
+-boss 646 522.5 544.9 674.7 radius=0.0 entry=28921 spawns=127401 sent=1 hold=530.0,580.0,733.9 # 1xHadronox
++boss 646 522.5 544.9 674.7 radius=0.0 entry=28921 spawns=127401 hold=526.0,531.0,735.90 from=526.0,531.0,735.90 # 1xHadronox
+ node 646 557.7 516.7 693.5
+ pack 720 534.0 549.0 276.1 radius=15.2 side=1 elite=12 spawns=132214,132215,132217,132218,132222,132223,132224,132225,132226,132228,132230,132231 # 12xAnub'ar Brood Keeper
+ pack 730 540.0 511.0 289.6 radius=0.0 side=0 elite=1 spawns=132227 # 1xAnub'ar Brood Keeper
+@@ -58,6 +58,6 @@ pack 745 522.6 464.2 289.7 radius=0.0 side=0 elite=1 spawns=132216 # 1xAnub'ar B
+ pack 750 530.8 450.5 287.9 radius=0.0 side=0 elite=1 spawns=132229 # 1xAnub'ar Brood Keeper
+ pack 780 558.3 340.8 240.9 radius=0.0 side=0 elite=1 spawns=132274 # 1xAnub'ar Prime Guard
+ pack 781 542.0 341.4 240.9 radius=0.0 side=0 elite=1 spawns=132275 # 1xAnub'ar Prime Guard
+-boss 800 551.0 248.3 224.0 radius=0.0 entry=29120 spawns=132273 # 1xAnub'arak
+-summoned 440 529.7 547.1 731.9 radius=15 entry=28922,29117,29118  # Hadronox crusher pack 1
++boss 800 551.0 248.3 224.0 radius=0.0 entry=29120 spawns=132273 hold=551.5,271.5,223.44 from=551.5,271.5,223.44 fight=551.0,243.0,223.89 # 1xAnub'arak
++summoned 440 529.7 547.1 731.9 radius=24 entry=28922,29117,29118,29119 hold=524.0,523.0,740.54 pull=20 stay=1  # Hadronox crusher packs
+ drop 700 530.0 553.0 646.0 rim=538.0,553.0,645.4  # hole in the lower web floor of Hadronox's pit; the upper layer (z 666-674) covers the rest
+diff --git a/src/Ai/Dungeon/AN/ANActions.cpp b/src/Ai/Dungeon/AN/ANActions.cpp
+index 1fe7950a..2eb1e675 100644
+--- a/src/Ai/Dungeon/AN/ANActions.cpp
++++ b/src/Ai/Dungeon/AN/ANActions.cpp
+@@ -228,73 +228,64 @@ bool AnubarakDodgePoundAction::isUseful()
+     if (!boss)
+         return false;
+ 
+-    // 距离按 core 的口径：WorldObjectSpellAreaTargetCheck -> IsWithinDist3d(pos, range) = 三维距离 < range + 目标 GetObjectSize()。
+-    // run 467/1 之前用二维精确距离 <= 15，站在 15–17 码的人一律 USELESS，然后被 27k 打死。
+-    // **不再看朝向**：践踏目标是 10 码内随机一人，boss 读条时会朝它转（FocusTarget），服务端 GetOrientation 与锥的真实方向
+-    // 不一致——run 471/1 盗贼在"背后"被判 8 次 USELESS 后被 30k 秒杀（457/3、459/1、466/1 同）。践踏每 ~75 秒一次、
+-    // 读条 3.2 秒，退出 15 码只损失约 3 秒近战输出，代价远小于一次秒杀。
+-    // 治疗只在可能成为践踏目标的 10 码内才躲：run 472/2、472/4 牧师在坦克吃 16–20k 践踏的同一刻跑位、0 治疗，坦克倒下。
+-    float const reach = botAI->IsHeal(bot) ? kPoundTargetRadius : kPoundConeRadius;
+-    if (bot->GetExactDist(boss) > reach + bot->GetObjectSize())
+-        return false;
+-    // 读条期朝向可信（Spell::prepare → FocusTarget → SetInFront），已经站在 ±(60°+15°) 锥外的人不要动：
+-    // run 488/4 萨满在锥外 83° 被躲踏动作挪进锥里打死。（第七轮"不再看朝向"是在锥角还按 24° 算的时候下的结论。）
+-    return OffAxisAngle(boss, bot) <= kPoundConeArc / 2.0f + 15.0f * float(M_PI) / 180.0f;
++    // Ten yards limits target selection only. The cone hits healers out to its full radius too.
++    return bot->GetExactDist(boss) <= kPoundConeRadius + bot->GetObjectSize() &&
++           OffAxisAngle(boss, bot) <= kPoundConeArc / 2.0f + 15.0f * float(M_PI) / 180.0f;
+ }
+ 
+ bool AnubarakDodgePoundAction::Execute(Event /*event*/)
+ {
+     Unit* boss = FindThreatTarget(bot, "anub'arak");
+-    if (!boss) { return false; }
+-
+-    float const distance = bot->GetExactDist2d(boss->GetPosition());
++    if (!boss || !botAI->CanMove())
++        return false;
+ 
+-    // ±60° 的宽锥下横移出锥要走 d·tan(60°)≈1.7d，径向退出 15 码锥长只要 15-d：d>6 时径向更短，
+-    // 而且退到 15 码外以后践踏永远打不到。近战（或贴脸）则绕到 boss 背后——锥只朝前。
+-    // 读条期 boss 的服务端朝向就是锥轴：Spell::prepare → Creature::FocusTarget → SetInFront(践踏目标)，DisableRotate 只关客户端转向。
+-    // run 483/1、483/5 盗贼站在正面 10.7 / 15 码，"绕到背后 5 码"要穿过整个正面锥（20 码、2.9 秒），践踏落地时还在锥里被 31–32k 秒杀。
+-    // 正面且 ≥8 码的近战改为径向退出（15→18 只要 3 码）；贴近或已在侧后方的才绕背后。
+-    float const facing = Position::NormalizeOrientation(boss->GetOrientation());
+-    float const offAxis = OffAxisAngle(boss, bot);
+-    bool const inFront = offAxis <= kPoundConeArc / 2.0f + 15.0f * float(M_PI) / 180.0f;  // 60° 半锥 + 15° 余量
+-    bool const goBehind = (botAI->IsMelee(bot) || distance < 6.0f) && (distance < 8.0f || !inFront);
++    if (bot->isMoving() && AI_VALUE(LastMovement&, "last movement").issuer == getName())
++        return true;
+ 
++    float const distance = bot->GetExactDist2d(boss->GetPosition());
++    float const facing = boss->GetOrientation();
++    float const bx = boss->GetPositionX();
++    float const by = boss->GetPositionY();
+     float x, y, z;
+-    bool behindOk = false;
+-    if (goBehind)
++    bool found = false;
++    if (distance < 6.0f || (botAI->IsMelee(bot) && distance < 8.0f))
+     {
+-        float const back = facing + float(M_PI);
+-        x = boss->GetPositionX() + std::cos(back) * kPoundMeleeBehindDistance;
+-        y = boss->GetPositionY() + std::sin(back) * kPoundMeleeBehindDistance;
+-        // 不再把 x 夹到 kArenaSafeMinX：run 488/3 boss 被拉到 x=533.7，盗贼在准备点 (527,248) 本来就在背后，背后点 (528.7,250) 被夹成 (533,250)
+-        // ——正好是 boss 脚下，盗贼跑上去吃了 33.8k。护栏同样用"不比现在更靠西"；不合法就退到径向分支。
+-        behindOk = x >= kArenaGuardX || x >= bot->GetPositionX();
+-}
+-if (!behindOk &&
+-    !AnubarakKeepRangeAction::PickPointAwayFromBoss(boss, bot, kPoundConeRadius + 3.0f, x, y, z, /*keepDistance*/ true))
+-{
+-    LogArenaMove(botAI, bot, getName().c_str(), "no_candidate", boss->GetPositionX(), boss->GetPositionY(), 0.f);
+-    return false;
+-}
++        x = bx - std::cos(facing) * kPoundMeleeBehindDistance;
++        y = by - std::sin(facing) * kPoundMeleeBehindDistance;
++        found = (x >= kArenaGuardX || x >= bot->GetPositionX()) && ResolveGround(bot, x, y, z);
++    }
+ 
+-if (!botAI->CanMove())
+-{
+-    LogArenaMove(botAI, bot, getName().c_str(), "cannot_move", x, y, 0.f);
+-    return false;
+-}
+-if (!behindOk || ResolveGround(bot, x, y, z))
+-{
+-    // 径向分支的点已在 PickPointAwayFromBoss 里校验过地面；背后分支在这里校验
+-}
+-else
+-{
+-    LogArenaMove(botAI, bot, getName().c_str(), "ground_reject", x, y, z);
+-    return false;
+-}
+-float const delay = MoveStraightNoPath(bot, x, y, z);
+-RecordLastMovement(bot->GetMapId(), x, y, z, delay, MovementPriority::MOVEMENT_FORCED);
+-LogArenaMove(botAI, bot, getName().c_str(), "ok", x, y, z);
+-return true;
++    char const* result = "ok";
++    if (!found && !AnubarakKeepRangeAction::PickPointAwayFromBoss(boss, bot, kPoundConeRadius + 3.0f, x, y, z, true))
++    {
++        // Back against the rim, step out sideways. Project onto the line perpendicular to the locked facing.
++        float const dx = -std::sin(facing);
++        float const dy = std::cos(facing);
++        float const side = (bot->GetPositionX() - bx) * dx + (bot->GetPositionY() - by) * dy;
++        float const offset = std::copysign(std::max(std::abs(side), kPoundMeleeBehindDistance), side);
++        for (float step : {offset, -offset})
++        {
++            x = bx + step * dx;
++            y = by + step * dy;
++            if ((x >= kArenaGuardX || x >= bot->GetPositionX()) &&
++                std::hypot(x - kArenaCenterX, y - kArenaCenterY) <= kArenaSafeRadius && ResolveGround(bot, x, y, z))
++            {
++                found = true;
++                result = "side";
++                break;
++            }
++        }
++        if (!found)
++        {
++            LogArenaMove(botAI, bot, getName().c_str(), "no_candidate", bx, by, 0.0f);
++            return false;
++        }
++    }
++
++    float const delay = MoveStraightNoPath(bot, x, y, z);
++    RecordLastMovement(bot->GetMapId(), x, y, z, delay, MovementPriority::MOVEMENT_FORCED);
++    LogArenaMove(botAI, bot, getName().c_str(), result, x, y, z);
++    return true;
+ }
+ 
+ bool AnubarakMeleeBehindAction::Execute(Event /*event*/)
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.cpp b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+index a2d226ce..ac59a2cd 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.cpp
++++ b/src/Ai/Dungeon/AN/ANMultipliers.cpp
+@@ -11,6 +11,7 @@
+ #include "GenericSpellActions.h"
+ #include "MovementActions.h"
+ #include "Playerbots.h"
++#include "ReachTargetActions.h"
+ #include "ThreatHelpers.h"
+ 
+ float KrikthirMultiplier::GetValue(Action* action)
+@@ -128,15 +129,31 @@ float AnubarakHeroismMultiplier::GetValue(Action* action)
+     return AnubarakAfterThirdEmerge(botAI, bot) ? 1.0f : 0.0f;
+ }
+ 
++float AnubarakPoundMultiplier::GetValue(Action* action)
++{
++    if (!action)
++        return 1.0f;
++
++    // Once clear, Dodge Pound yields. Do not chase or follow back into the cone before impact.
++    std::string const& name = action->getName();
++    if (name != "follow" && name != "anub'arak keep range" && !dynamic_cast<ReachTargetAction*>(action))
++        return 1.0f;
++
++    Trigger* pound = botAI->GetAiObjectContext()->GetTrigger("anub'arak pound");
++    return !botAI->IsTank(bot) && pound && pound->IsActive() ? 0.0f : 1.0f;
++}
++
+ float HadronoxWalkMultiplier::GetValue(Action* action)
+ {
+     if (!action)
+         return 1.0f;
+     std::string const& name = action->getName();
+-    if (action->getThreatType() != Action::ActionThreatType::Aoe && name != "consecration" &&
++    // The upper landing pull reaches farther than splash. Let her finish the walk and web the doors first.
++    bool const advance = name == "dungeon run advance";
++    if (!advance && action->getThreatType() != Action::ActionThreatType::Aoe && name != "consecration" &&
+         name != "fan of knives" && name != "living bomb" && name != "living bomb on attacker")
+         return 1.0f;
+     constexpr uint32 kHadronox = 28921;
+-    Creature* boss = bot->FindNearestCreature(kHadronox, 30.0f);
++    Creature* boss = bot->FindNearestCreature(kHadronox, advance ? 40.0f : 30.0f);
+     return boss && boss->HasReactState(REACT_PASSIVE) ? 0.0f : 1.0f;
+ }
+diff --git a/src/Ai/Dungeon/AN/ANMultipliers.h b/src/Ai/Dungeon/AN/ANMultipliers.h
+index 2ad38d79..199a573b 100644
+--- a/src/Ai/Dungeon/AN/ANMultipliers.h
++++ b/src/Ai/Dungeon/AN/ANMultipliers.h
+@@ -40,6 +40,13 @@ class AnubarakHeroismMultiplier : public Multiplier
+         float GetValue(Action* action) override;
+ };
+ 
++class AnubarakPoundMultiplier : public Multiplier
++{
++public:
++    AnubarakPoundMultiplier(PlayerbotAI* ai) : Multiplier(ai, "anub'arak pound") {}
++    float GetValue(Action* action) override;
++};
++
+ // Hadronox walks up to the upper platform and webs the tunnel doors shut once there; hit on the way, she turns on the
+ // group, never webs them and heals on the adds that keep coming (xd_an realm 1: a Living Bomb, Fan of Knives and
+ // Consecration on door adds beside her path). No splash while she walks: the script keeps her passive until then.
+diff --git a/src/Ai/Dungeon/AN/ANStrategy.cpp b/src/Ai/Dungeon/AN/ANStrategy.cpp
+index 3b5c8c52..c8bd7fe3 100644
+--- a/src/Ai/Dungeon/AN/ANStrategy.cpp
++++ b/src/Ai/Dungeon/AN/ANStrategy.cpp
+@@ -78,5 +78,6 @@ void WotlkDungeonANStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new KrikthirMultiplier(botAI));
+     multipliers.push_back(new AnubarakMageManaMultiplier(botAI));
+     multipliers.push_back(new AnubarakHeroismMultiplier(botAI));
++    multipliers.push_back(new AnubarakPoundMultiplier(botAI));
+     multipliers.push_back(new HadronoxWalkMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/AN/ANTriggers.h b/src/Ai/Dungeon/AN/ANTriggers.h
+index 2b8cfa51..35360b2d 100644
+--- a/src/Ai/Dungeon/AN/ANTriggers.h
++++ b/src/Ai/Dungeon/AN/ANTriggers.h
+@@ -71,7 +71,6 @@ public:
+ // 2026-09-13 复盘 run457–462：7 人次被 21k–33k 一击秒杀的非坦克全部离坦克 4–18 码、在 ±60° 内、±12° 外——
+ // 旧常量 24° 让躲踏动作对他们一律判"不用躲"。
+ constexpr float kPoundConeRadius = 15.0f;
+-constexpr float kPoundTargetRadius = 10.0f;  // boss_anubarak.cpp EVENT_POUND: SelectTarget(Random, 0, 10.0f)
+ constexpr float kPoundConeArc = 120.0f * float(M_PI) / 180.0f;   // HasInArc 收全角（spell_cone 覆盖值）
+ 
+ // 远程保距：站在 15 码锥长之外就永远不会被践踏打到，站在 10 码外就不会成为践踏目标。
