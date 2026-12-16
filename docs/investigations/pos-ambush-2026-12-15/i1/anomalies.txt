@@ -1,0 +1,74 @@
+runs: 8
+
+## healer_nc_engine
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1352 | 1 | 1 | 7 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 7 | i1/realm3 | 2176 | 1132 | pack 1352 | others take 841/s |
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1586 | 2 | 2 | 14 |
+| pack 1533 | 1 | 1 | 4 |
+| summoned 1680 | 2 | 2 | 2 |
+| pack 1397 + pack 1409 | 1 | 1 | 2 |
+|  | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 7 | i1/realm6 | 2452 | tank | pack 1586 | hp 44% |
+| 7 | i1/realm4 | 2376 | tank | pack 1586 | hp 43% |
+| 4 | i1/realm1 | 2340 | tank | pack 1533 | hp 45% |
+| 2 | i1/realm5 | 2301 | tank | pack 1397 + pack 1409 | hp 43% |
+| 2 | i1/realm1 | 2155 | tank |  | hp 49% |
+| 1 | i1/realm5 | 2692 | tank | summoned 1680 | hp 28% |
+| 1 | i1/realm8 | 2503 | tank | summoned 1680 | hp 28% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 900 | 1 | 1 | 0 |
+| summoned 1680 | 6 | 3 | 0 |
+| boss 918 + pack 917 | 3 | 2 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | i1/realm8 | 1322 | Krick | boss 918 + pack 917 | stalled hp=100% |
+| 0 | i1/realm4 | 2529 | Scourgelord Tyrannus | summoned 1680 | stalled hp=36% |
+| 0 | i1/realm4 | 2529 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | i1/realm3 | 2611 | Scourgelord Tyrannus | summoned 1680 | stalled hp=12% |
+| 0 | i1/realm3 | 2611 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | i1/realm3 | 1348 | Krick | boss 918 + pack 917 | stalled hp=100% |
+| 0 | i1/realm3 | 1348 | Ick | boss 918 + pack 917 | stalled hp=18% |
+| 0 | i1/realm2 | 2556 | Scourgelord Tyrannus | summoned 1680 | stalled hp=26% |
+| 0 | i1/realm2 | 2556 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | i1/realm1 | 1153 | Plagueborn Horror | pack 900 | stalled hp=30% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 56 | 1 | 1 | 5 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 5 | i1/realm1 | 39 | entry 36788 guid 10 | pack 56 | 51 hits, hp 3% -> 0% |

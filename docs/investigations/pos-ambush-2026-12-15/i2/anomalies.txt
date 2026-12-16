@@ -1,0 +1,64 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1586 | 3 | 3 | 9 |
+| pack 148 | 1 | 1 | 7 |
+| pack 1397 | 1 | 1 | 2 |
+| boss 530 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 7 | i2/realm4 | 69 | tank | pack 148 | hp 47% |
+| 4 | i2/realm3 | 2457 | tank | pack 1586 | hp 46% |
+| 3 | i2/realm6 | 2523 | tank | pack 1586 | hp 46% |
+| 2 | i2/realm2 | 2513 | tank | pack 1586 | hp 33% |
+| 2 | i2/realm5 | 2246 | tank | pack 1397 | hp 43% |
+| 1 | i2/realm4 | 872 | tank | boss 530 | hp 48% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 918 + pack 917 | 4 | 2 | 0 |
+| summoned 1680 | 6 | 3 | 0 |
+| pack 210 | 4 | 2 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | i2/realm8 | 2735 | Scourgelord Tyrannus | summoned 1680 | stalled hp=6% |
+| 0 | i2/realm8 | 2735 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | i2/realm8 | 583 | Ymirjar Skycaller | pack 210 | stalled hp=88% |
+| 0 | i2/realm8 | 583 | Iceborn Proto-Drake | pack 210 | stalled hp=22% |
+| 0 | i2/realm7 | 2837 | Scourgelord Tyrannus | summoned 1680 | stalled hp=8% |
+| 0 | i2/realm7 | 2837 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | i2/realm6 | 581 | Ymirjar Skycaller | pack 210 | stalled hp=89% |
+| 0 | i2/realm6 | 581 | Iceborn Proto-Drake | pack 210 | stalled hp=25% |
+| 0 | i2/realm4 | 1332 | Krick | boss 918 + pack 917 | stalled hp=100% |
+| 0 | i2/realm4 | 1332 | Ick | boss 918 + pack 917 | stalled hp=7% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 56 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | i2/realm3 | 42 | entry 36788 guid 10 | pack 56 | 26 hits, hp 3% -> 0% |

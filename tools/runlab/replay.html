@@ -211,6 +211,7 @@ const $ = id => document.getElementById(id);
 $("title").textContent = D.title;
 $("legend").innerHTML = (hasUnits ? "" : "<span style='color:#ffab66'>这份归档没有怪的逐秒位置，只在开怪/击杀时刻画出</span><br>") +
   "<i style='background:#F58CBA;border:2px solid #fff'></i>队员（职业色，头上是血条）" +
+  (D.events.some(e => e[1] === "tstate" && e[6].includes("orientation=")) ? "　<b style='color:#58e5f6'>青色半圆</b> 坦克正面（最近采样）" : "") +
   "　<i style='background:#e53935'></i>敌人（外圈=血量，红线=它正在打谁，<b style='color:#ff9800'>粗橙线=在打非坦克</b>）<br>" +
   "<i style='background:#ef6c00'></i>开怪编号（红=叠怪）　<i style='background:rgba(255,40,40,.5)'></i>敌方地面技能　<i style='background:rgba(80,160,255,.4)'></i>己方地面技能<br>" +
   "<i style='background:#7a2a2a'></i>附近还没进战斗的怪　<i style='background:#43a047'></i>友方 NPC　✕ 尸体" +
@@ -609,6 +610,21 @@ function drawMap() {
     ctx.fillStyle = hostile ? "rgba(255,40,40,.22)" : "rgba(80,160,255,.12)"; ctx.fill();
     ctx.strokeStyle = hostile ? "rgba(255,80,80,.8)" : "rgba(120,180,255,.45)"; ctx.lineWidth = 1.5 * dpr; ctx.stroke();
     if (hostile) { const [lx, ly] = toScreen(x, y, z); ctx.font = `${11 * dpr}px sans-serif`; ctx.fillStyle = "#ffb3b3"; ctx.fillText(spell(a.spell), lx - 20 * dpr, ly); }
+  }
+  for (const g of tanks) {
+    if (!isMember.has(g)) continue;
+    const state = lastEvent("tstate", g, now), p = posAt(g, now);
+    if (!p || !state || now - state[0] > 1500 || !resAt(g, now)?.[6]) continue;
+    const angle = state[6].match(/\borientation=([\d.-]+)/);
+    if (!angle) continue;
+    ctx.beginPath();
+    for (let i = -16; i <= 16; i++) {
+      const a = +angle[1] + i * Math.PI / 32;
+      const [x, y] = toScreen(p[0] + 5 * Math.cos(a), p[1] + 5 * Math.sin(a), p[2] + LIFT);
+      if (i === -16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.fillStyle = "rgba(88,229,246,.17)"; ctx.fill();
+    ctx.strokeStyle = "#58e5f6"; ctx.lineWidth = 1.5 * dpr; ctx.stroke();
   }
   // pulls: a numbered badge where a pack entered combat, for 20 s
   PULLS.forEach((p, i) => {

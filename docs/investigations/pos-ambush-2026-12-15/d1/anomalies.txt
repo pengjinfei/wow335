@@ -1,0 +1,67 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1586 | 3 | 3 | 14 |
+| summoned 1680 | 1 | 1 | 6 |
+| pack 1533 | 1 | 1 | 6 |
+| summoned 1000 | 2 | 2 | 2 |
+| pack 1330 | 1 | 1 | 1 |
+| pack 152 | 1 | 1 | 1 |
+| boss 530 | 1 | 1 | 1 |
+| pack 1397 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 7 | d1/realm6 | 2542 | tank | pack 1586 | hp 48% |
+| 6 | d1/realm3 | 2905 | tank | summoned 1680 | hp 23% |
+| 6 | d1/realm2 | 2712 | tank | pack 1533 | hp 46% |
+| 5 | d1/realm2 | 2768 | tank | pack 1586 | hp 36% |
+| 2 | d1/realm3 | 2722 | tank | pack 1586 | hp 47% |
+| 1 | d1/realm7 | 2254 | tank | pack 1330 | hp 49% |
+| 1 | d1/realm2 | 2109 | tank | summoned 1000 | hp 43% |
+| 1 | d1/realm7 | 2406 | tank | pack 1397 | hp 41% |
+| 1 | d1/realm6 | 1886 | tank | summoned 1000 | hp 35% |
+| 1 | d1/realm5 | 732 | tank | boss 530 | hp 48% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 918 | 4 | 2 | 60 |
+| pack 1397 | 2 | 1 | 30 |
+| summoned 1680 | 6 | 3 | 0 |
+| pack 210 | 2 | 1 | 0 |
+| pack 210 + pack 247 | 2 | 1 | 0 |
+| summoned 960 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 30 | d1/realm6 | 1326 | Krick | boss 918 | stalled hp=100% |
+| 30 | d1/realm6 | 1326 | Ick | boss 918 | stalled hp=41% |
+| 30 | d1/realm4 | 2237 | Disturbed Glacial Revenant | pack 1397 | stalled hp=2% |
+| 0 | d1/realm8 | 1779 | Ymirjar Wrathbringer | summoned 960 | stalled hp=70% |
+| 0 | d1/realm8 | 1280 | Krick | boss 918 | stalled hp=100% |
+| 0 | d1/realm8 | 1280 | Ick | boss 918 | stalled hp=7% |
+| 0 | d1/realm6 | 2706 | Scourgelord Tyrannus | summoned 1680 | stalled hp=24% |
+| 0 | d1/realm6 | 2706 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | d1/realm4 | 2237 | Collapsing Icicle | pack 1397 | stalled hp=100% |
+| 0 | d1/realm3 | 2838 | Scourgelord Tyrannus | summoned 1680 | stalled hp=63% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

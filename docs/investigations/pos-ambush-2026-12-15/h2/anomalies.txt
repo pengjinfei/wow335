@@ -1,0 +1,71 @@
+runs: 8
+
+## healer_nc_engine
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+|  | 1 | 1 | 5 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 5 | h2/realm1 | 2585 | 1132 |  | others take 982/s |
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1397 | 1 | 1 | 12 |
+| pack 1586 | 3 | 3 | 10 |
+| pack 1376 | 1 | 1 | 4 |
+| pack 1533 | 1 | 1 | 3 |
+| pack 152 | 2 | 2 | 3 |
+| summoned 1000 | 2 | 1 | 2 |
+| boss 530 | 1 | 1 | 1 |
+| summoned 960 | 1 | 1 | 1 |
+| pack 324 | 1 | 1 | 1 |
+| boss 918 + pack 917 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 12 | h2/realm2 | 2318 | tank | pack 1397 | hp 39% |
+| 4 | h2/realm2 | 2263 | tank | pack 1376 | hp 49% |
+| 4 | h2/realm5 | 2657 | tank | pack 1586 | hp 49% |
+| 3 | h2/realm8 | 2663 | tank | pack 1586 | hp 45% |
+| 3 | h2/realm2 | 2540 | tank | pack 1586 | hp 49% |
+| 3 | h2/realm2 | 2500 | tank | pack 1533 | hp 49% |
+| 2 | h2/realm4 | 139 | tank | pack 152 | hp 38% |
+| 1 | h2/realm5 | 153 | tank | pack 152 | hp 35% |
+| 1 | h2/realm3 | 2047 | tank | summoned 1000 | hp 21% |
+| 1 | h2/realm3 | 906 | tank | boss 530 | hp 35% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 1680 | 4 | 2 | 60 |
+| pack 210 | 4 | 2 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 30 | h2/realm8 | 2764 | Scourgelord Tyrannus | summoned 1680 | stalled hp=41% |
+| 30 | h2/realm8 | 2764 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | h2/realm7 | 500 | Ymirjar Skycaller | pack 210 | stalled hp=66% |
+| 0 | h2/realm7 | 500 | Iceborn Proto-Drake | pack 210 | stalled hp=5% |
+| 0 | h2/realm5 | 582 | Ymirjar Skycaller | pack 210 | stalled hp=87% |
+| 0 | h2/realm5 | 582 | Iceborn Proto-Drake | pack 210 | stalled hp=27% |
+| 0 | h2/realm4 | 2649 | Scourgelord Tyrannus | summoned 1680 | stalled hp=2% |
+| 0 | h2/realm4 | 2649 | Rimefang | summoned 1680 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

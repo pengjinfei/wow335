@@ -22,7 +22,7 @@
 | 闪电大厅 | **12/12 击杀、0 死亡**（hol_579 + hol_spotover，`ws-hol-1212l/m`，12-13 Windows WSL；已合并推送） | 艾欧纳火花电到人次数每批 10–400 波动；627 打完前 655 进场 0–2/6 | [HoL](testing/bosses/heroic-hol-run/README.md)、[hol-run](investigations/hol-run-2026-12-12/FINDINGS.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
 | 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
-| 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
+| 萨隆矿坑 | **16/16 击杀、零死亡、零中止**（12-16 本机 k1 + k2） | [第二次伏击复验](investigations/pos-ambush-2026-12-15/FINDINGS.md)上下层 32 波零死，后续回归留意躲圈后治疗距离 | [PoS](testing/bosses/heroic-pos/README.md) |
 | 乌特加德之巅 | **16/16 击杀、0 死亡**（b18+b19，`ws-up-1212g`，12-12 本机；已合并 main） | 核心已补 47574 左侧冰云目标条件（未跑批）；遗留：狼锁定+远程猎手偶发死人（32 场 3 次）、Gortok 法师没人奶（1 次） | [UP](testing/bosses/heroic-up-run/README.md)、[up-run](investigations/up-run-2026-12-11/FINDINGS.md) |
 | 映像大厅（219 档） | **8/8+8/8 零死亡两次**（aj219/aj219b、al219/al219b）；最终二进制 6/6 零死亡（regress r7，12-11） | 逃亡两墙之间顺劈斩打到远程 3–7 次/批（遗留） | [hor-run](investigations/hor-run-2026-12-09/FINDINGS.md) |
 

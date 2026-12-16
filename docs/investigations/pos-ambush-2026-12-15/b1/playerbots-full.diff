@@ -1,0 +1,200 @@
+diff --git a/data/dungeon-routes/658-pit-of-saron.route b/data/dungeon-routes/658-pit-of-saron.route
+index 8f95561d..4d145ff7 100644
+--- a/data/dungeon-routes/658-pit-of-saron.route
++++ b/data/dungeon-routes/658-pit-of-saron.route
+@@ -25,7 +25,7 @@ node 161 565.1 123.9 511.3
+ node 177 577.9 114.4 509.3
+ node 193 590.8 104.9 508.9
+ pack 194 611.9 117.4 508.0 radius=0.0 side=0 elite=1 spawns=201845,201914,201988,202054,202145,202227,202273 hold=577.9,114.4,509.3 pull=24 from=590.8,104.9,508.9 spotwait=60 # 6xSkeletal Slave, 1xDeathwhisper Necrolyte; the Necrolyte patrols (path 2022730) from (610.9,99.5) past the ghoul pack to (622.8,183.7): pulled first, at the south end, from node 193 (35 yd from the ghouls)
+-pack 196 628.5 113.4 510.1 radius=6.2 side=0 elite=4 spawns=201980,202107,202216,202232 hold=577.9,114.4,509.3 pull=24 from=605.0,112.0,508.5 # 1xDeathwhisper Shadowcaster, 2xHungering Ghoul, 1xDeathwhisper Torturer; walking up to it the mage got ahead of the tank, 18 yd from the ghouls, and all four killed it in 1.5 s (pos_drake r7, then a wipe one short at the second ambush): the group waits at node 177
++pack 196 628.5 113.4 510.1 radius=6.2 side=0 elite=4 spawns=201980,202107,202216,202232 hold=577.9,114.4,509.3 pull=24 from=605.0,112.0,508.5 cc=0 # 1xDeathwhisper Shadowcaster, 2xHungering Ghoul, 1xDeathwhisper Torturer; walking up to it the mage got ahead of the tank, 18 yd from the ghouls, and all four killed it in 1.5 s (pos_drake r7, then a wipe one short at the second ambush): the group waits at node 177. Sheep pulled all four onto the mage before the tank engaged (pos-ambush a1 r3), so let the tank pull first.
+ pack 201 710.5 184.7 511.5 radius=0.0 side=1 elite=1 spawns=201897 # 1xWrathbone Laborer
+ node 209 596.4 90.7 512.8
+ pack 210 621.3 77.0 512.4 radius=0.0 side=0 elite=1 spawns=202197 hold=598.0,104.0,506.7 pull=26 from=605.0,92.0,507.5 spotwait=90 # 1xIceborn Proto-Drake (+ Ymirjar Skycaller rider), a patrol (path 2021970) between (626.5,0.7) and (621.3,77.0) that walked into the Laborer fight at pack 247 in 24 of 32 runs and took the rogue or the mage there (pos_head2 r7, pos_tland2 r5): pulled alone at the north end of its walk
+@@ -121,7 +121,7 @@ pack 1330 998.8 -133.6 616.1 radius=5.9 side=0 elite=2 spawns=201982,202174 hold
+ node 1343 1013.9 -125.7 622.8
+ pack 1352 1019.1 -121.8 623.8 radius=0.0 side=0 elite=1 spawns=201889 hold=1013.9,-125.7,622.8 from=1013.9,-125.7,622.8 pull=10 stay=1 # 1xWrathbone Skeleton (hold/from at node 1343, 6.5 yd off: pulled from 12 yd the tank walked back down to 987,-140 and the Skeleton never left its spot 15 yd above, in combat on heal threat, 100-130 s in pos_open/icyfw/forge2 and 300 s to an abort in pos_open2 r4; pack 1376 is 27 yd on)
+ node 1360 1026.8 -116.7 626.6
+-pack 1376 1045.3 -114.1 629.2 radius=10.7 side=0 elite=3 spawns=202015,202085,202257 # 2xFallen Warrior, 1xWrathbone Skeleton
++pack 1376 1045.3 -114.1 629.2 radius=10.7 side=0 elite=3 spawns=202015,202085,202257 hold=1013.9,-125.7,622.8 from=1026.8,-116.7,626.6 fight=1026.8,-116.7,626.6 pull=30 stay=1 cc=0 # 2xFallen Warrior, 1xWrathbone Skeleton. The shaman followed past the tank on the second pull and both Warriors killed it (pos-ambush a1 r2).
+ node 1376 1038.8 -106.2 629.7
+ node 1393 1050.9 -95.7 633.5
+ pack 1397 1053.9 -93.1 632.9 radius=0.0 side=0 elite=1 spawns=201998 # 1xDisturbed Glacial Revenant
+diff --git a/src/Ai/Dungeon/PoS/PoSActions.cpp b/src/Ai/Dungeon/PoS/PoSActions.cpp
+index d1032908..9de09271 100644
+--- a/src/Ai/Dungeon/PoS/PoSActions.cpp
++++ b/src/Ai/Dungeon/PoS/PoSActions.cpp
+@@ -213,6 +213,8 @@ bool IckAndKrickAction::ExplosiveBarrage(Unit* boss)
+         }
+ 
+         // Calculate several potential escape positions
++        bool const isTank = PlayerbotAI::IsTank(bot);
++        bool bestNearTankSpot = false;
+         const int NUM_ANGLES = 16;  // Check 16 different directions
+         const float SAFE_DISTANCE = 7.0f;
+         const float MAX_BOSS_DISTANCE = 30.0f;  // Maximum allowed distance from boss
+@@ -245,10 +247,14 @@ bool IckAndKrickAction::ExplosiveBarrage(Unit* boss)
+             // 3. Distance from boss (closer is better, but still safe)
+             float score = 0.0f;
+ 
+-            // Check distance from all orbs
++            // The shed is 30.6 yd from the tank spot. Leave a step for the return walk, which can cut
++            // through it and stack the next barrage on the tank and healer (pos-ambush a1 r3).
++            bool nearTankSpot = isTank && ICKANDKRICK_TANK_POSITION.GetExactDist2d(potentialPos) <= 23.0f;
+             float minOrbDist = std::numeric_limits<float>::max();
+             for (Unit* orb : orbs)
+             {
++                if (nearTankSpot && orb->GetExactDist2d(potentialPos) <= 6.0f)  // Explosive Barrage (70433)
++                    nearTankSpot = false;
+                 float orbDist = orb->GetDistance2d(potentialPos.GetPositionX(), potentialPos.GetPositionY());
+                 minOrbDist = std::min(minOrbDist, orbDist);
+             }
+@@ -274,9 +280,9 @@ bool IckAndKrickAction::ExplosiveBarrage(Unit* boss)
+                 }
+             }
+ 
+-            // If this is the best position so far, remember it
+-            if (score > bestScore)
++            if (std::tie(nearTankSpot, score) > std::tie(bestNearTankSpot, bestScore))
+             {
++                bestNearTankSpot = nearTankSpot;
+                 bestScore = score;
+                 bestPos = potentialPos;
+                 foundValidPos = true;
+@@ -411,9 +417,16 @@ bool CollapsingIcicleAction::Execute(Event /*event*/)
+     std::vector<Position> const icicles = FallingIcicles(bot);
+     if (icicles.empty())
+         return false;
+-    Unit* center = botAI->IsTank(bot) ? nullptr
+-                   : botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
+-                                        : AI_VALUE(Unit*, "current target");
++    Unit* center = nullptr;
++    if (botAI->IsTank(bot))
++    {
++        // Dodging downhill left the rogue alone with a skeleton that could not descend (pos-ambush a1 r1).
++        if (Creature* skeleton = bot->FindNearestCreature(NPC_WRATHBONE_SKELETON, 20.0f))
++            if (skeleton->IsInCombat() && skeleton->GetPositionZ() > bot->GetPositionZ() + 3.0f)
++                center = skeleton;
++    }
++    else
++        center = botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank") : AI_VALUE(Unit*, "current target");
+     if (center && (center == bot || !center->IsAlive()))
+         center = nullptr;
+     float tx, ty;
+@@ -432,9 +445,10 @@ bool RimefangIcyBlastAction::Execute(Event /*event*/)
+     std::vector<Position> const patches = IcyBlastPatches(bot);
+     if (patches.empty())
+         return false;
+-    Unit* center = botAI->IsTank(bot) ? nullptr
+-                   : botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
+-                                        : FindThreatTarget(bot, "scourgelord tyrannus");
++    // At 1.9 yd/s, detouring to stay in spell range can cost a ranged DPS the next blast (pos-ambush a1 r4).
++    Unit* center = botAI->IsHeal(bot) ? AI_VALUE(Unit*, "main tank")
++                   : botAI->IsTank(bot) || PlayerbotAI::IsRanged(bot) ? nullptr
++                                                                      : FindThreatTarget(bot, "scourgelord tyrannus");
+     if (center && (center == bot || !center->IsAlive()))
+         center = nullptr;
+     float tx, ty;
+diff --git a/src/Ai/Dungeon/PoS/PoSMultipliers.cpp b/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
+index 437ae578..d5751f45 100644
+--- a/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
++++ b/src/Ai/Dungeon/PoS/PoSMultipliers.cpp
+@@ -9,12 +9,39 @@
+ #include "ChooseTargetActions.h"
+ #include "GenericSpellActions.h"
+ #include "MovementActions.h"
++#include "Playerbots.h"
+ #include "PoSActions.h"
+ #include "PoSTriggers.h"
+ #include "ThreatHelpers.h"
+ 
+ float ColdwraithMultiplier::GetValue(Action* action)
+ {
++    // Fleeing a tanked Warrior can put the Coldwraith beyond the tank's healer leash.
++    if (dynamic_cast<FleeAction*>(action) && PlayerbotAI::IsHeal(bot))
++    {
++        Unit* target = AI_VALUE(Unit*, "current target");
++        Unit* tank = AI_VALUE(Unit*, "main tank");
++        if (!tank || !tank->IsPlayer() || !target || target->GetEntry() != NPC_FALLEN_WARRIOR || !target->IsSummon() ||
++            target->GetVictim() != tank)
++            return 1.0f;
++
++        PlayerbotAI* tankAI = GET_PLAYERBOT_AI(tank->ToPlayer());
++        if (!tankAI)
++            return 1.0f;
++
++        for (Unit* attacker : bot->getAttackers())
++            if (attacker->IsWithinMeleeRange(bot))
++                return 1.0f;
++
++        float const margin = tankAI->GetRange("heal") - sPlayerbotAIConfig.FleeDistance;
++        for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++            if (Unit* unit = botAI->GetUnit(guid))
++                if (unit->GetEntry() == NPC_WRATHBONE_COLDWRAITH && unit->IsAlive() && bot->GetExactDist(unit) > margin)
++                    return 0.0f;
++
++        return 1.0f;
++    }
++
+     if (!PlayerbotAI::IsDps(bot))
+         return 1.0f;
+     if (!dynamic_cast<DpsAssistAction*>(action) && action->getThreatType() != Action::ActionThreatType::Aoe)
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.cpp b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+index 9faae7c6..41d785db 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.cpp
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.cpp
+@@ -6,6 +6,29 @@
+ 
+ #include "PoSStrategy.h"
+ #include "PoSMultipliers.h"
++#include "PoSTriggers.h"
++#include "Playerbots.h"
++
++void WotlkDungeonPoSStrategy::AppendTargetExclusions(GuidSet& exclusions, TargetValueExclusionType type)
++{
++    TrashCcPullStrategy::AppendTargetExclusions(exclusions, type);
++    Player* bot = botAI->GetBot();
++    if (type != TargetValueExclusionType::TankTarget || !PlayerbotAI::IsTank(bot))
++        return;
++
++    // Chasing a taunted caster turned the tank's back to four Warriors for five seconds (pos-ambush a1 r4).
++    uint32 warriors = 0;
++    for (Unit* attacker : bot->getAttackers())
++        if (attacker->GetEntry() == NPC_FALLEN_WARRIOR && attacker->IsSummon() && bot->IsWithinMeleeRange(attacker))
++            ++warriors;
++    if (warriors < 3)
++        return;
++
++    for (Unit* attacker : bot->getAttackers())
++        if (attacker->GetEntry() == NPC_WRATHBONE_COLDWRAITH && attacker->GetVictim() == bot &&
++            !bot->IsWithinMeleeRange(attacker))
++            exclusions.insert(attacker->GetGUID());
++}
+ 
+ void WotlkDungeonPoSStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ {
+diff --git a/src/Ai/Dungeon/PoS/PoSStrategy.h b/src/Ai/Dungeon/PoS/PoSStrategy.h
+index d455d379..557309bb 100644
+--- a/src/Ai/Dungeon/PoS/PoSStrategy.h
++++ b/src/Ai/Dungeon/PoS/PoSStrategy.h
+@@ -16,6 +16,7 @@ class WotlkDungeonPoSStrategy : public TrashCcPullStrategy
+ public:
+     WotlkDungeonPoSStrategy(PlayerbotAI* botAI) : TrashCcPullStrategy(botAI) {}
+     std::string const getName() override { return "wotlk-pos"; }
++    void AppendTargetExclusions(GuidSet& exclusions, TargetValueExclusionType type) override;
+     void InitTriggers(std::vector<TriggerNode*>& triggers) override;
+     void InitMultipliers(std::vector<Multiplier*>& multipliers) override;
+ };
+diff --git a/src/Ai/Dungeon/PoS/PoSTriggers.h b/src/Ai/Dungeon/PoS/PoSTriggers.h
+index 07007e7e..766bfb63 100644
+--- a/src/Ai/Dungeon/PoS/PoSTriggers.h
++++ b/src/Ai/Dungeon/PoS/PoSTriggers.h
+@@ -22,6 +22,8 @@ enum PitOfSaronIDs
+     NPC_TYRANNUS                        = 36658,
+     NPC_RIMEFANG                        = 36661,
+     NPC_FROSTBITE_STALKER               = 20061,  // Wrathbone Coldwraith's Freezing Circle
++    NPC_FALLEN_WARRIOR                  = 36841,
++    NPC_WRATHBONE_SKELETON              = 36877,
+     NPC_WRATHBONE_COLDWRAITH            = 36842,
+ 
+     //GameObjects
