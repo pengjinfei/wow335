@@ -1,0 +1,55 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1586 | 2 | 2 | 15 |
+| summoned 1680 | 3 | 3 | 5 |
+| pack 1473 | 1 | 1 | 2 |
+| pack 1533 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 10 | j1/realm6 | 2410 | tank | pack 1586 | hp 46% |
+| 5 | j1/realm3 | 2569 | tank | pack 1586 | hp 43% |
+| 3 | j1/realm1 | 2570 | tank | summoned 1680 | hp 33% |
+| 2 | j1/realm5 | 2257 | tank | pack 1473 | hp 38% |
+| 2 | j1/realm3 | 2529 | tank | pack 1533 | hp 45% |
+| 2 | j1/realm2 | 2680 | tank | summoned 1680 | hp 34% |
+| 0 | j1/realm6 | 2595 | tank | summoned 1680 | hp 32% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 1680 | 2 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | j1/realm7 | 2559 | Scourgelord Tyrannus | summoned 1680 | stalled hp=67% |
+| 0 | j1/realm7 | 2559 | Rimefang | summoned 1680 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 56 | 1 | 1 | 6 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 6 | j1/realm2 | 38 | entry 36788 guid 10 | pack 56 | 60 hits, hp 0% -> 0% |

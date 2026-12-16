@@ -17,13 +17,13 @@
 
 | 副本 | 最近一批 | 主要剩余 | 记录 |
 |---|---|---|---|
-| 岩石大厅 | **16/16 击杀、0 死亡**（h40+h41，`ws-hos-1215i`，12-15 本机；已推送 playerbots `6776da09`） | 回归中 PoS 第二次伏击 2/2 崩、AN 阿努巴拉克法师走进践踏（均与 HoS 改动无关，待查） | [hos-run](investigations/hos-run-2026-12-14/FINDINGS.md)、[回归](investigations/regress-hos-2026-12-15/FINDINGS.md) |
+| 岩石大厅 | **16/16 击杀、0 死亡**（h40+h41，`ws-hos-1215i`，12-15 本机；已推送 playerbots `6776da09`） | PoS 第二次伏击已复验通过。AN 哈多诺克斯团灭、阿努巴拉克法师走进践踏待查 | [hos-run](investigations/hos-run-2026-12-14/FINDINGS.md)、[回归](investigations/regress-hos-2026-12-15/FINDINGS.md) |
 | 紫罗兰监狱 | **18/18 击杀、零死亡、无重开**（12-15 Windows WSL，`ws-vh-1215g`，已推送 playerbots `8e7e5287`） | 增援首秒集火、重复条目超时、Xevozz 低血 | [整本记录](testing/bosses/heroic-vh-run/README.md) |
 | 魔枢 | **6/6 击杀、0 死亡**（nx_spike，`ws-nexus-1213d`，12-13 Windows WSL；本地提交未推送） | 1640 Crystalline Protector 偶被 90 秒无进展跳过（不伤人） | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md) |
 | 闪电大厅 | **12/12 击杀、0 死亡**（hol_579 + hol_spotover，`ws-hol-1212l/m`，12-13 Windows WSL；已合并推送） | 艾欧纳火花电到人次数每批 10–400 波动；627 打完前 655 进场 0–2/6 | [HoL](testing/bosses/heroic-hol-run/README.md)、[hol-run](investigations/hol-run-2026-12-12/FINDINGS.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
 | 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
-| 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
+| 萨隆矿坑 | **16/16 击杀、零死亡、零中止**（12-16 本机 k1 + k2） | [第二次伏击复验](investigations/pos-ambush-2026-12-15/FINDINGS.md)上下层 32 波零死，后续回归留意躲圈后治疗距离 | [PoS](testing/bosses/heroic-pos/README.md) |
 | 乌特加德之巅 | **16/16 击杀、0 死亡**（b18+b19，`ws-up-1212g`，12-12 本机；已合并 main） | 核心已补 47574 左侧冰云目标条件（未跑批）；遗留：狼锁定+远程猎手偶发死人（32 场 3 次）、Gortok 法师没人奶（1 次） | [UP](testing/bosses/heroic-up-run/README.md)、[up-run](investigations/up-run-2026-12-11/FINDINGS.md) |
 | 映像大厅（219 档） | **8/8+8/8 零死亡两次**（aj219/aj219b、al219/al219b）；最终二进制 6/6 零死亡（regress r7，12-11） | 逃亡两墙之间顺劈斩打到远程 3–7 次/批（遗留） | [hor-run](investigations/hor-run-2026-12-09/FINDINGS.md) |
 
@@ -69,7 +69,7 @@
 - 2026-12-13 home-mbp 灵魂洪炉**稳定通关**：ws-fos-1212t 入口整本连续 16 场全击杀、零死亡、无中止（fos_k9 b1+b2）。改动只在 FoS 层与 632 路线：Wailing Souls 实为 CONE_LINE 带子（每侧≈7.9 码、转向随机）——被点名者读条时走近、线上先等第一跳再反向、出带先打断读条，全员避 Well of Souls 等候；Bronjahm 风暴阶段全员进圈叠人、不 flee、萨满战栗图腾、牧师自己 Fear Ward；Mirrored Soul 期间照样打断 Phantom Blast；治疗/远程离 Reaper 18 码（落点按地面高度判坦克视线）；pack 180/732 cc=0、840 巡逻路径上等。核心 H 撤回，核心无改动；不涉共享层，未做跨副本回归。遗留：闷棍从不成功、戒律牧师只刷盾。playerbots `8e54799f`（main `24acf90e`），12-13 已合并推送 fork。见 [fos-run-2026-12-12](investigations/fos-run-2026-12-12/FINDINGS.md)。
 - 2026-12-13 home-mbp 乌特加德城堡**稳定通关**：ws-uk-1213j 入口整本 b12+b13 连续 16 场全击杀、零死亡、无中止（首次达到结项标准）。路线 F1–F4/F6（熔炉房拉怪点）；共享层：拉怪结束判据 F5/F8/F9、盗贼闷棍按真人接近（警觉半径、从背后、扰乱转身、等待点）F12、萨满净化攻击者增益 F13；UK 层：灾祸打击治疗门 F10、黑暗粉碎避让 F11、原始幼龙非坦克站侧后且查地面 F14b。12-13 已合并推送 fork（playerbots `e4031b7d`）。最终二进制跨副本回归 16 场 15 击杀；HoR 中止 1 场是 realm 6 角色缺准入任务 24710/24712（环境）；死亡 4 人次（VH 传送门刷在牧师旁、HoL 坦克副目标仇恨、AK 塔达拉姆拥抱、HoL 艾欧纳尔火花），都不在改动路径上。遗留：1729 幼龙先打非坦克、加怪时坦克换目标、闷棍成功率低等，见 [uk-run-2026-12-13](investigations/uk-run-2026-12-13/FINDINGS.md)、[regress-uk-2026-12-13](investigations/regress-uk-2026-12-13/FINDINGS.md)。
 - 2026-12-13 Windows WSL 闪电大厅**稳定通关**：hol_579 + hol_spotover 连续 12 场全击杀、零死亡、无中止（用户定的判据：一批 6/6 零死亡）。路线：坡底等待、1160/627/579 拉怪点按视线和游走范围重选、655 挂在 627 后；HoL 层：洛肯新星逃离先验路径、艾欧纳火花在治疗射程内风筝。共享层：pass 段被打的掉队者算在战斗（只有 HoL 路线有 pass）、队伍被打时不吃喝、拉怪点等满后走过去拉（领队打架 >10 s 才重新计时）。跨副本回归 reg_a/b/c 15/18：魔枢 1181 卡死（10–11 月已有）、AK 暮光厅团灭（已知）、魔枢 1676 卡死（1212m 引入，1212n 修正后 3/3）。playerbots `eeea9fd6`（合并 fork main 后 `2165996f`）。见 [hol-run](investigations/hol-run-2026-12-12/FINDINGS.md)。
-- 2026-12-15 本机岩石大厅**稳定通关**：ws-hos-1215i 入口整本 h40+h41 连续 16 场全击杀、零死亡、无中止。Tribunal 按攻略站位（坦克守楼梯脚、远程在房间里 20 码外），不追楼梯上的唤雷者、坦克只在半血以上去打停在楼梯脚的；近战躲护卫顺劈；躲黑暗物质先断自己的读条、落点靠集合点；构造体短路、圣女悲伤风暴各有躲避。共享层只改一处：自己和主坦克同处迷惑/可打断昏迷时不放人人为己（取代 AN 克里克希尔专用乘数）。跨副本回归 32 场 30 击杀：PoS 第二次伏击 r3 团灭、r4 死 4（以往 5 次回归 0 死，待查，候选魔枢合并 e9344565 的拉怪点等待规则与牧师治疗变少）、AN 哈多诺克斯团灭（已知遗留），均无迷惑/昏迷光环、不经过本次改动。见 [hos-run](investigations/hos-run-2026-12-14/FINDINGS.md)、[regress-hos](investigations/regress-hos-2026-12-15/FINDINGS.md)；原始数据在 `../wow335-data/investigations/`。
+- 2026-12-15 本机岩石大厅**稳定通关**：ws-hos-1215i 入口整本 h40+h41 连续 16 场全击杀、零死亡、无中止。Tribunal 按攻略站位（坦克守楼梯脚、远程在房间里 20 码外），不追楼梯上的唤雷者、坦克只在半血以上去打停在楼梯脚的；近战躲护卫顺劈；躲黑暗物质先断自己的读条、落点靠集合点；构造体短路、圣女悲伤风暴各有躲避。共享层只改一处：自己和主坦克同处迷惑/可打断昏迷时不放人人为己（取代 AN 克里克希尔专用乘数）。跨副本回归 32 场 30 击杀：PoS 第二次伏击 r3 团灭、r4 死 4（[12-16 复验 16 场零死亡](investigations/pos-ambush-2026-12-15/FINDINGS.md)）、AN 哈多诺克斯团灭（已知遗留），均无迷惑/昏迷光环、不经过本次改动。见 [hos-run](investigations/hos-run-2026-12-14/FINDINGS.md)、[regress-hos](investigations/regress-hos-2026-12-15/FINDINGS.md)；原始数据在 `../wow335-data/investigations/`。
 - 2026-12-15 home-mbp 闪电大厅**标准结项**：`ws-hol-t2` 加路线 V7 加 602 新导航网格，b23+b24 连续 16 场全击杀、零死亡、无中止。从 main 起共跑 24 批 192 场。死因按顺序清掉：巡逻巨人、坡顶 627/655 巡逻、泰坦先锋毒矛、1180 先开非坦克、熔渣坑掉到下层网格、579 集合点吸到坡下、艾欧纳火花。改动都只在 HoL（路线、`src/Ai/Dungeon/HoL/`、602 网格 `walkableHeight 13`），没做跨副本回归；全部未提交。遗留 7 项（627 拉怪点在火元素激怒范围内、雕像唤醒、700/沃尔坎、火花波动等），见 [hol-run-2026-12-14](investigations/hol-run-2026-12-14/FINDINGS.md)。
 - 2026-12-13 Windows WSL 魔枢**通关**：nx_spike 6/6 击杀、零死亡、无中止（`ws-nexus-1213d`）。魔枢层：裂隙目标只在阿诺玛鲁斯战生效（1181 卡死根因：路边裂隙与 dps assist 每刻互抢目标）、奥莫洛克尖刺立着时只从尖刺里走出。共享层：拉怪点等待只在领队离开 40 码后回来或死亡后重新计时（修正 HoL 线 2165996f 在魔枢 1640 的卡死）。回归 6 本有拉怪点的副本 6/6 击杀、2 死（与改动无关）。见 [nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md)。
 - 2026-12-13 本机英雄安卡赫特整本**稳定通关**（分支 ak-2026-12-13，已合并 fork main 并推送）：
@@ -92,7 +92,7 @@
 
 - 一次一个变量，每批至少 5 场；12:00 每日重置在测试机上由重启脚本关掉（需要本机有标记文件 `azerothcore-wotlk/env/dist/etc/no-daily-instance-reset`，脚本启动前把 `instance_reset` 推后一年；没有标记就照常重置，启动输出会提示；重置钟点 2026-12-08 起改为北京时间 04:00，`Instance.ResetTimeHour = 20`，按 UTC 计）；Mac 插电开盖（电池上 caffeinate 无效），跑时监控电源。
 - 不改装备/作弊/难度/补给，不预清 NPC，不同步上游；编译、推送须征得同意。
-- 查库只用只读账号 codex_ro，cnf 放 /private/tmp 私有目录，用完删除。
+- 查库只用只读账号（home-mbp 用 codex_ro，本机 PoS 用 codex_pos_ro）。长期配置 ~/.config/wow335/mysql-ro.cnf 不入库，放在 /private/tmp 私有目录的临时副本用完删除。
 - 批次分析：`python3 tools/runlab/segments.py --route <route> <批次目录>`；单场回放 `tools/runlab/replay.py`。
 
 [11-14 HoS 交接](testing/HANDOVER-2026-11-14-HOS.md) · [上一版入口（HoS D1–V1 批次表）](testing/archive/START-HERE-2026-11-14-hos-batches.md) · [Boss 台账](testing/BOSS-LEDGER.md) · [测试文档规则](testing/README.md)

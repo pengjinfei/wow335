@@ -25,6 +25,7 @@ def res(t, m, alive=True):
 
 rows = [res(0, m) for m in MEMBERS] + [state(0, m, f"pos:{i}.0,0.0,10.0") for i, m in enumerate(MEMBERS)]
 rows += [
+    state(50, "1141", "tank_state:engine=0 entry=27960 orientation=0.0000", dst="90"),
     state(100, "1141", "tank_actions:0:|A:melee - OK|A:taunt", dst="90"),
     state(100, "1141", "tank_actions:1: - USELESS", dst="90"),  # second chunk of the same list
     state(200, "90", "creature_engage:victim=x victim_member=true pos=5.0,6.0,10.0 origin:spawn_id=11", dst="1141", entry="27960"),
@@ -53,6 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
     d = replay.build(path)
 
 assert [m["guid"] for m in d["members"]] == MEMBERS, d["members"]
+assert [e[6] for e in d["events"] if e[1] == "tstate"] == ["engine=0 entry=27960 orientation=0.0000"]
 assert d["wipes"] == [(500000, 545000)], d["wipes"]  # collapse = first death within 60 s of the last
 actions = [e for e in d["events"] if e[1] == "action"]
 assert len(actions) == 1 and actions[0][6] == "|A:melee - OK|A:taunt - USELESS", actions

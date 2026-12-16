@@ -1,0 +1,71 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1376 | 1 | 1 | 6 |
+| pack 1586 | 4 | 3 | 6 |
+| pack 1330 | 1 | 1 | 4 |
+| summoned 960 | 1 | 1 | 2 |
+| summoned 1680 | 1 | 1 | 1 |
+| summoned 1000 | 1 | 1 | 1 |
+| pack 196 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 6 | h1/realm1 | 2405 | tank | pack 1376 | hp 48% |
+| 4 | h1/realm1 | 2328 | tank | pack 1330 | hp 46% |
+| 3 | h1/realm4 | 2391 | tank | pack 1586 | hp 42% |
+| 2 | h1/realm2 | 1666 | tank | summoned 960 | hp 41% |
+| 1 | h1/realm6 | 2537 | tank | pack 1586 | hp 38% |
+| 1 | h1/realm6 | 2526 | tank | pack 1586 | hp 42% |
+| 1 | h1/realm3 | 2423 | tank | summoned 1680 | hp 22% |
+| 1 | h1/realm1 | 2005 | tank | summoned 1000 | hp 39% |
+| 1 | h1/realm8 | 2660 | tank | pack 1586 | hp 43% |
+| 1 | h1/realm8 | 443 | tank | pack 196 | hp 42% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| summoned 1000 | 2 | 1 | 0 |
+| summoned 1680 | 4 | 2 | 0 |
+| pack 210 | 1 | 1 | 0 |
+| pack 1397 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | h1/realm8 | 1898 | Wrathbone Coldwraith | summoned 1000 | stalled hp=93% |
+| 0 | h1/realm8 | 1898 | Fallen Warrior | summoned 1000 | stalled hp=95% |
+| 0 | h1/realm8 | 2456 | Disturbed Glacial Revenant | pack 1397 | stalled hp=15% |
+| 0 | h1/realm7 | 2720 | Scourgelord Tyrannus | summoned 1680 | stalled hp=23% |
+| 0 | h1/realm7 | 2720 | Rimefang | summoned 1680 | stalled hp=100% |
+| 0 | h1/realm2 | 499 | Ymirjar Skycaller | pack 210 | stalled hp=71% |
+| 0 | h1/realm1 | 2811 | Scourgelord Tyrannus | summoned 1680 | stalled hp=31% |
+| 0 | h1/realm1 | 2811 | Rimefang | summoned 1680 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 56 | 2 | 2 | 6 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | h1/realm6 | 40 | entry 36788 guid 10 | pack 56 | 33 hits, hp 2% -> 0% |
+| 2 | h1/realm1 | 41 | entry 36788 guid 10 | pack 56 | 21 hits, hp 0% -> 0% |
