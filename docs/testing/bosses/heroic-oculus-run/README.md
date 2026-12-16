@@ -1,5 +1,7 @@
 # 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
 
+2026-12-16 [英雄魔环入口复验](../../../investigations/oc-run-2026-12-16/FINDINGS.md)通过。WSL 同版 18/18，零死亡、无中止、尾王战中零脱骑。翡翠龙最低采样 43.7%。
+
 设计：[08-整本通关与AI带队](../../../08-整本通关与AI带队-设计.md)。逐 boss 隔离记录见 [heroic-oculus](../heroic-oculus/README.md)。
 
 **2026-12-12 home-mbp 稳定通关**：ws-oc-1212p 连续 16 场全击杀、零死亡、无中止（oc_full8g + oc_full8h，每场约 16 分钟）。阵容 ilvl 200 档。
