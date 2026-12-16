@@ -1,0 +1,40 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+none
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 5 | 2 | 0 |
+| entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 4 | 2 | 0 |
+| boss 261 | 4 | 3 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | d1/realm3 | 349 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm4 | 352 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | d1/realm3 | 349 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm1 | 357 | Skittering Swarmer | entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm1 | 357 | Skittering Infector | entry 14881 + entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm7 | 325 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | d1/realm6 | 322 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm6 | 322 | Krik'thir the Gatewatcher | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | d1/realm5 | 330 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+| 0 | d1/realm4 | 352 | Krik'thir the Gatewatcher | boss 261 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

@@ -1,0 +1,41 @@
+runs: 2
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 515 | 1 | 1 | 20 |
+| pack 644 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 20 | r2/realm5 | 578 | tank | pack 515 | hp 46% |
+| 2 | r1/realm6 | 700 | tank | pack 644 | hp 49% |
+
+## combat_holder
+
+none
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 670 | 1 | 1 | 12 |
+| entry 26928 + entry 26929 + entry 26930 | 1 | 1 | 12 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 12 | r2/realm5 | 890 | entry 26731 guid 105 | boss 670 | 21 hits, hp 0% -> 0% |
+| 12 | r1/realm6 | 855 | entry 26731 guid 105 | entry 26928 + entry 26929 + entry 26930 | 27 hits, hp 7% -> 0% |

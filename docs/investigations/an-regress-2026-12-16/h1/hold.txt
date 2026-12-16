@@ -1,0 +1,8 @@
+h1 realm1 ahead {} skips {} pending {}
+h1 realm2 ahead {} skips {} pending {}
+h1 realm3 ahead {} skips {} pending {'5 dup=false wait=true moving=true': 1, '6 dup=true wait=true moving=true': 1, '18 dup=true wait=true moving=true': 1}
+h1 realm4 ahead {} skips {} pending {'18 dup=false wait=true moving=true': 1, '18 dup=true wait=true moving=true': 1}
+h1 realm5 ahead {} skips {} pending {'18 dup=false wait=true moving=true': 1}
+h1 realm6 ahead {} skips {} pending {'6 dup=true wait=true moving=true': 2, '18 dup=false wait=true moving=true': 1, '18 dup=true wait=true moving=true': 1}
+h1 realm7 ahead {'224': 1} skips {} pending {'6 dup=true wait=true moving=true': 1, '18 dup=false wait=true moving=true': 1}
+h1 realm8 ahead {} skips {} pending {'6 dup=true wait=true moving=true': 1}

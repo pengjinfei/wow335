@@ -1,0 +1,48 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 261 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | f2/realm1 | 199 | tank | pack 261 | hp 42% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | 6 | 2 | 0 |
+| entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | 7 | 3 | 0 |
+| boss 261 | 3 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | f2/realm2 | 344 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f2/realm2 | 344 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f2/realm7 | 330 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f2/realm8 | 324 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f2/realm7 | 330 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+| 0 | f2/realm5 | 339 | Skittering Swarmer | boss 261 | stalled hp=100% |
+| 0 | f2/realm5 | 339 | Skittering Infector | boss 261 | stalled hp=100% |
+| 0 | f2/realm1 | 342 | Skittering Swarmer | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f2/realm1 | 342 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 | stalled hp=100% |
+| 0 | f2/realm8 | 324 | Skittering Infector | entry 28735 + entry 28736 + entry 29062 + entry 29063 + entry 29064 + entry 29096 + entry 29097 + entry 29098 + entry 29153 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

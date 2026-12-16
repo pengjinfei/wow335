@@ -1,0 +1,13 @@
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -474,7 +474,9 @@
+             // The hold point out of the leader's reach: left on Taldaram's lowered platform it stands 44 yd from the
+             // Twilight hall's hold point and 28 yd above it, and every move straight there was refused for eight
+             // minutes (Ahn'kahet, run 2402). The route's own nodes lead to that hold point, so walk them instead.
+-            if (!moved)
++            // An order to return to the group can still be pending. Walking ahead instead pulls the next pack.
++            if (!moved && !IsDuplicateMove(item->holdX, item->holdY, item->holdZ) &&
++                !IsWaitingForLastMove(MovementPriority::MOVEMENT_NORMAL))
+                 moved = MoveToFloorNodeAhead(*route, AI_VALUE(float, "dungeon run progress")) != nullptr;
+             if (TraceDue())
+                 LOG_DEBUG("playerbots", "dungeon-run bot={} leading the group to the hold point of item={} moved={}",

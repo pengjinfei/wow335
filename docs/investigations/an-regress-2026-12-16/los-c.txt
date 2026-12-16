@@ -1,0 +1,7 @@
+{'priest': (563.16, 234.11, 224.04), 'ally': (570.83, 240.48, 224.22), 'tank': (569.43, 246.26, 223.44), 'mage': (538.34, 265.08, 223.44), 'shaman': (539.81, 267.61, 223.44), 'mageSide': (550.03, 266, 223.45), 'shamanSide': (549.83, 268.4, 223.44), 'healerSide': (558.13, 248.75, 223.44), 'healerOut': (572.36, 238.55, -200000.0)}
+priest ally AC> los map=601 from=(563.2,234.1,224.04) to=(570.8,240.5,224.22) dist2d=10.0 los=true vmap_floor_from=224.04 vmap_floor_to=224.22 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+priest tank AC> los map=601 from=(563.2,234.1,224.04) to=(569.4,246.3,223.44) dist2d=13.7 los=true vmap_floor_from=224.04 vmap_floor_to=223.44 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+mage mageSide AC> los map=601 from=(538.3,265.1,223.44) to=(550.0,266.0,223.45) dist2d=11.7 los=true vmap_floor_from=223.44 vmap_floor_to=223.45 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+shaman shamanSide AC> los map=601 from=(539.8,267.6,223.44) to=(549.8,268.4,223.44) dist2d=10.1 los=true vmap_floor_from=223.44 vmap_floor_to=223.44 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+ally healerSide AC> los map=601 from=(570.8,240.5,224.22) to=(558.1,248.8,223.44) dist2d=15.2 los=true vmap_floor_from=224.22 vmap_floor_to=223.44 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00
+ally healerOut AC> los map=601 from=(570.8,240.5,224.22) to=(572.4,238.6,-200000.00) dist2d=2.5 los=false vmap_floor_from=224.22 vmap_floor_to=-200000.00 liquid_to=0 liquid_level=-100000.00 liquid_floor=-100000.00

@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-16T11:02:51.319201+08:00",
+  "plan": {
+    "1": "an",
+    "2": "an",
+    "3": "an",
+    "4": "an",
+    "5": "an",
+    "6": "an",
+    "7": "an",
+    "8": "an"
+  },
+  "sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/601-azjol-nerub.route": "78b8bd68b61449fa1dc049dba8cfcec21e6d18a77dda07137e1a06778ceca292",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "binary": "azerothcore-wotlk/var/bin/ws-an-1216b",
+  "repositories": {
+    "management": {
+      "branch": "an-2026-12-16",
+      "head": "924753ddc02cd551ce1d3adad4d85db0efdba58b",
+      "status": [
+        " M tools/route-gen/overrides/601-azjol-nerub.txt",
+        "?? azerothcore-wotlk",
+        "?? data",
+        "?? docs/investigations/an-regress-2026-12-16/"
+      ]
+    },
+    "core": {
+      "branch": "an-2026-12-16",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "an-2026-12-16",
+      "head": "5680d08751702e4a3db2542381df3a48f1b5a6a2",
+      "status": [
+        " M data/dungeon-routes/601-azjol-nerub.route",
+        " M src/Ai/Dungeon/AN/ANMultipliers.cpp",
+        " M src/Ai/Dungeon/AN/ANMultipliers.h",
+        " M src/Ai/Dungeon/AN/ANStrategy.cpp"
+      ],
+      "diff_sha256": "3192de125b2de0a0983d4db700086b9738e7a4133f31bae817e2cb730b5c7978"
+    },
+    "raidtest": {
+      "branch": "an-2026-12-16",
+      "head": "7fc00f331a27bfbdbb822268b0fa9ab640838ac8",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "controller_sha256": "6e657cacf7c454bef7aa7a492e859df9f97e3ef6ca39d189a34549d93256f4a6",
+  "plan_sha256": "e2efa4b59d212d01ec0564ba4285c79a4eeed091911a0651726e6d372f6c3c27",
+  "runtime_world_config_sha256": {
+    "1": "8f977a377f3bc89b87c765af0ef97757fea525547be2f7027001dedda2f23093",
+    "2": "319f901ca2e55b7d2a2ee7d031bc836d97174672132b6d6580d43c778eaa70c6",
+    "3": "e9572141c79ec77d5f26fe7964dba18992db89e118a3c6311d9c034828c88e78",
+    "4": "f2bd128776026f5507ae6a59a41bd857a94e16fb493dce22bb4922770d26529d",
+    "5": "d8cc32d537eb21e7d8afc8503cb6fd66a78d88b29fe9227ba6b2601ed0f5d7d8",
+    "6": "8506bffceeea9948a4fbc57b2ae437da4f711341425179720c95c9bc39ade956",
+    "7": "1041330033cb9f6ddff9a1a1aaac557b0ea7ecb54bef354d5a81aa1d1bb10577",
+    "8": "f59df72820a7d7805d1d0bc3cd93df23a5eadb01117debb6d42fab0c69707ca8"
+  },
+  "original_pmon": {
+    "1": {
+      "exists": true,
+      "sha256": "3b9198b9d91b0bf0b72def1b0105e606424a0c5fec554655ba0f3c9291bddbd3"
+    },
+    "2": {
+      "exists": false,
+      "sha256": null
+    },
+    "3": {
+      "exists": false,
+      "sha256": null
+    },
+    "4": {
+      "exists": false,
+      "sha256": null
+    },
+    "5": {
+      "exists": false,
+      "sha256": null
+    },
+    "6": {
+      "exists": false,
+      "sha256": null
+    },
+    "7": {
+      "exists": true,
+      "sha256": "dc04981e09a81d5760c4e33be036392cc745ce4b33c03b5c3ce430e0bde98ba4"
+    },
+    "8": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "private_directory": "/private/tmp/an-ro-pm7TNdO1",
+  "react": 100,
+  "playerbots_conf_sha256": {
+    "original": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "run": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba"
+  }
+}
