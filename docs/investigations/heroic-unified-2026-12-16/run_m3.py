@@ -26,6 +26,24 @@ CORE = ROOT / "azerothcore-wotlk"
 EVIDENCE = ROOT / "docs/investigations/hos-tribunal-taunt-targets-2026-11-06/evidence"
 HELPERS = runpy.run_path(str(EVIDENCE / "tribunal-healer-smash-2026-11-12/run_checkpoint.py"))
 query, unfinished, sha = (HELPERS[name] for name in ("query", "unfinished", "sha"))
+MYSQL_PORT = os.environ.get("HEROIC_MYSQL_PORT", "3306")  # 3316 on the Windows WSL box; the shared helper is fixed at 3306
+
+
+def query(sql, realm=1):
+    assert sql.lstrip().upper().startswith("SELECT ")
+    database = "acore_characters" + (str(realm) if realm > 1 else "")
+    args = [HELPERS["MYSQL"], "--defaults-extra-file=" + os.environ["WOW335_MYSQL_RO_DEFAULTS"],
+            "--protocol=TCP", "--host=127.0.0.1", "--port=" + MYSQL_PORT, "--batch", "--raw",
+            "--skip-column-names", database, "--execute", sql]
+    for attempt in range(5):
+        result = subprocess.run(args, capture_output=True, text=True, timeout=30)
+        if result.returncode == 0:
+            return result.stdout
+        if attempt < 4:
+            time.sleep(1)
+    raise RuntimeError("Read-only local database query failed; credentials omitted")
+
+
 # key: scenario, map, route, PreparationX marker, kill marker in the scenario, preflight and dispatch reset budgets (s)
 DUNGEONS = dict(
     uk=("heroic-uk-run-h5g", 574, "574-utgarde-keep.route", "153.8", "KillOnInstanceData = 2:3", 7200, 6900),
