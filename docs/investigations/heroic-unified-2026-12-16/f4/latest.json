@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-17T16:06:35.573168+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2832,
+      "attempt": 1788430055,
+      "started_at": "2026-12-17 15:24:05",
+      "scenario": "heroic-dtk-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:51:40",
+      "terminal_row": "2832\t2026-12-17 15:51:40\t1788430055\tkill\t1654449\t0\tboss state completion"
+    },
+    {
+      "realm": 2,
+      "run": 2818,
+      "attempt": 1788430041,
+      "started_at": "2026-12-17 15:24:16",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 16:03:38",
+      "terminal_row": "2818\t2026-12-17 16:03:38\t1788430041\tkill\t2361430\t0\tboss state completion"
+    },
+    {
+      "realm": 3,
+      "run": 2828,
+      "attempt": 1788430051,
+      "started_at": "2026-12-17 15:24:30",
+      "scenario": "heroic-gd-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:53:07",
+      "terminal_row": "2828\t2026-12-17 15:53:07\t1788430051\taborted\t1716650\t0\tno progress for 300 s at 988 yd (tank at 1747.1,755.7,114.7)"
+    },
+    {
+      "realm": 4,
+      "run": 2824,
+      "attempt": 1788430048,
+      "started_at": "2026-12-17 15:24:42",
+      "scenario": "heroic-uk-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:55:15",
+      "terminal_row": "2824\t2026-12-17 15:55:15\t1788430048\tkill\t1832574\t0\tinstance data completion"
+    },
+    {
+      "realm": 5,
+      "run": 2786,
+      "attempt": 1788430009,
+      "started_at": "2026-12-17 15:24:53",
+      "scenario": "heroic-dtk-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:52:33",
+      "terminal_row": "2786\t2026-12-17 15:52:33\t1788430009\tkill\t1658836\t0\tboss state completion"
+    },
+    {
+      "realm": 6,
+      "run": 2755,
+      "attempt": 1788429978,
+      "started_at": "2026-12-17 15:25:05",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": false
+    },
+    {
+      "realm": 7,
+      "run": 2775,
+      "attempt": 1788429998,
+      "started_at": "2026-12-17 15:25:19",
+      "scenario": "heroic-gd-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:53:50",
+      "terminal_row": "2775\t2026-12-17 15:53:50\t1788429998\tkill\t1710469\t0\tboss state completion"
+    },
+    {
+      "realm": 8,
+      "run": 2753,
+      "attempt": 1788429976,
+      "started_at": "2026-12-17 15:25:32",
+      "scenario": "heroic-uk-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 15:53:42",
+      "terminal_row": "2753\t2026-12-17 15:53:42\t1788429976\tkill\t1688418\t0\tinstance data completion"
+    }
+  ],
+  "progress": [
+    {
+      "realm": 6,
+      "latest": "2480246\troute_progress:along=2514 pos=285.6,12.8,-16.6 alive=5/5 combat=true"
+    }
+  ]
+}

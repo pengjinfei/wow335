@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-17T15:23:54.868843+08:00",
+  "frozen_inputs": 21,
+  "other_unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "interrupted_a1": {
+    "1": 2798,
+    "2": 2784,
+    "3": 2794
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_pos_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "cbc9b81f4d80b51cddbbbe25b7608af2d794711c",
+      "status": [
+        "?? docs/investigations/heroic-unified-2026-12-16/chain_fix3.sh",
+        "?? docs/investigations/heroic-unified-2026-12-16/f4/",
+        "?? docs/investigations/heroic-unified-2026-12-16/fix3/",
+        "?? docs/investigations/heroic-unified-2026-12-16/run_fix3.py"
+      ]
+    },
+    "core": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "5012bcc637a3d31efccba59bcf0cd005b4cbedb0",
+      "status": [
+        " M src/Ai/Base/Actions/ChooseTargetActions.cpp",
+        " M src/Ai/Base/Strategy/DungeonRunStrategy.cpp",
+        " M src/Ai/Base/Trigger/PullTriggers.cpp",
+        " M src/Ai/Base/Value/InvalidTargetValue.cpp",
+        " M src/Ai/Class/Paladin/PaladinAiObjectContext.cpp",
+        " M src/Ai/Class/Paladin/PaladinTriggers.cpp",
+        " M src/Ai/Class/Paladin/PaladinTriggers.h",
+        " M src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp",
+        " M src/Ai/Class/Priest/PriestTriggers.cpp"
+      ],
+      "diff_sha256": "ad70319bd4948dd5505ab326aab3b28ca6f1dec99200a04c6ab9c0153db22066"
+    },
+    "raidtest": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "9e1bd8d9f0365dea241cb4ac9b404e7f4148930a",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "948ed4113cb71e717fa2610a2e015cf6fe5872a028c4a1425003c1b789c623da",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-nexus-run-h5g.conf": "f27547b1d53807c0ee330f0c928660d47d426c4551408dfc9c3f50d091f7a1ac",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-gd-run-h5g.conf": "bd229d20436c0abba5963816d40a7f9493d276bc74600929d9ab8aed20b8aa9e",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-dtk-run-h5g.conf": "0d8c00ffa0a95741e8aa600d89e209987b0fcd473c3cea9c891140b8ced66cf7",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-nexus-run-h5g.conf": "f27547b1d53807c0ee330f0c928660d47d426c4551408dfc9c3f50d091f7a1ac",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-gd-run-h5g.conf": "bd229d20436c0abba5963816d40a7f9493d276bc74600929d9ab8aed20b8aa9e",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c"
+  }
+}

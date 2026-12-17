@@ -1,0 +1,275 @@
+diff --git a/src/Ai/Base/Actions/ChooseTargetActions.cpp b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+index 5216bf87..9f9a8b6b 100644
+--- a/src/Ai/Base/Actions/ChooseTargetActions.cpp
++++ b/src/Ai/Base/Actions/ChooseTargetActions.cpp
+@@ -121,8 +121,14 @@ bool DropTargetAction::Execute(Event /*event*/)
+     {
+         std::string const nextTargetValue = PlayerbotAI::IsTank(bot) ? "tank target" : "dps target";
+         Unit* next = context->GetValue<Unit*>(nextTargetValue)->Get();
+-        if (next && next->IsInWorld() && next->IsAlive() && !bot->IsFriendlyTo(next))
++        // Not the one just dropped: selection and "invalid target" disagreeing on a unit made this the only action
++        // of every tick (see InvalidTargetValue).
++        if (next && next != target && next->IsInWorld() && next->IsAlive() && !bot->IsFriendlyTo(next))
+             Attack(next);  // 失败（视线/距离等）就退回原来的流程，下一 tick 仍会走 dps assist
++        else if (next && next == target)
++            LOG_DEBUG("playerbots", "drop target bot={} kept off entry={} polymorphed={} fear={} los={}",
++                      bot->GetName(), target->GetEntry(), target->IsPolymorphed(), target->HasFearAura(),
++                      bot->IsWithinLOSInMap(target));
+     }
+ 
+     return true;
+diff --git a/src/Ai/Base/Strategy/DungeonRunStrategy.cpp b/src/Ai/Base/Strategy/DungeonRunStrategy.cpp
+index d0630f04..46e498ee 100644
+--- a/src/Ai/Base/Strategy/DungeonRunStrategy.cpp
++++ b/src/Ai/Base/Strategy/DungeonRunStrategy.cpp
+@@ -10,6 +10,7 @@
+ #include "ObjectAccessor.h"
+ #include "PlayerbotAI.h"
+ #include "Playerbots.h"
++#include "PullStrategy.h"
+ #include "RtiTargetValue.h"
+ 
+ void DungeonRunStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+@@ -19,14 +20,47 @@ void DungeonRunStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+         new TriggerNode("dungeon run group held", { NextAction("dungeon run release group", ACTION_EMERGENCY) }));
+ }
+ 
++// The pull is the tank's until the pack has reached it. Released at the first hit, the party opened fire from where the
++// tank had shot while the tank walked 20-48 yd back alone: the rest of the pack, with no threat on anyone, stopped on
++// whoever cast first. 29 of the 72 times a mob stayed on a member far from the tank in heroic-unified-2026-12-16, and a
++// shaman killed 27 yd from the tank (Gundrak, v8 realm 2). A member with a loose mob on it, or a target already on a
++// member, is not held. In combat alone does not count: Polymorph and Hex put their caster in combat before the pull.
++static bool PullHoldsFire(Player* bot, Unit* target)
++{
++    for (Unit* attacker : bot->getAttackers())
++        if (attacker->IsAlive() && !TrashCcIncapacitated(attacker, bot))
++            return false;
++
++    Group* group = bot->GetGroup();
++    Player* leader = ObjectAccessor::GetPlayer(*bot, group->GetLeaderGUID());
++    PlayerbotAI* leaderAI = leader && leader != bot && leader->GetGroup() == group ? GET_PLAYERBOT_AI(leader) : nullptr;
++    if (!leaderAI || !leader->IsAlive() || (!leaderAI->HasStrategy("dungeon run", BOT_STATE_NON_COMBAT) &&
++                                            !leaderAI->HasStrategy("dungeon run", BOT_STATE_COMBAT)))
++        return false;
++
++    PullStrategy const* pull = PullStrategy::Get(leaderAI);
++    // Bounded by the clock as the pull itself is, should the leader stop ticking; and only once the shot is out: a
++    // patrol on the tank as it walks up is not what it pulled.
++    Unit* const pulled = pull ? pull->GetTarget() : nullptr;
++    if (!pulled || !pulled->IsInCombat() || !pull->HasPullStarted() ||
++        time(nullptr) - pull->GetPullStartTime() >= PullStrategy::GetMaxPullTime())
++        return false;
++
++    Unit* const victim = target->GetVictim();
++    return !victim || victim == leader;
++}
++
+ bool DungeonRunStrategy::CanAssistTarget(PlayerbotAI* botAI, Unit* target)
+ {
+-    if (!botAI || !target || target->IsInCombat())
++    if (!botAI || !target)
+         return true;
+ 
+     Player* bot = botAI->GetBot();
+     if (!bot || !bot->IsInWorld() || !bot->GetGroup() || PlayerbotAI::IsTank(bot))
+         return true;
++
++    if (target->IsInCombat())
++        return !PullHoldsFire(bot, target);
+     // Only the opener is the tank's: once the group fights, targets that never enter combat themselves (Jedoga's
+     // volunteers walking to the altar) still have to be killed by the rest.
+     if (TrashCcGroupInCombat(bot))
+diff --git a/src/Ai/Base/Trigger/PullTriggers.cpp b/src/Ai/Base/Trigger/PullTriggers.cpp
+index e6f6c3f0..21b98d5c 100644
+--- a/src/Ai/Base/Trigger/PullTriggers.cpp
++++ b/src/Ai/Base/Trigger/PullTriggers.cpp
+@@ -14,11 +14,13 @@
+  */
+ 
+ #include "PullTriggers.h"
++#include "Group.h"
+ #include "Player.h"
+ #include "PlayerbotAI.h"
+ #include "Playerbots.h"
+ #include "PositionValue.h"
+ #include "PullStrategy.h"
++#include "RtiTargetValue.h"
+ 
+ bool PullStartTrigger::IsActive()
+ {
+@@ -34,6 +36,28 @@ static float PullPositionReach(PlayerbotAI* botAI)
+     return std::max(botAI->GetRange("follow"), sPlayerbotAIConfig.FollowDistance);
+ }
+ 
++// A group scan in a trigger, as an exception: group size bounds it, and it runs only while a pull is on.
++static bool MobInMeleeOfTeammate(Player* bot)
++{
++    Group* group = bot->GetGroup();
++    if (!group)
++        return false;
++
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        if (!member || member == bot || !member->IsAlive() || !member->IsInMap(bot) || PlayerbotAI::IsTank(member))
++            continue;
++
++        for (Unit* attacker : member->getAttackers())
++            if (attacker->IsCreature() && attacker->IsAlive() && attacker->IsWithinMeleeRange(member) &&
++                !TrashCcIncapacitated(attacker, bot))
++                return true;
++    }
++
++    return false;
++}
++
+ bool PullEndTrigger::IsActive()
+ {
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+@@ -65,6 +89,13 @@ bool PullEndTrigger::IsActive()
+     if (target->IsInCombat() && victim != bot && (victim || !strategy->IsJustEngaged()))
+         return end(victim ? "other-victim" : "no-victim");
+ 
++    // Any mob on a teammate, not only the one pulled: the pull multiplier zeroed Righteous Defense for 4.6 s while a
++    // golem of the pulled pack beat on the shaman, who died (Gundrak, heroic-unified-2026-12-16 v8 realm 2; the same
++    // lock in 15 of 72 such episodes). Only once the shot is out, or a pull asked for while someone is being hit would
++    // end on the tick it began, every time.
++    if (target->IsInCombat() && MobInMeleeOfTeammate(bot))
++        return end("teammate-hit");
++
+     time_t const secondsSincePullStarted = time(nullptr) - strategy->GetPullStartTime();
+     if (secondsSincePullStarted >= PullStrategy::GetMaxPullTime())
+         return end("cap");
+diff --git a/src/Ai/Base/Value/InvalidTargetValue.cpp b/src/Ai/Base/Value/InvalidTargetValue.cpp
+index 41846e15..c0244c38 100644
+--- a/src/Ai/Base/Value/InvalidTargetValue.cpp
++++ b/src/Ai/Base/Value/InvalidTargetValue.cpp
+@@ -7,10 +7,22 @@
+ #include "InvalidTargetValue.h"
+ #include "AttackersValue.h"
+ #include "DungeonRunStrategy.h"
++#include "Group.h"
+ #include "Playerbots.h"
+ #include "PvpValues.h"
++#include "RtiTargetValue.h"
+ #include "Unit.h"
+ 
++// The skull on a sheep is the order to break it: the kill order puts it there once nothing else is left, and target
++// selection hands the skull out unchecked. Refused here, the sheep was picked up and dropped every tick at relevance 99
++// until Polymorph ran out, with no heal and no step out of the fire: 126 ticks for a mage and a priest who died in a
++// Shadow Void (Drak'Tharon, heroic-unified-2026-12-16 v2 realm 3; 36 of 152 runs had such a stretch).
++static bool IsMarkedToKill(Player* bot, Unit* target)
++{
++    Group* group = bot->GetGroup();
++    return group && group->GetTargetIcon(RtiTargetValue::skullIndex) == target->GetGUID();
++}
++
+ bool InvalidTargetValue::Calculate()
+ {
+     Unit* target = AI_VALUE(Unit*, qualifier);
+@@ -31,7 +43,8 @@ bool InvalidTargetValue::Calculate()
+             return true;
+         return target->GetMapId() != bot->GetMapId() || target->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) ||
+                target->HasUnitFlag(UNIT_FLAG_NON_ATTACKABLE) || target->HasUnitFlag(UNIT_FLAG_NON_ATTACKABLE_2) ||
+-               !target->IsVisible() || !target->IsAlive() || target->IsPolymorphed() ||
++               !target->IsVisible() || !target->IsAlive() ||
++               (target->IsPolymorphed() && !IsMarkedToKill(bot, target)) ||
+                (target->IsCharmed() && target->IsPlayer() &&  // only a mind-controlled teammate is off limits
+                 target->ToPlayer()->GetTeamId(true) == bot->GetTeamId(true)) ||
+                target->HasFearAura() || target->HasUnitState(UNIT_STATE_ISOLATED) || target->IsFriendlyTo(bot) ||
+diff --git a/src/Ai/Class/Paladin/PaladinAiObjectContext.cpp b/src/Ai/Class/Paladin/PaladinAiObjectContext.cpp
+index 01bafa86..3956cd44 100644
+--- a/src/Ai/Class/Paladin/PaladinAiObjectContext.cpp
++++ b/src/Ai/Class/Paladin/PaladinAiObjectContext.cpp
+@@ -150,6 +150,7 @@ public:
+         creators["sacred shield on main tank"] = &PaladinTriggerFactoryInternal::sacred_shield_on_main_tank;
+         creators["hand of freedom on party"] = &PaladinTriggerFactoryInternal::hand_of_freedom_on_party;
+         creators["party member melee aggro"] = &PaladinTriggerFactoryInternal::party_member_melee_aggro;
++        creators["tank swarmed"] = &PaladinTriggerFactoryInternal::tank_swarmed;
+         creators["divine plea uptime"] = &PaladinTriggerFactoryInternal::divine_plea_uptime;
+ 
+         creators["avenging wrath"] = &PaladinTriggerFactoryInternal::avenging_wrath;
+@@ -213,6 +214,7 @@ private:
+     static Trigger* sacred_shield_on_main_tank(PlayerbotAI* botAI) { return new SacredShieldOnMainTankTrigger(botAI); }
+     static Trigger* hand_of_freedom_on_party(PlayerbotAI* botAI) { return new HandOfFreedomOnPartyTrigger(botAI); }
+     static Trigger* party_member_melee_aggro(PlayerbotAI* botAI) { return new PartyMemberMeleeAggroTrigger(botAI); }
++    static Trigger* tank_swarmed(PlayerbotAI* botAI) { return new TankSwarmedTrigger(botAI); }
+     static Trigger* divine_plea_uptime(PlayerbotAI* botAI) { return new DivinePleaUptimeTrigger(botAI); }
+ 
+     static Trigger* avenging_wrath(PlayerbotAI* botAI) { return new AvengingWrathTrigger(botAI); }
+diff --git a/src/Ai/Class/Paladin/PaladinTriggers.cpp b/src/Ai/Class/Paladin/PaladinTriggers.cpp
+index 091e52d3..34fa8043 100644
+--- a/src/Ai/Class/Paladin/PaladinTriggers.cpp
++++ b/src/Ai/Class/Paladin/PaladinTriggers.cpp
+@@ -83,6 +83,17 @@ bool DivinePleaUptimeTrigger::IsActive()
+     return botAI->CanCastSpell("divine plea", bot);
+ }
+ 
++bool TankSwarmedTrigger::IsActive()
++{
++    // Elites only: four zombies, swarmers or snakes are no reason for two minutes of Forbearance.
++    uint32 onMe = 0;
++    for (Unit* unit : bot->getAttackers())
++        if (Creature* creature = unit->ToCreature())
++            if (creature->IsAlive() && creature->isElite() && ++onMe >= 4)
++                return true;
++    return false;
++}
++
+ Unit* PartyMemberMeleeAggroTrigger::GetTarget()
+ {
+     return ai::paladin::SelectMeleeAggroedPartyMember(botAI);
+diff --git a/src/Ai/Class/Paladin/PaladinTriggers.h b/src/Ai/Class/Paladin/PaladinTriggers.h
+index 56682353..b2b9ce82 100644
+--- a/src/Ai/Class/Paladin/PaladinTriggers.h
++++ b/src/Ai/Class/Paladin/PaladinTriggers.h
+@@ -208,6 +208,17 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Four or more elites on the tank: the wall goes up as they arrive, not after the first volley. Health told nothing in
++// time: the tank stood at 81-90% before the median burst of 12k in 2 s, and 73 of 137 bursts that took it under 40%
++// began above 80% (heroic-unified-2026-12-16, 152 runs). Divine Protection is off the global cooldown.
++class TankSwarmedTrigger : public Trigger
++{
++public:
++    TankSwarmedTrigger(PlayerbotAI* botAI) : Trigger(botAI, "tank swarmed") {}
++
++    bool IsActive() override;
++};
++
+ // 队友身上贴着近战小怪（且不是坦克当前目标）——坦克该用正义防御把它们接走
+ class PartyMemberMeleeAggroTrigger : public Trigger
+ {
+diff --git a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+index 713f3306..f9ad33ef 100644
+--- a/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
++++ b/src/Ai/Class/Paladin/Strategy/TankPaladinStrategy.cpp
+@@ -186,6 +186,7 @@ void TankPaladinStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+             }
+         )
+     );
++    triggers.push_back(new TriggerNode("tank swarmed", { NextAction("divine protection", ACTION_EMERGENCY + 2) }));
+     triggers.push_back(
+         new TriggerNode(
+             "holy shield",
+diff --git a/src/Ai/Class/Priest/PriestTriggers.cpp b/src/Ai/Class/Priest/PriestTriggers.cpp
+index 103ea0fd..fcd54f1d 100644
+--- a/src/Ai/Class/Priest/PriestTriggers.cpp
++++ b/src/Ai/Class/Priest/PriestTriggers.cpp
+@@ -50,6 +50,15 @@ bool PainSuppressionOnMainTankTrigger::IsActive()
+         tank->GetHealthPct() >= sPlayerbotAIConfig.LowHealth)
+         return false;
+ 
++    // Not on top of the tank's own wall: Pain Suppression, Divine Protection and Ardent Defender all went inside one
++    // second, and the next volley 13 s later met none of them (Pit of Saron second ambush wipe,
++    // heroic-unified-2026-12-16 v5 realm 5; two or more saves in one burst 38 times in 152 runs).
++    // Divine Protection, Shield Wall, Icebound Fortitude.
++    if (tank->GetHealthPct() > sPlayerbotAIConfig.CriticalHealth)
++        for (uint32 const wall : {498u, 871u, 48792u})
++            if (tank->HasAura(wall))
++                return false;
++
+     uint32 const spellId = AI_VALUE2(uint32, "spell id", spell);
+     if (!spellId || bot->GetSpellHistory()->HasCooldown(spellId))
+         return false;
