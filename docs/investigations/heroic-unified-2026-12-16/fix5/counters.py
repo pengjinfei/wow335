@@ -2,12 +2,12 @@
 """Counters of fix4/fix5 for a set of batches: sap outcomes per assignment, crowd-control gate reasons, route skips,
 the no-progress window gaps, run durations.
 
-usage: counters.py <data dir> <batch> [<batch> ...]      e.g. counters.py $D q1 q2 x1 x2 p1
+usage: [SCEN=up,uk] counters.py <data dir> <batch> [<batch> ...]      e.g. counters.py $D q1 q2 x1 x2 p1
 
 A sap assignment runs from a `trash cc mark: … -> cross` line to the next `cc gate open:` / `pull item=` line of that
 lane. Its outcome is read from the `trash cc sap: <bot> <step> on …` trace lines and the rogue's action lines between.
 """
-import collections, glob, gzip, json, re, sys
+import collections, glob, gzip, json, os, re, sys
 
 root, batches = sys.argv[1], sys.argv[2:]
 out = collections.Counter(); gate = collections.Counter(); skips = collections.Counter(); misc = collections.Counter()
@@ -15,6 +15,8 @@ dur = collections.defaultdict(list); dist = collections.defaultdict(list); death
 for b in batches:
     for lane in sorted(glob.glob(f"{root}/{b}/realm*")):
         term = json.load(open(lane + "/terminal.json")); scen = term["scenario"].replace("heroic-", "").split("-run")[0]
+        if os.environ.get("SCEN") and scen not in os.environ["SCEN"].split(","):
+            continue
         runs += 1
         row = term.get("terminal_row", "").split("\t")
         if len(row) > 4 and row[3] == "kill":
