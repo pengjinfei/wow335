@@ -1,0 +1,249 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 86eae774..2567caf9 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -147,6 +147,11 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     uint32 waveIndex = 0;
+     DungeonRouteItem const* wave = nullptr;
+     bool ready = GroupReady(waitReason, dead, fighting);
++    // The no-progress window is for a group that stands ready and does not fight. It ran through Forgemaster
++    // Garfrost's fight, itself about 90 s, and the boss item was given up while he was being killed (Pit of Saron,
++    // heroic-unified-2026-12-16 f5 realms 2 and 3).
++    if (fighting && _stuckSinceMs)
++        _stuckSinceMs = getMSTime();
+     if (!ready)
+         wave = NextItem(*route, waveTarget, waveObject, waveIndex);
+     // An escort walking between its offers does not wait for the group, so neither does the leader: only the dead
+@@ -1017,7 +1022,14 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         // Not where the sapper is seen first: the rogue walking up to Kolurg's escort was hit at 7 yd and the whole
+         // group came while the tank stood at the doorway spot, so nothing was pulled back round the bend (run 1929).
+         if (!item->noCc && !CcGateOpen(*item, target))
++        {
++            // Waiting for the casters is done standing. A stop still out of reach walks on at the pack itself, and
++            // that walk went on through the wait, into the pack.
++            Creature const* creature = target->ToCreature();
++            if (creature && bot->GetExactDist2d(target) < creature->GetAttackDistance(bot) + PULL_PARTY_SPREAD)
++                stopWalk();
+             return true;
++        }
+         // Off the mount and pull in the same tick: the outdoor stretch before Ingvar lets the bots ride, and every
+         // pull spell failed with "not mounted" until the boss was skipped as unpullable (normal, run 1898); a
+         // dismount that yielded the tick was undone by "check mount state" every time (run 1900).
+@@ -1153,7 +1165,25 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     if (toTarget && target && distance > pullDistance && !direct)
+     {
+         float const angle = target->GetAngle(bot);
+-        float const shortOf = pullDistance - PULL_APPROACH_MARGIN;
++        // Outside what the pack comes for, with room for the party: 25 - 5 = 20 yd is the aggro radius of a level 80
++        // mob itself. The leader stood on the line and the members, shuffling up to 5 yd around it, crossed it: 128
++        // first contacts on a non-tank in 200 heroic runs, the Nexus stewards' pack 20 times in 20, a priest dead
++        // (heroic-unified-2026-12-16 g2 realm 6). Never so far that the pull itself is out of reach.
++        float aggro = 0.0f;
++        if (Map* map = bot->GetMap())
++            for (uint32 spawnId : item->spawnIds)
++            {
++                auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
++                for (auto itr = bounds.first; itr != bounds.second; ++itr)
++                    if (itr->second && itr->second->IsAlive() && bot->IsValidAttackTarget(itr->second))
++                        aggro = std::max(aggro, itr->second->GetAttackDistance(bot));
++            }
++        // The pull is judged edge to edge in three dimensions: on stairs the flat distance has to give way.
++        float const dz = bot->GetPositionZ() - target->GetPositionZ();
++        float const reach3d = pullDistance + bot->GetCombatReach() + target->GetCombatReach() - 2.0f;
++        float const reach = std::sqrt(std::max(0.0f, reach3d * reach3d - dz * dz));
++        float const shortOf =
++            std::max(pullDistance - PULL_APPROACH_MARGIN, std::min(aggro + PULL_PARTY_SPREAD, reach));
+         float x = target->GetPositionX() + shortOf * std::cos(angle);
+         float y = target->GetPositionY() + shortOf * std::sin(angle);
+         // Short of every member, not only the one walked at: a spread pack's steward stood 5 yd nearer the leader,
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index 3b4182da..b4dc7536 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -40,6 +40,7 @@ public:
+ private:
+     static constexpr float PULL_DISTANCE = 25.0f;       // attack the pack from here
+     static constexpr float PULL_APPROACH_MARGIN = 5.0f; // walking at a pack, stop this far inside pull range
++    static constexpr float PULL_PARTY_SPREAD = 4.0f;    // and this far outside its aggro radius, for the party around
+     static constexpr float GROUP_RANGE = 35.0f;         // everyone this close before moving on
+     static constexpr float READY_HEALTH_PCT = 60.0f;
+     static constexpr float READY_MANA_PCT = 40.0f;
+diff --git a/src/Ai/Base/Actions/ReachTargetActions.cpp b/src/Ai/Base/Actions/ReachTargetActions.cpp
+index 14021c62..d48d43ee 100644
+--- a/src/Ai/Base/Actions/ReachTargetActions.cpp
++++ b/src/Ai/Base/Actions/ReachTargetActions.cpp
+@@ -135,6 +135,53 @@ ReachPartyMemberToHealAction::ReachPartyMemberToHealAction(PlayerbotAI* botAI)
+ 
+ std::string const ReachPartyMemberToHealAction::GetTargetName() { return "party member to heal no los"; }
+ 
++// The combat engine has no follow, and "party member to heal" names nobody beyond twice the heal range or above 70%
++// beyond once: a boss put the whole zone in combat, the priest switched engines at the gathering point and stood there
++// for 50 s at full mana while the tank fought 80-125 yd on and died (the Nexus, heroic-unified-2026-12-16 g1 realm 7;
++// 23 such stretches in 200 runs). A healer goes where the fight is, whatever the health bars say: to the tank, else to
++// the nearest teammate under attack, and stops once one of them is in reach. Five-man dungeon groups only for now.
++Unit* ReachPartyMemberToHealAction::FightOutOfReach(PlayerbotAI* botAI)
++{
++    Player* bot = botAI->GetBot();
++    Group* group = bot->GetGroup();
++    if (!group || group->isRaidGroup() || !bot->GetMap()->IsDungeon() || !bot->IsInCombat() ||
++        !PlayerbotAI::IsHeal(bot) || bot->GetVehicle() ||
++        bot->HasUnitState(UNIT_STATE_ROOT | UNIT_STATE_STUNNED | UNIT_STATE_CONFUSED | UNIT_STATE_FLEEING))
++        return nullptr;
++
++    float const range = botAI->GetRange("heal");
++    Unit* goal = nullptr;
++    float nearest = 0.0f;
++    for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++    {
++        Player* member = ref->GetSource();
++        // Under attack, not merely flagged: a boss puts the whole zone in combat, the teammate at the healer's side
++        // too.
++        if (!member || member == bot || !member->IsAlive() || !member->IsInMap(bot) || !member->IsInCombat() ||
++            member->getAttackers().empty())
++            continue;
++
++        float const distance = bot->GetDistance2d(member);
++        if (distance <= range && bot->IsWithinLOSInMap(member))
++            return nullptr;
++
++        bool const tank = PlayerbotAI::IsTank(member);
++        if (!goal || (tank && !PlayerbotAI::IsTank(goal->ToPlayer())) ||
++            (tank == PlayerbotAI::IsTank(goal->ToPlayer()) && distance < nearest))
++        {
++            goal = member;
++            nearest = distance;
++        }
++    }
++    return goal;
++}
++
++Unit* ReachPartyMemberToHealAction::GetTarget()
++{
++    Unit* target = AI_VALUE(Unit*, GetTargetName());
++    return target ? target : FightOutOfReach(botAI);
++}
++
+ bool ReachPartyMemberToHealAction::isUseful()
+ {
+     if (botAI->HasStrategy("stay", botAI->GetState()))
+diff --git a/src/Ai/Base/Actions/ReachTargetActions.h b/src/Ai/Base/Actions/ReachTargetActions.h
+index 9ca82419..8f9d5106 100644
+--- a/src/Ai/Base/Actions/ReachTargetActions.h
++++ b/src/Ai/Base/Actions/ReachTargetActions.h
+@@ -74,10 +74,14 @@ public:
+     ReachPartyMemberToHealAction(PlayerbotAI* botAI);
+ 
+     std::string const GetTargetName() override;
++    Unit* GetTarget() override;
+     bool ChasesEnemy() const override { return false; }
+     bool isUseful() override;
+     bool Execute(Event event) override;
+ 
++    // The fighting teammate to walk to when none of them is within the healer's reach and sight; null otherwise.
++    static Unit* FightOutOfReach(PlayerbotAI* botAI);
++
+ private:
+     bool StepIntoSight(Unit* target);
+ };
+diff --git a/src/Ai/Base/Actions/RtiAction.cpp b/src/Ai/Base/Actions/RtiAction.cpp
+index 2e3f75a0..2533019b 100644
+--- a/src/Ai/Base/Actions/RtiAction.cpp
++++ b/src/Ai/Base/Actions/RtiAction.cpp
+@@ -580,6 +580,15 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+         return beforePull;
+     }
+ 
++    // A walk already under way is refused as a duplicate move, and that false handed the tick away mid-approach: to the
++    // out-of-combat "unstealth" (the rogue stood up 8-18 yd from the pack) or to follow (it walked back). Of 111 traced
++    // attempts in 200 heroic runs 61 ended while still walking in and 33 reached the target; all 33 saps landed.
++    auto const Walk = [&](float wx, float wy, float wz)
++    {
++        // Its own walk only: one issued by follow would be kept going, away from the target.
++        return MoveTo(bot->GetMapId(), wx, wy, wz, false, false, false, true) ||
++               (bot->isMoving() && AI_VALUE(LastMovement&, "last movement").issuer == getName());
++    };
+     std::vector<SapFoe> const foes = SapFoes(bot, target);
+ 
+     uint32 const now = getMSTime();
+@@ -604,7 +613,7 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+                     z))
+     {
+         trace("approach", foes.size());
+-        return MoveTo(bot->GetMapId(), x, y, z, false, false, false, true);
++        return Walk(x, y, z);
+     }
+ 
+     float const dx = target->GetPositionX() - bot->GetPositionX();
+@@ -673,7 +682,7 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+                     !SapPathHidden(foes, bot->GetPositionX(), bot->GetPositionY(), x, y, false))
+                     continue;
+                 trace("stage", foes.size());
+-                return MoveTo(bot->GetMapId(), x, y, z, false, false, false, true);
++                return Walk(x, y, z);
+             }
+         }
+     }
+diff --git a/src/Ai/Base/Trigger/RangeTriggers.cpp b/src/Ai/Base/Trigger/RangeTriggers.cpp
+index bcee2007..73ad2d1c 100644
+--- a/src/Ai/Base/Trigger/RangeTriggers.cpp
++++ b/src/Ai/Base/Trigger/RangeTriggers.cpp
+@@ -8,6 +8,7 @@
+ #include "MoveSplineInit.h"
+ #include "PlayerbotAIConfig.h"
+ #include "Playerbots.h"
++#include "ReachTargetActions.h"
+ #include "ServerFacade.h"
+ #include "SharedDefines.h"
+ 
+@@ -194,7 +195,7 @@ bool PartyMemberToHealOutOfSpellRangeTrigger::IsActive()
+ {
+     Unit* target = AI_VALUE(Unit*, GetTargetName());
+     if (!target)
+-        return false;
++        return ReachPartyMemberToHealAction::FightOutOfReach(botAI) != nullptr;
+ 
+     return target && (ServerFacade::instance().GetDistance2d(bot, target) > (distance + sPlayerbotAIConfig.ContactDistance) ||
+                       !bot->IsWithinLOSInMap(target));
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.cpp b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+index ea8702a4..fc6906d4 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.cpp
++++ b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+@@ -35,6 +35,26 @@ bool CastStealthAction::isPossible()
+            !bot->HasAura(BG_EY_NETHERSTORM_FLAG_SPELL);
+ }
+ 
++// Not beside a pack that has not seen it: the out-of-combat "often -> unstealth" ran the moment a sap gave up or
++// landed, 8-12 yd from the pack, which then took the rogue first. 23 such unstealths were answered within 3 s in 200
++// heroic runs and one rogue died (the Nexus, heroic-unified-2026-12-16 h2 realm 2).
++bool UnstealthAction::isUseful()
++{
++    if (bot->IsInCombat() || !bot->HasStealthAura())
++        return true;
++
++    constexpr float MARGIN = 8.0f;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "possible targets no los"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        Creature* creature = unit ? unit->ToCreature() : nullptr;
++        if (creature && creature->IsAlive() && !creature->IsInCombat() && creature->IsHostileTo(bot) &&
++            bot->GetDistance(creature) < creature->GetAttackDistance(bot) + MARGIN)
++            return false;
++    }
++    return true;
++}
++
+ bool UnstealthAction::Execute(Event /*event*/)
+ {
+     botAI->RemoveAura("stealth");
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.h b/src/Ai/Class/Rogue/Action/RogueActions.h
+index 9749a8f3..430cfa5c 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.h
++++ b/src/Ai/Class/Rogue/Action/RogueActions.h
+@@ -59,6 +59,7 @@ public:
+     UnstealthAction(PlayerbotAI* botAI) : Action(botAI, "unstealth") {}
+ 
+     bool Execute(Event event) override;
++    bool isUseful() override;
+ };
+ 
+ class CheckStealthAction : public Action
