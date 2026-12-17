@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-17T18:44:13.583175+08:00",
+  "runs": [
+    {
+      "realm": 1,
+      "run": 2835,
+      "attempt": 1788430058,
+      "started_at": "2026-12-17 17:57:32",
+      "scenario": "heroic-pos-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": false
+    },
+    {
+      "realm": 2,
+      "run": 2821,
+      "attempt": 1788430044,
+      "started_at": "2026-12-17 17:57:44",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:42:10",
+      "terminal_row": "2821\t2026-12-17 18:42:10\t1788430044\tkill\t2665786\t0\tboss state completion"
+    },
+    {
+      "realm": 3,
+      "run": 2831,
+      "attempt": 1788430054,
+      "started_at": "2026-12-17 17:57:55",
+      "scenario": "heroic-pos-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": false
+    },
+    {
+      "realm": 4,
+      "run": 2827,
+      "attempt": 1788430051,
+      "started_at": "2026-12-17 17:58:07",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:37:14",
+      "terminal_row": "2827\t2026-12-17 18:37:14\t1788430051\tkill\t2347123\t0\tboss state completion"
+    },
+    {
+      "realm": 5,
+      "run": 2789,
+      "attempt": 1788430012,
+      "started_at": "2026-12-17 17:58:18",
+      "scenario": "heroic-pos-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:43:22",
+      "terminal_row": "2789\t2026-12-17 18:43:22\t1788430012\tkill\t2703442\t0\tinstance data completion"
+    },
+    {
+      "realm": 6,
+      "run": 2758,
+      "attempt": 1788429981,
+      "started_at": "2026-12-17 17:58:32",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:41:41",
+      "terminal_row": "2758\t2026-12-17 18:41:41\t1788429981\tkill\t2588175\t1\tboss state completion"
+    },
+    {
+      "realm": 7,
+      "run": 2778,
+      "attempt": 1788430001,
+      "started_at": "2026-12-17 17:58:46",
+      "scenario": "heroic-pos-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:43:22",
+      "terminal_row": "2778\t2026-12-17 18:43:22\t1788430001\tkill\t2675636\t0\tinstance data completion"
+    },
+    {
+      "realm": 8,
+      "run": 2756,
+      "attempt": 1788429979,
+      "started_at": "2026-12-17 17:59:00",
+      "scenario": "heroic-nexus-run-h5g",
+      "react_conf_sha256": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+      "closed": true,
+      "finished_at": "2026-12-17 18:36:32",
+      "terminal_row": "2756\t2026-12-17 18:36:32\t1788429979\tkill\t2251577\t0\tboss state completion"
+    }
+  ],
+  "progress": [
+    {
+      "realm": 1,
+      "latest": "2795173\troute_progress:along=1662 pos=978.0,168.6,628.2 alive=5/5 combat=true"
+    },
+    {
+      "realm": 3,
+      "latest": "2770202\troute_progress:along=1662 pos=1028.1,175.7,628.2 alive=5/5 combat=true"
+    }
+  ]
+}
