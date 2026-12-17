@@ -1,0 +1,54 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1160 | 6 | 6 | 15 |
+| pack 1230 + pack 1249 | 5 | 5 | 10 |
+| pack 1071 | 1 | 1 | 2 |
+| pack 671 | 2 | 2 | 2 |
+| pack 1230 + pack 1237 + pack 1249 | 1 | 1 | 2 |
+| pack 1230 + pack 1237 | 1 | 1 | 2 |
+|  | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | r28/realm1 | 1653 | tank | pack 1160 | hp 47% |
+| 3 | r28/realm3 | 1655 | tank | pack 1160 | hp 46% |
+| 3 | r28/realm2 | 2082 | tank | pack 1230 + pack 1249 | hp 32% |
+| 2 | r28/realm4 | 1947 | tank | pack 1230 + pack 1249 | hp 36% |
+| 2 | r28/realm6 | 1363 | tank | pack 1071 | hp 48% |
+| 2 | r28/realm5 | 1653 | tank | pack 1160 | hp 43% |
+| 2 | r28/realm6 | 1589 | tank | pack 1160 | hp 32% |
+| 2 | r28/realm6 | 1947 | tank | pack 1230 + pack 1237 + pack 1249 | hp 35% |
+| 2 | r28/realm2 | 1716 | tank | pack 1160 | hp 37% |
+| 2 | r28/realm8 | 1957 | tank | pack 1230 + pack 1237 | hp 43% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1160 | 1 | 1 | 0 |
+| pack 655 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r28/realm3 | 968 | Blistering Steamrager | pack 655 | stalled hp=36% |
+| 0 | r28/realm2 | 1730 | Titanium Vanguard | pack 1160 | stalled hp=85% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

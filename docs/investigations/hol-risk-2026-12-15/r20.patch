@@ -1,0 +1,37 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index ac80415..86e2a4b 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -235,6 +235,7 @@ bool DispersePositionAction::Execute(Event /*event*/)
+     {
+         float x, y, z, score, leash;
+         bool isolated;
++        bool inSight = false;
+     };
+     std::vector<Position> party;
+     if (Group* group = bot->GetGroup())
+@@ -284,7 +285,14 @@ bool DispersePositionAction::Execute(Event /*event*/)
+                     : (c.score > here && c.leash <= radius))
+             leashed.push_back(c);
+     }
+-    // Among safe steps inside the leash, avoid chaining to a teammate, then stay near the centre. Taking the farthest
++    // Ionar's side walls can block a heal even at 25 yd. Break ties between equally isolated safe steps
++    // towards the healer we are circling. Keep the healer's own kite and urgent returns unchanged.
++    if (!outside && centre && centre != boss)
++        for (Candidate& c : leashed)
++            if (c.score >= SPARK_KEEP_AWAY && centre->GetExactDist(c.x, c.y, c.z) <= radius)
++                c.inSight = centre->IsWithinLOS(c.x, c.y, c.z);
++
++    // Among safe steps inside the leash, avoid chaining, then prefer sight and proximity. Taking the farthest
+     // step every time ran the kiter to the hall's edge (the north wall, or the margin of the idle packs south), 43-55
+     // yd from the healer, where it could only dodge sideways and the Sparks closed in: two deaths with no heal landing
+     // (hol-run-2026-12-14 b15 realm 4, b17 realm 1). Players circle the healer instead.
+@@ -302,6 +310,8 @@ bool DispersePositionAction::Execute(Event /*event*/)
+                   {
+                       if (a.score >= SPARK_KEEP_AWAY && b.score >= SPARK_KEEP_AWAY && a.isolated != b.isolated)
+                           return a.isolated;
++                      if (a.inSight != b.inSight)
++                          return a.inSight;
+                       return safer(a, b);
+                   });
+     std::sort(free.begin(), free.end(), safer);

@@ -1,0 +1,57 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 671 | 3 | 3 | 13 |
+| pack 1230 + pack 1249 | 4 | 4 | 8 |
+| pack 1160 | 4 | 4 | 8 |
+| pack 1071 | 3 | 3 | 7 |
+| pack 1230 + pack 1237 + pack 1249 | 1 | 1 | 2 |
+| pack 700 | 1 | 1 | 2 |
+| pack 627 | 1 | 1 | 2 |
+| pack 579 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 6 | r8/realm1 | 1131 | tank | pack 671 | hp 47% |
+| 4 | r8/realm3 | 898 | tank | pack 671 | hp 45% |
+| 3 | r8/realm2 | 1390 | tank | pack 1071 | hp 44% |
+| 3 | r8/realm7 | 1049 | tank | pack 671 | hp 35% |
+| 2 | r8/realm7 | 2021 | tank | pack 1230 + pack 1249 | hp 39% |
+| 2 | r8/realm1 | 2090 | tank | pack 1230 + pack 1237 + pack 1249 | hp 38% |
+| 2 | r8/realm2 | 1947 | tank | pack 1230 + pack 1249 | hp 34% |
+| 2 | r8/realm7 | 1497 | tank | pack 1071 | hp 46% |
+| 2 | r8/realm7 | 1160 | tank | pack 700 | hp 43% |
+| 2 | r8/realm1 | 1781 | tank | pack 1160 | hp 31% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1230 + pack 1249 | 3 | 1 | 0 |
+| pack 579 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r8/realm2 | 1958 | Stormforged Runeshaper | pack 1230 + pack 1249 | stalled hp=44% |
+| 0 | r8/realm2 | 1958 | Titanium Vanguard | pack 1230 + pack 1249 | stalled hp=91% |
+| 0 | r8/realm2 | 1958 | Stormforged Sentinel | pack 1230 + pack 1249 | stalled hp=63% |
+| 0 | r8/realm1 | 949 | Unbound Firestorm | pack 579 | stalled hp=100% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

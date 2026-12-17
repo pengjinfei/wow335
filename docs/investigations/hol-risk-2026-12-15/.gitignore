@@ -1,0 +1,16 @@
+# Runtime copies. Per-realm results, including terminal rows, are in each batch runs.json.
+/before-state.json
+/*/commands.jsonl
+/*/initial-reset-checks.json
+/*/latest.json
+/*/logger.txt
+/*/owned-processes.json
+/*/*-full.diff
+!/r10/playerbots-full.diff
+/*/replay/
+/*/realm*/rosters/
+/*/realm*/archived.json
+/*/realm*/dispatch-reset-check.json
+/*/realm*/request.json
+/*/realm*/terminal.json
+/*/realm*/terminal.tsv

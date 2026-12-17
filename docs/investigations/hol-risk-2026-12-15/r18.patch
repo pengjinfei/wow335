@@ -1,0 +1,59 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index ac80415..9eaf3dc 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -235,14 +235,21 @@ bool DispersePositionAction::Execute(Event /*event*/)
+     {
+         float x, y, z, score, leash;
+         bool isolated;
++        uint32 coverage = 0;
+     };
+     std::vector<Position> party;
++    std::vector<Player*> healLinks;
++    bool const healer = PlayerbotAI::IsHeal(bot);
+     if (Group* group = bot->GetGroup())
+         for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+         {
+             Player* member = ref->GetSource();
+             if (member && member != bot && member->IsAlive() && member->IsInMap(bot))
++            {
+                 party.push_back(member->GetPosition());
++                if (healer || member == centre)
++                    healLinks.push_back(member);
++            }
+         }
+     std::vector<Candidate> candidates;
+     float const here = NearestThreat(threats, bot->GetPositionX(), bot->GetPositionY());
+@@ -284,7 +291,15 @@ bool DispersePositionAction::Execute(Event /*event*/)
+                     : (c.score > here && c.leash <= radius))
+             leashed.push_back(c);
+     }
+-    // Among safe steps inside the leash, avoid chaining to a teammate, then stay near the centre. Taking the farthest
++    // Across Ionar's side walls the nearest step can leave the healer unable to see either caster (r17).
++    // Only compare healing lines for safe steps. Keep every escape available when boxed in.
++    for (Candidate& c : leashed)
++        if (c.score >= SPARK_KEEP_AWAY)
++            for (Player* member : healLinks)
++                if (member->GetExactDist(c.x, c.y, c.z) <= SPARK_HEAL_REACH && member->IsWithinLOS(c.x, c.y, c.z))
++                    ++c.coverage;
++
++    // Among equally covered safe steps, avoid chaining to a teammate, then stay near the centre. Taking the farthest
+     // step every time ran the kiter to the hall's edge (the north wall, or the margin of the idle packs south), 43-55
+     // yd from the healer, where it could only dodge sideways and the Sparks closed in: two deaths with no heal landing
+     // (hol-run-2026-12-14 b15 realm 4, b17 realm 1). Players circle the healer instead.
+@@ -295,11 +310,14 @@ bool DispersePositionAction::Execute(Event /*event*/)
+     };
+     if (outside)
+         std::sort(leashed.begin(), leashed.end(),
+-                  [](Candidate const& a, Candidate const& b) { return a.leash < b.leash; });
++                  [](Candidate const& a, Candidate const& b)
++                  { return a.coverage != b.coverage ? a.coverage > b.coverage : a.leash < b.leash; });
+     else
+         std::sort(leashed.begin(), leashed.end(),
+                   [&](Candidate const& a, Candidate const& b)
+                   {
++                      if (a.coverage != b.coverage)
++                          return a.coverage > b.coverage;
+                       if (a.score >= SPARK_KEEP_AWAY && b.score >= SPARK_KEEP_AWAY && a.isolated != b.isolated)
+                           return a.isolated;
+                       return safer(a, b);

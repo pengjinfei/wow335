@@ -1,0 +1,44 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 671 | 4 | 4 | 10 |
+| pack 1230 + pack 1249 | 4 | 4 | 9 |
+| pack 1160 | 4 | 4 | 8 |
+| pack 1071 | 2 | 2 | 5 |
+| pack 1230 + pack 1237 + pack 1249 | 1 | 1 | 2 |
+| pack 850 + pack 929 + pack 933 + pack 973 + pack 981 | 1 | 1 | 2 |
+| pack 929 + pack 973 + pack 981 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 3 | r27/realm1 | 2014 | tank | pack 1230 + pack 1249 | hp 37% |
+| 3 | r27/realm8 | 1307 | tank | pack 1071 | hp 48% |
+| 3 | r27/realm6 | 998 | tank | pack 671 | hp 46% |
+| 3 | r27/realm3 | 940 | tank | pack 671 | hp 41% |
+| 3 | r27/realm5 | 1744 | tank | pack 1230 + pack 1249 | hp 36% |
+| 3 | r27/realm8 | 946 | tank | pack 671 | hp 34% |
+| 2 | r27/realm8 | 1163 | tank | pack 850 + pack 929 + pack 933 + pack 973 + pack 981 | hp 25% |
+| 2 | r27/realm6 | 1949 | tank | pack 1230 + pack 1237 + pack 1249 | hp 36% |
+| 2 | r27/realm5 | 1525 | tank | pack 1160 | hp 25% |
+| 2 | r27/realm3 | 1947 | tank | pack 1230 + pack 1249 | hp 30% |
+
+## combat_holder
+
+none
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

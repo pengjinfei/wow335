@@ -1,0 +1,51 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1230 + pack 1249 | 5 | 5 | 12 |
+| pack 1160 | 5 | 5 | 9 |
+| pack 671 | 4 | 4 | 6 |
+| pack 1071 | 1 | 1 | 2 |
+| pack 155 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 3 | r23/realm5 | 2014 | tank | pack 1230 + pack 1249 | hp 35% |
+| 3 | r23/realm3 | 2082 | tank | pack 1230 + pack 1249 | hp 34% |
+| 3 | r23/realm3 | 1716 | tank | pack 1160 | hp 49% |
+| 2 | r23/realm8 | 967 | tank | pack 671 | hp 28% |
+| 2 | r23/realm1 | 1717 | tank | pack 1160 | hp 37% |
+| 2 | r23/realm8 | 1946 | tank | pack 1230 + pack 1249 | hp 34% |
+| 2 | r23/realm4 | 1880 | tank | pack 1230 + pack 1249 | hp 36% |
+| 2 | r23/realm2 | 1948 | tank | pack 1230 + pack 1249 | hp 30% |
+| 2 | r23/realm1 | 1533 | tank | pack 1071 | hp 38% |
+| 2 | r23/realm8 | 1588 | tank | pack 1160 | hp 36% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 330 | 2 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r23/realm2 | 298 | Stormforged Lieutenant | boss 330 | stalled hp=90% |
+| 0 | r23/realm2 | 298 | General Bjarngrim | boss 330 | stalled hp=97% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

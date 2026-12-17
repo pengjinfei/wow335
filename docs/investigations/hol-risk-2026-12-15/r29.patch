@@ -1,0 +1,84 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+index 868afde..724aa6e 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -140,18 +140,47 @@ float SiegebreakerTremorTotemMultiplier::GetValue(Action* action)
+     return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
+ }
+ 
+-float SteamApproachMultiplier::GetValue(Action* action)
++float HoLMeleeApproachMultiplier::GetValue(Action* action)
+ {
+     if (action->getName() != "reach melee" || !PlayerbotAI::IsMelee(bot) || !PlayerbotAI::IsDps(bot))
+         return 1.0f;
+ 
+     Unit* target = AI_VALUE(Unit*, "current target");
+-    if (!target || target->GetEntry() != NPC_HOL_STEAMRAGER || !target->IsAlive())
++    if (!target || !target->IsAlive() ||
++        (target->GetEntry() != NPC_HOL_STEAMRAGER && target->GetEntry() != NPC_HOL_MOLTEN_SLAG))
+         return 1.0f;
+     Unit* tank = AI_VALUE(Unit*, "main tank");
+     if (!tank || tank == bot || !tank->IsAlive() || target->GetVictim() != tank)
+         return 1.0f;
+ 
++    if (target->GetEntry() == NPC_HOL_MOLTEN_SLAG)
++    {
++        // Feint needs a melee target. Only delay a chase from outside a cluster, never strand a rogue inside.
++        constexpr float blast = 10.0f;
++        constexpr float follow = 15.0f;
++        constexpr float floor = 23.3f;
++        if (bot->getClass() != CLASS_ROGUE || bot->HasAura(SPELL_HOL_FEINT) || !bot->getAttackers().empty() ||
++            std::abs(bot->GetPositionZ() - floor) > 1.0f || std::abs(tank->GetPositionZ() - floor) > 1.0f ||
++            bot->GetExactDist2d(tank) > follow || bot->IsWithinMeleeRange(target))
++            return 1.0f;
++
++        uint32 dying = 0;
++        for (Unit* slag : tank->getAttackers())
++        {
++            if (slag->GetEntry() != NPC_HOL_MOLTEN_SLAG || !slag->IsAlive() || slag->GetVictim() != tank ||
++                slag->GetHealthPct() > 50.0f)
++                continue;
++            if (bot->GetExactDist2d(slag) <= blast)
++                return 1.0f;
++            if (target->GetExactDist2d(slag) <= blast)
++                ++dying;
++        }
++        if (dying < 2)
++            return 1.0f;
++        LOG_DEBUG("playerbots", "hol slag delaying melee approach dying={}", dying);
++        return 0.0f;
++    }
++
+     // Chasing the leading Steamrager puts melee in the second one's cone until both reach the tank.
+     for (Unit* other : tank->getAttackers())
+         if (other != target && other->GetEntry() == NPC_HOL_STEAMRAGER && other->IsAlive() &&
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.h b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+index b70eab9..8fd77a9 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -38,10 +38,10 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
+-class SteamApproachMultiplier : public Multiplier
++class HoLMeleeApproachMultiplier : public Multiplier
+ {
+ public:
+-    SteamApproachMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol steam approach") {}
++    HoLMeleeApproachMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol melee approach") {}
+     float GetValue(Action* action) override;
+ };
+ 
+diff --git a/src/Ai/Dungeon/HoL/HoLStrategy.cpp b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+index 5659012..60e44c3 100644
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -52,7 +52,7 @@ void WotlkDungeonHoLStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
+-    multipliers.push_back(new SteamApproachMultiplier(botAI));
++    multipliers.push_back(new HoLMeleeApproachMultiplier(botAI));
+     multipliers.push_back(new HoLThreatMultiplier(botAI));
+     multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }

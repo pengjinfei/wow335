@@ -1,0 +1,75 @@
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -490,7 +490,7 @@
+             // return comes first (the boss-untouchable branch's own comment notes the same for its shape). Ask it
+             // here too: a hold the group cannot come to is walked away from, not waited out.
+             float const heldProgress = AI_VALUE(float, "dungeon run progress");
+-            if (StuckWithoutProgress(index, heldProgress))
++            if (StuckWithoutProgress(index, heldProgress, *item))
+             {
+                 bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                     MoveToFloorNodeAhead(*route, heldProgress) != nullptr;
+@@ -947,7 +947,7 @@
+     // would have gone round the obstacle or given the pack up long before. Walk the nearest node on the leader's own
+     // floor; when even that is refused, give up on the item - a boss that stays unhittable never reaches here (the
+     // "waiting for boss item to be attackable" branch above returns first, and the encounter's own fix belongs there).
+-    if (StuckWithoutProgress(index, progress))
++    if (StuckWithoutProgress(index, progress, *item))
+     {
+         // Walk at it for STUCK_WALK_WINDOWS windows, then give the item up; when that leaves nothing to walk at, stand
+         // still. Walking on moves the tank a few yards every tick, which is progress to the harness' watchdog, so a
+@@ -1737,9 +1737,34 @@
+     return true;
+ }
+ 
+-bool DungeonRunAdvanceAction::StuckWithoutProgress(uint32 index, float progress)
++bool DungeonRunAdvanceAction::StuckWithoutProgress(uint32 index, float progress, DungeonRouteItem const& item)
+ {
+     uint32 const now = getMSTime();
++    // Clearing a held pack one pull at a time does not advance the route (HoL 700). Count only confirmed
++    // deaths, never an unloaded spawn. A respawn cannot earn another window for the same count.
++    uint32 dead = 0;
++    if (item.hold && item.stay && !item.repeat && !item.boss && item.summonEntries.empty() && item.spawnIds.size() > 1)
++        if (Map* map = bot->GetMap())
++            for (uint32 spawnId : item.spawnIds)
++            {
++                auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
++                if (bounds.first != bounds.second && std::all_of(bounds.first, bounds.second, [](auto const& pair)
++                                                                 { return pair.second && !pair.second->IsAlive(); }))
++                    ++dead;
++            }
++
++    if (index != _stuckItem)
++        _stuckDead = dead;
++    else if (dead > _stuckDead)
++    {
++        _stuckDead = dead;
++        if (_stuckSinceMs)
++        {
++            LOG_DEBUG("playerbots", "dungeon-run bot={} item={} dead={} after {}ms, restarting progress timer",
++                      bot->GetName(), index, dead, getMSTimeDiff(_stuckSinceMs, now));
++            _stuckSinceMs = now;
++        }
++    }
+     if (!_stuckSinceMs || index != _stuckItem || progress > _stuckProgress + 1.0f)
+     {
+         if (index != _stuckItem)
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -141,7 +141,7 @@
+     // 这包的怪还有活着的吗（不看能不能打）：区分「拉脱了、怪还在，等它回来」与「已经清掉、该往前走」。
+     bool AnySpawnAlive(DungeonRouteItem const& item) const;
+     bool ApproachTimedOut(uint32 index, float distance);
+-    bool StuckWithoutProgress(uint32 index, float progress);
++    bool StuckWithoutProgress(uint32 index, float progress, DungeonRouteItem const& item);
+     // A member "in combat" whose health does not fall is held by something that takes no damage, not fighting: the
+     // Mindless Servant off Utgarde Pinnacle's walkway kept the priest in combat at full health and the leader waited
+     // beside her until the run was stopped (my-mac run 100239); by Amanitar the group stood the same way (Ahn'kahet,
+@@ -193,6 +193,7 @@
+     uint32 _stuckItem = UINT32_MAX;  // variant G: the three members under test
+     float _stuckProgress = 0.0f;
+     uint32 _stuckSinceMs = 0;
++    uint32 _stuckDead = 0;
+     uint32 _stuckWindows = 0;        // stuck windows spent walking at the item before giving it up
+     // The member being watched for "held, not fighting", its health when the watch started, and since when.
+     mutable ObjectGuid _heldWatched;

@@ -1,0 +1,69 @@
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -449,3 +449,3 @@
+     // the pack (Kolurg, Nexus run 1963; Ahn'kahet's crawlers, run 1972).
+-    // The leader walks to the hold point first and the group follows it there; only then are they held. Sent there
++    // On the first approach the group follows the leader to the hold before being told to stay. Sent there
+     // ahead, members took their own ways: from Amanitar's cave the next hold point lay 157 yd off and the mage's move
+@@ -467,10 +467,39 @@
+     {
+         bool const heldHere =
+             !_held.empty() && _holdX == item->holdX && _holdY == item->holdY && _holdZ == item->holdZ;
+-        if (!heldHere && bot->GetExactDist(item->holdX, item->holdY, item->holdZ) > HOLD_ARRIVED)
++        if (_returningToHold && !heldHere)
++            ReleaseGroup();
++        if ((!heldHere || _returningToHold) && bot->GetExactDist(item->holdX, item->holdY, item->holdZ) > HOLD_ARRIVED)
+         {
+             bool moved = MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                                 MovementPriority::MOVEMENT_NORMAL);
++            // On a repeat pull past a patrol, return together to the hold the group already used.
++            // Following the turning tank sent the rogue into the patrol behind it (HoL r15, realm 1).
++            if (moved && !heldHere && item->stay && item->awaySpawn && _pullAttempts.count(index) && bot->GetGroup())
++            {
++                bool close = true;
++                for (GroupReference* ref = bot->GetGroup()->GetFirstMember(); ref; ref = ref->next())
++                    if (Player* member = ref->GetSource(); member &&
++                        (member->IsInCombat() || member->GetMapId() != bot->GetMapId() ||
++                         member->GetExactDist(item->holdX, item->holdY, item->holdZ) > GROUP_RANGE))
++                    {
++                        close = false;
++                        break;
++                    }
++                if (close)
++                {
++                    HoldGroupAt(*item);
++                    _returningToHold = true;
++                    LOG_DEBUG("playerbots", "dungeon-run bot={} regroup on return item={}", bot->GetName(), index);
++                }
++            }
++            if (!moved && _returningToHold)
++            {
++                if (!bot->movespline->Finalized() && (IsDuplicateMove(item->holdX, item->holdY, item->holdZ) ||
++                                                      IsWaitingForLastMove(MovementPriority::MOVEMENT_NORMAL)))
++                    return true;
++                ReleaseGroup();
++            }
+             // The hold point out of the leader's reach: left on Taldaram's lowered platform it stands 44 yd from the
+             // Twilight hall's hold point and 28 yd above it, and every move straight there was refused for eight
+             // minutes (Ahn'kahet, run 2402). The route's own nodes lead to that hold point, so walk them instead.
+@@ -481,6 +510,7 @@
+                           bot->GetName(), index, moved);
+             return moved;
+         }
++        _returningToHold = false;
+         if (!HoldGroupAt(*item))
+         {
+             // The group never gathers: stragglers left on the floor above the hold point sit there as long as the
+@@ -2344,4 +2374,5 @@
+ void DungeonRunAdvanceAction::ReleaseGroup()
+ {
++    _returningToHold = false;
+     _backtracking = false;
+     _backtrackWaitSinceMs = 0;
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -209,3 +209,4 @@
+     std::unordered_set<ObjectGuid> _held;  // members waiting at the hold point
++    bool _returningToHold = false;         // members already sent, leader still on the way back
+     float _holdX = 0.0f, _holdY = 0.0f, _holdZ = 0.0f;
+     bool _started = false;          // the first tick of the run has been seen

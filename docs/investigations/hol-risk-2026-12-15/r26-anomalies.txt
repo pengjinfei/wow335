@@ -1,0 +1,52 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1230 + pack 1249 | 5 | 5 | 10 |
+| pack 1160 | 4 | 4 | 8 |
+| pack 1071 | 2 | 2 | 5 |
+| pack 1160 + pack 1165 | 2 | 2 | 4 |
+| pack 671 | 2 | 2 | 3 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | r26/realm2 | 1384 | tank | pack 1071 | hp 47% |
+| 3 | r26/realm4 | 1652 | tank | pack 1160 | hp 36% |
+| 2 | r26/realm5 | 1947 | tank | pack 1230 + pack 1249 | hp 36% |
+| 2 | r26/realm8 | 1879 | tank | pack 1230 + pack 1249 | hp 44% |
+| 2 | r26/realm6 | 1880 | tank | pack 1230 + pack 1249 | hp 44% |
+| 2 | r26/realm6 | 1006 | tank | pack 671 | hp 40% |
+| 2 | r26/realm3 | 1652 | tank | pack 1160 + pack 1165 | hp 35% |
+| 2 | r26/realm7 | 1652 | tank | pack 1160 | hp 36% |
+| 2 | r26/realm3 | 1958 | tank | pack 1230 + pack 1249 | hp 29% |
+| 2 | r26/realm2 | 1880 | tank | pack 1230 + pack 1249 | hp 34% |
+
+## combat_holder
+
+none
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1314 | 1 | 1 | 7 |
+| pack 929 + pack 933 + pack 973 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 7 | r26/realm8 | 2076 | entry 28835 guid 94 | pack 1314 | 8 hits, hp 37% -> 100% |
+| 2 | r26/realm4 | 1321 | entry 28961 guid 44 | pack 929 + pack 933 + pack 973 | 17 hits, hp 4% -> 0% |

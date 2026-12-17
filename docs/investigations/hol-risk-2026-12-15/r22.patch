@@ -1,0 +1,28 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index ac80415..9f7ac02 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -273,8 +273,8 @@ bool DispersePositionAction::Execute(Event /*event*/)
+         candidates.push_back({x, y, z, NearestThreat(threats, x, y), centre ? centre->GetExactDist2d(x, y) : 0.0f,
+                               NearestThreat(party, x, y) >= 14.0f});
+     }
+-    // Inside the leash: the step farthest from the Sparks that stays in it. Outside: the step nearest Ionar that does
+-    // not close on a Spark. Boxed in by walls, idle packs or the leash: any step off the Sparks, leash dropped.
++    // Stay inside the leash if possible. Outside, keep gaining clearance while returning
++    // to the centre. Boxed in by walls, idle packs or the leash: any step off the Sparks, leash dropped.
+     std::vector<Candidate> leashed, free;
+     for (Candidate const& c : candidates)
+     {
+@@ -293,9 +293,10 @@ bool DispersePositionAction::Execute(Event /*event*/)
+         float const sa = std::min(a.score, SPARK_KEEP_AWAY), sb = std::min(b.score, SPARK_KEEP_AWAY);
+         return sa != sb ? sa > sb : a.leash < b.leash;
+     };
++    // Outside the leash every candidate already closes the gap. A Spark can travel 7 yd during our
++    // 10 yd step, so merely preserving the current separation can lead us straight back into its burn.
+     if (outside)
+-        std::sort(leashed.begin(), leashed.end(),
+-                  [](Candidate const& a, Candidate const& b) { return a.leash < b.leash; });
++        std::sort(leashed.begin(), leashed.end(), safer);
+     else
+         std::sort(leashed.begin(), leashed.end(),
+                   [&](Candidate const& a, Candidate const& b)

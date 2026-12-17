@@ -1,0 +1,263 @@
+diff --git a/data/dungeon-routes/602-halls-of-lightning.route b/data/dungeon-routes/602-halls-of-lightning.route
+index df947d0..295fcda 100644
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -17,7 +17,7 @@ node 138 1323.0 123.9 42.7
+ pack 147 1399.8 40.7 50.1 radius=10.0 side=1 elite=5 spawns=126880,126888,126900,126915,126925 # 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xHardened Steel Skycaller, 2xStormforged Tactician
+ pack 147 1436.8 43.4 58.8 radius=2.8 side=1 elite=2 spawns=126881,126901 # 1xHardened Steel Reaver, 1xHardened Steel Skycaller
+ pack 147 1359.9 82.5 41.1 radius=0.0 side=1 elite=1 spawns=126926 # 1xStormforged Tactician
+-pack 155 1331.2 98.7 40.2 radius=5.8 side=0 elite=3 spawns=126879,126887,126942 # 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xStormforged Mender
++pack 155 1331.2 98.7 40.2 radius=5.8 side=0 elite=3 spawns=126879,126887,126942 hold=1324,135,46.28 from=1325,123,41.41 pull=30 fight=1324,125,42.22 stay=1 # 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xStormforged Mender
+ pack 155 1354.7 66.1 43.6 radius=0.0 side=1 elite=1 spawns=126916 # 1xStormforged Tactician
+ node 155 1316.9 110.2 40.8
+ node 171 1301.4 106.7 38.4
+@@ -43,12 +43,12 @@ node 333 1285.5 -25.2 35.1
+ pack 345 1293.6 -34.5 36.1 radius=0.0 side=0 elite=1 spawns=126923 # 1xStormforged Tactician
+ node 349 1300.4 -31.1 38.3
+ node 365 1315.2 -37.1 40.7
+-pack 369 1324.8 -35.1 40.2 radius=1.1 side=0 elite=2 spawns=126878,126939 # 1xHardened Steel Reaver, 1xStormforged Mender
++pack 369 1324.8 -35.1 40.2 radius=1.1 side=0 elite=2 spawns=126878,126939 hold=1296,-32,36.59 from=1300.4,-31.1,37.58 pull=30 fight=1300.4,-31.1,37.58 stay=1 # 1xHardened Steel Reaver, 1xStormforged Mender
+ pack 369 1377.9 8.3 49.0 radius=0.0 side=1 elite=1 spawns=126924 # 1xStormforged Tactician
+ pack 369 1365.2 17.1 48.2 radius=0.0 side=1 elite=1 spawns=126933 # 1xStormforged Mender
+ pack 373 1437.1 29.8 58.8 radius=2.5 side=1 elite=2 spawns=126882,126889 # 1xHardened Steel Reaver, 1xHardened Steel Berserker
+ # As at 203, intercept the Berserker before it runs through the group on the way back.
+-pack 373 1340.6 -29.2 40.3 radius=4.7 side=0 elite=2 spawns=126886,126899 pull=30 fight=1310.09,-34.95,39.79 # 1xHardened Steel Berserker, 1xHardened Steel Skycaller
++pack 373 1340.6 -29.2 40.3 radius=4.7 side=0 elite=2 spawns=126886,126899 hold=1302,-32,37.94 from=1313,-34,40.18 stay=1 pull=30 fight=1310.09,-34.95,39.79 # 1xHardened Steel Berserker, 1xHardened Steel Skycaller
+ node 381 1323.8 -49.6 39.6
+ node 398 1326.1 -65.4 34.3
+ node 415 1328.4 -81.3 28.6
+diff --git a/src/Ai/Dungeon/HoL/HoLActionContext.h b/src/Ai/Dungeon/HoL/HoLActionContext.h
+index 0297088..6870d5b 100644
+--- a/src/Ai/Dungeon/HoL/HoLActionContext.h
++++ b/src/Ai/Dungeon/HoL/HoLActionContext.h
+@@ -18,6 +18,8 @@ public:
+         creators["bjarngrim target"] = &WotlkDungeonHoLActionContext::bjarngrim_target;
+         creators["avoid whirlwind"] = &WotlkDungeonHoLActionContext::avoid_whirlwind;
+         creators["slag pit catch up"] = &WotlkDungeonHoLActionContext::slag_pit_catch_up;
++        creators["steam flank"] = &WotlkDungeonHoLActionContext::steam_flank;
++        creators["slag retreat"] = &WotlkDungeonHoLActionContext::slag_retreat;
+         creators["volkhan target"] = &WotlkDungeonHoLActionContext::volkhan_target;
+         creators["static overload spread"] = &WotlkDungeonHoLActionContext::static_overload_spread;
+         creators["ball lightning spread"] = &WotlkDungeonHoLActionContext::ball_lightning_spread;
+@@ -31,6 +33,8 @@ private:
+     static Action* bjarngrim_target(PlayerbotAI* botAI) { return new BjarngrimTargetAction(botAI); }
+     static Action* avoid_whirlwind(PlayerbotAI* botAI) { return new AvoidWhirlwindAction(botAI); }
+     static Action* slag_pit_catch_up(PlayerbotAI* botAI) { return new SlagPitCatchUpAction(botAI); }
++    static Action* steam_flank(PlayerbotAI* botAI) { return new SteamFlankAction(botAI); }
++    static Action* slag_retreat(PlayerbotAI* botAI) { return new SlagRetreatAction(botAI); }
+     static Action* volkhan_target(PlayerbotAI* botAI) { return new VolkhanTargetAction(botAI); }
+     static Action* static_overload_spread(PlayerbotAI* botAI) { return new StaticOverloadSpreadAction(botAI); }
+     static Action* ball_lightning_spread(PlayerbotAI* botAI) { return new BallLightningSpreadAction(botAI); }
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index 9f7ac02..35cc692 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -79,6 +79,81 @@ bool SlagPitCatchUpAction::Execute(Event /*event*/)
+     return MoveTo(tank, 11.0f, MovementPriority::MOVEMENT_COMBAT);
+ }
+ 
++bool SteamFlankAction::Execute(Event /*event*/)
++{
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || target->GetVictim() == bot || !bot->IsWithinMeleeRange(target))
++        return false;
++
++    std::vector<Unit*> sources;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (!unit || unit->GetEntry() != NPC_HOL_STEAMRAGER || !unit->IsAlive() || !unit->GetVictim())
++            continue;
++        if (unit->GetVictim() == bot)
++            return false;
++        sources.push_back(unit);
++    }
++    auto exposed = [&](Position const* point)
++    { return std::any_of(sources.begin(), sources.end(), [&](Unit* unit) { return SteamExposed(unit, point); }); };
++    if (!exposed(bot))
++        return false;
++
++    // The usual set behind only considers the current target. A second Steamrager can face its back.
++    constexpr float reach = 4.0f;
++    constexpr float flank = float(M_PI) / 3.0f;
++    float const back = target->GetOrientation() + float(M_PI);
++    float const side = std::sin(target->GetAngle(bot) - back) > 0.0f ? flank : -flank;
++    for (float delta : {side, 0.0f, -side})
++    {
++        float x = target->GetPositionX() + reach * std::cos(back + delta);
++        float y = target->GetPositionY() + reach * std::sin(back + delta);
++        float z = target->GetPositionZ();
++        if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                            bot->GetPositionZ(), x, y, z))
++            continue;
++        Position const spot(x, y, z);
++        if (target->GetExactDist(&spot) >= bot->GetMeleeRange(target) || target->HasInArc(float(M_PI), &spot) ||
++            exposed(&spot) || bot->GetExactDist(&spot) < 1.0f)
++            continue;
++        if (MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_COMBAT))
++            return true;
++    }
++    return false;
++}
++
++bool SlagRetreatAction::Execute(Event /*event*/)
++{
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!tank || !tank->IsAlive() || !bot->getAttackers().empty() ||
++        !bot->GetSpellHistory()->HasCooldown(SPELL_HOL_FEINT))
++        return false;
++
++    // Run back along the cleared pit floor only when Feint cannot cover the next two seconds.
++    constexpr float floor = 23.3f;
++    constexpr float clearance = 12.0f;
++    constexpr int32 runTime = 2000;
++    Aura const* feint = bot->GetAura(SPELL_HOL_FEINT);
++    if ((feint && feint->GetDuration() > runTime) || std::abs(bot->GetPositionZ() - floor) > 1.0f ||
++        std::abs(tank->GetPositionZ() - floor) > 1.0f)
++        return false;
++
++    float const x = tank->GetPositionX();
++    float const y = tank->GetPositionY() + clearance;
++    float const z = bot->GetMap()->GetHeight(bot->GetPhaseMask(), x, y, floor + 3.0f, true, 6.0f);
++    if (std::abs(z - floor) > 1.0f || bot->GetExactDist2d(x, y) < 1.0f)
++        return false;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (unit && unit->GetEntry() == NPC_HOL_MOLTEN_SLAG && unit->IsAlive() && unit->GetHealthPct() <= 50.0f &&
++            unit->GetExactDist2d(x, y) <= 10.0f)
++            return false;
++    }
++    return MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_FORCED);
++}
++
+ bool VolkhanTargetAction::Execute(Event /*event*/)
+ {
+     Unit* boss = FindThreatTarget(bot, "volkhan");
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.h b/src/Ai/Dungeon/HoL/HoLActions.h
+index 2e1c033..b9cac8e 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.h
++++ b/src/Ai/Dungeon/HoL/HoLActions.h
+@@ -35,6 +35,20 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class SteamFlankAction : public MovementAction
++{
++public:
++    SteamFlankAction(PlayerbotAI* botAI) : MovementAction(botAI, "steam flank") {}
++    bool Execute(Event event) override;
++};
++
++class SlagRetreatAction : public MovementAction
++{
++public:
++    SlagRetreatAction(PlayerbotAI* botAI) : MovementAction(botAI, "slag retreat") {}
++    bool Execute(Event event) override;
++};
++
+ class VolkhanTargetAction : public AttackAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLStrategy.cpp b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+index 0c9e593..ba76068 100644
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -17,7 +17,9 @@ void WotlkDungeonHoLStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+ 
+     triggers.push_back(new TriggerNode("slag pit catch up", {NextAction("slag pit catch up", ACTION_HIGH + 1)}));
+ 
+-    triggers.push_back(new TriggerNode("slag burst", {NextAction("feint", ACTION_EMERGENCY + 1)}));
++    triggers.push_back(new TriggerNode(
++        "slag burst", {NextAction("feint", ACTION_EMERGENCY + 1), NextAction("slag retreat", ACTION_MOVE + 8)}));
++    triggers.push_back(new TriggerNode("steam flank", {NextAction("steam flank", ACTION_MOVE + 8)}));
+ 
+     // Volkhan
+     triggers.push_back(new TriggerNode("volkhan",
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggerContext.h b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+index 1de1bfb..eb20a87 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggerContext.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+@@ -19,6 +19,7 @@ public:
+         creators["whirlwind"] = &WotlkDungeonHoLTriggerContext::bjarngrim_whirlwind;
+         creators["slag pit catch up"] = &WotlkDungeonHoLTriggerContext::slag_pit_catch_up;
+         creators["slag burst"] = &WotlkDungeonHoLTriggerContext::slag_burst;
++        creators["steam flank"] = &WotlkDungeonHoLTriggerContext::steam_flank;
+         creators["volkhan"] = &WotlkDungeonHoLTriggerContext::volkhan;
+         creators["static overload"] = &WotlkDungeonHoLTriggerContext::static_overload;
+         creators["ball lightning"] = &WotlkDungeonHoLTriggerContext::ball_lightning;
+@@ -33,6 +34,7 @@ private:
+     static Trigger* bjarngrim_whirlwind(PlayerbotAI* botAI) { return new BjarngrimWhirlwindTrigger(botAI); }
+     static Trigger* slag_pit_catch_up(PlayerbotAI* botAI) { return new SlagPitCatchUpTrigger(botAI); }
+     static Trigger* slag_burst(PlayerbotAI* botAI) { return new SlagBurstTrigger(botAI); }
++    static Trigger* steam_flank(PlayerbotAI* botAI) { return new SteamFlankTrigger(botAI); }
+     static Trigger* volkhan(PlayerbotAI* botAI) { return new VolkhanTrigger(botAI); }
+     static Trigger* static_overload(PlayerbotAI* botAI) { return new IonarStaticOverloadTrigger(botAI); }
+     static Trigger* ball_lightning(PlayerbotAI* botAI) { return new IonarBallLightningTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.cpp b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+index 6072eea..1ff1bc6 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+@@ -50,6 +50,34 @@ bool SlagPitCatchUpTrigger::IsActive()
+     return bot->IsInCombat() && BehindInSlagPit(bot, AI_VALUE(Unit*, "main tank"));
+ }
+ 
++bool SteamExposed(Unit const* source, Position const* point)
++{
++    // Steam Blast also hits at point-blank range, even behind its caster.
++    constexpr float radius = 15.0f;
++    constexpr float contact = 2.0f;
++    constexpr float arc = 53.0f * float(M_PI) / 180.0f;
++    float const distance = source->GetExactDist2d(point);
++    return distance <= contact || (distance <= radius && source->HasInArc(arc, point));
++}
++
++bool SteamFlankTrigger::IsActive()
++{
++    if (!bot->IsInCombat() || !PlayerbotAI::IsMelee(bot) || !PlayerbotAI::IsDps(bot))
++        return false;
++
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || target->GetVictim() == bot || !bot->IsWithinMeleeRange(target))
++        return false;
++    for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++    {
++        Unit* unit = botAI->GetUnit(guid);
++        if (unit && unit->GetEntry() == NPC_HOL_STEAMRAGER && unit->IsAlive() && unit->GetVictim() &&
++            SteamExposed(unit, bot))
++            return true;
++    }
++    return false;
++}
++
+ bool SlagBurstTrigger::IsActive()
+ {
+     if (bot->getClass() != CLASS_ROGUE || !bot->IsInCombat() || !bot->HasSpell(SPELL_HOL_FEINT))
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.h b/src/Ai/Dungeon/HoL/HoLTriggers.h
+index 2c64099..0977387 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -17,6 +17,7 @@ enum HallsOfLightningIDs
+     SPELL_WHIRLWIND_BJARNGRIM       = 52027,
+ 
+     NPC_HOL_HARDENED_STEEL_BERSERKER = 28579,
++    NPC_HOL_STEAMRAGER = 28583,
+     NPC_HOL_MOLTEN_SLAG = 28585,
+     SPELL_HOL_FEINT = 48659,
+ 
+@@ -72,6 +73,15 @@ public:
+     bool IsActive() override;
+ };
+ 
++bool SteamExposed(Unit const* source, Position const* point);
++
++class SteamFlankTrigger : public Trigger
++{
++public:
++    SteamFlankTrigger(PlayerbotAI* botAI) : Trigger(botAI, "steam flank", 1) {}
++    bool IsActive() override;
++};
++
+ class VolkhanTrigger : public Trigger
+ {
+ public:

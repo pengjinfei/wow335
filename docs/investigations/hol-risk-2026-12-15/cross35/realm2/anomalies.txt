@@ -1,0 +1,41 @@
+runs: 1
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1721 + pack 1745 | 1 | 1 | 4 |
+| pack 708 | 1 | 1 | 3 |
+| pack 229 + pack 262 + pack 439 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | cross35/realm2 | 1675 | tank | pack 1721 + pack 1745 | hp 43% |
+| 3 | cross35/realm2 | 720 | tank | pack 708 | hp 37% |
+| 1 | cross35/realm2 | 279 | tank | pack 229 + pack 262 + pack 439 | hp 21% |
+
+## combat_holder
+
+none
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 30385 | 1 | 1 | 11 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 11 | cross35/realm2 | 1813 | entry 29310 guid 177 | entry 30385 | 9 hits, hp 54% -> 54% |

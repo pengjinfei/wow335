@@ -1,0 +1,86 @@
+runs: 8, wiped: 0 (0%)
+
+Deaths in a chain pull count for every route item of that fight.
+
+| along | segment | runs | chained | runs with a death | deaths | wipes | wipe % | median fight s |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 96 | pack 96 1xHardened Steel Reaver | 8 | 0 | 0 | 0 | 0 | 0% | 12 |
+| 155 | pack 155 1xStormforged Tactician | 8 | 0 | 0 | 0 | 0 | 0% | 21 |
+| 187 | pack 187 1xStormforged Tactician | 8 | 0 | 0 | 0 | 0 | 0% | 12 |
+| 203 | pack 203 1xHardened Steel Berserker, 2xHardened Steel Skycaller, 1xStormforged Tactician | 8 | 4 | 0 | 0 | 0 | 0% | 41 |
+| 236 | pack 236 1xStormforged Mender | 8 | 3 | 0 | 0 | 0 | 0% | 11 |
+| 244 | pack 244 1xStormforged Tactician | 8 | 7 | 0 | 0 | 0 | 0% | 19 |
+| 300 | pack 300 1xStormforged Tactician | 8 | 5 | 0 | 0 | 0 | 0% | 17 |
+| 324 | pack 324 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xHardened Steel Skycaller | 8 | 8 | 0 | 0 | 0 | 0% | 43 |
+| 328 | pack 328 1xStormforged Mender | 8 | 8 | 0 | 0 | 0 | 0% | 43 |
+| 330 | boss 330 1xGeneral Bjarngrim | 8 | 0 | 0 | 0 | 0 | 0% | 56 |
+| 345 | pack 345 1xStormforged Tactician | 8 | 7 | 0 | 0 | 0 | 0% | 42 |
+| 369 | pack 369 1xStormforged Mender | 8 | 5 | 0 | 0 | 0 | 0% | 22 |
+| 373 | pack 373 1xHardened Steel Berserker, 1xHardened Steel Skycaller | 8 | 5 | 0 | 0 | 0 | 0% | 22 |
+| 549 | pack 549 1xUnbound Firestorm | 8 | 0 | 0 | 0 | 0 | 0% | 18 |
+| 579 | pack 579 2xBlistering Steamrager, 1xUnbound Firestorm (V7 hol-run-2026-12-14 b18-b19: hold 1340.7 sat 0.1 yd off the east edge of the ramp's navmesh; the regenerated 602 mesh has terrain under the ramp, so a member sent to the exact point was snapped to z 20.1 below it, out of sight, follow failing: b18 2 runs, b19 realm 2 the priest there while the tank died unhealed. Moved 1.7 yd west onto the ramp.) (fight= V1: Steam Blast (59141) is a 15 yd 53-degree cone from each Steamrager at the tank; with stay=1 and no fight= the tank came back to the hold where the group stood: 57-74 Steam Blast hits on non-tanks a batch here, 15-35 before stay=1, and a mage dead (hol-run-2026-12-14 b6 realm 7). Fought at node 567, the top of the first leg, in sight of the hold 18 yd below: the pack comes from the east, its cone and knockback point west, the group north); the group gathers below the ramp and the tank pulls from its top (stay=1: released, the group followed it up and the shaman was left on the top as it walked back down, killed by a Steamrager and the Firestorm - hol-run-2026-12-14 b3 realm 1; members up there in 3 of 24 runs): walked into at node 567 with the healer 14-48 yd behind on the ramp, the tank fell in 9 s and two of five wiped (pullmargin-hol-1118); HAND EDIT from (hol-run-2026-12-12: old spot 12 yd off had no sight, 24/78 skipped the live pack) | 8 | 0 | 0 | 0 | 0 | 0% | 30 |
+| 627 | pack 627 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone. | 8 | 2 | 0 | 0 | 0 | 0% | 19 |
+| 655 | pack 655 2xBlistering Steamrager, one patrolling (waypoint_data 1269540, 126955 follows at 3 yd). V7 fight= (b16-b19): with no fight= the tank brought the patrol back to the hold and fought it in the group, the Steam Blast cone (15 yd) through the tank hit 31-42 times a batch on non-tanks; now fought at node 619, 16 yd north of the group, the same spacing as 627's fight. V4 (hol-run-2026-12-14 b9 realm 6, b10 realm 8): the patrol comes back over the ramp top 26-36 s after 627 is pulled, as that fight (13-49 s) ends; with the leader gone down to the hold it opened on a member left looting up there, 9 of 80 runs, two dead. Now the leader waits for it on the top at 1355,-201, where 627's fight leaves the melee, and the group 10.7 yd below at node 602 (.raidtest los 602->T true; 26 yd off the patrol path; outside the Steam Blast cone of a mob in front of the leader). V4' (b14): held at 602, 10.7 yd off the fight, the group took 54 Steam Blasts from the patrol in 8 runs (9-18 a batch before V4, priest and mage too): the hold is 583, 25.8 yd off (.raidtest los 583->T true), where the group already stands for 627. Reverted (b18, independent read of b14-b18): the fight with 627 ends about 5 yd from 602, so the group is held again at once; held at 583 the leader first walked 22 yd down to it, the members looted or followed up onto the top meanwhile and the returning patrol opened on one of them, 6 runs in b15-b18, a priest dead (0 in b14 with 602). Steam Blast on non-tanks did not drop with 583 either. Pulling it first is not possible: the only way onto the top passes 13.5 yd from 627's Firestorm 126964 (V3, b12: 627 first in 6 of 8). | 8 | 2 | 0 | 0 | 0 | 0% | 21 |
+| 671 | pack 671 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3) | 8 | 1 | 0 | 0 | 0 | 0% | 23 |
+| 700 | pack 700 2xBlistering Steamrager, 1xUnbound Firestorm | 8 | 0 | 0 | 0 | 0 | 0% | 17 |
+| 715 | boss 715 1xVolkhan | 8 | 0 | 0 | 0 | 0 | 0% | 32 |
+| 819 | pack 819 3xTitanium Siegebreaker, 1xTitanium Thunderer | 4 | 4 | 0 | 0 | 0 | 0% | 28 |
+| 850 | pack 850 2xTitanium Thunderer, 2xTitanium Siegebreaker | 7 | 7 | 0 | 0 | 0 | 0% | 31 |
+| 881 | pack 881 3xTitanium Thunderer, 1xTitanium Siegebreaker | 3 | 3 | 0 | 0 | 0 | 0% | 32 |
+| 905 | pack 905 3xTitanium Siegebreaker, 1xTitanium Thunderer | 5 | 4 | 0 | 0 | 0 | 0% | 29 |
+| 929 | pack 929 3xTitanium Thunderer, 1xTitanium Siegebreaker | 5 | 5 | 0 | 0 | 0 | 0% | 27 |
+| 933 | pack 933 2xTitanium Siegebreaker, 1xTitanium Thunderer | 6 | 6 | 0 | 0 | 0 | 0% | 30 |
+| 973 | pack 973 3xTitanium Siegebreaker | 6 | 6 | 0 | 0 | 0 | 0% | 30 |
+| 981 | pack 981 1xTitanium Siegebreaker, 3xTitanium Thunderer | 8 | 8 | 0 | 0 | 0 | 0% | 31 |
+| 1014 | pack 1014 1xStorming Vortex, 4xCyclone, 1xStormfury Revenant | 8 | 6 | 0 | 0 | 0 | 0% | 24 |
+| 1022 | pack 1022 6xCyclone, 1xStormfury Revenant | 6 | 6 | 0 | 0 | 0 | 0% | 28 |
+| 1071 | pack 1071 1xStorming Vortex, 2xStormfury Revenant | 8 | 0 | 0 | 0 | 0 | 0% | 28 |
+| 1091 | boss 1091 1xIonar | 8 | 0 | 0 | 0 | 0 | 0% | 69 |
+| 1143 | pack 1143 1xStormforged Construct; V5 (hol-run-2026-12-14 b14 realms 5 and 7): fought where it stands, 7-11 yd from the pull spot of 1160, the group then drank there, inside the aggro of the 1160 Vanguard patrol's south end; both Vanguards opened with Poison Tipped Spear on a member, dead in 1 s. Pulled from 1072,-232 back to the 1160 hold (.raidtest los from->both Constructs true, hold->from true), the fight and the rest are 48 yd off the patrol. | 8 | 0 | 0 | 0 | 0 | 0% | 24 |
+| 1160 | pack 1160 2xTitanium Vanguard; HAND EDIT pull spot 10 yd nearer the south end of their loop (hol-run-2026-12-12) | 8 | 0 | 0 | 0 | 0 | 0% | 27 |
+| 1165 | pack 1165 2xStormforged Runeshaper, 1xStormforged Sentinel | 8 | 0 | 0 | 0 | 0 | 0% | 23 |
+| 1180 | pack 1180 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xStormforged Tactician; V6 (hol-run-2026-12-14 b15 realm 6): the leader walked at it to 23 yd and stopped for a drinking mage; the rogue following went on past it into the Sentinel's aggro and died under all three (opened on a non-tank first in 5 of 88 runs, b5-b15). The group now waits at node 1168. | 8 | 0 | 0 | 0 | 0 | 0% | 24 |
+| 1205 | pack 1205 1xStormforged Runeshaper, 1xTitanium Vanguard; V5 (hol-run-2026-12-14 b14 realm 8): fought at the pull spot, the tank then went 27 yd south and the priest left there was charged and fled north into 1221 and the 1230 patrol (1230 joined 3 of 48 runs). Pulled from 1062,-168 to node 1168 (.raidtest los from->Vanguard true, hold->from true). | 8 | 8 | 0 | 0 | 0 | 0% | 18 |
+| 1221 | pack 1221 1xStormforged Sentinel; V5: pulled from 1058,-155 back to node 1168 like 1205 (.raidtest los from->Sentinel true, hold->from true), away from the 1230 patrol's pull spot. | 8 | 8 | 0 | 0 | 0 | 0% | 19 |
+| 1230 | pack 1230 2xTitanium Vanguard patrol; it aggroes whoever stands at the pull spot and both open with Poison Tipped Spear (2x~5k each), killing a non-tank in 1 s, so only the tank waits there (hol655-1120 realm2, hol579-1120 realm2) | 8 | 8 | 0 | 0 | 0 | 0% | 37 |
+| 1237 | pack 1237 2xStormforged Runeshaper, 1xTitanium Vanguard | 8 | 0 | 0 | 0 | 0 | 0% | 17 |
+| 1249 | pack 1249 2xStormforged Runeshaper, 1xStormforged Sentinel | 8 | 8 | 0 | 0 | 0 | 0% | 37 |
+| 1314 | pack 1314 2xStormforged Construct | 8 | 0 | 0 | 0 | 0 | 0% | 16 |
+| 1390 | pack 1390 1xStormforged Construct | 7 | 3 | 0 | 0 | 0 | 0% | 17 |
+| 1443 | pack 1443 1xStormforged Giant: patrols x 1067-1096 on the hall floor; fought on the floor in sight, not pulled back up the ramp (hol-run-2026-12-14 b1) | 8 | 3 | 0 | 0 | 0 | 0% | 17 |
+| 1532 | boss 1532 1xLoken | 8 | 0 | 0 | 0 | 0 | 0% | 56 |
+
+## Where runs wiped (fight of the last wipe)
+
+| fight | runs | share of wipes |
+|---|---:|---:|
+
+## Chain pulls (fights with more than one route item)
+
+| items | fights | wipes |
+|---|---:|---:|
+| pack 1205 + pack 1221 | 8 | 0 |
+| pack 1230 + pack 1249 | 8 | 0 |
+| pack 324 + pack 328 + pack 345 | 7 | 0 |
+| pack 1014 + pack 1022 | 6 | 0 |
+| pack 369 + pack 373 | 6 | 0 |
+| pack 244 + pack 300 | 5 | 0 |
+| pack 973 + pack 981 | 3 | 0 |
+| pack 1390 + pack 1443 | 3 | 0 |
+| pack 933 + pack 973 + pack 981 | 3 | 0 |
+| pack 627 + pack 655 | 2 | 0 |
+| pack 203 + pack 236 | 2 | 0 |
+| pack 929 + pack 933 | 2 | 0 |
+| pack 819 + pack 905 | 2 | 0 |
+| pack 203 + pack 236 + pack 244 | 1 | 0 |
+| pack 627 + pack 671 | 1 | 0 |
+
+## Engaged creatures not on the route (critters, boss adds, summons): they share the fight's outcome
+
+| along | segment | runs | chained | runs with a death | deaths | wipes | wipe % | median fight s |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+|  | entry 28585 | 8 | 0 | 0 | 0 | 0 | 0% | 15 |
+|  | entry 28695 | 3 | 0 | 0 | 0 | 0 | 0% | 33 |
+|  | entry 28926 | 7 | 0 | 0 | 0 | 0 | 0% | 70 |
+|  | entry 29240 | 8 | 0 | 0 | 0 | 0 | 0% | 56 |
+|  | entry 32258 | 4 | 0 | 0 | 0 | 0 | 0% | 22 |

@@ -1,0 +1,11 @@
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -157,6 +157,7 @@
+     // Thunderstorm targets self and Frost Nova reports single threat, but both hit nearby enemies.
++    // CastDebuffSpellOnAttackerAction reports the singular name even though the factory key is plural.
+     bool const nearby = name == "thunderstorm" || name == "frost nova";
+     bool const area = nearby || action->getThreatType() == Action::ActionThreatType::Aoe || name == "living bomb" ||
+-                      name == "living bomb on attackers" || name == "fire nova" || name == "fan of knives";
++                      name == "living bomb on attacker" || name == "fire nova" || name == "fan of knives";
+     if (!area && action->GetTargetName() != "current target")
+         return 1.0f;

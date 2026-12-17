@@ -1,0 +1,58 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 671 | 3 | 3 | 11 |
+| pack 1160 | 5 | 5 | 9 |
+| pack 1230 + pack 1249 | 5 | 5 | 9 |
+| pack 579 | 1 | 1 | 4 |
+| pack 627 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 5 | b24/realm1 | 944 | tank | pack 671 | hp 31% |
+| 4 | b24/realm1 | 820 | tank | pack 579 | hp 40% |
+| 4 | b24/realm2 | 942 | tank | pack 671 | hp 45% |
+| 2 | b24/realm7 | 1210 | tank | pack 671 | hp 43% |
+| 2 | b24/realm3 | 1811 | tank | pack 1230 + pack 1249 | hp 37% |
+| 2 | b24/realm3 | 1461 | tank | pack 1160 | hp 42% |
+| 2 | b24/realm1 | 2091 | tank | pack 1230 + pack 1249 | hp 40% |
+| 2 | b24/realm6 | 1523 | tank | pack 1160 | hp 36% |
+| 2 | b24/realm5 | 1718 | tank | pack 1160 | hp 38% |
+| 2 | b24/realm4 | 2218 | tank | pack 1230 + pack 1249 | hp 35% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 579 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | b24/realm8 | 797 | Unbound Firestorm | pack 579 | stalled hp=47% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 929 + pack 933 + pack 981 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | b24/realm7 | 1498 | entry 28961 guid 37 | pack 929 + pack 933 + pack 981 | 12 hits, hp 0% -> 0% |

@@ -1,0 +1,61 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+index 6a089e0..868afde 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -140,6 +140,26 @@ float SiegebreakerTremorTotemMultiplier::GetValue(Action* action)
+     return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
+ }
+ 
++float SteamApproachMultiplier::GetValue(Action* action)
++{
++    if (action->getName() != "reach melee" || !PlayerbotAI::IsMelee(bot) || !PlayerbotAI::IsDps(bot))
++        return 1.0f;
++
++    Unit* target = AI_VALUE(Unit*, "current target");
++    if (!target || target->GetEntry() != NPC_HOL_STEAMRAGER || !target->IsAlive())
++        return 1.0f;
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!tank || tank == bot || !tank->IsAlive() || target->GetVictim() != tank)
++        return 1.0f;
++
++    // Chasing the leading Steamrager puts melee in the second one's cone until both reach the tank.
++    for (Unit* other : tank->getAttackers())
++        if (other != target && other->GetEntry() == NPC_HOL_STEAMRAGER && other->IsAlive() &&
++            other->GetVictim() == tank && other->isMoving() && !other->IsWithinMeleeRange(tank))
++            return 0.0f;
++    return 1.0f;
++}
++
+ float HoLThreatMultiplier::GetValue(Action* action)
+ {
+     // Scorch can start before its caster enters combat. Check the enemy instead.
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.h b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+index 030287d..b70eab9 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -38,6 +38,13 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++class SteamApproachMultiplier : public Multiplier
++{
++public:
++    SteamApproachMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol steam approach") {}
++    float GetValue(Action* action) override;
++};
++
+ class HoLThreatMultiplier : public Multiplier
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLStrategy.cpp b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+index ba76068..5659012 100644
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -52,6 +52,7 @@ void WotlkDungeonHoLStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
++    multipliers.push_back(new SteamApproachMultiplier(botAI));
+     multipliers.push_back(new HoLThreatMultiplier(botAI));
+     multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }
