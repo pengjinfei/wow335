@@ -72,7 +72,7 @@ CORE_DIFF_SHA = PLAYERBOTS_DIFF_SHA = RAIDTEST_DIFF_SHA = hashlib.sha256(b"").he
 CORE_DIFF_FILES = PLAYERBOTS_DIFF_FILES = RAIDTEST_DIFF_FILES = set()
 PB = CORE / "env/dist/etc/modules/playerbots.conf"
 PRIVATE = Path(os.environ["HEROIC_PRIVATE"])
-assert PRIVATE.parent == Path("/private/tmp") and PRIVATE.name.startswith("heroic-ro-")
+assert PRIVATE.parent in (Path("/private/tmp"), Path("/tmp")) and PRIVATE.name.startswith("heroic-ro-")
 os.environ["WOW335_MYSQL_RO_DEFAULTS"] = str(PRIVATE / "mysql-ro.cnf")
 
 
