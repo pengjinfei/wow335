@@ -1,0 +1,21 @@
+--- a/src/Ai/Base/Trigger/CureTriggers.cpp	2026-12-16 23:30:33
++++ b/src/Ai/Base/Trigger/CureTriggers.cpp	2026-12-16 23:30:33
+@@ -27,10 +27,17 @@
+     return context->GetValue<Unit*>("party member to dispel", dispelType);
+ }
+ 
++// Checked once a second, the cure kept meeting the global cooldown of whatever the per-tick heal triggers had cast the
++// tick before: seven seconds of Dispel Magic "not ready" between shields while Paletress's Holy Fire (15.5k, gone in
++// 0.5 s every other time) ticked a shaman to death (Trial of the Champion, heroic-unified r8 realm 5). With something
++// to dispel on a member, look again on the next tick, so the cure takes the first free global cooldown.
+ bool PartyMemberNeedCureTrigger::IsActive()
+ {
+     Unit* target = GetTarget();
+-    return target && target->IsInWorld();
++    bool const active = target && target->IsInWorld();
++    if (active)
++        lastCheckTime = 0;
++    return active;
+ }
+ 
+ bool NeedWorldBuffTrigger::IsActive() { return !WorldBuffAction::NeedWorldBuffs(bot).empty(); }

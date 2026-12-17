@@ -1,0 +1,269 @@
+diff --git a/data/dungeon-routes/604-gundrak.route b/data/dungeon-routes/604-gundrak.route
+index c63ebfcc..56b9429f 100644
+--- a/data/dungeon-routes/604-gundrak.route
++++ b/data/dungeon-routes/604-gundrak.route
+@@ -106,7 +106,7 @@ boss 988 1772.5 809.5 129.3 radius=0.0 entry=29305 spawns=127043 # 1xMoorabi
+ pack 988 1801.4 809.2 108.0 radius=0.0 side=1 elite=0 spawns=127088 # 1xDrakkari Frenzy
+ pack 988 1789.2 780.9 107.6 radius=0.0 side=1 elite=0 spawns=127090 # 1xDrakkari Frenzy
+ pack 988 1813.6 810.0 107.5 radius=0.0 side=1 elite=0 spawns=127091 # 1xDrakkari Frenzy
+-pack 988 1780.5 813.5 108.3 radius=0.0 side=0 elite=0 spawns=127092 # 1xDrakkari Frenzy
++pack 988 1780.5 813.5 108.3 radius=0.0 side=1 elite=0 spawns=127092 # 1xDrakkari Frenzy (side=1 as the other 21: in the pool 21 yd under the platform of node 988, never reached - a 127 s detour or 60 s standing, then skipped; heroic-unified 2026-12-16 3/3)
+ pack 988 1812.1 747.8 108.2 radius=0.0 side=1 elite=0 spawns=127093 # 1xDrakkari Frenzy
+ pack 988 1740.3 796.2 107.9 radius=0.0 side=1 elite=0 spawns=127101 # 1xDrakkari Frenzy
+ pack 988 1827.1 770.2 107.8 radius=0.0 side=1 elite=0 spawns=127103 # 1xDrakkari Frenzy
+diff --git a/data/dungeon-routes/619-ahnkahet.route b/data/dungeon-routes/619-ahnkahet.route
+index b8eccd47..a6c8397d 100644
+--- a/data/dungeon-routes/619-ahnkahet.route
++++ b/data/dungeon-routes/619-ahnkahet.route
+@@ -127,7 +127,7 @@ node 1433 394.0 -890.1 -75.5
+ pack 1447 398.8 -957.3 -79.2 radius=0.0 side=0 elite=1 spawns=131945 # 1xSavage Cave Beast
+ node 1455 374.9 -897.0 -79.4
+ node 1471 358.9 -898.1 -78.3
+-pack 1488 338.2 -822.2 -72.0 radius=0.0 side=0 elite=1 spawns=131949 # 1xSavage Cave Beast
++pack 1488 338.2 -822.2 -72.0 radius=0.0 side=1 elite=1 spawns=131949 # 1xSavage Cave Beast (side=1: 56 yd north of Amanitar, behind it from the last node - the leader stood 90 s at node 1488 and skipped it in every run, never engaged; heroic-unified 2026-12-16 4/4 and x1)
+ boss 1488 340.2 -878.6 -74.9 radius=0.0 entry=30258 spawns=202410 # 1xAmanitar
+ node 1488 342.2 -899.2 -77.5
+ pack 1500 355.8 -935.5 -82.5 radius=0.0 side=0 elite=1 spawns=131946 # 1xSavage Cave Beast
+diff --git a/data/dungeon-routes/658-pit-of-saron.route b/data/dungeon-routes/658-pit-of-saron.route
+index 5274f451..52853c54 100644
+--- a/data/dungeon-routes/658-pit-of-saron.route
++++ b/data/dungeon-routes/658-pit-of-saron.route
+@@ -123,7 +123,7 @@ pack 1330 998.8 -133.6 616.1 radius=5.9 side=0 elite=2 spawns=201982,202174 hold
+ node 1343 1013.9 -125.7 622.8
+ pack 1352 1019.1 -121.8 623.8 radius=0.0 side=0 elite=1 spawns=201889 hold=1013.9,-125.7,622.8 from=1013.9,-125.7,622.8 pull=10 stay=1 # 1xWrathbone Skeleton (hold/from at node 1343, 6.5 yd off: pulled from 12 yd the tank walked back down to 987,-140 and the Skeleton never left its spot 15 yd above, in combat on heal threat, 100-130 s in pos_open/icyfw/forge2 and 300 s to an abort in pos_open2 r4; pack 1376 is 27 yd on)
+ node 1360 1026.8 -116.7 626.6
+-pack 1376 1045.3 -114.1 629.2 radius=10.7 side=0 elite=3 spawns=202015,202085,202257 hold=1013.9,-125.7,622.8 from=1026.8,-116.7,626.6 fight=1026.8,-116.7,626.6 pull=30 stay=1 cc=0 # 2xFallen Warrior, 1xWrathbone Skeleton. The shaman followed past the tank on the second pull and both Warriors killed it (pos-ambush a1 r2).
++pack 1376 1045.3 -114.1 629.2 radius=10.7 side=0 elite=3 spawns=202015,202085,202257 hold=1013.9,-125.7,622.8 from=1029.9,-114.0,627.4 fight=1029.9,-114.0,627.4 pull=30 stay=1 cc=0 # 2xFallen Warrior, 1xWrathbone Skeleton. The shaman followed past the tank on the second pull and both Warriors killed it (pos-ambush a1 r2). from/fight 4 yd on from node 1360: there the Warriors stood 16-20 yd off, on the edge of their aggro radius - they joined 1.2 s after the Skeleton in 3 of 5 runs and not at all in 2; left behind, they took the rogue following to where the tank had stood as it walked back to the hold point (x1 realm 4, dead)
+ node 1376 1038.8 -106.2 629.7
+ node 1393 1050.9 -95.7 633.5
+ pack 1397 1053.9 -93.1 632.9 radius=0.0 side=0 elite=1 spawns=201998 fight=1032.8,-111.4,627.4 # 1xDisturbed Glacial Revenant. Returning to 1343 left the rogue 20 yd ahead of the tank (pos-ambush b1 r8).
+diff --git a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+index a86d2a8a..04b453e0 100644
+--- a/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
++++ b/src/Ai/Class/Paladin/Actions/PaladinActions.cpp
+@@ -278,7 +278,10 @@ Unit* ai::paladin::SelectMeleeAggroedPartyMember(PlayerbotAI* botAI, uint32 trac
+             return "unavailable";
+ 
+         // 当前目标掉仇恨由 "lose aggro" → 制裁之手 那条路管，这里不重复占冷却
+-        if (attacker == currentTarget)
++        // Only while Hand of Reckoning can answer: on its 8 s cooldown nobody took a Deep Crawler, the tank's own
++        // target, off the mage for 5 s while Righteous Defense went to the full-health shaman (Ahn'kahet,
++        // heroic-unified r1 realm 6, mage dead at 182 s).
++        if (attacker == currentTarget && !bot->GetSpellHistory()->HasCooldown(SPELL_HAND_OF_RECKONING))
+             return "current_target";
+ 
+         if (!victim || victim == bot || !victim->IsAlive())
+diff --git a/src/Ai/Class/Priest/PriestActions.cpp b/src/Ai/Class/Priest/PriestActions.cpp
+index 1b87c5ad..56f8b8ec 100644
+--- a/src/Ai/Class/Priest/PriestActions.cpp
++++ b/src/Ai/Class/Priest/PriestActions.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "PriestActions.h"
+ #include "Event.h"
++#include "PartyMemberToHeal.h"
+ #include "Playerbots.h"
+ 
+ bool CastRemoveShadowformAction::Execute(Event /*event*/)
+@@ -83,6 +84,8 @@ bool CastPowerWordShieldOnAlmostFullHealthBelowAction::isUseful()
+ Unit* CastPowerWordShieldOnNotFullAction::GetTarget()
+ {
+     Group* group = bot->GetGroup();
++    if (!group)
++        return nullptr;
+     MinValueCalculator calc(100);
+     for (GroupReference* gref = group->GetFirstMember(); gref; gref = gref->next())
+     {
+@@ -106,7 +109,23 @@ Unit* CastPowerWordShieldOnNotFullAction::GetTarget()
+     return (Unit*)calc.param;
+ }
+ 
++// A party's only healer answers a member in danger first: the pre-shield takes the global cooldown only when it is
++// that member's. At 27 and 35 it ran ahead of every heal of a low member (20-24) and of Flash Heal on a critical one
++// (32): two shields for members at 62% and 77% while the priest herself stood marked by the Black Knight (dead 1.4k
++// short, Trial of the Champion, heroic-unified r6 realm 3), four in a row for others with the tank at 28-46% on the
++// Halls of Reflection escape (r4 realm 2). A raid has other healers and keeps its shields going.
++// A shield for another low member is not held back: with the priest herself the lowest and already shielded, the
++// rogue at 30% went 13 s without one while she cast Prayer of Healing under Falric's Hopelessness (healing cut,
++// absorbs not), and Defiling Horror killed it (Halls of Reflection, heroic-unified f1 realm 7).
+ bool CastPowerWordShieldOnNotFullAction::isUseful()
+ {
+-    return GetTarget();
++    Unit* target = GetTarget();
++    if (!target)
++        return false;
++    if (bot->GetGroup()->isRaidGroup())
++        return true;
++    // A pet in danger does not hold the players' shields back.
++    Unit* lowest = AI_VALUE(Unit*, "party member to heal");
++    return !lowest || !lowest->IsPlayer() || EffectiveHealthPct(lowest) > sPlayerbotAIConfig.LowHealth ||
++           EffectiveHealthPct(target) <= sPlayerbotAIConfig.LowHealth;
+ }
+diff --git a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+index f188b078..cf7de616 100644
+--- a/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
++++ b/src/Ai/Class/Priest/Strategy/DiscPriestStrategy.cpp
+@@ -40,7 +40,9 @@ void DiscPriestStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+                 NextAction("divine hymn", ACTION_CRITICAL_HEAL + 7),
+                 NextAction("prayer of mending on party", ACTION_CRITICAL_HEAL + 6),
+                 NextAction("power word: shield on not full", ACTION_CRITICAL_HEAL + 5),
+-                NextAction("prayer of healing on party", ACTION_CRITICAL_HEAL + 4)
++                // Under Flash Heal on a critical member (32): a 2.5 s cast for everyone does not come before the
++                // one about to die. Still above every heal of a merely low member.
++                NextAction("prayer of healing on party", ACTION_CRITICAL_HEAL + 1.5f)
+             }
+         )
+     );
+diff --git a/src/Ai/Dungeon/AK/AKActionContext.h b/src/Ai/Dungeon/AK/AKActionContext.h
+index 90a08546..03966c7b 100644
+--- a/src/Ai/Dungeon/AK/AKActionContext.h
++++ b/src/Ai/Dungeon/AK/AKActionContext.h
+@@ -23,6 +23,7 @@ public:
+         creators["ak dodge area cast"] = &WotlkDungeonOKActionContext::ak_dodge_area_cast;
+         creators["avoid flame sphere"] = &WotlkDungeonOKActionContext::avoid_flame_sphere;
+         creators["twilight back to hold"] = &WotlkDungeonOKActionContext::twilight_back_to_hold;
++        creators["ak interrupt flinger blast"] = &WotlkDungeonOKActionContext::ak_interrupt_flinger_blast;
+     }
+ private:
+     static Action* attack_nadox_guardian(PlayerbotAI* botAI) { return new AttackNadoxGuardianAction(botAI); }
+@@ -33,6 +34,7 @@ private:
+     static Action* ak_dodge_area_cast(PlayerbotAI* botAI) { return new AkDodgeAreaCastAction(botAI); }
+     static Action* avoid_flame_sphere(PlayerbotAI* botAI) { return new AvoidFlameSphereAction(botAI); }
+     static Action* twilight_back_to_hold(PlayerbotAI* botAI) { return new TwilightBackToHoldAction(botAI); }
++    static Action* ak_interrupt_flinger_blast(PlayerbotAI* botAI) { return new InterruptFlingerBlastAction(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/AK/AKActions.cpp b/src/Ai/Dungeon/AK/AKActions.cpp
+index bcfccfa0..df574b0d 100644
+--- a/src/Ai/Dungeon/AK/AKActions.cpp
++++ b/src/Ai/Dungeon/AK/AKActions.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "AKActions.h"
+ #include "AKTriggers.h"
++#include "MgTShared.h"
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
+@@ -145,3 +146,12 @@ bool AvoidShadowCrashAction::Execute(Event /*event*/)
+     }
+     return false;
+ }
++
++// Kick, Counterspell, Wind Shear, and stuns too: the tank stands on it with Hammer of Justice long before the 6 s
++// are up.
++bool InterruptFlingerBlastAction::Execute(Event /*event*/)
++{
++    Unit* flinger = CastingSpellFlinger(bot);
++    return flinger &&
++           !MagistersTerrace::CastInterrupt(botAI, flinger, MagistersTerrace::CONTROL_INTERRUPT_URGENCY).empty();
++}
+diff --git a/src/Ai/Dungeon/AK/AKActions.h b/src/Ai/Dungeon/AK/AKActions.h
+index 1ce60486..6a150cc6 100644
+--- a/src/Ai/Dungeon/AK/AKActions.h
++++ b/src/Ai/Dungeon/AK/AKActions.h
+@@ -59,6 +59,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class InterruptFlingerBlastAction : public Action
++{
++public:
++    InterruptFlingerBlastAction(PlayerbotAI* botAI) : Action(botAI, "ak interrupt flinger blast") {}
++    bool Execute(Event event) override;
++};
++
+ class AvoidShadowCrashAction : public MovementAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/AK/AKStrategy.cpp b/src/Ai/Dungeon/AK/AKStrategy.cpp
+index bb028b87..253ebf2c 100644
+--- a/src/Ai/Dungeon/AK/AKStrategy.cpp
++++ b/src/Ai/Dungeon/AK/AKStrategy.cpp
+@@ -41,6 +41,12 @@ void WotlkDungeonOKStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("ak area cast",
+         { NextAction("ak dodge area cast", ACTION_EMERGENCY + 1) }));
+ 
++    // Ahn'kahar Spell Flinger: its Shadow Blast, 10-15k on the tank, landed whenever the tank's Avenger's Shield
++    // happened to come after the 6 s cast - 8 of 27 runs, the tank left at 1.7k-8.8k of 28.9k in six of them
++    // (pack 245, heroic-unified 2026-12-16 and ak-run b18-b20). As players do: whoever can stops the cast.
++    triggers.push_back(new TriggerNode("ak flinger blast",
++        { NextAction("ak interrupt flinger blast", ACTION_RAID + 7) }));
++
+     // Twilight hall: a Darkcaster left casting from its place - the tank backs out of its sight to the hold point.
+     triggers.push_back(new TriggerNode("twilight darkcaster standoff",
+         { NextAction("twilight back to hold", ACTION_MOVE + 6) }));
+diff --git a/src/Ai/Dungeon/AK/AKTriggerContext.h b/src/Ai/Dungeon/AK/AKTriggerContext.h
+index e7b28791..738c443a 100644
+--- a/src/Ai/Dungeon/AK/AKTriggerContext.h
++++ b/src/Ai/Dungeon/AK/AKTriggerContext.h
+@@ -24,6 +24,7 @@ public:
+         creators["ak area cast"] = &WotlkDungeonOKTriggerContext::ak_area_cast;
+         creators["twilight darkcaster standoff"] = &WotlkDungeonOKTriggerContext::twilight_darkcaster_standoff;
+         creators["taldaram flame sphere"] = &WotlkDungeonOKTriggerContext::taldaram_flame_sphere;
++        creators["ak flinger blast"] = &WotlkDungeonOKTriggerContext::ak_flinger_blast;
+     }
+ private:
+     static Trigger* nadox_guardian(PlayerbotAI* botAI) { return new NadoxGuardianTrigger(botAI); }
+@@ -35,6 +36,7 @@ private:
+     static Trigger* ak_area_cast(PlayerbotAI* botAI) { return new AkDodgeAreaCastTrigger(botAI); }
+     static Trigger* twilight_darkcaster_standoff(PlayerbotAI* botAI) { return new TwilightDarkcasterStandoffTrigger(botAI); }
+     static Trigger* taldaram_flame_sphere(PlayerbotAI* botAI) { return new TaldaramFlameSphereTrigger(botAI); }
++    static Trigger* ak_flinger_blast(PlayerbotAI* botAI) { return new FlingerShadowBlastTrigger(botAI); }
+ };
+ 
+ #endif
+diff --git a/src/Ai/Dungeon/AK/AKTriggers.cpp b/src/Ai/Dungeon/AK/AKTriggers.cpp
+index a4afbba3..5946ffaf 100644
+--- a/src/Ai/Dungeon/AK/AKTriggers.cpp
++++ b/src/Ai/Dungeon/AK/AKTriggers.cpp
+@@ -286,6 +286,22 @@ Unit* TaldaramEmbracing(Player* bot)
+     return nullptr;
+ }
+ 
++Unit* CastingSpellFlinger(Player* bot)
++{
++    if (!bot->IsInCombat())
++        return nullptr;
++    std::list<Creature*> flingers;
++    bot->GetCreatureListWithEntryInGrid(flingers, NPC_SPELL_FLINGER, 30.0f);
++    for (Creature* flinger : flingers)
++        if (flinger->IsAlive() && flinger->IsInCombat() &&
++            (flinger->FindCurrentSpellBySpellId(SPELL_SHADOW_BLAST_N) ||
++             flinger->FindCurrentSpellBySpellId(SPELL_SHADOW_BLAST_H)))
++            return flinger;
++    return nullptr;
++}
++
++bool FlingerShadowBlastTrigger::IsActive() { return CastingSpellFlinger(bot); }
++
+ bool EyeOfTaldaramDyingTrigger::IsActive()
+ {
+     if (bot->getClass() != CLASS_ROGUE)
+diff --git a/src/Ai/Dungeon/AK/AKTriggers.h b/src/Ai/Dungeon/AK/AKTriggers.h
+index d53686fa..7a4c1a9b 100644
+--- a/src/Ai/Dungeon/AK/AKTriggers.h
++++ b/src/Ai/Dungeon/AK/AKTriggers.h
+@@ -150,6 +150,21 @@ public:
+     bool IsActive() override;
+ };
+ 
++// Ahn'kahar Spell Flinger: Shadow Blast the moment it enters combat and every 23-27 s after (smart_scripts 30278),
++// a 6 s cast on its victim.
++constexpr uint32 NPC_SPELL_FLINGER = 30278;
++constexpr uint32 SPELL_SHADOW_BLAST_N = 56698;
++constexpr uint32 SPELL_SHADOW_BLAST_H = 59102;
++
++Unit* CastingSpellFlinger(Player* bot);
++
++class FlingerShadowBlastTrigger : public Trigger
++{
++public:
++    FlingerShadowBlastTrigger(PlayerbotAI* botAI) : Trigger(botAI, "ak flinger blast") {}
++    bool IsActive() override;
++};
++
+ class ShadowCrashTrigger : public Trigger
+ {
+ public:
