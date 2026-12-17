@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T00:24:21.227770+08:00",
+  "frozen_inputs": 19,
+  "other_unfinished": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "interrupted_a1": {
+    "1": 2798,
+    "2": 2784,
+    "3": 2794
+  },
+  "listeners": [],
+  "read_only_database_account": "codex_pos_ro@127.0.0.1",
+  "repositories": {
+    "management": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "6d06393653db9f8c7aeba3eec426a323b219ef41",
+      "status": [
+        "?? docs/investigations/heroic-unified-2026-12-16/p3/"
+      ]
+    },
+    "core": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "e8bcff69c8e04801c12dc5feeaf0496b080dcd6f",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "ac2fb9cd96e6ff10d02dcefc971560c11e8b9ee7",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raidtest": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "9e1bd8d9f0365dea241cb4ac9b404e7f4148930a",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary_sha256": "fc7235244ffd62b50e6a1f95dfaf4764fb7d8f572b778469263120c70d53133c",
+  "scenario_sha256": {
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-uk-run-h5g.conf": "6210e511050ccb980657918a8916a7d0b10d9362c83e283f92d95f5d8ed3ef9c"
+  }
+}
