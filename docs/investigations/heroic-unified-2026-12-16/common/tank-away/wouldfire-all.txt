@@ -1,0 +1,53 @@
+baseline r7/realm4  ak       969-1009   41s pack 796       tank_lo=72% healer still
+fixed    v5/realm2  ak      1056-1087   32s pack 796       tank_lo=83% healer still
+fixed    v5/realm8  cos     1158-1180   23s summoned 60    tank_lo=61% healer moving
+fixed    v5/realm1  hol      586-588     3s pack 655       tank_lo=93% healer still
+baseline r7/realm1  nexus   1895-1898    4s pack 1784      tank_lo=100% healer still
+merged   g2/realm8  nexus    220-231    12s pack 383       tank_lo=66% healer moving
+merged   g1/realm7  nexus    356-409    54s pack 431       tank_lo=2% healer moving
+fixed    v2/realm2  oc       926-936    11s boss 2223      tank_lo=100% healer moving
+fixed    v8/realm8  oc       954-965    12s summoned 1886  tank_lo=100% healer moving
+fixed    f2/realm5  oc       957-967    11s summoned 2119  tank_lo=100% healer moving
+baseline r6/realm6  oc       911-923    13s summoned 2119  tank_lo=99% healer moving
+fixed    v4/realm4  oc      1005-1012    8s summoned 2119  tank_lo=100% healer moving
+merged   h1/realm8  toc5     179-182     4s summoned 57    tank_lo=97% healer still
+merged   h1/realm3  uk       818-820     3s boss 605       tank_lo=100% healer still
+fix3     f4/realm4  uk       939-942     4s pack 701       tank_lo=97% healer moving
+fixed    f2/realm7  up       743-749     7s boss 777       tank_lo=100% healer still
+fixed    f2/realm7  up       793-800     8s boss 777       tank_lo=92% healer moving
+merged   h1/realm6  up       848-851     4s boss 777       tank_lo=100% healer still
+baseline r1/realm7  up       800-807     8s boss 777       tank_lo=96% healer still
+baseline r1/realm7  up       820-828     9s boss 777       tank_lo=88% healer moving
+baseline r7/realm5  up       720-723     4s boss 777       tank_lo=100% healer moving
+baseline r7/realm5  up       792-796     5s boss 777       tank_lo=97% healer still
+fixed    v1/realm7  up       773-777     5s boss 777       tank_lo=90% healer moving
+fixed    v3/realm1  up       782-788     7s boss 777       tank_lo=91% healer moving
+fixed    v5/realm3  up       724-728     5s boss 777       tank_lo=100% healer still
+fixed    v5/realm3  up       774-780     7s boss 777       tank_lo=94% healer still
+fixed    v5/realm3  up       796-800     5s boss 777       tank_lo=100% healer still
+merged   h1/realm6  up       409-428    20s pack 380       tank_lo=72% healer still
+fixed    v7/realm5  up       374-379     6s pack 380       tank_lo=84% healer still
+baseline r1/realm7  up       777-779     3s pack 761       tank_lo=100% healer still
+baseline r5/realm3  up       715-729    15s pack 761       tank_lo=90% healer moving
+fixed    v7/realm5  up       783-787     5s pack 761       tank_lo=90% healer still
+baseline r6/realm5  vh       629-634     6s summoned 90    tank_lo=87% healer moving
+fixed    v4/realm3  vh       533-561    29s summoned 91    tank_lo=63% healer still
+
+per dungeon: runs | stretches / seconds / of them healer standing / of those 10 s or longer
+ak      | base n= 4   1   41s   1   1 | fixe n= 7   1   32s   1   1 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+an      | base n= 4   0    0s   0   0 | fixe n= 5   0    0s   0   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+cos     | base n= 4   0    0s   0   0 | fixe n= 5   1   23s   0   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+dtk     | base n= 4   0    0s   0   0 | fixe n= 5   0    0s   0   0 | fix3 n= 2   0    0s   0   0 | merg n= 1   0    0s   0   0
+fos     | base n= 4   0    0s   0   0 | fixe n= 6   0    0s   0   0 | fix3 n= 1   0    0s   0   0 | merg n= 1   0    0s   0   0
+gd      | base n= 4   0    0s   0   0 | fixe n= 6   0    0s   0   0 | fix3 n= 2   0    0s   0   0 | merg n= 1   0    0s   0   0
+hol     | base n= 4   0    0s   0   0 | fixe n= 5   1    3s   1   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+hor     | base n= 4   0    0s   0   0 | fixe n= 7   0    0s   0   0 | fix3 n= 2   0    0s   0   0 | merg n= 1   0    0s   0   0
+hos     | base n= 4   0    0s   0   0 | fixe n= 5   0    0s   0   0 | fix3 n= 2   0    0s   0   0 | merg n= 1   0    0s   0   0
+nexus   | base n= 4   1    4s   1   0 | fixe n= 5   0    0s   0   0 | fix3 n= 2   0    0s   0   0 | merg n= 9   2   66s   0   0
+oc      | base n= 4   1   13s   0   0 | fixe n= 5   4   42s   0   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+pos     | base n= 4   0    0s   0   0 | fixe n= 6   0    0s   0   0 | fix3 n= 3   0    0s   0   0 | merg n= 9   0    0s   0   0
+toc5    | base n= 4   0    0s   0   0 | fixe n= 6   0    0s   0   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   1    4s   1   0
+uk      | base n= 4   0    0s   0   0 | fixe n= 5   0    0s   0   0 | fix3 n= 2   1    4s   0   0 | merg n= 1   1    3s   1   0
+up      | base n= 4   6   44s   3   0 | fixe n= 5   9   55s   6   0 | fix3 n= 0   0    0s   0   0 | merg n= 1   2   24s   2   1
+vh      | base n= 4   1    6s   0   0 | fixe n= 5   1   29s   1   1 | fix3 n= 0   0    0s   0   0 | merg n= 1   0    0s   0   0
+total   | base n=64  10  108s   5   1 | fixe n=88  17  184s   9   2 | fix3 n=16   1    4s   0   0 | merg n=32   6   97s   4   1
