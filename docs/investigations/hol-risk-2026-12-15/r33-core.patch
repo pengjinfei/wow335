@@ -1,0 +1,31 @@
+diff --git a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+index 4cc930c..d4ac55b 100644
+--- a/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
++++ b/src/server/game/Movement/MovementGenerators/PathGenerator.cpp
+@@ -1142,6 +1142,26 @@ dtStatus PathGenerator::FindSmoothPath(float const* startPos, float const* endPo
+         {
+             return DT_FAILURE;
+         }
++        // A corner skipped by the steering tolerance can hide the next portal from moveAlongSurface.
++        // If we only slid along the same polygon, take that corner before attempting another full step.
++        if (npolys > 1 && nvisited == 1 && !offMeshConnection && !_slopeCheck && _type == PATHFIND_NORMAL &&
++            InRangeYZX(iterPos, result, SMOOTH_PATH_SLOP, 1.0f) &&
++            !(endOfPath && InRangeYZX(result, steerPos, SMOOTH_PATH_SLOP, 1.0f)))
++        {
++            float corner[VERTEX_SIZE];
++            unsigned char flags;
++            dtPolyRef ref;
++            constexpr float cornerTolerance = 0.001f;
++            if (GetSteerTarget(iterPos, targetPos, cornerTolerance, polys, npolys, corner, flags, ref) &&
++                flags == 0 &&
++                InRangeYZX(iterPos, corner, SMOOTH_PATH_SLOP, 1.0f))
++            {
++                if (dtStatusFailed(_navMeshQuery->moveAlongSurface(polys[0], iterPos, corner, &_filter, result,
++                                                                   visited, (int*)&nvisited, MAX_VISIT_POLY)))
++                    return DT_FAILURE;
++                endOfPath = false;
++            }
++        }
+         npolys = FixupCorridor(polys, npolys, MAX_PATH_LENGTH, visited, nvisited);
+ 
+         if (dtStatusFailed(_navMeshQuery->getPolyHeight(polys[0], result, &result[1])))

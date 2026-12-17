@@ -1,0 +1,89 @@
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -140,9 +140,9 @@
+     return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
+ }
+ 
+-float WatcherThreatMultiplier::GetValue(Action* action)
++float HoLThreatMultiplier::GetValue(Action* action)
+ {
+-    // Scorch can start before its caster enters combat. Check the statue instead.
++    // Scorch can start before its caster enters combat. Check the enemy instead.
+     if (action->getThreatType() == Action::ActionThreatType::None || PlayerbotAI::IsTank(bot) ||
+         PlayerbotAI::IsHeal(bot) || dynamic_cast<CastHealingSpellAction*>(action))
+         return 1.0f;
+@@ -151,18 +151,21 @@
+     if (name == "wind shear" || name == "kick" || name == "counterspell")
+         return 1.0f;
+ 
+-    // Thunderstorm targets self and Frost Nova reports single threat, but both hit nearby statues.
++    // Thunderstorm targets self and Frost Nova reports single threat, but both hit nearby enemies.
+     bool const nearby = name == "thunderstorm" || name == "frost nova";
+     bool const area = nearby || action->getThreatType() == Action::ActionThreatType::Aoe || name == "living bomb" ||
+                       name == "living bomb on attackers" || name == "fire nova" || name == "fan of knives";
+     if (!area && action->GetTargetName() != "current target")
+         return 1.0f;
+ 
+-    // The trigger orders the statues to attack the tank before he has landed a hit.
++    // A statue can be ordered onto the tank and a Berserker can be running in on shield threat alone.
+     auto const waiting = [&](Unit* unit)
+     {
+-        if (!unit ||
+-            (unit->GetEntry() != NPC_HOL_TITANIUM_SIEGEBREAKER && unit->GetEntry() != NPC_HOL_TITANIUM_THUNDERER) ||
++        if (!unit)
++            return false;
++        bool const berserker = unit->GetEntry() == NPC_HOL_HARDENED_STEEL_BERSERKER;
++        if ((!berserker && unit->GetEntry() != NPC_HOL_TITANIUM_SIEGEBREAKER &&
++             unit->GetEntry() != NPC_HOL_TITANIUM_THUNDERER) ||
+             !unit->IsAlive() || !unit->IsInCombat() || unit->IsImmuneToPC() ||
+             (nearby && bot->GetDistance(unit) > 10.0f))
+             return false;
+@@ -171,10 +174,10 @@
+         if (!tank || !tank->IsAlive() || unit->GetVictim() != tank)
+             return false;
+ 
+-        // Reserve the opening spell plus its proc, or the whole channel.
++        // Reserve room for a critical Fireball or Pyroblast and Ignite before risking Windfury (HoL r8).
+         constexpr float SINGLE_ROOM = 4000.0f;
+-        constexpr float AREA_ROOM = 10000.0f;
+-        return unit->GetThreatMgr().GetThreat(bot) + (area ? AREA_ROOM : SINGLE_ROOM) >
++        constexpr float BURST_ROOM = 10000.0f;
++        return unit->GetThreatMgr().GetThreat(bot) + ((area || berserker) ? BURST_ROOM : SINGLE_ROOM) >
+                unit->GetThreatMgr().GetThreat(tank);
+     };
+ 
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -38,10 +38,10 @@
+     float GetValue(Action* action) override;
+ };
+ 
+-class WatcherThreatMultiplier : public Multiplier
++class HoLThreatMultiplier : public Multiplier
+ {
+ public:
+-    WatcherThreatMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol watcher threat") {}
++    HoLThreatMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol opening threat") {}
+     float GetValue(Action* action) override;
+ };
+ 
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -48,6 +48,6 @@
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
+-    multipliers.push_back(new WatcherThreatMultiplier(botAI));
++    multipliers.push_back(new HoLThreatMultiplier(botAI));
+     multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -16,6 +16,7 @@
+     NPC_STORMFORGED_LIEUTENANT      = 29240,
+     SPELL_WHIRLWIND_BJARNGRIM       = 52027,
+ 
++    NPC_HOL_HARDENED_STEEL_BERSERKER = 28579,
+     NPC_HOL_MOLTEN_SLAG = 28585,
+ 
+     // Ionar

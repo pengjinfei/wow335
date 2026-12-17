@@ -1,0 +1,43 @@
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -471,14 +471,23 @@
+         {
+             bool moved = MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false, false, false,
+                                 MovementPriority::MOVEMENT_NORMAL);
+-            // The hold point out of the leader's reach: left on Taldaram's lowered platform it stands 44 yd from the
+-            // Twilight hall's hold point and 28 yd above it, and every move straight there was refused for eight
+-            // minutes (Ahn'kahet, run 2402). The route's own nodes lead to that hold point, so walk them instead.
+-            if (!moved)
++            // During a repeat pull, stepping to the next node while the hold move is pending can pull the boss.
++            // Use a separate approach key beyond the route's item indices to bound repeated partial paths.
++            bool const returning = item->stay && _pullAttempts.count(index) &&
++                                   std::fabs(bot->GetPositionZ() - item->holdZ) <= NODE_AHEAD_FLOOR;
++            bool const timedOut =
++                returning && ApproachTimedOut(static_cast<uint32>(route->items.size()) + index,
++                                              bot->GetExactDist(item->holdX, item->holdY, item->holdZ));
++            bool const pending = !moved && returning && !timedOut &&
++                                 (IsDuplicateMove(item->holdX, item->holdY, item->holdZ) ||
++                                  IsWaitingForLastMove(MovementPriority::MOVEMENT_NORMAL));
++            // Still walk the route to an unreachable hold, e.g. from Taldaram's lowered platform (run 2402).
++            if (!moved && !pending)
+                 moved = MoveToFloorNodeAhead(*route, AI_VALUE(float, "dungeon run progress")) != nullptr;
+             if (TraceDue())
+-                LOG_DEBUG("playerbots", "dungeon-run bot={} leading the group to the hold point of item={} moved={}",
+-                          bot->GetName(), index, moved);
++                LOG_DEBUG("playerbots",
++                          "dungeon-run bot={} leading the group to the hold point of item={} moved={} pending={}",
++                          bot->GetName(), index, moved, pending);
+             return moved;
+         }
+         if (!HoldGroupAt(*item))
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -35,7 +35,7 @@
+ pack 300 1269.8 3.9 33.5 radius=0.0 side=0 elite=1 spawns=126917 # 1xStormforged Tactician
+ node 300 1270.5 1.1 34.1
+ node 316 1274.5 -14.2 34.0
+-pack 324 1260.0 -32.1 33.6 radius=9.2 side=0 elite=3 spawns=126885,126898,126914 hold=1268.9,17.0,33.5 from=1266.0,-5.0,33.5 pull=30 stay=1 fight=1267.0,0.0,33.5 away=126981:25 clear=126981:25 # 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xHardened Steel Skycaller
++pack 324 1260.0 -32.1 33.6 radius=9.2 side=0 elite=3 spawns=126885,126898,126914 clear=126981:25 # 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xHardened Steel Skycaller
+ pack 328 1262.9 -39.2 33.5 radius=0.0 side=0 elite=1 spawns=126941 # 1xStormforged Mender
+ boss 330 1262.0 -26.9 33.5 radius=0.0 entry=28586 spawns=126981 # 1xGeneral Bjarngrim
+ node 333 1285.5 -25.2 35.1

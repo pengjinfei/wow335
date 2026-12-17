@@ -1,0 +1,54 @@
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -23,7 +23,8 @@
+ node 171 1301.4 106.7 38.4
+ pack 187 1293.5 91.5 36.2 radius=0.0 side=0 elite=1 spawns=126922 # 1xStormforged Tactician
+ node 187 1287.4 98.9 35.4
+-pack 203 1262.0 107.1 33.6 radius=10.4 side=0 elite=4 spawns=126895,126905,126906,126918 # 1xHardened Steel Berserker, 2xHardened Steel Skycaller, 1xStormforged Tactician
++# Leave 25 yd at the stop (30 minus 5). The old 20 yd let followers cross the aggro line during CC preparation.
++pack 203 1262.0 107.1 33.6 radius=10.4 side=0 elite=4 spawns=126895,126905,126906,126918 pull=30 cc=0 # 1xHardened Steel Berserker, 2xHardened Steel Skycaller, 1xStormforged Tactician
+ node 203 1273.4 91.1 34.1
+ node 220 1262.4 80.7 34.1
+ pack 236 1269.9 69.2 33.5 radius=0.0 side=0 elite=1 spawns=126940 # 1xStormforged Mender
+@@ -46,7 +47,8 @@
+ pack 369 1377.9 8.3 49.0 radius=0.0 side=1 elite=1 spawns=126924 # 1xStormforged Tactician
+ pack 369 1365.2 17.1 48.2 radius=0.0 side=1 elite=1 spawns=126933 # 1xStormforged Mender
+ pack 373 1437.1 29.8 58.8 radius=2.5 side=1 elite=2 spawns=126882,126889 # 1xHardened Steel Reaver, 1xHardened Steel Berserker
+-pack 373 1340.6 -29.2 40.3 radius=4.7 side=0 elite=2 spawns=126886,126899 # 1xHardened Steel Berserker, 1xHardened Steel Skycaller
++# As at 203, leave space for the followers behind the tank to stop before the Berserker notices them.
++pack 373 1340.6 -29.2 40.3 radius=4.7 side=0 elite=2 spawns=126886,126899 pull=30 # 1xHardened Steel Berserker, 1xHardened Steel Skycaller
+ node 381 1323.8 -49.6 39.6
+ node 398 1326.1 -65.4 34.3
+ node 415 1328.4 -81.3 28.6
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -234,7 +234,7 @@
+     struct Candidate
+     {
+         float x, y, z, score, leash;
+-        float spacing;
++        bool isolated;
+     };
+     std::vector<Position> party;
+     if (Group* group = bot->GetGroup())
+@@ -271,7 +271,7 @@
+             continue;
+         // Arcing Burn chains 10 yd plus player combat reaches. Keep a yard of margin.
+         candidates.push_back({x, y, z, NearestThreat(threats, x, y), centre ? centre->GetExactDist2d(x, y) : 0.0f,
+-                              std::min(NearestThreat(party, x, y), 14.0f)});
++                              NearestThreat(party, x, y) >= 14.0f});
+     }
+     // Inside the leash: the step farthest from the Sparks that stays in it. Outside: the step nearest Ionar that does
+     // not close on a Spark. Boxed in by walls, idle packs or the leash: any step off the Sparks, leash dropped.
+@@ -300,9 +300,8 @@
+         std::sort(leashed.begin(), leashed.end(),
+                   [&](Candidate const& a, Candidate const& b)
+                   {
+-                      // Two players 2 yd apart cannot clear a 13 yd chain in one 10 yd step. Start separating now.
+-                      if (a.score >= SPARK_KEEP_AWAY && b.score >= SPARK_KEEP_AWAY && a.spacing != b.spacing)
+-                          return a.spacing > b.spacing;
++                      if (a.score >= SPARK_KEEP_AWAY && b.score >= SPARK_KEEP_AWAY && a.isolated != b.isolated)
++                          return a.isolated;
+                       return safer(a, b);
+                   });
+     std::sort(free.begin(), free.end(), safer);

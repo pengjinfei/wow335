@@ -1,0 +1,179 @@
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index 35cc692..3efa863 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -82,7 +82,8 @@ bool SlagPitCatchUpAction::Execute(Event /*event*/)
+ bool SteamFlankAction::Execute(Event /*event*/)
+ {
+     Unit* target = AI_VALUE(Unit*, "current target");
+-    if (!target || target->GetVictim() == bot || !bot->IsWithinMeleeRange(target))
++    bool const ranged = PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRanged(bot);
++    if (PlayerbotAI::IsTank(bot) || (ranged && bot->IsNonMeleeSpellCast(false)))
+         return false;
+ 
+     std::vector<Unit*> sources;
+@@ -96,10 +97,54 @@ bool SteamFlankAction::Execute(Event /*event*/)
+         sources.push_back(unit);
+     }
+     auto exposed = [&](Position const* point)
+-    { return std::any_of(sources.begin(), sources.end(), [&](Unit* unit) { return SteamExposed(unit, point); }); };
++    {
++        return std::any_of(sources.begin(), sources.end(),
++                           [&](Unit* unit) { return SteamExposed(unit, point, ranged); });
++    };
+     if (!exposed(bot))
+         return false;
+ 
++    bool const inReach = target && target->GetVictim() != bot && bot->IsWithinMeleeRange(target);
++    if (ranged)
++    {
++        Unit* tank = AI_VALUE(Unit*, "main tank");
++        if (!tank || !tank->IsAlive() || !tank->IsInMap(bot) || tank == bot)
++            return false;
++
++        // Back out along the approach first. On a narrow ramp the sides may be off the mesh.
++        constexpr float stride = 7.0f;
++        constexpr float leash = 28.0f;
++        constexpr float aggro = 25.0f;
++        std::list<Unit*> nearby;
++        Acore::AnyUnfriendlyUnitInObjectRangeCheck check(bot, bot, stride + aggro);
++        Acore::UnitListSearcher<Acore::AnyUnfriendlyUnitInObjectRangeCheck> searcher(bot, nearby, check);
++        Cell::VisitObjects(bot, searcher, stride + aggro);
++        float const away = tank->GetAngle(bot);
++        for (float offset : {0.0f, float(M_PI_2), -float(M_PI_2), float(M_PI_4), -float(M_PI_4)})
++        {
++            float x = bot->GetPositionX() + stride * std::cos(away + offset);
++            float y = bot->GetPositionY() + stride * std::sin(away + offset);
++            float z = bot->GetPositionZ();
++            if (!bot->GetMap()->CheckCollisionAndGetValidCoords(bot, bot->GetPositionX(), bot->GetPositionY(),
++                                                                bot->GetPositionZ(), x, y, z))
++                continue;
++            Position const spot(x, y, z);
++            if (bot->GetExactDist2d(&spot) < 1.0f || bot->GetExactDist(&spot) > stride * 1.25f ||
++                tank->GetExactDist(&spot) > leash || exposed(&spot) ||
++                !tank->IsWithinLOS(x, y, z + bot->GetCollisionHeight()))
++                continue;
++            if (std::any_of(nearby.begin(), nearby.end(), [&](Unit* unit)
++                            { return unit->IsAlive() && !unit->IsInCombat() && unit->GetExactDist(&spot) < aggro; }))
++                continue;
++            if (MoveTo(bot->GetMapId(), x, y, z, false, false, false, false, MovementPriority::MOVEMENT_COMBAT))
++                return true;
++        }
++        return false;
++    }
++
++    if (!inReach)
++        return false;
++
+     // The usual set behind only considers the current target. A second Steamrager can face its back.
+     constexpr float reach = 4.0f;
+     constexpr float flank = float(M_PI) / 3.0f;
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+index 724aa6e..5006576 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -13,6 +13,7 @@
+ #include "MovementActions.h"
+ #include "Playerbots.h"
+ #include "ShamanActions.h"
++#include "Strategy.h"
+ #include "ThreatHelpers.h"
+ #include "WarriorActions.h"
+ 
+@@ -142,6 +143,21 @@ float SiegebreakerTremorTotemMultiplier::GetValue(Action* action)
+ 
+ float HoLMeleeApproachMultiplier::GetValue(Action* action)
+ {
++    // Leave medium and critical heals ahead of a sidestep.
++    if (action->getName() == "steam flank" && PlayerbotAI::IsHeal(bot))
++        return (ACTION_MEDIUM_HEAL - 1) / (ACTION_MOVE + 8);
++
++    if (action->getName() == "follow" && (PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRanged(bot)))
++    {
++        Unit* tank = AI_VALUE(Unit*, "main tank");
++        constexpr float support = 25.0f;
++        if (tank && tank != bot && tank->IsAlive() && tank->IsInMap(bot) && bot->GetExactDist(tank) <= support)
++            for (Unit* unit : tank->getAttackers())
++                if (unit->GetEntry() == NPC_HOL_STEAMRAGER && unit->IsAlive() && unit->GetVictim() == tank &&
++                    bot->IsWithinLOSInMap(tank) && (PlayerbotAI::IsHeal(bot) || bot->IsWithinLOSInMap(unit)))
++                    return 0.0f;
++    }
++
+     if (action->getName() != "reach melee" || !PlayerbotAI::IsMelee(bot) || !PlayerbotAI::IsDps(bot))
+         return 1.0f;
+ 
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.cpp b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+index 1ff1bc6..0015663 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+@@ -50,29 +50,49 @@ bool SlagPitCatchUpTrigger::IsActive()
+     return bot->IsInCombat() && BehindInSlagPit(bot, AI_VALUE(Unit*, "main tank"));
+ }
+ 
+-bool SteamExposed(Unit const* source, Position const* point)
++bool SteamExposed(Unit const* source, Position const* point, bool ranged)
+ {
+     // Steam Blast also hits at point-blank range, even behind its caster.
+     constexpr float radius = 15.0f;
+     constexpr float contact = 2.0f;
+     constexpr float arc = 53.0f * float(M_PI) / 180.0f;
+-    float const distance = source->GetExactDist2d(point);
+-    return distance <= contact || (distance <= radius && source->HasInArc(arc, point));
++    // Allow a little turning room for the back line. A patrol can close a full step between checks.
++    constexpr float margin = 2.0f;
++    constexpr float wideArc = 70.0f * float(M_PI) / 180.0f;
++    auto exposed = [&](Position const& origin)
++    {
++        float const distance = origin.GetExactDist2d(point);
++        return distance <= contact ||
++               (distance <= (ranged ? radius + margin : radius) && origin.HasInArc(ranged ? wideArc : arc, point));
++    };
++    if (exposed(source->GetPosition()))
++        return true;
++
++    Unit const* victim = source->GetVictim();
++    if (!victim || !source->isMoving() || source->IsWithinMeleeRange(victim))
++        return false;
++
++    float const angle = source->GetAngle(victim);
++    float const step = std::min(source->GetSpeed(MOVE_RUN), source->GetExactDist2d(victim) - contact);
++    if (step <= 0.0f)
++        return false;
++
++    Position const next(source->GetPositionX() + step * std::cos(angle),
++                        source->GetPositionY() + step * std::sin(angle), source->GetPositionZ(), angle);
++    return exposed(next);
+ }
+ 
+ bool SteamFlankTrigger::IsActive()
+ {
+-    if (!bot->IsInCombat() || !PlayerbotAI::IsMelee(bot) || !PlayerbotAI::IsDps(bot))
++    if (!bot->IsInCombat() || PlayerbotAI::IsTank(bot))
+         return false;
+ 
+-    Unit* target = AI_VALUE(Unit*, "current target");
+-    if (!target || target->GetVictim() == bot || !bot->IsWithinMeleeRange(target))
+-        return false;
++    bool const ranged = PlayerbotAI::IsHeal(bot) || PlayerbotAI::IsRanged(bot);
+     for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
+     {
+         Unit* unit = botAI->GetUnit(guid);
+         if (unit && unit->GetEntry() == NPC_HOL_STEAMRAGER && unit->IsAlive() && unit->GetVictim() &&
+-            SteamExposed(unit, bot))
++            unit->GetVictim() != bot && SteamExposed(unit, bot, ranged))
+             return true;
+     }
+     return false;
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.h b/src/Ai/Dungeon/HoL/HoLTriggers.h
+index 0977387..71d8977 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -73,7 +73,7 @@ public:
+     bool IsActive() override;
+ };
+ 
+-bool SteamExposed(Unit const* source, Position const* point);
++bool SteamExposed(Unit const* source, Position const* point, bool ranged);
+ 
+ class SteamFlankTrigger : public Trigger
+ {
