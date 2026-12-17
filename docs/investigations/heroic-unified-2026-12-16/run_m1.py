@@ -112,8 +112,14 @@ def cwd(n):
     return CORE / f"var/realm{n}" if n > 1 else CORE
 
 
-def owners(port="45000-45007"):
-    p = subprocess.run(["lsof", "-t", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN"],
+def port(n):
+    """World port of realm n from its own config: 45000+n-1 on my-mac, but realm 1 is 8085 on home-mbp."""
+    return re.search(rb"^WorldServerPort\s*=\s*(\d+)", conf(n).read_bytes(), re.M).group(1).decode()
+
+
+def owners(ports=None):
+    ports = ports or [port(n) for n in range(1, 9)]
+    p = subprocess.run(["lsof", "-t", "-nP", *[f"-iTCP:{x}" for x in ports], "-sTCP:LISTEN"],
                        capture_output=True, text=True, timeout=20)
     assert p.returncode in (0, 1) and not p.stderr, "Port ownership query failed"
     return p.stdout.split()
@@ -273,9 +279,9 @@ def main():
                                                        for k, (a, b) in children.items()}))
             for _ in range(150):
                 assert server.poll() is None, f"Realm {n} server exited on startup"
-                port = owners(str(44999 + n))
-                if port:
-                    assert port == [str(server.pid)], "Unexpected port owner"
+                owner = owners([port(n)])
+                if owner:
+                    assert owner == [str(server.pid)], "Unexpected port owner"
                     break
                 time.sleep(2)
             else:
