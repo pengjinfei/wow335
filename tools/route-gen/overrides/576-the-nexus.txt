@@ -16,35 +16,46 @@ pack 126439 side=0
 # (npc_crystalline_frayer). Clearing them is endless - the group fought them for 20 minutes (run 1831); they all die
 # with Ormorok. Leave them out of the packs.
 ignore-entry 26793
-# Commander Kolurg / Stoutbeard's room, as players clear it: every squad is pulled from 35 yd back up the entrance
-# corridor round its bend (312.7,149.3,-19.3: out of sight from every squad - at the straight stretch the rangers
-# shot from the room and drew the tank in, run 1919);
-# corridor (out of the room's sight), so the rangers and clerics have to come in and the frozen squads next to it
-# stay frozen; the clerics die first (strategy). The room wiped the group when two or three squads came at once.
-# Kolurg's escort (cleric + ranger) is pulled from the doorway spot (385,164): 26 yd from it, 45 yd from Kolurg.
-# Kolurg himself from (400,174): 27 yd from him, 44 yd from the berserker squad behind him.
+# Pull the sentries and commander out of sight. The first Ranger uses the bend farther back.
+# From the three deeper pull spots the tank must return less than 50 yd. Fight on the ramp ahead of the party.
 pack 126666 pull=35 hold=312.7,149.3,-19.3
-pack 126664 pull=35 hold=312.7,149.3,-19.3
-pack 126665 pull=35 hold=312.7,149.3,-19.3 from=385.0,164.0,-35.0 cc=0
-pack 4764 pull=35 hold=312.7,149.3,-19.3 from=400.0,174.0,-35.0 cc=0
-pack 115899 pull=35 hold=312.7,149.3,-19.3
-pack 115965 pull=35 hold=312.7,149.3,-19.3
-pack 115952 pull=35 hold=312.7,149.3,-19.3
+pack 126664 hold=347.5,156.2,-29.97 pull=27 from=369,155,-34.62 cc=0 stay=1 fight=358,155,-33.17
+pack 126665 pull=35 hold=347.5,156.2,-29.97 from=385.0,164.0,-35.0 cc=0 stay=1 fight=358,155,-33.17
+pack 4764 pull=35 hold=347.5,156.2,-29.97 from=400.0,174.0,-35.0 cc=0 stay=1 fight=358,155,-33.17
+# After the commander, regroup inside the cleared room rather than backtracking over the rim.
+pack 115899 pull=35 hold=410,182,-35.02
+pack 115965 pull=35 hold=410,182,-35.02
+pack 115952 pull=35 hold=410,182,-35.02
 # The mage-hunter squads east of Telestra's room: the default pull-back node lay inside her room (~16 yd from her),
 # so pulling the first squad brought Telestra and the next squad in at once (runs 1891, 1917). Players pull them east
 # along the corridor, away from her room, one squad at a time.
 # The first mage-hunter squad stands 24 yd from Telestra: pulled from the corridor mouth (544,96), in its sight and out
 # of hers, back round the bend to (542.2,117.9) so its casters come in; fought at the squad the tank was taken on to
 # her and she joined (run 1943).
-# From (544,96) the nearest initiate is out of sight: after two minutes there the tank walked into the pack, past it to
-# 16 yd of Telestra, and she joined, wipe (runs 2188, 2192). From (548,90) all four are in sight (.raidtest los), 53 yd
-# from her.
-pack 126456 pull=35 hold=542.2,117.9,-16.6 from=548.0,90.0,-16.6
+# Pull whichever member is visible from (544,96). Keep the party at the bend as the tank returns.
+pack 126456 pull=35 hold=542.2,117.9,-16.6 from=544.0,96.0,-16.4 stay=1
 pack 126458 pull=35 hold=550.7,85.3,-16.0
-pack 126454 pull=35 hold=566.5,88.1,-16.1
+# Tank first on the ramp patrol and the group at the top.
+pack 126461 hold=450,165,-35 pull=25 from=465,159,-35 cc=0 stay=1 fight=458,162,-35
+pack 126459 cc=0
+# Let the tank open both groups. The sapper can be spotted before reaching the mark.
+pack 126454 pull=35 hold=566.5,88.1,-16.1 cc=0
+pack 126460 cc=0
 # The big pack on the ramp before Anomalus (rift, 2 enforcers, 3 surges, wraiths circling): pulled from 35 yd down the
 # ramp to (675.5,-186.3,-24.6), out of sight of all of it, so it comes in strung out; the rift dies first (strategy).
 # It sits beside the path to Anomalus but the draft put it after him (along 1355): cleared before passing it.
 # Pulled from the foot of the ramp (663.9,-195.3,-16.4), the only spot in its sight, 25 yd from it, without crowd control:
 # from the hold the leader walked on out of sight into it (run 1931).
 pack 126435 along=1190 pull=35 hold=675.5,-186.3,-24.6 from=663.9,-195.3,-16.4 cc=0
+# Clear the east patrol as it turns toward the corridor, before waiting for the south patrol.
+pack 126443 side=0 hold=485.3,-205.9,-13.46 pull=25 from=473,-209,-13.46 cc=0 stay=1
+# Meet the western patrol at the junction before crossing toward Ormorok.
+pack 126442 along=1652 hold=449,-214.5,-14.1 pull=26 from=421,-226,-14.09 cc=0 stay=1 fight=441,-217,-14.1
+# Catch the Mage Slayers at the bend before the ranged group crosses the doorway.
+pack 126457 hold=582.1,91.6,-16.64 pull=24 from=600,98,-18.11 cc=0 stay=1 fight=591.5,94,-16.37
+# Keep the party at the bend while the tank pulls the Protector and the neighboring trio separately.
+pack 126615 hold=409,-280,-14.09 pull=29 from=419,-299,-14.09 away=126446:60 stay=1 fight=413,-288,-14.09
+pack 126446 hold=409,-280,-14.09 pull=28 from=414,-297,-14.09 cc=0 stay=1 fight=413,-288,-14.09
+# Only formation 126447 patrols to the north turn. Clear the stationary Protector separately at the bend.
+pack 126447 split=1 along=1640 side=0 hold=485.3,-205.9,-13.46 pull=29 from=473,-209,-13.46 cc=0 stay=1 fight=473,-209,-13.46
+pack 126618 along=1728 side=0 hold=409,-280,-14.09 pull=28 from=414,-265,-14.53 stay=1
