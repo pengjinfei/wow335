@@ -22,6 +22,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import tempfile
 import time
 from zoneinfo import ZoneInfo
 
@@ -416,4 +417,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    saved = Path.home() / ".config/wow335/mysql-ro.cnf"
+    if (PRIVATE / "mysql-ro.cnf").exists() or not saved.exists():
+        main()
+    else:
+        with tempfile.TemporaryDirectory(dir="/private/tmp", prefix="wow335-ro-") as tmp:
+            os.environ["WOW335_MYSQL_RO_DEFAULTS"] = shutil.copy(saved, tmp)
+            main()
