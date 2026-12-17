@@ -1,0 +1,16 @@
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -143,8 +143,11 @@
+ float HoLThreatMultiplier::GetValue(Action* action)
+ {
+     // Scorch can start before its caster enters combat. Check the enemy instead.
+-    if (action->getThreatType() == Action::ActionThreatType::None || PlayerbotAI::IsTank(bot) ||
+-        PlayerbotAI::IsHeal(bot) || dynamic_cast<CastHealingSpellAction*>(action))
++    // Shoot reports no threat, but a wand hit can take a Berserker off a tank with no threat yet.
++    if ((action->getThreatType() == Action::ActionThreatType::None || PlayerbotAI::IsHeal(bot)) &&
++        !dynamic_cast<CastShootAction*>(action))
++        return 1.0f;
++    if (PlayerbotAI::IsTank(bot) || dynamic_cast<CastHealingSpellAction*>(action))
+         return 1.0f;
+ 
+     std::string const name = action->getName();

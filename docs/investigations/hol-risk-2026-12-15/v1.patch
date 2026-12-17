@@ -1,0 +1,105 @@
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -139,3 +139,48 @@
+                            dynamic_cast<CastCallOfTheElementsAction*>(action);
+     return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
+ }
++
++float WatcherThreatMultiplier::GetValue(Action* action)
++{
++    if (!bot->IsInCombat() || action->getThreatType() == Action::ActionThreatType::None || PlayerbotAI::IsTank(bot) ||
++        PlayerbotAI::IsHeal(bot) || dynamic_cast<CastHealingSpellAction*>(action))
++        return 1.0f;
++
++    std::string const name = action->getName();
++    if (name == "wind shear" || name == "kick" || name == "counterspell")
++        return 1.0f;
++
++    bool const area = action->getThreatType() == Action::ActionThreatType::Aoe || name == "living bomb" ||
++                      name == "living bomb on attackers" || name == "fire nova" || name == "fan of knives";
++    if (!area && action->GetTargetName() != "current target")
++        return 1.0f;
++
++    // The trigger orders the statues to attack the tank before he has landed a hit.
++    auto const waiting = [&](Unit* unit)
++    {
++        if (!unit ||
++            (unit->GetEntry() != NPC_HOL_TITANIUM_SIEGEBREAKER && unit->GetEntry() != NPC_HOL_TITANIUM_THUNDERER) ||
++            !unit->IsAlive() || !unit->IsInCombat() || unit->IsImmuneToPC())
++            return false;
++
++        Unit* tank = AI_VALUE(Unit*, "main tank");
++        if (!tank || !tank->IsAlive() || unit->GetVictim() != tank)
++            return false;
++
++        // Reserve the opening spell plus its proc, or the whole channel.
++        constexpr float SINGLE_ROOM = 4000.0f;
++        constexpr float AREA_ROOM = 10000.0f;
++        return unit->GetThreatMgr().GetThreat(bot) + (area ? AREA_ROOM : SINGLE_ROOM) >
++               unit->GetThreatMgr().GetThreat(tank);
++    };
++
++    if (waiting(AI_VALUE(Unit*, "current target")))
++        return 0.0f;
++
++    if (area)
++        for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++            if (waiting(botAI->GetUnit(guid)))
++                return 0.0f;
++
++    return 1.0f;
++}
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -38,6 +38,13 @@
+     float GetValue(Action* action) override;
+ };
+ 
++class WatcherThreatMultiplier : public Multiplier
++{
++public:
++    WatcherThreatMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol watcher threat") {}
++    float GetValue(Action* action) override;
++};
++
+ class LokenMultiplier : public Multiplier
+ {
+ public:
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -46,5 +46,6 @@
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
++    multipliers.push_back(new WatcherThreatMultiplier(botAI));
+     multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -30,6 +30,7 @@
+ 
+     // Hall of the Watchers
+     NPC_HOL_TITANIUM_SIEGEBREAKER   = 28961,
++    NPC_HOL_TITANIUM_THUNDERER      = 28965,
+     SPELL_HOL_TREMOR_TOTEM          = 8143,
+ };
+ 
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -66,14 +66,14 @@
+ node 583 1348.6 -226.0 39.6
+ node 602 1349.2 -210.0 48.8
+ node 619 1349.8 -194.0 52.7
+-pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.6,-226.0,39.6 pull=35 from=1346.0,-206.0,50.3 fight=1349.2,-210.0,48.8 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone.
++pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.6,-226.0,39.6 pull=35 from=1347.0,-206.0,50.3 away=126954:30 fight=1349.2,-210.0,48.8 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone.
+ node 635 1350.3 -178.0 52.7
+ pack 655 1332.8 -160.7 52.1 radius=21.6 side=0 elite=2 spawns=126954,126955 hold=1349.2,-210.0,48.8 pull=35 from=1355.0,-201.0,52.0 fight=1349.8,-194.0,52.7 spotwait=90 stay=1 # 2xBlistering Steamrager, one patrolling (waypoint_data 1269540, 126955 follows at 3 yd). V7 fight= (b16-b19): with no fight= the tank brought the patrol back to the hold and fought it in the group, the Steam Blast cone (15 yd) through the tank hit 31-42 times a batch on non-tanks; now fought at node 619, 16 yd north of the group, the same spacing as 627's fight. V4 (hol-run-2026-12-14 b9 realm 6, b10 realm 8): the patrol comes back over the ramp top 26-36 s after 627 is pulled, as that fight (13-49 s) ends; with the leader gone down to the hold it opened on a member left looting up there, 9 of 80 runs, two dead. Now the leader waits for it on the top at 1355,-201, where 627's fight leaves the melee, and the group 10.7 yd below at node 602 (.raidtest los 602->T true; 26 yd off the patrol path; outside the Steam Blast cone of a mob in front of the leader). V4' (b14): held at 602, 10.7 yd off the fight, the group took 54 Steam Blasts from the patrol in 8 runs (9-18 a batch before V4, priest and mage too): the hold is 583, 25.8 yd off (.raidtest los 583->T true), where the group already stands for 627. Reverted (b18, independent read of b14-b18): the fight with 627 ends about 5 yd from 602, so the group is held again at once; held at 583 the leader first walked 22 yd down to it, the members looted or followed up onto the top meanwhile and the returning patrol opened on one of them, 6 runs in b15-b18, a priest dead (0 in b14 with 602). Steam Blast on non-tanks did not drop with 583 either. Pulling it first is not possible: the only way onto the top passes 13.5 yd from 627's Firestorm 126964 (V3, b12: 627 first in 6 of 8).
+ node 655 1350.6 -158.1 52.7
+ pack 671 1366.3 -140.2 53.7 radius=6.5 side=0 elite=3 spawns=126949,126950,126960 hold=1349.2,-210.0,48.0 pull=30 from=1350.6,-158.1,52.7 # 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3)
+ node 671 1345.7 -142.8 52.9
+ node 688 1340.7 -127.6 57.5
+-pack 700 1299.6 -140.5 53.0 radius=6.7 side=0 elite=3 spawns=126947,126948,126959 hold=1350.6,-158.1,52.7 pull=42 from=1340.7,-127.6,57.5 # 2xBlistering Steamrager, 1xUnbound Firestorm
++pack 700 1299.6 -140.5 53.0 radius=6.7 side=0 elite=3 spawns=126947,126948,126959 hold=1354.0,-160.0,52.0 pull=42 from=1340.7,-127.6,57.5 fight=1340.0,-142.0,52.0 stay=1 # 2xBlistering Steamrager, 1xUnbound Firestorm
+ node 704 1335.8 -112.4 57.4
+ boss 715 1332.4 -102.1 56.8 radius=0.0 entry=28587 spawns=126982 # 1xVolkhan
+ node 719 1329.7 -105.1 57.5

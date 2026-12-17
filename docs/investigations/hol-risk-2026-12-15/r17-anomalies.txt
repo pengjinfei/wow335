@@ -1,0 +1,61 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 671 | 3 | 3 | 12 |
+| pack 1230 + pack 1249 | 5 | 5 | 10 |
+| pack 1160 | 5 | 5 | 8 |
+| pack 203 | 1 | 1 | 2 |
+| pack 1071 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 6 | r17/realm7 | 950 | tank | pack 671 | hp 42% |
+| 3 | r17/realm5 | 904 | tank | pack 671 | hp 39% |
+| 3 | r17/realm6 | 947 | tank | pack 671 | hp 43% |
+| 3 | r17/realm1 | 1879 | tank | pack 1230 + pack 1249 | hp 35% |
+| 2 | r17/realm7 | 1879 | tank | pack 1230 + pack 1249 | hp 38% |
+| 2 | r17/realm6 | 1342 | tank | pack 1071 | hp 34% |
+| 2 | r17/realm4 | 131 | tank | pack 203 | hp 44% |
+| 2 | r17/realm6 | 1523 | tank | pack 1160 | hp 38% |
+| 2 | r17/realm4 | 1811 | tank | pack 1230 + pack 1249 | hp 39% |
+| 2 | r17/realm3 | 1523 | tank | pack 1160 | hp 46% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1237 | 2 | 1 | 0 |
+| pack 1160 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r17/realm8 | 1541 | Titanium Vanguard | pack 1160 | stalled hp=6% |
+| 0 | r17/realm5 | 2065 | Titanium Vanguard | pack 1237 | stalled hp=99% |
+| 0 | r17/realm5 | 2065 | Stormforged Sentinel | pack 1237 | stalled hp=93% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 929 + pack 933 + pack 973 + pack 981 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | r17/realm3 | 1213 | entry 28961 guid 44 | pack 929 + pack 933 + pack 973 + pack 981 | 20 hits, hp 7% -> 0% |

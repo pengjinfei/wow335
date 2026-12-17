@@ -1,0 +1,50 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 671 | 4 | 4 | 10 |
+| pack 1160 | 5 | 5 | 9 |
+| pack 1230 + pack 1249 | 6 | 6 | 9 |
+| pack 579 | 1 | 1 | 4 |
+| pack 1071 | 1 | 1 | 4 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | r16/realm3 | 1304 | tank | pack 1071 | hp 39% |
+| 4 | r16/realm2 | 739 | tank | pack 579 | hp 34% |
+| 4 | r16/realm1 | 1110 | tank | pack 671 | hp 32% |
+| 3 | r16/realm3 | 851 | tank | pack 671 | hp 37% |
+| 2 | r16/realm7 | 1458 | tank | pack 1160 | hp 37% |
+| 2 | r16/realm8 | 1589 | tank | pack 1160 | hp 33% |
+| 2 | r16/realm4 | 997 | tank | pack 671 | hp 37% |
+| 2 | r16/realm8 | 1947 | tank | pack 1230 + pack 1249 | hp 36% |
+| 2 | r16/realm6 | 2014 | tank | pack 1230 + pack 1249 | hp 36% |
+| 2 | r16/realm5 | 2082 | tank | pack 1230 + pack 1249 | hp 36% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1160 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r16/realm6 | 1667 | Titanium Vanguard | pack 1160 | stalled hp=80% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+none

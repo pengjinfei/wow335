@@ -19,7 +19,7 @@
 |---|---|---|---|
 | 岩石大厅 | T1 4/5（11-16；11-14–16 共 17 批 2/5–5/5） | Tribunal 护卫先杀法师 | [HoS](testing/bosses/heroic-hos-run/README.md) |
 | 魔枢 | **6/6 击杀、0 死亡**（nx_spike，`ws-nexus-1213d`，12-13 Windows WSL；本地提交未推送） | 1640 Crystalline Protector 偶被 90 秒无进展跳过（不伤人） | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md) |
-| 闪电大厅 | **12/12 击杀、0 死亡**（hol_579 + hol_spotover，`ws-hol-1212l/m`，12-13 Windows WSL；已合并推送） | 艾欧纳火花电到人次数每批 10–400 波动；627 打完前 655 进场 0–2/6 | [HoL](testing/bosses/heroic-hol-run/README.md)、[hol-run](investigations/hol-run-2026-12-12/FINDINGS.md) |
+| 闪电大厅 | home-mbp r35+r36 16/16，1 死亡、1 跳过 | 1180 已修，双蒸汽仍有跨组连喷 | [HoL](testing/bosses/heroic-hol-run/README.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡**（an_narjil + an_narjil2，ws-an-1211o，12-12 home-mbp） | 拾取走不到的尸体时来回（偶发多等 4 分钟） | [AN](investigations/an-run-2026-12-11/FINDINGS.md) |
 | 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
 | 萨隆矿坑 | **16/16 击杀、0 死亡**（pos_lowatk + pos_lowatk2，12-11 home-mbp） | — | [PoS](testing/bosses/heroic-pos/README.md) |
@@ -80,8 +80,8 @@
 
 ## 下一步（待用户定）
 
-1. HoL pack 627：拉怪点 (1349.2,-210) 在坡下看不见怪，需开服用 `.raidtest los` 在坡上找有视线、离 627 >20 码的点。
-2. HoL pack 1230：查 Charge 58619 的击退方向/距离再定路线（只读）。
+1. 2026-12-17 home-mbp，ws-hol-risk35，英雄 200 档、100 ms。r35+r36 同版 16/16 通关，1 死亡、1 跳过。1180 寻路修复后 32 场未再卡住。全图蒸汽非坦正伤从 76 次降至 15 次，仍有 1 次跨组连喷。下一步核对移动决策和坦克击退落点。 见[调查结果](investigations/hol-risk-2026-12-15/RESULTS.md)。
+2. HoL 追查 627 被发现后追击、700 补拉前的移动目标，另保留 1230 击退方向和距离的核查。
 3. 魔枢 Magus 入口卡死：需在 DungeonRunActions.cpp fighting/holder 分支加 trace（要编译）。
 
 ## 规则

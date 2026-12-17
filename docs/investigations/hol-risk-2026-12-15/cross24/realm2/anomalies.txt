@@ -1,0 +1,47 @@
+runs: 1
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 262 + pack 439 | 1 | 1 | 4 |
+| pack 1897 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 4 | cross24/realm2 | 280 | tank | pack 262 + pack 439 | hp 47% |
+| 1 | cross24/realm2 | 2085 | tank | pack 1897 | hp 43% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| boss 2509 | 1 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | cross24/realm2 | 2361 | Herald Volazj | boss 2509 | stalled hp=19% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| entry 30385 | 1 | 1 | 12 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 12 | cross24/realm2 | 2008 | entry 29310 guid 177 | entry 30385 | 22 hits, hp 56% -> 54% |

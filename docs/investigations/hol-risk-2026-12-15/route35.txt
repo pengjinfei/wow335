@@ -1,0 +1,47 @@
+| along | pack | pull spot reach | pull trigger | findings |
+|---:|---|---:|---:|---|
+| 96 | pack 96 1xHardened Steel Reaver |  |  |  |
+| 96 | pack 96 1xHardened Steel Reaver |  |  |  |
+| 155 | pack 155 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xStormforged Mender | 21.6 | 33.0 | PULL_CHASE |
+| 187 | pack 187 1xStormforged Tactician |  |  | CAMP pack 203 (21.1) |
+| 203 | pack 203 1xHardened Steel Berserker, 2xHardened Steel Skycaller, 1xStormforged Tactician |  |  | ASSIST boss 330 (9.9); CAMP boss 330 (10.1) |
+| 236 | pack 236 1xStormforged Mender |  |  | CAMP pack 244 (20.4); ASSIST pack 300 (6.9) |
+| 244 | pack 244 1xStormforged Tactician |  |  | CAMP pack 300 (26.9) |
+| 300 | pack 300 1xStormforged Tactician |  |  |  |
+| 324 | pack 324 1xHardened Steel Reaver, 1xHardened Steel Berserker, 1xHardened Steel Skycaller |  |  | ASSIST pack 328 (2.0); CAMP pack 328 (2.0); ASSIST boss 330 (9.5); CAMP boss 330 (9.5); CAMP pack 345 (24.5) |
+| 328 | pack 328 1xStormforged Mender |  |  | ASSIST boss 330 (9.1); CAMP boss 330 (12.4) |
+| 330 | boss 330 1xGeneral Bjarngrim |  |  | ASSIST pack 147 (9.9); ASSIST pack 369 (9.9); ASSIST pack 369 (6.7); ASSIST pack 369 (7.5) |
+| 345 | pack 345 1xStormforged Tactician |  |  | CAMP pack 369 (27.1) |
+| 369 | pack 369 1xHardened Steel Reaver, 1xStormforged Mender | 20.3 | 33.0 | PULL_CHASE; ASSIST pack 373 (2.0) |
+| 373 | pack 373 1xHardened Steel Berserker, 1xHardened Steel Skycaller | 26.4 | 33.0 |  |
+| 549 | pack 549 1xUnbound Firestorm |  |  |  |
+| 579 | pack 579 2xBlistering Steamrager, 1xUnbound Firestorm (V7 hol-run-2026-12-14 b18-b19: hold 1340.7 sat 0.1 yd off the east edge of the ramp's navmesh; the regenerated 602 mesh has terrain under the ramp, so a member sent to the exact point was snapped to z 20.1 below it, out of sight, follow failing: b18 2 runs, b19 realm 2 the priest there while the tank died unhealed. Moved 1.7 yd west onto the ramp.) (fight= V1: Steam Blast (59141) is a 15 yd 53-degree cone from each Steamrager at the tank; with stay=1 and no fight= the tank came back to the hold where the group stood: 57-74 Steam Blast hits on non-tanks a batch here, 15-35 before stay=1, and a mage dead (hol-run-2026-12-14 b6 realm 7). Fought at node 567, the top of the first leg, in sight of the hold 18 yd below: the pack comes from the east, its cone and knockback point west, the group north); the group gathers below the ramp and the tank pulls from its top (stay=1: released, the group followed it up and the shaman was left on the top as it walked back down, killed by a Steamrager and the Firestorm - hol-run-2026-12-14 b3 realm 1; members up there in 3 of 24 runs): walked into at node 567 with the healer 14-48 yd behind on the ramp, the tank fell in 9 s and two of five wiped (pullmargin-hol-1118); HAND EDIT from (hol-run-2026-12-12: old spot 12 yd off had no sight, 24/78 skipped the live pack) | 21.9 | 45.0 | PULL_CHASE; CAMP pack 571 (21.0); AGGRO_SPOT pack 571 (6.0<5+aggro); AGGRO_HOLD pack 655 (7.6<5+aggro) |
+| 627 | pack 627 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone. | 18.7 | 38.0 | PULL_CHASE; ASSIST pack 655 (5.0); CAMP pack 655 (16.9); AGGRO_SPOT pack 655 (1.9<5+aggro) |
+| 655 | pack 655 2xBlistering Steamrager. Stay in sight of the ramp and let the patrol reach the tank. | 16.3 | 38.0 | PULL_CHASE; ASSIST pack 671 (4.1); ASSIST pack 700 (3.8); ASSIST pack 787 (6.6) |
+| 671 | pack 671 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3) | 15.7 | 33.0 | PULL_CHASE |
+| 700 | pack 700 2xBlistering Steamrager, 1xUnbound Firestorm | 23.3 | 45.0 | PULL_CHASE; CAMP boss 715 (28.9) |
+| 715 | boss 715 1xVolkhan |  |  |  |
+| 819 | pack 819 3xTitanium Siegebreaker, 1xTitanium Thunderer |  |  | CAMP pack 850 (23.5) |
+| 850 | pack 850 2xTitanium Thunderer, 2xTitanium Siegebreaker |  |  | CAMP pack 929 (22.9) |
+| 881 | pack 881 3xTitanium Thunderer, 1xTitanium Siegebreaker |  |  | CAMP pack 787 (25.3); CAMP pack 905 (22.5) |
+| 905 | pack 905 3xTitanium Siegebreaker, 1xTitanium Thunderer |  |  | CAMP pack 973 (27.8) |
+| 929 | pack 929 3xTitanium Thunderer, 1xTitanium Siegebreaker |  |  | CAMP pack 933 (11.6); CAMP pack 933 (16.1) |
+| 973 | pack 973 3xTitanium Siegebreaker |  |  | CAMP pack 1014 (29.9) |
+| 981 | pack 981 1xTitanium Siegebreaker, 3xTitanium Thunderer |  |  | CAMP pack 933 (28.3) |
+| 1014 | pack 1014 1xStorming Vortex, 4xCyclone, 1xStormfury Revenant |  |  | ASSIST pack 1022 (6.0); CAMP pack 1022 (11.0) |
+| 1071 | pack 1071 1xStorming Vortex, 2xStormfury Revenant |  |  |  |
+| 1091 | boss 1091 1xIonar | 28.0 | 33.0 |  |
+| 1143 | pack 1143 1xStormforged Construct; V5 (hol-run-2026-12-14 b14 realms 5 and 7): fought where it stands, 7-11 yd from the pull spot of 1160, the group then drank there, inside the aggro of the 1160 Vanguard patrol's south end; both Vanguards opened with Poison Tipped Spear on a member, dead in 1 s. Pulled from 1072,-232 back to the 1160 hold (.raidtest los from->both Constructs true, hold->from true), the fight and the rest are 48 yd off the patrol. | 23.6 | 33.0 | ASSIST pack 1160 (5.1); CAMP pack 1160 (26.7) |
+| 1143 | pack 1143 1xStormforged Construct; V5 (hol-run-2026-12-14 b14 realms 5 and 7): fought where it stands, 7-11 yd from the pull spot of 1160, the group then drank there, inside the aggro of the 1160 Vanguard patrol's south end; both Vanguards opened with Poison Tipped Spear on a member, dead in 1 s. Pulled from 1072,-232 back to the 1160 hold (.raidtest los from->both Constructs true, hold->from true), the fight and the rest are 48 yd off the patrol. | 24.3 | 33.0 | ASSIST pack 1160 (8.6); CAMP pack 1160 (26.7) |
+| 1160 | pack 1160 2xTitanium Vanguard; HAND EDIT pull spot 10 yd nearer the south end of their loop (hol-run-2026-12-12) | 10.7 | 29.0 | ASSIST pack 1165 (1.0); ASSIST pack 1180 (2.9); ASSIST pack 1205 (9.8); ASSIST pack 1213 (7.2); ASSIST pack 1230 (7.1) |
+| 1165 | pack 1165 2xStormforged Runeshaper, 1xStormforged Sentinel |  |  | CAMP pack 1180 (22.5); CAMP pack 1205 (25.6) |
+| 1180 | pack 1180 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xStormforged Tactician; V6 (hol-run-2026-12-14 b15 realm 6): the leader walked at it to 23 yd and stopped for a drinking mage; the rogue following went on past it into the Sentinel's aggro and died under all three (opened on a non-tank first in 5 of 88 runs, b5-b15). The group now waits at node 1168. | 23.0 | 33.0 |  |
+| 1205 | pack 1205 1xStormforged Runeshaper, 1xTitanium Vanguard; V5 (hol-run-2026-12-14 b14 realm 8): fought at the pull spot, the tank then went 27 yd south and the priest left there was charged and fled north into 1221 and the 1230 patrol (1230 joined 3 of 48 runs). Pulled from 1062,-168 to node 1168 (.raidtest los from->Vanguard true, hold->from true). | 27.0 | 33.0 |  |
+| 1221 | pack 1221 1xStormforged Sentinel; V5: pulled from 1058,-155 back to node 1168 like 1205 (.raidtest los from->Sentinel true, hold->from true), away from the 1230 patrol's pull spot. | 22.5 | 33.0 | CAMP pack 1230 (28.9) |
+| 1230 | pack 1230 2xTitanium Vanguard patrol; it aggroes whoever stands at the pull spot and both open with Poison Tipped Spear (2x~5k each), killing a non-tank in 1 s, so only the tank waits there (hol655-1120 realm2, hol579-1120 realm2) | 7.0 | 17.0 | ASSIST pack 1237 (4.8); CAMP pack 1237 (26.0); ASSIST pack 1237 (7.6); ASSIST pack 1249 (9.9); CAMP pack 1249 (25.3) |
+| 1237 | pack 1237 1xStormforged Sentinel, 1xTitanium Vanguard (hold/from/stay: fought back at the hold of pack 1230. Fought where it met the group in the corridor, its Vanguard's Charge (58619, a random target every 12-15 s) knocked ranged standing at x 1062-1071 10-16 yd east, into aggro of pack 1213 and pack 1237 side=1: 13 such knockbacks and 5 east pulls in 40 runs, the fire mage killed in hol-run-2026-12-14 b5 realm 3. Coming from the north-west to the hold, it knocks them south-east, away from both) | 26.0 | 33.0 | CAMP pack 1249 (25.3) |
+| 1238 | pack 1238 1xStormforged Runeshaper | 25.4 | 33.0 | CAMP pack 1249 (25.5) |
+| 1249 | pack 1249 2xStormforged Runeshaper, 1xStormforged Sentinel |  |  |  |
+| 1314 | pack 1314 2xStormforged Construct |  |  |  |
+| 1443 | pack 1443 1xStormforged Giant: patrols x 1067-1096 on the hall floor; fought on the floor in sight, not pulled back up the ramp (hol-run-2026-12-14 b1) |  |  |  |
+| 1532 | boss 1532 1xLoken |  |  |  |

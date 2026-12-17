@@ -1,0 +1,65 @@
+runs: 8
+
+## healer_nc_engine
+
+none
+
+## tank_unhealed
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 1230 + pack 1249 | 7 | 7 | 11 |
+| pack 1160 | 2 | 2 | 4 |
+| pack 671 | 2 | 2 | 3 |
+| pack 155 | 1 | 1 | 2 |
+| pack 1071 | 1 | 1 | 2 |
+| pack 579 | 2 | 2 | 2 |
+| pack 571 + pack 579 | 1 | 1 | 1 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | r7/realm4 | 2082 | tank | pack 1230 + pack 1249 | hp 38% |
+| 2 | r7/realm5 | 55 | tank | pack 155 | hp 32% |
+| 2 | r7/realm7 | 2082 | tank | pack 1230 + pack 1249 | hp 37% |
+| 2 | r7/realm4 | 1783 | tank | pack 1160 | hp 26% |
+| 2 | r7/realm3 | 1446 | tank | pack 1071 | hp 49% |
+| 2 | r7/realm8 | 2015 | tank | pack 1230 + pack 1249 | hp 35% |
+| 2 | r7/realm5 | 781 | tank | pack 671 | hp 48% |
+| 2 | r7/realm3 | 1652 | tank | pack 1160 | hp 37% |
+| 2 | r7/realm2 | 1879 | tank | pack 1230 + pack 1249 | hp 30% |
+| 1 | r7/realm3 | 1874 | tank | pack 1230 + pack 1249 | hp 36% |
+
+## combat_holder
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 579 | 1 | 1 | 0 |
+| pack 1160 | 1 | 1 | 0 |
+| boss 330 | 2 | 1 | 0 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 0 | r7/realm8 | 298 | Stormforged Lieutenant | boss 330 | stalled hp=93% |
+| 0 | r7/realm8 | 298 | General Bjarngrim | boss 330 | stalled hp=96% |
+| 0 | r7/realm3 | 1671 | Titanium Vanguard | pack 1160 | stalled hp=69% |
+| 0 | r7/realm3 | 803 | Unbound Firestorm | pack 579 | stalled hp=92% |
+
+## drink_blocked
+
+none
+
+## creature_evade
+
+| fight | episodes | runs | total s |
+|---|---:|---:|---:|
+| pack 929 + pack 933 + pack 973 + pack 981 | 1 | 1 | 2 |
+
+longest 10:
+
+| s | run | at s | who | fight | detail |
+|---:|---|---:|---|---|---|
+| 2 | r7/realm5 | 1290 | entry 28961 guid 43 | pack 929 + pack 933 + pack 973 + pack 981 | 11 hits, hp 1% -> 1% |

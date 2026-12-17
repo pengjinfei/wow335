@@ -1,0 +1,24 @@
+diff --git a/data/dungeon-routes/602-halls-of-lightning.route b/data/dungeon-routes/602-halls-of-lightning.route
+index 295fcda..ea17bf5 100644
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -116,7 +116,8 @@ pack 1022 1177.6 -320.3 52.4 radius=12.1 side=1 elite=1 spawns=76284,76285,76286
+ node 1030 1150.1 -255.3 52.9
+ pack 1051 1125.2 -321.7 56.9 radius=12.9 side=1 elite=1 spawns=76287,76288,76289,76290,76291,76292,76298 # 6xCyclone, 1xStormfury Revenant
+ node 1051 1130.4 -258.9 57.5
+-pack 1071 1113.6 -262.6 57.0 radius=6.4 side=0 elite=3 spawns=126874,126876,126877 # 1xStorming Vortex, 2xStormfury Revenant
++# Gather below the crest before the Vortex comes into sight. A follower overtook a drinking tank (r30/3).
++pack 1071 1113.6 -262.6 57.0 radius=6.4 side=0 elite=3 spawns=126874,126876,126877 hold=1153,-255,52.34 fight=1143,-258,52.34 stay=1 # 1xStorming Vortex, 2xStormfury Revenant
+ node 1071 1110.6 -256.5 57.5
+ node 1087 1094.7 -254.6 57.5
+ boss 1091 1082.0 -261.8 61.3 radius=0.0 entry=28546 spawns=126873 hold=1110.0,-261.8,56.9 pull=30 from=1110.0,-261.8,56.9 # 1xIonar
+@@ -130,7 +131,8 @@ node 1151 1065.0 -199.6 62.1
+ pack 1160 1092.8 -156.8 59.9 radius=10.2 side=0 elite=2 spawns=126937,126938 hold=1072.0,-245.0,61.2 pull=26 from=1070.0,-216.0,61.2 spotwait=180 stay=1 # 2xTitanium Vanguard; HAND EDIT pull spot 10 yd nearer the south end of their loop (hol-run-2026-12-12)
+ pack 1165 1059.2 -171.8 56.7 radius=4.3 side=0 elite=3 spawns=126907,126908,126927 clear=126938:20 # 2xStormforged Runeshaper, 1xStormforged Sentinel
+ node 1168 1063.1 -183.7 57.6
+-pack 1180 1087.0 -171.9 56.7 radius=4.3 side=0 elite=3 spawns=126911,126928,126929 hold=1063.1,-183.7,56.7 pull=30 # 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xStormforged Tactician; V6 (hol-run-2026-12-14 b15 realm 6): the leader walked at it to 23 yd and stopped for a drinking mage; the rogue following went on past it into the Sentinel's aggro and died under all three (opened on a non-tank first in 5 of 88 runs, b5-b15). The group now waits at node 1168.
++# Pull around the south corner. Chasing through the east gap stranded the Tactician on a mesh edge (r30/2).
++pack 1180 1087.0 -171.9 56.7 radius=4.3 side=0 elite=3 spawns=126911,126928,126929 hold=1063.1,-183.7,56.7 pull=30 from=1072,-194,57.57 fight=1066,-190,56.66 stay=1 spotwait=10 cc=0 # 1xStormforged Runeshaper, 1xStormforged Sentinel, 1xStormforged Tactician; V6 (hol-run-2026-12-14 b15 realm 6): the leader walked at it to 23 yd and stopped for a drinking mage; the rogue following went on past it into the Sentinel's aggro and died under all three (opened on a non-tank first in 5 of 88 runs, b5-b15). The group now waits at node 1168.
+ node 1188 1062.2 -163.7 57.6
+ pack 1205 1040.7 -146.9 61.3 radius=5.1 side=0 elite=2 spawns=126913,126944 hold=1063.1,-183.7,56.7 pull=30 from=1062.0,-168.0,56.6 # 1xStormforged Runeshaper, 1xTitanium Vanguard; V5 (hol-run-2026-12-14 b14 realm 8): fought at the pull spot, the tank then went 27 yd south and the priest left there was charged and fled north into 1221 and the 1230 patrol (1230 joined 3 of 48 runs). Pulled from 1062,-168 to node 1168 (.raidtest los from->Vanguard true, hold->from true).
+ node 1205 1062.2 -147.7 61.6

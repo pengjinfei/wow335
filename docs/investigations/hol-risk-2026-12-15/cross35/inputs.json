@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-17T14:54:45.852045+08:00",
+  "plan": {
+    "1": "oc",
+    "2": "ak",
+    "3": "pos",
+    "4": "gd",
+    "5": "an"
+  },
+  "sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/578-the-oculus.route": "a2636dc4f349d2ab6e68cf8e93c259a6c1ab1858b15c78140e10db56f6e1f363",
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/619-ahnkahet.route": "890dbfe1c250680a19a78383759e113147616fc806099042db44d97d4eb84036",
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/658-pit-of-saron.route": "44361f5af0af3fdd478daa565c65c0a16eb64fef02e0f8005384cb6678d43ac6",
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/604-gundrak.route": "a83c4cf5b54112c2d6f6605b09331a78f4345876e102ea27f0433693d3271cb1",
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/601-azjol-nerub.route": "39fcb60b373c7bd2b20403ce10a6134e58233db9813058e41b0dac4f24e3506a",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-oc-run-h5g.conf": "9fe6ddc71b7a03b00dfd9be62ddcb7e251a3b82361528d4178d9ce757a0af63f",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-ak-run-h5g.conf": "bd7aad7b1d2e3e262d42708e60ae6d27f95926ed05a2990763abe7e5d2f08256",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-pos-run-h5g.conf": "5e7c60101cd0e53492771cda3309ce7941e9c932a02fe4c86a7b4b7f67bb6bdd",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-gd-run-h5g.conf": "bd229d20436c0abba5963816d40a7f9493d276bc74600929d9ab8aed20b8aa9e",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-an-run-h5g.conf": "ab0cbd7e08d9f78c218d0562d78a68e0607b6bbce7720ab4bee95fc1f7ee7f07",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "binary": "azerothcore-wotlk/var/bin/ws-hol-risk35",
+  "repositories": {
+    "management": {
+      "branch": "hol-2026-12-14",
+      "head": "15b1993e510a45b9b877facbaa362da5c26c5013",
+      "status": [
+        " M docs/START-HERE.md",
+        " M docs/investigations/regress-2026-12-11/run.py",
+        " M docs/testing/BOSS-LEDGER.md",
+        " M docs/testing/bosses/heroic-hol-run/README.md",
+        "?? docs/investigations/hol-risk-2026-12-15/"
+      ]
+    },
+    "core": {
+      "branch": "hol-2026-12-14",
+      "head": "fc3f0741884256451fd93cc513531736bc141c26",
+      "status": [
+        " M src/server/game/Movement/MovementGenerators/PathGenerator.cpp"
+      ],
+      "diff_sha256": "575bc637e7063657bf9e8e8cb8b08840670285831362a9f1123b264247e3865b"
+    },
+    "playerbots": {
+      "branch": "hol-2026-12-14",
+      "head": "a1b04cf8a24baad711f53a3c37b294c15a8c4d30",
+      "status": [
+        " M data/dungeon-routes/602-halls-of-lightning.route",
+        " M src/Ai/Base/Actions/DungeonRunActions.cpp",
+        " M src/Ai/Base/Actions/DungeonRunActions.h",
+        " M src/Ai/Dungeon/HoL/HoLActionContext.h",
+        " M src/Ai/Dungeon/HoL/HoLActions.cpp",
+        " M src/Ai/Dungeon/HoL/HoLActions.h",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLMultipliers.h",
+        " M src/Ai/Dungeon/HoL/HoLStrategy.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggerContext.h",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.cpp",
+        " M src/Ai/Dungeon/HoL/HoLTriggers.h"
+      ],
+      "diff_sha256": "22ddc8e8bc2ad55930a59cbc344c43fc311260a7bcac8301e2943ca317f2c344"
+    },
+    "raidtest": {
+      "branch": "hol-2026-12-14",
+      "head": "557d7a30ad0c94511339e0f730ee46d63a59c1b0",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "controller_sha256": "e94c3417912c45b7acdf01de1ae3f273b6ec5207eccb7bc5bef5c75b624573bc",
+  "plan_sha256": "4cb6e856167cc6f0e71e7871d203b8493cbbc2438a4ea79405841fa4d516e3dd",
+  "runtime_world_config_sha256": {
+    "1": "29a15d97851775b7674953c49a64c1114f7669e5740d4ed37fb1a07ff726c9ab",
+    "2": "d4e6b428119b06d7904a7408155195a8d64336c78cb396e2a279ae487770e2b9",
+    "3": "d49d53512fa5f5f8c8cdca2aaf41039cfa984518d204c17a9928b24ad997cffa",
+    "4": "0cf7177da0c682383136a6e5cee4e89efdc8ec2b6f8a345e343ebe1ae6408a3e",
+    "5": "b026150489065bb03309380720c8ba0f2a2032c74fe2f9ea0778f1699b6d63c9"
+  },
+  "original_pmon": {
+    "1": {
+      "exists": false,
+      "sha256": null
+    },
+    "2": {
+      "exists": false,
+      "sha256": null
+    },
+    "3": {
+      "exists": false,
+      "sha256": null
+    },
+    "4": {
+      "exists": false,
+      "sha256": null
+    },
+    "5": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "private_directory": "/private/tmp/hol-ro-owc8fkzp",
+  "react": 100,
+  "playerbots_conf_sha256": {
+    "original": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a",
+    "run": "6d8e68ffe815fb123f39cf13eeb0338fa034df283bdd4f1b792d317dbf447b4a"
+  }
+}

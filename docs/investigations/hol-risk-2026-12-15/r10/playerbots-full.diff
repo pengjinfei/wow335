@@ -1,0 +1,413 @@
+diff --git a/data/dungeon-routes/602-halls-of-lightning.route b/data/dungeon-routes/602-halls-of-lightning.route
+index 95be6500..ff464c8a 100644
+--- a/data/dungeon-routes/602-halls-of-lightning.route
++++ b/data/dungeon-routes/602-halls-of-lightning.route
+@@ -66,14 +66,14 @@ pack 579 1363.8 -239.0 37.9 radius=6.2 side=0 elite=3 spawns=126945,126946,12695
+ node 583 1348.6 -226.0 39.6
+ node 602 1349.2 -210.0 48.8
+ node 619 1349.8 -194.0 52.7
+-pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.6,-226.0,39.6 pull=35 from=1346.0,-206.0,50.3 fight=1349.2,-210.0,48.8 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone.
++pack 627 1366.6 -183.4 52.1 radius=6.6 side=0 elite=3 spawns=126953,126963,126964 hold=1348.6,-226.0,39.6 pull=35 from=1347.0,-206.0,50.3 away=126954:30 fight=1349.2,-210.0,48.8 stay=1 clear=126955:20 # 1xBlistering Steamrager, 2xUnbound Firestorm; HAND EDIT (hol-run-2026-12-12) (fight= V1: the tank fought wherever the pack met it on the top, partly out of sight of the hold 11 yd lower (.raidtest los hold->node 619 false); the priest walked up onto it and two Steam Blasts killed it, hol-run-2026-12-14 b6 realm 7; 28-73 Steam Blast hits on non-tanks a batch. Fought at 1355,-201 on the top, in sight of the hold 23 yd below, beyond the 15 yd of the cone) V2 (b9 realm 6): fight= moved down to node 602 and hold= to node 583 - on the top the melee stood within 19 yd of pack 655's patrol, which opened on them in 8 of 72 runs and killed a rogue left looting there; at 602 they stand 23 yd off it, and 583 sees 602 from 16 yd, beyond the cone.
+ node 635 1350.3 -178.0 52.7
+ pack 655 1332.8 -160.7 52.1 radius=21.6 side=0 elite=2 spawns=126954,126955 hold=1349.2,-210.0,48.8 pull=35 from=1355.0,-201.0,52.0 fight=1349.8,-194.0,52.7 spotwait=90 stay=1 # 2xBlistering Steamrager, one patrolling (waypoint_data 1269540, 126955 follows at 3 yd). V7 fight= (b16-b19): with no fight= the tank brought the patrol back to the hold and fought it in the group, the Steam Blast cone (15 yd) through the tank hit 31-42 times a batch on non-tanks; now fought at node 619, 16 yd north of the group, the same spacing as 627's fight. V4 (hol-run-2026-12-14 b9 realm 6, b10 realm 8): the patrol comes back over the ramp top 26-36 s after 627 is pulled, as that fight (13-49 s) ends; with the leader gone down to the hold it opened on a member left looting up there, 9 of 80 runs, two dead. Now the leader waits for it on the top at 1355,-201, where 627's fight leaves the melee, and the group 10.7 yd below at node 602 (.raidtest los 602->T true; 26 yd off the patrol path; outside the Steam Blast cone of a mob in front of the leader). V4' (b14): held at 602, 10.7 yd off the fight, the group took 54 Steam Blasts from the patrol in 8 runs (9-18 a batch before V4, priest and mage too): the hold is 583, 25.8 yd off (.raidtest los 583->T true), where the group already stands for 627. Reverted (b18, independent read of b14-b18): the fight with 627 ends about 5 yd from 602, so the group is held again at once; held at 583 the leader first walked 22 yd down to it, the members looted or followed up onto the top meanwhile and the returning patrol opened on one of them, 6 runs in b15-b18, a priest dead (0 in b14 with 602). Steam Blast on non-tanks did not drop with 583 either. Pulling it first is not possible: the only way onto the top passes 13.5 yd from 627's Firestorm 126964 (V3, b12: 627 first in 6 of 8).
+-node 655 1350.6 -158.1 52.7
+-pack 671 1366.3 -140.2 53.7 radius=6.5 side=0 elite=3 spawns=126949,126950,126960 hold=1349.2,-210.0,48.0 pull=30 from=1350.6,-158.1,52.7 # 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3)
++node 655 1350.6 -158.1 52.1
++pack 671 1366.3 -140.2 53.7 radius=6.5 side=0 elite=3 spawns=126949,126950,126960 hold=1349.2,-210.0,48.0 pull=30 from=1350.6,-158.1,52.1 # 2xBlistering Steamrager, 1xUnbound Firestorm; knocked back 6-9 yd by each Steam Blast, a fight that came to the group with no pull spot drifted 40 yd north onto Volkhan and wiped (hol579-1120 realm3)
+ node 671 1345.7 -142.8 52.9
+ node 688 1340.7 -127.6 57.5
+-pack 700 1299.6 -140.5 53.0 radius=6.7 side=0 elite=3 spawns=126947,126948,126959 hold=1350.6,-158.1,52.7 pull=42 from=1340.7,-127.6,57.5 # 2xBlistering Steamrager, 1xUnbound Firestorm
++pack 700 1299.6 -140.5 53.0 radius=6.7 side=0 elite=3 spawns=126947,126948,126959 hold=1354.0,-160.0,52.0 pull=42 from=1332.0,-131.0,56.1 fight=1340.0,-142.0,52.0 stay=1 # 2xBlistering Steamrager, 1xUnbound Firestorm
+ node 704 1335.8 -112.4 57.4
+ boss 715 1332.4 -102.1 56.8 radius=0.0 entry=28587 spawns=126982 # 1xVolkhan
+ node 719 1329.7 -105.1 57.5
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 632d3a3b..dbb95360 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -490,7 +490,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+             // return comes first (the boss-untouchable branch's own comment notes the same for its shape). Ask it
+             // here too: a hold the group cannot come to is walked away from, not waited out.
+             float const heldProgress = AI_VALUE(float, "dungeon run progress");
+-            if (StuckWithoutProgress(index, heldProgress))
++            if (StuckWithoutProgress(index, heldProgress, *item))
+             {
+                 bool const walked = ++_stuckWindows <= STUCK_WALK_WINDOWS &&
+                                     MoveToFloorNodeAhead(*route, heldProgress) != nullptr;
+@@ -947,7 +947,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     // would have gone round the obstacle or given the pack up long before. Walk the nearest node on the leader's own
+     // floor; when even that is refused, give up on the item - a boss that stays unhittable never reaches here (the
+     // "waiting for boss item to be attackable" branch above returns first, and the encounter's own fix belongs there).
+-    if (StuckWithoutProgress(index, progress))
++    if (StuckWithoutProgress(index, progress, *item))
+     {
+         // Walk at it for STUCK_WALK_WINDOWS windows, then give the item up; when that leaves nothing to walk at, stand
+         // still. Walking on moves the tank a few yards every tick, which is progress to the harness' watchdog, so a
+@@ -1737,9 +1737,34 @@ bool DungeonRunAdvanceAction::MemberHeldNotFighting(Player* member) const
+     return true;
+ }
+ 
+-bool DungeonRunAdvanceAction::StuckWithoutProgress(uint32 index, float progress)
++bool DungeonRunAdvanceAction::StuckWithoutProgress(uint32 index, float progress, DungeonRouteItem const& item)
+ {
+     uint32 const now = getMSTime();
++    // Clearing a held pack one pull at a time does not advance the route (HoL 700). Count only confirmed
++    // deaths, never an unloaded spawn. A respawn cannot earn another window for the same count.
++    uint32 dead = 0;
++    if (item.hold && item.stay && !item.repeat && !item.boss && item.summonEntries.empty() && item.spawnIds.size() > 1)
++        if (Map* map = bot->GetMap())
++            for (uint32 spawnId : item.spawnIds)
++            {
++                auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
++                if (bounds.first != bounds.second && std::all_of(bounds.first, bounds.second, [](auto const& pair)
++                                                                 { return pair.second && !pair.second->IsAlive(); }))
++                    ++dead;
++            }
++
++    if (index != _stuckItem)
++        _stuckDead = dead;
++    else if (dead > _stuckDead)
++    {
++        _stuckDead = dead;
++        if (_stuckSinceMs)
++        {
++            LOG_DEBUG("playerbots", "dungeon-run bot={} item={} dead={} after {}ms, restarting progress timer",
++                      bot->GetName(), index, dead, getMSTimeDiff(_stuckSinceMs, now));
++            _stuckSinceMs = now;
++        }
++    }
+     if (!_stuckSinceMs || index != _stuckItem || progress > _stuckProgress + 1.0f)
+     {
+         if (index != _stuckItem)
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index 46fafcbf..415bb6fc 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -141,7 +141,7 @@ private:
+     // 这包的怪还有活着的吗（不看能不能打）：区分「拉脱了、怪还在，等它回来」与「已经清掉、该往前走」。
+     bool AnySpawnAlive(DungeonRouteItem const& item) const;
+     bool ApproachTimedOut(uint32 index, float distance);
+-    bool StuckWithoutProgress(uint32 index, float progress);
++    bool StuckWithoutProgress(uint32 index, float progress, DungeonRouteItem const& item);
+     // A member "in combat" whose health does not fall is held by something that takes no damage, not fighting: the
+     // Mindless Servant off Utgarde Pinnacle's walkway kept the priest in combat at full health and the leader waited
+     // beside her until the run was stopped (my-mac run 100239); by Amanitar the group stood the same way (Ahn'kahet,
+@@ -193,6 +193,7 @@ private:
+     uint32 _stuckItem = UINT32_MAX;  // variant G: the three members under test
+     float _stuckProgress = 0.0f;
+     uint32 _stuckSinceMs = 0;
++    uint32 _stuckDead = 0;
+     uint32 _stuckWindows = 0;        // stuck windows spent walking at the item before giving it up
+     // The member being watched for "held, not fighting", its health when the watch started, and since when.
+     mutable ObjectGuid _heldWatched;
+diff --git a/src/Ai/Dungeon/HoL/HoLActionContext.h b/src/Ai/Dungeon/HoL/HoLActionContext.h
+index c6d37293..02970886 100644
+--- a/src/Ai/Dungeon/HoL/HoLActionContext.h
++++ b/src/Ai/Dungeon/HoL/HoLActionContext.h
+@@ -17,6 +17,7 @@ public:
+     {
+         creators["bjarngrim target"] = &WotlkDungeonHoLActionContext::bjarngrim_target;
+         creators["avoid whirlwind"] = &WotlkDungeonHoLActionContext::avoid_whirlwind;
++        creators["slag pit catch up"] = &WotlkDungeonHoLActionContext::slag_pit_catch_up;
+         creators["volkhan target"] = &WotlkDungeonHoLActionContext::volkhan_target;
+         creators["static overload spread"] = &WotlkDungeonHoLActionContext::static_overload_spread;
+         creators["ball lightning spread"] = &WotlkDungeonHoLActionContext::ball_lightning_spread;
+@@ -29,6 +30,7 @@ public:
+ private:
+     static Action* bjarngrim_target(PlayerbotAI* botAI) { return new BjarngrimTargetAction(botAI); }
+     static Action* avoid_whirlwind(PlayerbotAI* botAI) { return new AvoidWhirlwindAction(botAI); }
++    static Action* slag_pit_catch_up(PlayerbotAI* botAI) { return new SlagPitCatchUpAction(botAI); }
+     static Action* volkhan_target(PlayerbotAI* botAI) { return new VolkhanTargetAction(botAI); }
+     static Action* static_overload_spread(PlayerbotAI* botAI) { return new StaticOverloadSpreadAction(botAI); }
+     static Action* ball_lightning_spread(PlayerbotAI* botAI) { return new BallLightningSpreadAction(botAI); }
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.cpp b/src/Ai/Dungeon/HoL/HoLActions.cpp
+index ca1673b4..ac80415b 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.cpp
++++ b/src/Ai/Dungeon/HoL/HoLActions.cpp
+@@ -66,6 +66,19 @@ bool AvoidWhirlwindAction::Execute(Event /*event*/)
+     return false;
+ }
+ 
++bool SlagPitCatchUpAction::Execute(Event /*event*/)
++{
++    Unit* tank = AI_VALUE(Unit*, "main tank");
++    if (!BehindInSlagPit(bot, tank))
++        return false;
++    for (Unit* attacker : bot->getAttackers())
++        if (attacker->GetEntry() != NPC_HOL_MOLTEN_SLAG)
++            return false;
++
++    // Stop short of the tank's stack of dying Slags (10 yd blast).
++    return MoveTo(tank, 11.0f, MovementPriority::MOVEMENT_COMBAT);
++}
++
+ bool VolkhanTargetAction::Execute(Event /*event*/)
+ {
+     Unit* boss = FindThreatTarget(bot, "volkhan");
+@@ -221,7 +234,16 @@ bool DispersePositionAction::Execute(Event /*event*/)
+     struct Candidate
+     {
+         float x, y, z, score, leash;
++        bool isolated;
+     };
++    std::vector<Position> party;
++    if (Group* group = bot->GetGroup())
++        for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (member && member != bot && member->IsAlive() && member->IsInMap(bot))
++                party.push_back(member->GetPosition());
++        }
+     std::vector<Candidate> candidates;
+     float const here = NearestThreat(threats, bot->GetPositionX(), bot->GetPositionY());
+     std::vector<Position> idle;  // hostiles out of the fight a step must not run into
+@@ -247,7 +269,9 @@ bool DispersePositionAction::Execute(Event /*event*/)
+             continue;
+         if (!idle.empty() && NearestThreat(idle, x, y) < SPARK_IDLE_MARGIN)
+             continue;
+-        candidates.push_back({x, y, z, NearestThreat(threats, x, y), centre ? centre->GetExactDist2d(x, y) : 0.0f});
++        // Arcing Burn chains 10 yd plus player combat reaches. Keep a yard of margin.
++        candidates.push_back({x, y, z, NearestThreat(threats, x, y), centre ? centre->GetExactDist2d(x, y) : 0.0f,
++                              NearestThreat(party, x, y) >= 14.0f});
+     }
+     // Inside the leash: the step farthest from the Sparks that stays in it. Outside: the step nearest Ionar that does
+     // not close on a Spark. Boxed in by walls, idle packs or the leash: any step off the Sparks, leash dropped.
+@@ -260,9 +284,9 @@ bool DispersePositionAction::Execute(Event /*event*/)
+                     : (c.score > here && c.leash <= radius))
+             leashed.push_back(c);
+     }
+-    // Steps 14 yd or more off every Spark are equally safe; of those the one nearest the centre. Taking the farthest
+-    // step every time ran the kiter to the hall's edge (the north wall, or the margin of the idle packs south), 43-55 yd
+-    // from the healer, where it could only dodge sideways and the Sparks closed in: two deaths with no heal landing
++    // Among safe steps inside the leash, avoid chaining to a teammate, then stay near the centre. Taking the farthest
++    // step every time ran the kiter to the hall's edge (the north wall, or the margin of the idle packs south), 43-55
++    // yd from the healer, where it could only dodge sideways and the Sparks closed in: two deaths with no heal landing
+     // (hol-run-2026-12-14 b15 realm 4, b17 realm 1). Players circle the healer instead.
+     auto const safer = [](Candidate const& a, Candidate const& b)
+     {
+@@ -273,7 +297,13 @@ bool DispersePositionAction::Execute(Event /*event*/)
+         std::sort(leashed.begin(), leashed.end(),
+                   [](Candidate const& a, Candidate const& b) { return a.leash < b.leash; });
+     else
+-        std::sort(leashed.begin(), leashed.end(), safer);
++        std::sort(leashed.begin(), leashed.end(),
++                  [&](Candidate const& a, Candidate const& b)
++                  {
++                      if (a.score >= SPARK_KEEP_AWAY && b.score >= SPARK_KEEP_AWAY && a.isolated != b.isolated)
++                          return a.isolated;
++                      return safer(a, b);
++                  });
+     std::sort(free.begin(), free.end(), safer);
+     leashed.insert(leashed.end(), free.begin(), free.end());
+     for (Candidate const& c : leashed)
+diff --git a/src/Ai/Dungeon/HoL/HoLActions.h b/src/Ai/Dungeon/HoL/HoLActions.h
+index defac0fb..2e1c0334 100644
+--- a/src/Ai/Dungeon/HoL/HoLActions.h
++++ b/src/Ai/Dungeon/HoL/HoLActions.h
+@@ -28,6 +28,13 @@ public:
+     bool Execute(Event event) override;
+ };
+ 
++class SlagPitCatchUpAction : public MovementAction
++{
++public:
++    SlagPitCatchUpAction(PlayerbotAI* botAI) : MovementAction(botAI, "slag pit catch up") {}
++    bool Execute(Event event) override;
++};
++
+ class VolkhanTargetAction : public AttackAction
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+index feb76eed..f285393f 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.cpp
+@@ -139,3 +139,58 @@ float SiegebreakerTremorTotemMultiplier::GetValue(Action* action)
+                            dynamic_cast<CastCallOfTheElementsAction*>(action);
+     return competing && FindAwakeSiegebreaker(bot) ? 0.0f : 1.0f;
+ }
++
++float HoLThreatMultiplier::GetValue(Action* action)
++{
++    // Scorch can start before its caster enters combat. Check the enemy instead.
++    // Shoot reports no threat, but a wand hit can take a Berserker off a tank with no threat yet.
++    if ((action->getThreatType() == Action::ActionThreatType::None || PlayerbotAI::IsHeal(bot)) &&
++        !dynamic_cast<CastShootAction*>(action))
++        return 1.0f;
++    if (PlayerbotAI::IsTank(bot) || dynamic_cast<CastHealingSpellAction*>(action))
++        return 1.0f;
++
++    std::string const name = action->getName();
++    if (name == "wind shear" || name == "kick" || name == "counterspell")
++        return 1.0f;
++
++    // Thunderstorm targets self and Frost Nova reports single threat, but both hit nearby enemies.
++    bool const nearby = name == "thunderstorm" || name == "frost nova";
++    bool const area = nearby || action->getThreatType() == Action::ActionThreatType::Aoe || name == "living bomb" ||
++                      name == "living bomb on attackers" || name == "fire nova" || name == "fan of knives";
++    if (!area && action->GetTargetName() != "current target")
++        return 1.0f;
++
++    // A statue can be ordered onto the tank and a Berserker can be running in on shield threat alone.
++    auto const waiting = [&](Unit* unit)
++    {
++        if (!unit)
++            return false;
++        bool const berserker = unit->GetEntry() == NPC_HOL_HARDENED_STEEL_BERSERKER;
++        if ((!berserker && unit->GetEntry() != NPC_HOL_TITANIUM_SIEGEBREAKER &&
++             unit->GetEntry() != NPC_HOL_TITANIUM_THUNDERER) ||
++            !unit->IsAlive() || !unit->IsInCombat() || unit->IsImmuneToPC() ||
++            (nearby && bot->GetDistance(unit) > 10.0f))
++            return false;
++
++        Unit* tank = AI_VALUE(Unit*, "main tank");
++        if (!tank || !tank->IsAlive() || unit->GetVictim() != tank)
++            return false;
++
++        // Reserve room for a critical Fireball or Pyroblast and Ignite before risking Windfury (HoL r8).
++        constexpr float SINGLE_ROOM = 4000.0f;
++        constexpr float BURST_ROOM = 10000.0f;
++        return unit->GetThreatMgr().GetThreat(bot) + ((area || berserker) ? BURST_ROOM : SINGLE_ROOM) >
++               unit->GetThreatMgr().GetThreat(tank);
++    };
++
++    if (waiting(AI_VALUE(Unit*, "current target")))
++        return 0.0f;
++
++    if (area)
++        for (ObjectGuid const& guid : AI_VALUE(GuidVector, "attackers"))
++            if (waiting(botAI->GetUnit(guid)))
++                return 0.0f;
++
++    return 1.0f;
++}
+diff --git a/src/Ai/Dungeon/HoL/HoLMultipliers.h b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+index 08aac022..030287dd 100644
+--- a/src/Ai/Dungeon/HoL/HoLMultipliers.h
++++ b/src/Ai/Dungeon/HoL/HoLMultipliers.h
+@@ -38,6 +38,13 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++class HoLThreatMultiplier : public Multiplier
++{
++public:
++    HoLThreatMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "hol opening threat") {}
++    float GetValue(Action* action) override;
++};
++
+ class LokenMultiplier : public Multiplier
+ {
+ public:
+diff --git a/src/Ai/Dungeon/HoL/HoLStrategy.cpp b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+index f086fe29..3d95a706 100644
+--- a/src/Ai/Dungeon/HoL/HoLStrategy.cpp
++++ b/src/Ai/Dungeon/HoL/HoLStrategy.cpp
+@@ -15,6 +15,8 @@ void WotlkDungeonHoLStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("whirlwind",
+         { NextAction("avoid whirlwind", ACTION_RAID + 4) }));
+ 
++    triggers.push_back(new TriggerNode("slag pit catch up", {NextAction("slag pit catch up", ACTION_HIGH + 1)}));
++
+     // Volkhan
+     triggers.push_back(new TriggerNode("volkhan",
+         { NextAction("volkhan target", ACTION_RAID + 5) }));
+@@ -46,5 +48,6 @@ void WotlkDungeonHoLStrategy::InitMultipliers(std::vector<Multiplier*>& multipli
+     multipliers.push_back(new VolkhanMultiplier(botAI));
+     multipliers.push_back(new IonarMultiplier(botAI));
+     multipliers.push_back(new LokenMultiplier(botAI));
++    multipliers.push_back(new HoLThreatMultiplier(botAI));
+     multipliers.push_back(new SiegebreakerTremorTotemMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggerContext.h b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+index ee831b93..505e6e44 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggerContext.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggerContext.h
+@@ -17,6 +17,7 @@ public:
+     {
+         creators["stormforged lieutenant"] = &WotlkDungeonHoLTriggerContext::stormforged_lieutenant;
+         creators["whirlwind"] = &WotlkDungeonHoLTriggerContext::bjarngrim_whirlwind;
++        creators["slag pit catch up"] = &WotlkDungeonHoLTriggerContext::slag_pit_catch_up;
+         creators["volkhan"] = &WotlkDungeonHoLTriggerContext::volkhan;
+         creators["static overload"] = &WotlkDungeonHoLTriggerContext::static_overload;
+         creators["ball lightning"] = &WotlkDungeonHoLTriggerContext::ball_lightning;
+@@ -29,6 +30,7 @@ public:
+ private:
+     static Trigger* stormforged_lieutenant(PlayerbotAI* botAI) { return new StormforgedLieutenantTrigger(botAI); }
+     static Trigger* bjarngrim_whirlwind(PlayerbotAI* botAI) { return new BjarngrimWhirlwindTrigger(botAI); }
++    static Trigger* slag_pit_catch_up(PlayerbotAI* botAI) { return new SlagPitCatchUpTrigger(botAI); }
+     static Trigger* volkhan(PlayerbotAI* botAI) { return new VolkhanTrigger(botAI); }
+     static Trigger* static_overload(PlayerbotAI* botAI) { return new IonarStaticOverloadTrigger(botAI); }
+     static Trigger* ball_lightning(PlayerbotAI* botAI) { return new IonarBallLightningTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.cpp b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+index f369e781..39f38747 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.cpp
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.cpp
+@@ -5,6 +5,9 @@
+  */
+ 
+ #include "HoLTriggers.h"
++
++#include <cmath>
++
+ #include "Playerbots.h"
+ #include "ThreatHelpers.h"
+ 
+@@ -34,6 +37,19 @@ bool BjarngrimWhirlwindTrigger::IsActive()
+     return boss->HasUnitState(UNIT_STATE_CASTING) && boss->FindCurrentSpellBySpellId(SPELL_WHIRLWIND_BJARNGRIM);
+ }
+ 
++// Follow the tank south across the respawning Slags, only on the pit floor and never up the ramp.
++bool BehindInSlagPit(Player* bot, Unit* tank)
++{
++    return tank && tank != bot && tank->IsAlive() && tank->IsInMap(bot) && !bot->getAttackers().empty() &&
++           std::abs(bot->GetPositionZ() - 23.3f) < 1.0f && std::abs(tank->GetPositionZ() - 23.3f) < 1.0f &&
++           bot->GetPositionY() - tank->GetPositionY() > 15.0f;
++}
++
++bool SlagPitCatchUpTrigger::IsActive()
++{
++    return bot->IsInCombat() && BehindInSlagPit(bot, AI_VALUE(Unit*, "main tank"));
++}
++
+ bool VolkhanTrigger::IsActive()
+ {
+     return FindThreatTarget(bot, "volkhan") && PlayerbotAI::IsDps(bot);
+diff --git a/src/Ai/Dungeon/HoL/HoLTriggers.h b/src/Ai/Dungeon/HoL/HoLTriggers.h
+index 1a554785..9fd75e2c 100644
+--- a/src/Ai/Dungeon/HoL/HoLTriggers.h
++++ b/src/Ai/Dungeon/HoL/HoLTriggers.h
+@@ -16,6 +16,9 @@ enum HallsOfLightningIDs
+     NPC_STORMFORGED_LIEUTENANT      = 29240,
+     SPELL_WHIRLWIND_BJARNGRIM       = 52027,
+ 
++    NPC_HOL_HARDENED_STEEL_BERSERKER = 28579,
++    NPC_HOL_MOLTEN_SLAG = 28585,
++
+     // Ionar
+     SPELL_STATIC_OVERLOAD_N         = 52658,
+     SPELL_STATIC_OVERLOAD_H         = 59795,
+@@ -30,6 +33,7 @@ enum HallsOfLightningIDs
+ 
+     // Hall of the Watchers
+     NPC_HOL_TITANIUM_SIEGEBREAKER   = 28961,
++    NPC_HOL_TITANIUM_THUNDERER      = 28965,
+     SPELL_HOL_TREMOR_TOTEM          = 8143,
+ };
+ 
+@@ -51,6 +55,15 @@ public:
+     bool IsActive() override;
+ };
+ 
++bool BehindInSlagPit(Player* bot, Unit* tank);
++
++class SlagPitCatchUpTrigger : public Trigger
++{
++public:
++    SlagPitCatchUpTrigger(PlayerbotAI* botAI) : Trigger(botAI, "slag pit catch up", 1) {}
++    bool IsActive() override;
++};
++
+ class VolkhanTrigger : public Trigger
+ {
+ public:
