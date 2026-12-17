@@ -1,0 +1,173 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 2567caf9..7349aa15 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -58,6 +58,19 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     if (!route)
+         return false;
+ 
++    // The no-progress window counts only the time this action ran. A fighting leader does not run it at all, so the
++    // refresh below never saw Forgemaster Garfrost's fight and the window ran out on the first tick after it (Pit of
++    // Saron, 2 of 4 runs with the refresh alone).
++    uint32 const runMs = getMSTime();
++    if (_stuckSinceMs && _lastRunMs && getMSTimeDiff(_lastRunMs, runMs) > STUCK_RUN_GAP_MS)
++    {
++        // Never past now: a start later than the clock reads as a 49-day wrap and the window is over at once.
++        _stuckSinceMs = std::min(_stuckSinceMs + getMSTimeDiff(_lastRunMs, runMs), runMs);
++        LOG_DEBUG("playerbots", "dungeon-run bot={} no-progress window held over a {}ms gap", bot->GetName(),
++                  getMSTimeDiff(_lastRunMs, runMs));
++    }
++    _lastRunMs = runMs;
++
+     // Back from far off (the run back after a wipe, a teleport) a pull spot's wait starts anew; fights at the spot
+     // count as waiting there. Restarted after every fight, the Nexus leader's wait at the Crystalline Protector's
+     // spot never ran out: the garden's Crystalline Frayers cannot die before Ormorok (they turn into seed pods and
+@@ -1182,8 +1195,13 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         float const dz = bot->GetPositionZ() - target->GetPositionZ();
+         float const reach3d = pullDistance + bot->GetCombatReach() + target->GetCombatReach() - 2.0f;
+         float const reach = std::sqrt(std::max(0.0f, reach3d * reach3d - dz * dz));
+-        float const shortOf =
+-            std::max(pullDistance - PULL_APPROACH_MARGIN, std::min(aggro + PULL_PARTY_SPREAD, reach));
++        // From another level the stop keeps its old distance: 24 yd back from a pack on top of a spiral ramp lay over
++        // the floor below, the move was snapped down to it, and the leader stood under the pack until it was given up
++        // (Utgarde Pinnacle pack 650, 2 of 7 runs; never in the 9 before).
++        float const shortOf = std::fabs(dz) > STOP_LEVEL_DROP
++                                  ? pullDistance - PULL_APPROACH_MARGIN
++                                  : std::max(pullDistance - PULL_APPROACH_MARGIN,
++                                             std::min(aggro + PULL_PARTY_SPREAD, reach));
+         float x = target->GetPositionX() + shortOf * std::cos(angle);
+         float y = target->GetPositionY() + shortOf * std::sin(angle);
+         // Short of every member, not only the one walked at: a spread pack's steward stood 5 yd nearer the leader,
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index b4dc7536..5592c487 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -49,6 +49,7 @@ private:
+     static constexpr uint32 MAX_PULL_ATTEMPTS = 20;     // pulls issued on one pack before it is skipped
+     static constexpr uint32 WAIT_LOG_INTERVAL_MS = 10000;
+     static constexpr uint32 APPROACH_TIMEOUT_MS = 45000;
++    static constexpr uint32 STUCK_RUN_GAP_MS = 3000;    // this long without a run of the action: it was not stalling
+     static constexpr uint32 STUCK_PROGRESS_MS = 90000;  // no item change and no route progress this long: walk on
+     static constexpr float BACKTRACK_RANGE = 300.0f;    // never go farther back than this before the current item
+     // 站在 boss 的集合点、boss 却一直不可打时的等待上限。耶戈达（AK item 49）的集合点
+@@ -194,6 +195,7 @@ private:
+     uint32 _stuckItem = UINT32_MAX;  // variant G: the three members under test
+     float _stuckProgress = 0.0f;
+     uint32 _stuckSinceMs = 0;
++    uint32 _lastRunMs = 0;                 // the previous Execute: a gap is a fight, not a stall
+     uint32 _stuckDead = 0;
+     uint32 _stuckWindows = 0;        // stuck windows spent walking at the item before giving it up
+     // The member being watched for "held, not fighting", its health when the watch started, and since when.
+diff --git a/src/Ai/Base/Actions/RtiAction.cpp b/src/Ai/Base/Actions/RtiAction.cpp
+index 2533019b..5e07be77 100644
+--- a/src/Ai/Base/Actions/RtiAction.cpp
++++ b/src/Ai/Base/Actions/RtiAction.cpp
+@@ -131,6 +131,7 @@ namespace
+     constexpr float kCcAssignRange = 30.0f;
+     constexpr float kSapStandOff = 11.0f;   // TrashCcSapAction 停步距离
+     constexpr float kSapClearance = 12.0f;  // 站位离同组其他怪至少这么远才派闷棍
++    constexpr float kSapAssignRange = 45.0f;  // 盗贼离目标超过这个距离或看不见它就不派闷棍
+     // 控制迟迟不落地时，第一个控制图标打上多久后照样标骷髅（要小于编排层的等待上限）。
+     constexpr uint32 kSkullDeadlineMs = 12000;
+ }
+@@ -184,6 +185,13 @@ bool TrashCcMarkAction::AssignPrePull(Group* group)
+     //（run405 attempt1/3：闷棍目标在怪堆深处，盗贼走到一半被发现，整组直接进战斗）。
+     static uint8 const kIconOrder[] = { TRASH_CC_ICON_CROSS, TRASH_CC_ICON_MOON, TRASH_CC_ICON_TRIANGLE,
+                                        TRASH_CC_ICON_SQUARE };
++    // What is marked already counts first: a cross dealt late (the rogue came into reach after the first tick) must not
++    // take the mage's moon target or leave the tank with nothing.
++    for (uint8 icon : kIconOrder)
++        if (Unit* current = TrashCcIconUnit(botAI, icon))
++            if (inPack(current))
++                assigned.insert(current->GetGUID());
++
+     for (uint8 icon : kIconOrder)
+     {
+         TrashCcRole const* role = TrashCcRoleForIcon(icon);
+@@ -215,6 +223,11 @@ bool TrashCcMarkAction::AssignPrePull(Group* group)
+ 
+             if (icon == TRASH_CC_ICON_CROSS)
+             {
++                // Held at a gathering point round a corner the rogue never sees its target, the sap never starts and
++                // the leader waits out the whole gate: 10 of 40 saps assigned at a median 49 yd, 10 gates timed out at
++                // 25 s (heroic-unified-2026-12-16 q1-x2). The casters have had their 30 yd rule all along.
++                if (caster->GetDistance(creature) > kSapAssignRange || !caster->IsWithinLOSInMap(creature))
++                    continue;
+                 // 盗贼要站到目标 11 码处才闷得到；那个位置离同组别的怪不到 12 码就会先被它看穿：
+                 // 魔枢英雄紧凑的怪组闷棍 4 场只落地 1 次，每次被发现都是整组冲上来（run 1929 科卢尔格、run 1933 水晶守护者）。
+                 float const angle = creature->GetAngle(caster);
+@@ -555,8 +568,11 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+     if (!target)
+         return false;
+ 
++    // Stealth cooling down (10 s after it was last left) is waited for: a false here handed the tick to follow and the
++    // attempt was over before it began (6 of 40).
+     if (!bot->HasStealthAura())
+-        return botAI->CastSpell("stealth", bot);
++        return botAI->CastSpell("stealth", bot) ||
++               bot->GetSpellHistory()->HasCooldown(AI_VALUE2(uint32, "spell id", "stealth"));
+ 
+     auto trace = [&](char const* step, size_t foes, std::string const& extra = "")
+     {
+diff --git a/src/Ai/Base/Value/RtiTargetValue.cpp b/src/Ai/Base/Value/RtiTargetValue.cpp
+index 57e6c132..152c2fd9 100644
+--- a/src/Ai/Base/Value/RtiTargetValue.cpp
++++ b/src/Ai/Base/Value/RtiTargetValue.cpp
+@@ -110,6 +110,9 @@ namespace
+     constexpr float kCasterPresenceRange = 60.0f;
+     // 羊/妖术最多等闷棍先落地多久（盗贼潜行绕到目标背后约 30 码，6–9 秒）。
+     constexpr uint32 kSapLeadMs = 12000;
++    // 盗贼还潜行着、已经在目标附近时再多等一会儿；必须早于领队闸门的 25 秒上限，给读条留时间。
++    constexpr uint32 kSapLeadUnderWayMs = 18000;
++    constexpr float kSapUnderWayRange = 35.0f;
+ 
+     bool IsCcablePackMember(Unit* unit, Player* bot)
+     {
+@@ -437,10 +440,20 @@ Unit* TrashCcCastTarget(PlayerbotAI* botAI, Player* bot, TrashCcRole const& role
+         // 顺序是真人打法的顺序：**闷棍先**（不进战斗），羊/妖术后。羊一落地这组就会进战斗
+         // （run403：变形术命中的同一秒 pack_engaged，其它怪冲上来），之后闷棍就不可能了。
+         // 盗贼要潜行走过去，给它最多 kSapLeadMs；超时或它已进战斗就不再等。
++        // 12 秒一到羊就放，整组进战斗，走到一半的闷棍作废：起步了却没放出的闷棍里 13 次有 7 次、此前 30 次有 18 次
++        // 是这样断掉的（heroic-unified-2026-12-16）。盗贼还潜行着、在目标附近时多等到 18 秒。
+         if (Unit* sapTarget = TrashCcIconUnit(botAI, TRASH_CC_ICON_CROSS))
+-            if (!TrashCcIncapacitated(sapTarget, bot) && !sapTarget->IsInCombat() &&
+-                TrashCcIconAgeMs(botAI, TRASH_CC_ICON_CROSS) < kSapLeadMs)
+-                return nullptr;
++            if (!TrashCcIncapacitated(sapTarget, bot) && !sapTarget->IsInCombat())
++            {
++                uint32 const age = TrashCcIconAgeMs(botAI, TRASH_CC_ICON_CROSS);
++                // Under way: the rogue the cross belongs to is in stealth near its target.
++                TrashCcRole const* sapRole = TrashCcRoleForIcon(TRASH_CC_ICON_CROSS);
++                Player* rogue = sapRole ? TrashCcFindCaster(bot, *sapRole) : nullptr;
++                bool const underWay = rogue && rogue->HasStealthAura() &&
++                                      rogue->GetDistance(sapTarget) < kSapUnderWayRange;
++                if (age < kSapLeadMs || (age < kSapLeadUnderWayMs && underWay))
++                    return nullptr;
++            }
+     }
+ 
+     return unit;
+diff --git a/src/Ai/Class/Rogue/Action/RogueActions.cpp b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+index fc6906d4..18839194 100644
+--- a/src/Ai/Class/Rogue/Action/RogueActions.cpp
++++ b/src/Ai/Class/Rogue/Action/RogueActions.cpp
+@@ -11,6 +11,7 @@
+ #include "Player.h"
+ #include "PlayerbotAIConfig.h"
+ #include "Playerbots.h"
++#include "RtiTargetValue.h"
+ 
+ namespace
+ {
+@@ -43,6 +44,11 @@ bool UnstealthAction::isUseful()
+     if (bot->IsInCombat() || !bot->HasStealthAura())
+         return true;
+ 
++    // Nor with a sap assigned: leaving stealth now starts its 10 s cooldown inside the crowd-control wait.
++    if (TrashCcRole const* role = TrashCcRoleForClass(CLASS_ROGUE))
++        if (TrashCcCastTarget(botAI, bot, *role))
++            return false;
++
+     constexpr float MARGIN = 8.0f;
+     for (ObjectGuid const& guid : AI_VALUE(GuidVector, "possible targets no los"))
+     {
