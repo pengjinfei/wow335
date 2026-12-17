@@ -21,7 +21,7 @@
 |---|---|---|---|
 | 岩石大厅 | **16/16 击杀、0 死亡**（h40+h41，`ws-hos-1215i`，12-15 本机；已推送 playerbots `6776da09`） | PoS 第二次伏击已复验通过。AN 两项已复验通过 | [hos-run](investigations/hos-run-2026-12-14/FINDINGS.md)、[回归](investigations/regress-hos-2026-12-15/FINDINGS.md) |
 | 紫罗兰监狱 | **18/18 击杀、零死亡、无重开**（12-15 Windows WSL，`ws-vh-1215g`，已推送 playerbots `8e7e5287`） | 增援首秒集火、重复条目超时、Xevozz 低血 | [整本记录](testing/bosses/heroic-vh-run/README.md) |
-| 魔枢 | **6/6 击杀、0 死亡**（nx_spike，`ws-nexus-1213d`，12-13 Windows WSL；本地提交未推送） | 1640 Crystalline Protector 偶被 90 秒无进展跳过（不伤人） | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[nexus-run](investigations/nexus-run-2026-12-13/FINDINGS.md) |
+| 魔枢 | **同版连续 18/18，零死亡、零中止**（12-17 WSL n19–n21） | 1640 无跳过，644 仍有非坦爆发承伤 | [魔枢](testing/bosses/heroic-nexus-run/README.md)、[验收记录](investigations/nexus-run-2026-12-17/FINDINGS.md) |
 | 闪电大厅 | home-mbp r35+r36 16/16，1 死亡、1 跳过 | 1180 已修，双蒸汽仍有跨组连喷 | [HoL](testing/bosses/heroic-hol-run/README.md) |
 | 艾卓-尼鲁布 | **16/16 击杀、0 死亡、0 中止**（i1+i2，ws-an-1216h，12-16 本机） | playerbots `d7f8a020`。关注散兵背刺与首王蜂群 | [本次复验](investigations/an-regress-2026-12-16/FINDINGS.md)、[12-12 基线](investigations/an-run-2026-12-11/FINDINGS.md) |
 | 灵魂洪炉 | **16/16 击杀、0 死亡**（fos_k9 b1+b2，`ws-fos-1212t`，12-13 home-mbp；已合并推送） | 盗贼闷棍从不成功（路线 cc=0 绕开）；戒律牧师只刷盾 | [FoS](testing/bosses/heroic-fos-run/README.md)、[fos-run](investigations/fos-run-2026-12-12/FINDINGS.md) |
