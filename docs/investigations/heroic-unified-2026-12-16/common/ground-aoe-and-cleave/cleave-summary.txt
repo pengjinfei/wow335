@@ -1,0 +1,32 @@
+scen | entry name | spell name class | runs b/f | BASE tank n/dmg  nontank n/dmg/max (splash) | FIX tank n/dmg  nontank n/dmg/max (splash) | nontank by spec (b+f)
+hos | 27983 Dark Rune Protector | 42724 Cleave chain | 4/4 | 70/181060  20/108590/7249 (17) | 58/150438  25/139935/8666 (23) | rogue29 priest8 mage3 shaman5
+hor | 37069 Lumbering Abomination | 40505 Cleave chain | 4/6 | 200/295695  23/84574/5284 (23) | 299/416355  33/127129/5465 (33) | rogue51 priest1 mage2 shaman2
+dtk | 26621 Ghoul Tormentor | 51917 Cleave chain | 4/5 | 25/64172  20/99703/7471 (20) | 32/89033  20/93087/7470 (20) | rogue26 priest6 mage1 shaman7
+toc5 | 35309 Argent Lightwielder | 15284 Cleave chain | 4/5 | 30/54749  12/63281/7230 (12) | 26/56052  21/109599/6902 (21) | rogue13 priest7 mage5 shaman8
+hos | 27960 Dark Rune Warrior | 42724 Cleave chain | 4/4 | 26/50018  16/94202/8730 (15) | 21/47762  8/41929/6442 (8) | rogue12 priest4 mage4 shaman4
+hol | 28578 Hardened Steel Reaver | 42724 Cleave chain | 4/5 | 11/27556  11/65624/7954 (8) | 18/44525  8/55134/8838 (8) | rogue7 priest4 mage3 shaman5
+up | 26550 Dragonflayer Deathseeker | 42724 Cleave chain | 4/5 | 16/40543  9/46471/8545 (9) | 22/60287  11/64357/6736 (11) | rogue13 priest5 mage1 shaman1
+an | 28732 Anub'ar Warrior | 49806 Cleave chain | 4/5 | 11/23032  9/40297/6563 (9) | 11/23399  11/64047/7632 (10) | rogue9 priest4 mage1 shaman6
+dtk | 26624 Wretched Belcher | 40504 Cleave chain | 4/5 | 11/19901  17/66451/5613 (17) | 14/24192  10/35404/4671 (10) | rogue10 priest7 mage3 shaman7
+toc5 | 35570 Zul'tore | 66081 Multi-Shot chain | 4/5 | 0/0  7/20767/3906 (7) | 0/0  20/60873/4023 (20) | rogue1 priest14 shaman12
+ak | 30277 Ahn'kahar Slasher | 42746 Cleave chain | 4/5 | 7/15854  2/6863/4119 (2) | 10/16929  12/51270/6035 (12) | rogue1 priest5 mage6 shaman2
+uk | 24080 Dragonflayer Weaponsmith | 42724 Cleave chain | 4/5 | 3/6424  6/23330/7885 (3) | 11/32204  5/34299/7395 (5) | rogue1 priest5 mage4 shaman1
+nexus | 26734 Azure Enforcer | 15284 Cleave chain | 4/5 | 7/11005  5/29315/6335 (5) | 11/21695  5/20911/6203 (5) | rogue10
+hos | 27970 Raging Construct | 28168 Arcing Smash cone | 4/4 | 6/17776  5/26548/7324 (5) | 7/15701  2/15634/7910 (2) | rogue5 priest1 mage1
+gd | 29832 Drakkari Golem | 58977 Shockwave cone | 4/5 | 7/15385  1/6036/6036 (1) | 7/14757  5/24436/6003 (5) | rogue5 priest1
+up | 26687 Gortok Palehoof | 48260 Arcing Smash cone | 4/5 | 4/5490  3/11010/4377 (3) | 2/3649  4/11889/3738 (4) | rogue3 shaman4
+ak | 31104 Ahn'kahar Watcher | 42746 Cleave chain | 4/5 | 3/6723  1/5698/5698 (1) | 6/13389  4/16686/5543 (3) | priest1 mage2 shaman2
+vh | 30661 Azure Invader | 15496 Cleave chain | 4/5 | 9/12408  4/16925/4445 (4) | 8/11705  1/4651/4651 (1) | rogue5
+gd | 29982 Drakkari Raider | 15496 Cleave chain | 4/5 | 2/222  4/1077/375 (4) | 5/979  13/3754/413 (11) | rogue3 priest1 shaman13
+TOTAL {'chain:base_nontank_d': 773168, 'chain:base_nontank_n': 166, 'chain:base_tank_d': 824701, 'chain:base_tank_n': 437, 'chain:f1_nontank_d': 151050, 'chain:f1_nontank_n': 30, 'chain:fix_nontank_d': 923065, 'chain:fix_nontank_n': 207, 'chain:fix_tank_d': 1037700, 'chain:fix_tank_n': 563, 'cone:base_nontank_d': 43594, 'cone:base_nontank_n': 9, 'cone:base_tank_d': 38651, 'cone:base_tank_n': 17, 'cone:f1_nontank_d': 7678, 'cone:f1_nontank_n': 1, 'cone:fix_nontank_d': 51959, 'cone:fix_nontank_n': 11, 'cone:fix_tank_d': 34107, 'cone:fix_tank_n': 16}
+
+DEATH rows (cleave hits within 10 s before a member death):
+fix v1 realm8 hos 1805.4 27983 Dark Rune Protector 42724 1143 rogue_assassination nontank cleave dmg 12864 hits 2 within10s
+fix v7 realm6 hos 1917.6 27983 Dark Rune Protector 42724 1145 shaman_elemental nontank cleave dmg 8910 hits 2 within10s
+
+non-tank splash hits with geometry: 406
+  angle off mob facing 0-45: 223
+  angle off mob facing 45-90: 117
+  angle off mob facing 90-135: 31
+  angle off mob facing 135-181: 35
+  dist victim-to-mob's-target: median 4.6, <=5yd 219, 5-10 126, >10 61

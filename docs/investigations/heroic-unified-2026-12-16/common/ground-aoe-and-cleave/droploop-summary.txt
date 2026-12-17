@@ -1,0 +1,78 @@
+f1 f1 realm3 pos dnx73 bnx73
+f1 f1 realm4 gd dnx78 bnx164 enx162 dnx164
+fix f2 realm4 fos enx26 dnx87 bnx87
+fix f2 realm8 nexus enx181 bnx187 dnx183 bnx105 dnx104
+fix f3 realm5 uk dnx111 dnx63
+fix f3 realm7 pos dnx49 bnx51
+fix f3 realm8 gd dnx46 bnx42 dnx21 dnx23 dnx48 bnx142 dnx128
+base r1 realm3 nexus bnx133 dnx131 bnx187 enx187 dnx189
+base r2 realm3 dtk bnx28 dnx25
+base r2 realm4 gd enx157 bnx159 dnx158 dnx110
+base r2 realm5 uk bnx276 dnx272 bnx203 enx199 dnx201 enx30 dnx86 bnx24
+base r3 realm5 nexus bnx157 dnx160 enx159 bnx112 dnx70 bnx181 enx183 dnx180 bnx198 dnx197 dnx149
+base r4 realm6 gd dnx78 dnx120
+base r4 realm7 uk bnx187 enx188 dnx189
+base r5 realm5 pos dnx50 bnx51 enx63 dnx162 bnx163
+base r5 realm7 nexus bnx193 enx189 dnx197 enx134 bnx133 dnx130 bnx172 dnx171
+base r6 realm8 gd bnx64 dnx64 dnx27 bnx27 enx27 bnx71 dnx68 dnx115 bnx112
+base r7 realm1 nexus dnx141 bnx147 bnx121 dnx115
+base r7 realm7 pos enx64 bnx64 dnx64
+base r8 realm1 dtk dnx156
+base r8 realm2 gd bnx71 enx66 dnx70 bnx32 dnx29 dnx58
+base r8 realm3 uk dnx267 bnx135 dnx134 dnx37 bnx44 dnx26 bnx27
+base r8 realm4 fos bnx156 bnx38 enx29 dnx198
+fix v1 realm1 pos dnx173 enx168 bnx175
+fix v1 realm3 nexus enx144 bnx147 dnx145
+fix v2 realm3 dtk enx75 dnx126 dnx69
+fix v2 realm4 gd bnx158 dnx157 bnx126 dnx126
+fix v2 realm5 uk enx150 bnx149 dnx146
+fix v3 realm5 nexus bnx118 dnx120 enx47 bnx52 dnx47
+fix v4 realm6 gd dnx86
+fix v4 realm7 uk bnx222 dnx220 dnx198
+fix v5 realm5 pos bnx28 dnx25 bnx171 dnx170
+fix v5 realm7 nexus dnx158 bnx114 enx112 dnx112 dnx125 bnx127
+fix v6 realm7 dtk dnx144
+fix v6 realm8 gd dnx85 bnx85 dnx20 bnx76 dnx35
+fix v7 realm1 nexus bnx176 enx173 dnx175 bnx139 dnx133 enx68 bnx70 dnx73
+fix v8 realm1 dtk enx137 dnx143 bnx141
+fix v8 realm3 uk bnx175 dnx174 enx173 bnx177 enx173 dnx170
+
+base ak {'runs': 4}
+base an {'runs': 4}
+base cos {'runs': 4}
+base dtk {'runs': 4, 'runs_with': 2, 'loops': 3, 'ticks': 209}
+base fos {'runs': 4, 'runs_with': 1, 'loops': 4, 'ticks': 421}
+base gd {'runs': 4, 'runs_with': 4, 'loops': 21, 'ticks': 1683}
+base hol {'runs': 4}
+base hor {'runs': 4}
+base hos {'runs': 4}
+base nexus {'runs': 4, 'runs_with': 4, 'loops': 28, 'ticks': 4416}
+base oc {'runs': 4}
+base pos {'runs': 4, 'runs_with': 2, 'loops': 8, 'ticks': 681}
+base toc5 {'runs': 4}
+base uk {'runs': 4, 'runs_with': 3, 'loops': 18, 'ticks': 2525}
+base up {'runs': 4}
+base vh {'runs': 4}
+f1 ak {'runs': 2}
+f1 fos {'runs': 1}
+f1 gd {'runs': 1, 'runs_with': 1, 'loops': 4, 'ticks': 568}
+f1 hor {'runs': 1}
+f1 hos {'runs': 1}
+f1 pos {'runs': 1, 'runs_with': 1, 'loops': 2, 'ticks': 146}
+f1 toc5 {'runs': 1}
+fix ak {'runs': 5}
+fix an {'runs': 5}
+fix cos {'runs': 5}
+fix dtk {'runs': 5, 'runs_with': 3, 'loops': 7, 'ticks': 835}
+fix fos {'runs': 5, 'runs_with': 1, 'loops': 3, 'ticks': 200}
+fix gd {'runs': 5, 'runs_with': 4, 'loops': 17, 'ticks': 1404}
+fix hol {'runs': 5}
+fix hor {'runs': 6}
+fix hos {'runs': 4}
+fix nexus {'runs': 5, 'runs_with': 5, 'loops': 27, 'ticks': 3335}
+fix oc {'runs': 5}
+fix pos {'runs': 5, 'runs_with': 3, 'loops': 9, 'ticks': 1010}
+fix toc5 {'runs': 5}
+fix uk {'runs': 5, 'runs_with': 4, 'loops': 14, 'ticks': 2301}
+fix up {'runs': 5}
+fix vh {'runs': 5}
