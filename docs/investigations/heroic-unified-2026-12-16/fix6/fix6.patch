@@ -1,0 +1,259 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 662ae865..86352098 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -71,6 +71,12 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     }
+     _lastRunMs = runMs;
+ 
++    // Kept for a pull that is over (the pull multiplier keeps this action off while one is on) and did not end in a
++    // fight: the group comes again before anything below waits on it. Left held, a member that could not come to the
++    // pull position kept the leader at "yd from the hold point", which nothing times out.
++    if (_heldForPull)
++        ReleaseGroup();
++
+     // Back from far off (the run back after a wipe, a teleport) a pull spot's wait starts anew; fights at the spot
+     // count as waiting there. Restarted after every fight, the Nexus leader's wait at the Crystalline Protector's
+     // spot never ran out: the garden's Crystalline Frayers cannot die before Ormorok (they turn into seed pods and
+@@ -1241,6 +1247,8 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         if (bot->GetExactDist2d(approach.GetPositionX(), approach.GetPositionY()) < STOP_REACHED)
+             approach = destination;
+     }
++    LastMovement const& lastMove = AI_VALUE(LastMovement&, "last movement");
++    Position const wasGoing(lastMove.lastMoveToX, lastMove.lastMoveToY, lastMove.lastMoveToZ);
+     bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+                                    approach.GetPositionZ(), false, false, false, false,
+                                    MovementPriority::MOVEMENT_NORMAL)
+@@ -1291,10 +1299,16 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     // move is still refused (runs 1981, 2401, 2402 - the 826-947 yd stalls).
+     if (!moved && bot->movespline->Finalized())
+         moved = StepTowards(toTarget ? approach.GetPositionX() : next->x, toTarget ? approach.GetPositionY() : next->y);
+-    if (TraceDue())
++    // Where the walk really goes, and unthrottled when that jumps while walking at the pack: the leader ran up and
++    // down a ramp for 45 s under Utgarde Pinnacle's pack 650 with one line in ten seconds and no place in it.
++    bool const turned = toTarget && moved && wasGoing.GetExactDist(lastMove.lastMoveToX, lastMove.lastMoveToY,
++                                                                   lastMove.lastMoveToZ) > APPROACH_TURN;
++    if (turned || TraceDue())
+         LOG_DEBUG("playerbots", "dungeon-run bot={} approach item={} target={} dist={:.1f} los={} to={} moved={} "
+-                  "progress={:.0f}", bot->GetName(), index, name, distance,
+-                  target ? bot->IsWithinLOSInMap(target) : true, toTarget ? "target" : "node", moved, progress);
++                  "progress={:.0f} at=({:.1f},{:.1f},{:.1f}) going=({:.1f},{:.1f},{:.1f}){}", bot->GetName(), index,
++                  name, distance, target ? bot->IsWithinLOSInMap(target) : true, toTarget ? "target" : "node", moved,
++                  progress, bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), lastMove.lastMoveToX,
++                  lastMove.lastMoveToY, lastMove.lastMoveToZ, turned ? " turned" : "");
+     return moved;
+ }
+ 
+@@ -1607,23 +1621,25 @@ bool DungeonRunAdvanceAction::PendingObject(DungeonRouteItem const& item, GameOb
+ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem const& item, Unit* target,
+                                    float progress)
+ {
+-    // The pull is on: the others come again. Kept at the hold point, they stood 60 yd off while the patrol the
+-    // leader pulled killed it alone (Ahn'kahet, run 1974); following, they meet the leader on its way back.
+-    // stay=1 keeps them at the hold, where the pull ends: following the tank to Pit of Saron's first-ambush spot,
+-    // the shaman, rogue and mage were left there as it walked back, the nearest to the Ymirjar coming down
+-    // (pos_drk2 realm 2, shaman dead).
+-    if (!item.stay)
+-        ReleaseGroup();
++    // No pull after all: the others come again. stay=1 keeps them at the hold, where the pull ends: following the
++    // tank to Pit of Saron's first-ambush spot, the shaman, rogue and mage were left there as it walked back, the
++    // nearest to the Ymirjar coming down (pos_drk2 realm 2, shaman dead).
++    auto const attackHere = [&]
++    {
++        if (!item.stay)
++            ReleaseGroup();
++        return Attack(target);
++    };
+     PullStrategy* strategy = PullStrategy::Get(botAI);
+     // A target already fighting is never pulled (PullAction gives up on it) and the pull stays pending, its multiplier
+     // holding every other tank action: Urom's phantasms killed the healer next to the tank in 3 s (oc_eregos8 realm 1).
+     if (!strategy || strategy->HasPullStarted() || target->IsInCombat() || !strategy->CanDoPullAction(target))
+-        return Attack(target);
++        return attackHere();
+     // Already at the tank and not fighting: there is nothing to pull it to. Cyanigosa lands on the Violet Hold centre
+     // where the group waits; the pull ended at once as arrived, she never aggroes on sight, and both stood there until
+     // the run was called off (home-mbp run 100284, realms 4 and 7).
+     if (!target->IsInCombat() && bot->IsWithinMeleeRange(target))
+-        return Attack(target);
++        return attackHere();
+ 
+     // Only a node on the leader's floor: below a drop the nodes behind are 360 yd up, and a pull back to one sent
+     // the tank down a path ending at z 0, through the level (run 1878).
+@@ -1650,6 +1666,22 @@ bool DungeonRunAdvanceAction::Pull(DungeonRoute const& route, DungeonRouteItem c
+     else
+         pullPosition.Set(bot->GetPositionX(), bot->GetPositionY(), bot->GetPositionZ(), bot->GetMapId());
+     positions["pull"] = pullPosition;
++    // The others wait where the pack is brought, as a party does, until the pull is over (the pull multiplier keeps
++    // the release off till then). Following, they came up to where the tank shot from and were in the pack's way as
++    // it ran back: Utgarde Keep's priest ran on to where the tank had stood, into the three chasing it (q4 realm 2,
++    // dead), and Drak'Tharon's shaman left the hold for the doorway the pack came through (p2 realm 6, dead). A fight
++    // point is set ahead of the group on purpose: those items stay as they were, and so does stay=1.
++    // Not to a pull position the tank itself does not go back to (PULL_BACK_MAX_DISTANCE): kept at a hold point 60 yd
++    // off, the group stood there while the patrol the leader had pulled killed it alone (Ahn'kahet, run 1974), and
++    // behind a ramp the node 20 yd back on the leader's floor can be 90 yd away (Utgarde Pinnacle pack 650).
++    if (!item.stay && (item.fight || bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) >
++                                         PULL_BACK_MAX_DISTANCE))
++        ReleaseGroup();
++    else if (!item.stay)
++    {
++        HoldGroupAt(pullPosition.x, pullPosition.y, pullPosition.z);
++        _heldForPull = true;
++    }
+ 
+     strategy->RequestPull(target);
+     context->GetValue<Unit*>("current target")->Set(target);
+@@ -2372,15 +2404,20 @@ bool DungeonRunAdvanceAction::GroupFighting() const
+ }
+ 
+ bool DungeonRunAdvanceAction::HoldGroupAt(DungeonRouteItem const& item)
++{
++    return HoldGroupAt(item.holdX, item.holdY, item.holdZ);
++}
++
++bool DungeonRunAdvanceAction::HoldGroupAt(float x, float y, float z)
+ {
+     Group* group = bot->GetGroup();
+     if (!group)
+         return true;
+-    if (!_held.empty() && (_holdX != item.holdX || _holdY != item.holdY || _holdZ != item.holdZ))
++    if (!_held.empty() && (_holdX != x || _holdY != y || _holdZ != z))
+         ReleaseGroup();
+-    _holdX = item.holdX;
+-    _holdY = item.holdY;
+-    _holdZ = item.holdZ;
++    _holdX = x;
++    _holdY = y;
++    _holdZ = z;
+     // In combat the release is the combat engine's: a pack that comes by itself starts the fight without a pull.
+     if (!botAI->HasStrategy("dungeon run", BOT_STATE_COMBAT))
+         botAI->ChangeStrategy("+dungeon run", BOT_STATE_COMBAT);
+@@ -2398,9 +2435,9 @@ bool DungeonRunAdvanceAction::HoldGroupAt(DungeonRouteItem const& item)
+             memberAI->ChangeStrategy("+stay,-follow", BOT_STATE_NON_COMBAT);
+         PositionMap& positions = memberAI->GetAiObjectContext()->GetValue<PositionMap&>("position")->Get();
+         PositionInfo stay = positions["stay"];
+-        if (!stay.isSet() || stay.x != item.holdX || stay.y != item.holdY || stay.z != item.holdZ)
++        if (!stay.isSet() || stay.x != x || stay.y != y || stay.z != z)
+         {
+-            stay.Set(item.holdX, item.holdY, item.holdZ, bot->GetMapId());
++            stay.Set(x, y, z, bot->GetMapId());
+             positions["stay"] = stay;
+         }
+         _held.insert(member->GetGUID());
+@@ -2411,8 +2448,8 @@ bool DungeonRunAdvanceAction::HoldGroupAt(DungeonRouteItem const& item)
+         // straight below it (z -3.19, so only 11.8 yd away and a distance test would miss it), and HoldGroupAt said
+         // the group was ready - which is what kept the hold watchdog from ever running, eight minutes of standing
+         // still. On a different floor is not "here", in combat or not.
+-        bool const offFloor = std::fabs(member->GetPositionZ() - item.holdZ) > NODE_AHEAD_FLOOR;
+-        if (member->GetExactDist(item.holdX, item.holdY, item.holdZ) > HOLD_ARRIVED && (!member->IsInCombat() || offFloor))
++        bool const offFloor = std::fabs(member->GetPositionZ() - z) > NODE_AHEAD_FLOOR;
++        if (member->GetExactDist(x, y, z) > HOLD_ARRIVED && (!member->IsInCombat() || offFloor))
+             allThere = false;
+     }
+     return allThere;
+@@ -2420,6 +2457,17 @@ bool DungeonRunAdvanceAction::HoldGroupAt(DungeonRouteItem const& item)
+ 
+ void DungeonRunAdvanceAction::ReleaseGroup()
+ {
++    // How the hold for a pull ended, in a fight: how far the tank fought from where the others waited.
++    if (_heldForPull && bot->IsInCombat())
++    {
++        float farthest = 0.0f;
++        for (ObjectGuid const& guid : _held)
++            if (Player* member = ObjectAccessor::FindPlayer(guid))
++                farthest = std::max(farthest, bot->GetDistance(member));
++        LOG_DEBUG("playerbots", "dungeon-run bot={} pull hold released: leader {:.0f} yd from it, farthest member "
++                  "{:.0f} yd from the leader", bot->GetName(), bot->GetDistance(_holdX, _holdY, _holdZ), farthest);
++    }
++    _heldForPull = false;
+     _returningToHold = false;
+     _backtracking = false;
+     _backtrackWaitSinceMs = 0;
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index 5592c487..e9778aa8 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -60,6 +60,7 @@ private:
+     static constexpr uint32 BOSS_ATTACKABLE_WAIT_MS = 45000;
+     static constexpr uint32 MEMBER_HELD_WAIT_MS = 45000;  // "in combat" with a health that does not fall this long: held
+     static constexpr uint32 STUCK_WALK_WINDOWS = 3;       // stuck: walk at it so many windows, then give the item up
++    static constexpr float APPROACH_TURN = 5.0f;          // a walk at a pack whose end jumps this far is logged
+     static constexpr float PULL_BACK = 20.0f;             // pull position: the node this far behind
+     static constexpr float PULL_FROM_SPOT_DISTANCE = 40.0f;  // from a pull spot, the pack is pulled at range
+     static constexpr uint32 CC_WAIT_MS = 25000;           // longest wait for the crowd control to land
+@@ -138,6 +139,7 @@ private:
+     // floor instead. Returns the node walked at, or null when there is none or its move was refused too.
+     DungeonRouteNode const* MoveToFloorNodeAhead(DungeonRoute const& route, float progress);
+     bool InItem(DungeonRouteItem const& item, Unit* unit) const;  // one of the item's pack
++    bool HoldGroupAt(float x, float y, float z);
+     bool HoldGroupAt(DungeonRouteItem const& item);  // the others wait at the item's hold point; true when there
+     Unit* NearestLivingMember(DungeonRouteItem const& item) const;  // attackable, nearest to the bot
+     // 这包的怪还有活着的吗（不看能不能打）：区分「拉脱了、怪还在，等它回来」与「已经清掉、该往前走」。
+@@ -211,6 +213,7 @@ private:
+     uint32 _crossLastMs = 0;         // last tick crossing; a gap restarts the clock
+     std::unordered_set<ObjectGuid> _held;  // members waiting at the hold point
+     bool _returningToHold = false;         // members already sent, leader still on the way back
++    bool _heldForPull = false;             // held by Pull(): until the pull is over, not a gathering
+     float _holdX = 0.0f, _holdY = 0.0f, _holdZ = 0.0f;
+     bool _started = false;          // the first tick of the run has been seen
+     float _startAlong = 0.0f;       // joined the route here; items before it are not walked back to
+diff --git a/src/Ai/Base/Actions/RtiAction.cpp b/src/Ai/Base/Actions/RtiAction.cpp
+index 5e07be77..a1c1b5e2 100644
+--- a/src/Ai/Base/Actions/RtiAction.cpp
++++ b/src/Ai/Base/Actions/RtiAction.cpp
+@@ -639,9 +639,14 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+     // Distract a spot past the target so the pack turns its back to us. A creature beyond the spot would turn to face
+     // us, so try spots further out until the predicted facings open a hidden way in.
+     uint32 const distractId = AI_VALUE2(uint32, "spell id", "distract");
++    // Why no Distract went out, for the trace: the waits below ran 10-18 s with nothing in the log to say which.
++    char const* noDistract = !distractId ? "unknown"
++                             : sinceDistract < kDistractMs || target->HasUnitState(UNIT_STATE_DISTRACTED) ? "running"
++                                                                                                          : "cooldown";
+     if (distractId && sinceDistract >= kDistractMs && !target->HasUnitState(UNIT_STATE_DISTRACTED) &&
+         !bot->GetSpellHistory()->HasCooldown(distractId))
+     {
++        noDistract = "range";
+         for (float const past : { 4.0f, 6.0f, 8.0f, 9.0f })
+         {
+             float const px = target->GetPositionX() + dx / dist * past;
+@@ -650,7 +655,10 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+             if (bot->GetExactDist2d(px, py) > kDistractRange)
+                 break;
+             if (!bot->IsWithinLOS(px, py, pz + 1.0f))
++            {
++                noDistract = "sight";
+                 continue;
++            }
+             std::vector<SapFoe> turned = foes;
+             std::string hit;
+             for (SapFoe& foe : turned)
+@@ -664,13 +672,17 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+             }
+             if (!SapBackSpot(bot, target, turned, std::atan2(py - target->GetPositionY(), px - target->GetPositionX()),
+                              kDistractMs, x, y, z))
++            {
++                noDistract = "no-way-after";
+                 continue;
++            }
+             if (botAI->CanCastSpell(distractId, px, py, pz) && botAI->CastSpell(distractId, px, py, pz))
+             {
+                 distractMs = now;
+                 trace("distract", foes.size(), " past=" + std::to_string(int(past)) + " turned=" + hit);
+                 return true;
+             }
++            noDistract = "refused";
+             break;
+         }
+     }
+@@ -705,10 +717,10 @@ bool TrashCcSapAction::Execute(Event /*event*/)
+ 
+     if (beforePull && SapSpotHidden(foes, bot->GetPositionX(), bot->GetPositionY(), ownDistract))
+     {
+-        trace("hold", foes.size());
++        trace("hold", foes.size(), std::string(" distract=") + noDistract);
+         return true;
+     }
+ 
+-    trace("no-hidden-way", foes.size());
++    trace("no-hidden-way", foes.size(), std::string(" distract=") + noDistract);
+     return false;
+ }
