@@ -1,0 +1,265 @@
+commit 1ee344eaf0328afd23643f159b5d3a2e10560cde
+Author: pengjinfei <pengjinfei88@gmail.com>
+Date:   Fri Dec 18 20:58:09 2026 +0800
+
+    Dungeon runs: wait for a patrol at the hold, not at the pull spot; Pinnacle: Tremor Totem against Berserkers, step-out refusal reasons
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 6704ee45..d92d190c 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -962,6 +962,16 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         if (bot->GetExactDist2d(item->fromX, item->fromY) > 3.0f ||
+             std::fabs(bot->GetPositionZ() - item->fromZ) > SPOT_HEIGHT_TOLERANCE)
+         {
++            // The wait for a patrol is where the group holds, not out at the spot. Utgarde Pinnacle's lower hall: the
++            // spot is 19-21 yd from the patrol's path, and in 81 runs of 138 the two Berserkers walked up to the tank
++            // waiting on it and called the pack beside them - three Terrifys, the tank feared into the next pack (q15
++            // realm 8, 4 deaths). On every approach, a retry after the crowd-control gate too, and anywhere within the
++            // hold's arrival range, where the hold step leaves the leader. Farther out the leader walks on: the same
++            // test waits at the spot, as before.
++            if (item->hold && PatrolNotWalkedOff(*item, index, target) &&
++                bot->GetExactDist(item->holdX, item->holdY, item->holdZ) <= HOLD_ARRIVED)
++                return !AtHold(*item) && MoveTo(bot->GetMapId(), item->holdX, item->holdY, item->holdZ, false, false,
++                                                false, false, MovementPriority::MOVEMENT_NORMAL);
+             if (MoveTo(bot->GetMapId(), item->fromX, item->fromY, item->fromZ, false, false, false, false,
+                        MovementPriority::MOVEMENT_NORMAL))
+                 return true;
+@@ -1034,31 +1044,8 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+     // south Belcher on the near half of its loop, 7 yd from the north corner's tormentor, came within 2-7 s with the
+     // tormentors of the west corner behind it - 6 wipes (my-mac runs 100063-100098). Far off alone was not enough: let
+     // go at 17 yd on its way back, it was there 2 s after the pull (run 100099).
+-    if (target && item->clearSpawn && _ccGateTarget != target->GetGUID())
+-    {
+-        auto const bounds = bot->GetMap()->GetCreatureBySpawnIdStore().equal_range(item->clearSpawn);
+-        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+-        {
+-            Creature* patrol = itr->second;
+-            if (!patrol || !patrol->IsAlive() || patrol->IsInCombat())
+-                continue;
+-            float const distance = patrol->GetExactDist2d(item->x, item->y);
+-            bool const measured = _clearItem == index;
+-            bool const away = measured && distance >= item->clearDistance && distance >= _clearLastDist - 0.1f;
+-            _clearItem = index;
+-            _clearLastDist = distance;
+-            if (away)
+-            {
+-                LOG_DEBUG("playerbots", "dungeon-run bot={} {} walking off item={} dist={:.1f}: pull", bot->GetName(),
+-                          patrol->GetName(), index, distance);
+-                continue;
+-            }
+-            if (TraceDue())
+-                LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for {} to walk off item={} dist={:.1f}",
+-                          bot->GetName(), patrol->GetName(), index, distance);
+-            return false;
+-        }
+-    }
++    if (target && _ccGateTarget != target->GetGUID() && PatrolNotWalkedOff(*item, index, target))
++        return false;
+     // Nothing to show for a whole window while the group stands ready and nobody fights. The harness' stall watchdog
+     // cannot see this shape: the tank keeps moving a few yards every tick, which is progress to it while the run goes
+     // nowhere (Ahn'kahet, run 2402: 84 minutes of "approach item=41 ... moved=true" 150 yd from the pack it was after,
+@@ -2650,6 +2637,35 @@ Unit* DungeonRunAdvanceAction::BossSummon(DungeonRouteItem const& item) const
+     return best;
+ }
+ 
++bool DungeonRunAdvanceAction::PatrolNotWalkedOff(DungeonRouteItem const& item, uint32 index, Unit* target)
++{
++    if (!target || !item.clearSpawn)
++        return false;
++    auto const bounds = bot->GetMap()->GetCreatureBySpawnIdStore().equal_range(item.clearSpawn);
++    for (auto itr = bounds.first; itr != bounds.second; ++itr)
++    {
++        Creature* patrol = itr->second;
++        if (!patrol || !patrol->IsAlive() || patrol->IsInCombat())
++            continue;
++        float const distance = patrol->GetExactDist2d(item.x, item.y);
++        bool const measured = _clearItem == index;
++        bool const away = measured && distance >= item.clearDistance && distance >= _clearLastDist - 0.1f;
++        _clearItem = index;
++        _clearLastDist = distance;
++        if (away)
++        {
++            LOG_DEBUG("playerbots", "dungeon-run bot={} {} walking off item={} dist={:.1f}: pull", bot->GetName(),
++                      patrol->GetName(), index, distance);
++            continue;
++        }
++        if (TraceDue())
++            LOG_DEBUG("playerbots", "dungeon-run bot={} waiting for {} to walk off item={} dist={:.1f}",
++                      bot->GetName(), patrol->GetName(), index, distance);
++        return true;
++    }
++    return false;
++}
++
+ // Over the hold counts as at it, as over a pull spot: Pit of Saron's ambush hold written at z 516 lies in a hole of the
+ // collision model, the move was lifted to the navmesh at 521.8, and the leader stood 5.8 yd "away" on it, moving to it
+ // every tick and never waiting for the ambush (run 2258).
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index c7bd36a7..a8f5a3a9 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -157,6 +157,8 @@ private:
+     bool GroupReady(std::string& reason, Player*& dead, Player*& fighting) const;
+     bool GroupFighting() const;
+     bool AtHold(DungeonRouteItem const& item) const;  // over the hold point, within the spot height tolerance
++    // clear=: its patrol is still near the pack or not walking away from it
++    bool PatrolNotWalkedOff(DungeonRouteItem const& item, uint32 index, Unit* target);
+     // The creature a gossip item talks to: in sight, or for an escort (until=) the one last seen, however far.
+     Creature* GossipNpc(DungeonRouteItem const& item);
+     // First item on the path (not a side pack, not skipped) with a living, attackable member, or an object still to
+diff --git a/src/Ai/Dungeon/UP/UPActions.cpp b/src/Ai/Dungeon/UP/UPActions.cpp
+index b987fbbc..e328cebd 100644
+--- a/src/Ai/Dungeon/UP/UPActions.cpp
++++ b/src/Ai/Dungeon/UP/UPActions.cpp
+@@ -81,7 +81,11 @@ bool YmironBaneStepOutAction::Execute(Event /*event*/)
+         }
+         if (MoveTo(bot->GetMapId(), stepX, stepY, stepZ, false, false, false, true, MovementPriority::MOVEMENT_FORCED))
+             return true;
+-        refused += " move";
++        // Which of MoveTo's first three refusals, in its order; "move" is what comes after them (floor, path).
++        refused += !IsMovingAllowed()                                         ? " blocked"
++                   : IsDuplicateMove(stepX, stepY, stepZ)                     ? " duplicate"
++                   : IsWaitingForLastMove(MovementPriority::MOVEMENT_FORCED) ? " pending"
++                                                                             : " move";
+     }
+     // Diagnostic: with Bane up Ymiron walked to a spirit boat past the priest and the shaman, and this failed for 6 s
+     // before it moved them (q10 realm 5, 1528-1534 s).
+diff --git a/src/Ai/Dungeon/UP/UPMultipliers.cpp b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+index ea923bf2..17fa6aca 100644
+--- a/src/Ai/Dungeon/UP/UPMultipliers.cpp
++++ b/src/Ai/Dungeon/UP/UPMultipliers.cpp
+@@ -163,3 +163,13 @@ float YmironMultiplier::GetValue(Action* action)
+     }
+     return 1.0f;
+ }
++
++float BerserkerTremorMultiplier::GetValue(Action* action)
++{
++    if (!BerserkerFearNear(botAI, bot))
++        return 1.0f;
++    // Call of the Elements sets the whole bar, its earth totem too.
++    std::string const name = action->getName();
++    return name == "strength of earth totem" || name == "stoneskin totem" || name == "call of the elements" ? 0.0f
++                                                                                                          : 1.0f;
++}
+diff --git a/src/Ai/Dungeon/UP/UPMultipliers.h b/src/Ai/Dungeon/UP/UPMultipliers.h
+index 64e5c24b..c08d406c 100644
+--- a/src/Ai/Dungeon/UP/UPMultipliers.h
++++ b/src/Ai/Dungeon/UP/UPMultipliers.h
+@@ -30,4 +30,13 @@ public:
+     float GetValue(Action* action) override;
+ };
+ 
++// The class keeps one earth totem (Strength of Earth) and sets it again over any other: not over the Tremor Totem
++// while a Berserker is fought.
++class BerserkerTremorMultiplier : public Multiplier
++{
++public:
++    BerserkerTremorMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "ymirjar berserker tremor") {}
++    float GetValue(Action* action) override;
++};
++
+ #endif
+diff --git a/src/Ai/Dungeon/UP/UPStrategy.cpp b/src/Ai/Dungeon/UP/UPStrategy.cpp
+index 5ce5d359..1031ab72 100644
+--- a/src/Ai/Dungeon/UP/UPStrategy.cpp
++++ b/src/Ai/Dungeon/UP/UPStrategy.cpp
+@@ -44,6 +44,10 @@ void WotlkDungeonUPStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
+     triggers.push_back(new TriggerNode("wolf fixate on priest hurt",
+         { NextAction("flash heal", ACTION_RAID + 5) }));
+ 
++    // Ymirjar Berserkers: the shaman's Tremor Totem against Terrify
++    triggers.push_back(new TriggerNode("ymirjar berserker tremor",
++        { NextAction("tremor totem", ACTION_RAID + 1) }));
++
+     // King Ymiron
+     triggers.push_back(new TriggerNode("ymiron bane",
+         { NextAction("ymiron bane stop attack", ACTION_RAID + 5) }));
+@@ -56,4 +60,5 @@ void WotlkDungeonUPStrategy::InitMultipliers(std::vector<Multiplier*>& multiplie
+     multipliers.push_back(new SkadiMultiplier(botAI));
+     multipliers.push_back(new SvalaMultiplier(botAI));
+     multipliers.push_back(new YmironMultiplier(botAI));
++    multipliers.push_back(new BerserkerTremorMultiplier(botAI));
+ }
+diff --git a/src/Ai/Dungeon/UP/UPTriggerContext.h b/src/Ai/Dungeon/UP/UPTriggerContext.h
+index ba616ea4..7a71c827 100644
+--- a/src/Ai/Dungeon/UP/UPTriggerContext.h
++++ b/src/Ai/Dungeon/UP/UPTriggerContext.h
+@@ -22,6 +22,7 @@ public:
+         creators["wolf fixate on priest"] = &WotlkDungeonUPTriggerContext::wolf_fixate_on_priest;
+         creators["wolf fixate on rogue"] = &WotlkDungeonUPTriggerContext::wolf_fixate_on_rogue;
+         creators["wolf fixate on priest hurt"] = &WotlkDungeonUPTriggerContext::wolf_fixate_on_priest_hurt;
++        creators["ymirjar berserker tremor"] = &WotlkDungeonUPTriggerContext::berserker_tremor;
+         creators["ymiron bane"] = &WotlkDungeonUPTriggerContext::bane;
+         creators["ymiron bane step out"] = &WotlkDungeonUPTriggerContext::bane_step_out;
+         creators["skadi tank pack"] = &WotlkDungeonUPTriggerContext::skadi_tank_pack;
+@@ -48,6 +49,7 @@ private:
+     {
+         return new WolfFixateOnPriestHurtTrigger(botAI);
+     }
++    static Trigger* berserker_tremor(PlayerbotAI* botAI) { return new BerserkerTremorTrigger(botAI); }
+     static Trigger* bane(PlayerbotAI* botAI) { return new YmironBaneTrigger(botAI); }
+     static Trigger* bane_step_out(PlayerbotAI* botAI) { return new YmironBaneStepOutTrigger(botAI); }
+     static Trigger* skadi_tank_pack(PlayerbotAI* botAI) { return new SkadiTankPackTrigger(botAI); }
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.cpp b/src/Ai/Dungeon/UP/UPTriggers.cpp
+index f0a42650..25bc1bab 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.cpp
++++ b/src/Ai/Dungeon/UP/UPTriggers.cpp
+@@ -91,6 +91,21 @@ bool SkadiWhirlwindTrigger::IsActive()
+     return boss && boss->HasAura(SPELL_SKADI_WHIRLWIND);
+ }
+ 
++bool BerserkerFearNear(PlayerbotAI* botAI, Player* bot)
++{
++    if (bot->getClass() != CLASS_SHAMAN)
++        return false;
++    for (ObjectGuid guid : botAI->GetAiObjectContext()->GetValue<GuidVector>("attackers")->Get())
++        if (guid.GetEntry() == NPC_YMIRJAR_BERSERKER)
++            return true;
++    return false;
++}
++
++bool BerserkerTremorTrigger::IsActive()
++{
++    return BerserkerFearNear(botAI, bot) && !AI_VALUE2(bool, "has totem", "tremor totem");
++}
++
+ bool YmironBaneTrigger::IsActive()
+ {
+     Unit* boss = FindThreatTarget(bot, "king ymiron");
+diff --git a/src/Ai/Dungeon/UP/UPTriggers.h b/src/Ai/Dungeon/UP/UPTriggers.h
+index 21220fc8..16a95e14 100644
+--- a/src/Ai/Dungeon/UP/UPTriggers.h
++++ b/src/Ai/Dungeon/UP/UPTriggers.h
+@@ -44,6 +44,9 @@ enum UtgardePinnacleIDs
+     // Bloodthirsty Tundra Wolf
+     SPELL_WOLF_FIXATE               = 49026,
+ 
++    // Ymirjar Berserker: Terrify (49106), a 4 s fear in a cone, 10-15 s into the fight and every 20-23 s
++    NPC_YMIRJAR_BERSERKER           = 26696,
++
+     // King Ymiron
+     SPELL_BANE_N                    = 48294,
+     SPELL_BANE_H                    = 59301,
+@@ -221,6 +224,18 @@ constexpr float YMIRON_BANE_CLEAR = 11.0f;
+ Unit* StepOutBoss(PlayerbotAI* botAI, Player* bot, float& clear);
+ constexpr float GORTOK_SMASH_RADIUS = 10.0f;
+ 
++// A shaman with a Ymirjar Berserker among the group's attackers. Terrify landed on a member 191 times in 138 runs, 48
++// of them running 15 yd or more, and no Tremor Totem was ever set: the tank, feared with five elites on it, ran into
++// the next pack (heroic-unified-2026-12-16 q15 realm 8, 4 deaths). The totem's pulse every 3 s ends the fear early.
++bool BerserkerFearNear(PlayerbotAI* botAI, Player* bot);
++
++class BerserkerTremorTrigger : public Trigger
++{
++public:
++    BerserkerTremorTrigger(PlayerbotAI* botAI) : Trigger(botAI, "ymirjar berserker tremor") {}
++    bool IsActive() override;
++};
++
+ // StepOutBoss() within its range: Ymiron's Bane, and Gortok's Arcing Smash for those who need not stand in it.
+ class YmironBaneStepOutTrigger : public Trigger
+ {
