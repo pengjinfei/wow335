@@ -4,7 +4,7 @@ usage: svalastacks.py <batch dir>...   (pinnacle runs only; one line per role, t
 import collections, glob, gzip, json, statistics, sys
 
 ROLES = ["tank", "priest", "rogue", "mage", "shaman"]
-CAP = 12
+CAP = 14
 peak, dmg, over, runs = collections.defaultdict(list), collections.defaultdict(list), [], 0
 for lane in sorted(p for b in sys.argv[1:] for p in glob.glob(b + "/realm*")):
     try:
