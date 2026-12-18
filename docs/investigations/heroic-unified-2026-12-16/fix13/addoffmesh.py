@@ -19,6 +19,7 @@ SIZES = (12, 32, 16, 12, 12, 4, 16, 36)  # one element of each section, in file 
 COUNTS = (7, 6, 8, 9, 10, 11, 12, 13)    # its count field in dtMeshHeader
 POLY, CON = "<I6H6HHBB", "<6ffHBBI"
 OFFMESH_POLY = 63 | (1 << 6)             # area 0xFF & 0x3f, type DT_POLYTYPE_OFFMESH_CONNECTION
+NAV_GROUND = 0x01                        # not the generator's 0xFF: bots' filter excludes magma|slime|steep (0x16)
 
 
 def sections(b):
@@ -39,7 +40,7 @@ def add(b, cons):
         assert all(h[18 + k] <= ends[i + k] <= h[21 + k] for i in (0, 3) for k in (0, 2)), "an end lies outside the tile"
         v = h[7] + 2 * n
         verts += struct.pack("<6f", *ends)
-        polys += struct.pack(POLY, 0, v, v + 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 2, OFFMESH_POLY)
+        polys += struct.pack(POLY, 0, v, v + 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NAV_GROUND, 2, OFFMESH_POLY)
         offs += struct.pack(CON, *ends, rad, h[6] + n, 1, 0xFF, 0)  # flags 1 = DT_OFFMESH_CON_BIDIR
     links += bytes(16 * 4 * len(cons))
     h[7] += 2 * len(cons)

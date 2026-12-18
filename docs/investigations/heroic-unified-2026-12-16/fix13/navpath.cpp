@@ -48,8 +48,11 @@ int main(int argc, char** argv)
     dtNavMeshQuery* query = dtAllocNavMeshQuery();
     query->init(mesh, 4096);
     dtQueryFilter filter;
-    filter.setIncludeFlags(0x01 | 0x08);  // NAV_GROUND | NAV_WATER, as PathGenerator::CreateFilter for a player
-    filter.setExcludeFlags(0);
+    // PathGenerator::CreateFilter for a bot (headless session), the strictest of the three: ground | water,
+    // without magma | slime | steep ground; creatures and real players exclude nothing
+    filter.setIncludeFlags(0x01 | 0x08);
+    filter.setExcludeFlags(0x02 | 0x04 | 0x10);
+    filter.setAreaCost(0x08, 5.0f);
     float a[3] = { float(atof(argv[5])), float(atof(argv[6])), float(atof(argv[4])) };  // Detour (y, z, x)
     float b[3] = { float(atof(argv[8])), float(atof(argv[9])), float(atof(argv[7])) };
     float ext[3] = { 3.0f, 5.0f, 3.0f }, na[3], nb[3];
