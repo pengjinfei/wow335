@@ -73,7 +73,7 @@ def main():
                   f"  fight x median {statistics.median(r['fight'][0] for r in g):.0f}")
     fr = [r for r in rows if r["fears"]]
     print(f"all {len(rows)} runs: tank feared in {len(fr)}, fears {sum(r['fears'] for r in rows)}, flee distance in 5 s median "
-          f"{statistics.median(r['flee'] for r in fr):.0f} max {max(r['flee'] for r in fr):.0f}; tremor totem casts {sum(r['tremor'] for r in rows)}")
+          f"{statistics.median([r['flee'] for r in fr] or [0]):.0f} max {max([r['flee'] for r in fr] or [0]):.0f}; tremor totem casts {sum(r['tremor'] for r in rows)}")
     print("fears on the tank by berserkers fought at once:", {k: (sum(1 for r in rows if (r['gap'] <= 45) == k), sum(r['fears'] for r in rows if (r['gap'] <= 45) == k)) for k in (True, False)})
     if "--list" in sys.argv:
         for r in rows:
