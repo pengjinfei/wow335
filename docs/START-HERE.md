@@ -2,6 +2,8 @@
 
 2026-12-17 本机[英雄五人本统一筛查](investigations/heroic-unified-2026-12-16/FINDINGS.md)：四库 fork 主干 64 场全击杀、61 场零死亡、3 人次死亡。三次死亡各有一个共享层根因（嘲讽空档、群伤时上盾压过救人、驱散被公共冷却饿死）。修复版 `ws-f2-1217`（playerbots 本地分支 `heroic-regress-2026-12-16` `5012bcc6`，未推送）16 场零死亡，同版本验收批见 [accept/PLAN.md](investigations/heroic-unified-2026-12-16/accept/PLAN.md)。
 
+2026-12-18 英雄统一回归第八轮（之巅/城堡/古达克，[结论](investigations/heroic-unified-2026-12-16/fix11/FINDINGS.md)）：之巅 pack 1158 集合点后移后非坦克先挨打 0.95 → 0.11 次/场；停步点按仇恨半径外推后三本近档非坦克先挨打减半以上（playerbots `2d4a27d1`，本地，未推送），22 场 21 击杀、2 人次死亡均与改动无关；代价是城堡每场慢约 3 分钟，其中控制闸门白等够不着的控制约 40 秒，修法见 [第九轮方案](investigations/heroic-unified-2026-12-16/fix12/PLAN.md)。遗留：古达克升起平台下落水致一场中止、斯瓦拉献祭叠层。
+
 2026-12-18 英雄统一回归第七轮（之巅为主，[结论](investigations/heroic-unified-2026-12-16/fix10/FINDINGS.md)）：停步点改取路径上的点后 pack 650 不再被放弃（7/44 → 0/38），灾祸和戈托克弧形重击不再打到远程；修正版 playerbots `4ad7df12`（本地，未推送）之巅 22 场 21 场零死亡，剩下一次是 pack 1158 集合点在巡逻仇恨半径内（下一轮候选）。喝水唤醒没被触发过，未验证。
 
 2026-12-16 [英雄魔环入口复验](investigations/oc-run-2026-12-16/FINDINGS.md)通过。WSL 同版 18/18，零死亡、无中止、尾王战中零脱骑。翡翠龙最低采样 43.7%。
