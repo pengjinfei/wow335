@@ -1,0 +1,210 @@
+{
+  "at": "2026-12-18T22:10:39.957964+08:00",
+  "plan": {
+    "1": "up",
+    "2": "up",
+    "3": "up",
+    "4": "up",
+    "5": "up",
+    "6": "up",
+    "7": "up",
+    "8": "up"
+  },
+  "sha256": {
+    "azerothcore-wotlk/modules/mod-playerbots/data/dungeon-routes/575-utgarde-pinnacle.route": "cf42b99dd3fd2aa0908f3458970aad4c2d1f8b5e06f101e5b9ff9dcf34b9bcf4",
+    "azerothcore-wotlk/env/dist/etc/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/playerbots.conf": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm2/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm3/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm4/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm5/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm6/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm7/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/realm8/modules/mod-raidtest-scenario-heroic-up-run-h5g.conf": "756132feabc81d3dcfcaec70f4f5c0ce60a23eb96714a0df39e0943123ee86c4",
+    "azerothcore-wotlk/env/dist/etc/modules/mod-raidtest-roster-heroic5gear-n5talents-v2.conf": "572cc386294d8d37d974b1745f8b8cefac8a8ebfd505bc1a77f08b744eda7dd8"
+  },
+  "binary": "azerothcore-wotlk/var/bin/ws-m17-1218",
+  "repositories": {
+    "management": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "51d382b748309f579e14001996aac1fc7d1e6942",
+      "status": [
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/closure.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/commands.jsonl",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/core-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/initial-reset-checks.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/inputs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/latest.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/logger.txt",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/owned-processes.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/playerbots-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/preflight.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/raidtest-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm1/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm2/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm3/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm4/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm5/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm6/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm7/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/realm8/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p10/runs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/closure.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/commands.jsonl",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/core-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/initial-reset-checks.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/inputs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/latest.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/logger.txt",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/owned-processes.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/playerbots-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/preflight.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/raidtest-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm1/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm2/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm3/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm4/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm5/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm6/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm7/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/realm8/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p11/runs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/closure.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/commands.jsonl",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/core-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/initial-reset-checks.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/inputs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/latest.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/logger.txt",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/owned-processes.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/playerbots-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/preflight.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/raidtest-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm1/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm2/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm3/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm4/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm5/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm6/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm7/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/realm8/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p12/runs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/closure.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/commands.jsonl",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/core-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/initial-reset-checks.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/inputs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/latest.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/logger.txt",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/owned-processes.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/playerbots-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/preflight.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/raidtest-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm1/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm2/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm3/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm4/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm5/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm6/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm7/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/realm8/",
+        "?? docs/investigations/heroic-unified-2026-12-16/p13/runs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/p14/",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/closure.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/commands.jsonl",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/core-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/initial-reset-checks.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/inputs.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/latest.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/logger.txt",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/owned-processes.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/playerbots-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/preflight.json",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/raidtest-full.diff",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/realm1/",
+        "?? docs/investigations/heroic-unified-2026-12-16/s14/runs.json"
+      ]
+    },
+    "core": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "88887664eefca0ed0745ceb2f76608dae9c82bb1",
+      "status": [
+        "?? pmon_total.json",
+        "?? sync.sh",
+        "?? sync.since"
+      ],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playerbots": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "577e40b8d9ab9655171a522ebc6aa94a34db31c5",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raidtest": {
+      "branch": "heroic-regress-2026-12-16",
+      "head": "9e1bd8d9f0365dea241cb4ac9b404e7f4148930a",
+      "status": [],
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "controller_sha256": "cd7c68e9eaecf5beb7e737727ded49627ce9e31cc5912487ff3b491db593d282",
+  "plan_sha256": "fbfab526fabb17b15f710cfe4d185524f7e87367fb0bc336e4cfd85176032f3d",
+  "runtime_world_config_sha256": {
+    "1": "8f977a377f3bc89b87c765af0ef97757fea525547be2f7027001dedda2f23093",
+    "2": "319f901ca2e55b7d2a2ee7d031bc836d97174672132b6d6580d43c778eaa70c6",
+    "3": "e9572141c79ec77d5f26fe7964dba18992db89e118a3c6311d9c034828c88e78",
+    "4": "f2bd128776026f5507ae6a59a41bd857a94e16fb493dce22bb4922770d26529d",
+    "5": "d8cc32d537eb21e7d8afc8503cb6fd66a78d88b29fe9227ba6b2601ed0f5d7d8",
+    "6": "8506bffceeea9948a4fbc57b2ae437da4f711341425179720c95c9bc39ade956",
+    "7": "1041330033cb9f6ddff9a1a1aaac557b0ea7ecb54bef354d5a81aa1d1bb10577",
+    "8": "f59df72820a7d7805d1d0bc3cd93df23a5eadb01117debb6d42fab0c69707ca8"
+  },
+  "original_pmon": {
+    "1": {
+      "exists": true,
+      "sha256": "3b9198b9d91b0bf0b72def1b0105e606424a0c5fec554655ba0f3c9291bddbd3"
+    },
+    "2": {
+      "exists": false,
+      "sha256": null
+    },
+    "3": {
+      "exists": false,
+      "sha256": null
+    },
+    "4": {
+      "exists": false,
+      "sha256": null
+    },
+    "5": {
+      "exists": false,
+      "sha256": null
+    },
+    "6": {
+      "exists": false,
+      "sha256": null
+    },
+    "7": {
+      "exists": true,
+      "sha256": "dc04981e09a81d5760c4e33be036392cc745ce4b33c03b5c3ce430e0bde98ba4"
+    },
+    "8": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "private_directory": "/private/tmp/heroic-ro-gBiLXaL7",
+  "react": 100,
+  "playerbots_conf_sha256": {
+    "original": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba",
+    "run": "be3a9a91ddbb4e80ff614ae6d99ca2c8981311d0a43d733530f157882cb083ba"
+  }
+}
