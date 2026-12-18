@@ -1,5 +1,7 @@
 # 项目接手
 
+2026-12-19 晨 [16 本统一回归](investigations/heroic-unified-2026-12-16/regress/FINDINGS.md)（`ws-m17-1218`，三台各一轮）：176 场 172 击杀，4 场中止都是 home-mbp 映像大厅进本被拒（环境）；有效 172 场里 164 场零死亡（95.3%，和 12-16 基线的 61/64 相同），8 场死 11 人次，没有团灭。前十四轮修过的位置没有再死人，死亡换到了别处：安卡赫特 2 场、紫罗兰监狱 2 场、魔枢/矿坑/洪炉/岩石大厅各 1 场。第十五轮（[fix18/PLAN.md](investigations/heroic-unified-2026-12-16/fix18/PLAN.md)，六项，playerbots 分支 `heroic-r14` `e02ebe85`、管理库 `cc33a313`，都未推送）针对其中 5 场，`ws-m20-1219` 三台在跑。
+
 2026-12-17 本机[英雄五人本统一筛查](investigations/heroic-unified-2026-12-16/FINDINGS.md)：四库 fork 主干 64 场全击杀、61 场零死亡、3 人次死亡。三次死亡各有一个共享层根因（嘲讽空档、群伤时上盾压过救人、驱散被公共冷却饿死）。修复版 `ws-f2-1217`（playerbots 本地分支 `heroic-regress-2026-12-16` `5012bcc6`，未推送）16 场零死亡，同版本验收批见 [accept/PLAN.md](investigations/heroic-unified-2026-12-16/accept/PLAN.md)。
 
 2026-12-18 夜 第十四轮（playerbots 分支 `heroic-r14` `94806c6b`，只改之巅路线，未推送）：一层坡道口的 pack 606 排到上坡之前。之巅 14/14 击杀、全部零死亡；坡道口那组先清 38/170 → 14/14。见 [fix17/FINDINGS.md](investigations/heroic-unified-2026-12-16/fix17/FINDINGS.md)。三台随后各跑一轮 16 本统一回归（本机 u1–u8、home-mbp hu1–hu8、WSL wu1–wu8）。

@@ -1,0 +1,22 @@
+# Round 15 on WSL: sync to playerbots e02ebe85, build ws-m20-1219, chain wy1/wy2. Run once the regression chain is done.
+W=$(wslpath 'C:\Users\pengjinfei')
+R=~/IdeaProjects/github/wow335
+L=~/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16
+pgrep -f "chain_remote|run_m1" > /dev/null && { echo "BUSY: a chain is still running"; exit 1; }
+[ "$(lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -c ':4500[0-5]')" = 0 ] || { echo "BUSY: realm ports in use"; exit 1; }
+cd $R/azerothcore-wotlk/modules/mod-playerbots && git fetch -q $W/pb-r15.bundle heroic-r14 && git merge -q --ff-only FETCH_HEAD; git log --oneline -1 | cut -c1-70
+cd $R && git fetch -q $W/mgmt-r15.bundle heroic-regress-2026-12-16:heroic-sync-tmp && sh $W/ffmerge.sh $R
+cat > ~/heroic-y-go.sh <<'GO'
+R=~/IdeaProjects/github/wow335
+L=~/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16
+cd $R/azerothcore-wotlk
+nice -n 10 cmake --build var/build/obj --target worldserver -j8 > ~/build-heroic-m20.log 2>&1; echo exit=$? >> ~/build-heroic-m20.log
+grep -q "error:" ~/build-heroic-m20.log && { echo "BUILD FAILED"; exit 1; }
+grep -q "exit=0" ~/build-heroic-m20.log || { echo "BUILD FAILED (exit)"; exit 1; }
+cp var/build/obj/src/server/apps/worldserver var/bin/ws-m20-1219 && sha256sum var/bin/ws-m20-1219 | cut -d' ' -f1 > ~/.heroic-binary-sha-m20
+. ~/.heroic-env; export HEROIC_BINARY_SHA=$(cat ~/.heroic-binary-sha-m20) WOW335_DATA=~/IdeaProjects/github/wow335-data
+echo "BUILT $HEROIC_BINARY_SHA $(date +%H:%M)"
+cd $R/docs/investigations/heroic-unified-2026-12-16 && ./chain_remote.sh run_m20.py ops/wsl-y.plans
+GO
+(setsid nohup bash -l ~/heroic-y-go.sh > $L/chain_wy.log 2>&1 &)
+sleep 20; tail -2 ~/build-heroic-m20.log | cut -c1-120; date +%H:%M
