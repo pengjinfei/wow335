@@ -12,12 +12,12 @@ for batch in [a for a in sys.argv[2:] if not a.startswith("--")]:
     for lane in sorted(glob.glob(batch + "/realm*")):
         if key not in ("all", json.load(open(lane + "/terminal.json"))["scenario"].split("-")[1]):
             continue
-        marks = {}; acts = collections.defaultdict(collections.Counter); tot["runs"] += 1
+        marks = {}; acts = collections.defaultdict(collections.Counter); tot["runs"] += 1; opened = False
         for line in gzip.open(lane + "/Playerbots.txt.gz", "rt", errors="replace"):
             m = re.match(r"trash cc mark: \S+ -> (\w+) on (.+?) \((\d+)\) for (\S+) dist=([\d.]+)", line)
             if m:
                 # a mark can outlive a pack whose gate was skipped: keep the order, the gate reports its newest ones
-                marks.pop(m.group(4), None); acts.pop(m.group(4), None)
+                marks.pop(m.group(4), None); acts.pop(m.group(4), None); opened = False
                 marks[m.group(4)] = (m.group(1), m.group(2), float(m.group(5)))
                 continue
             m = re.match(r"(\S+) ([TA]):trash cc (polymorph|hex|shackle|sap)(?: - (\w+))?", line)
@@ -28,14 +28,19 @@ for batch in [a for a in sys.argv[2:] if not a.startswith("--")]:
             if m and m.group(1) in marks:
                 acts[m.group(1)]["sap:" + m.group(2)] += 1
                 continue
-            m = re.search(r"cc gate open: (\w+) icons=(\d) held=(\d) waited=(\d+)ms", line)
+            if "A:trash cc hex - OK" in line:
+                tot["hex cast after the gate" if opened else "hex cast before the gate"] += 1
+            m = re.search(r"cc gate open: (\w+) icons=(\d) held=(\d) waited=(\d+)ms(?: unreachable=(\d))?", line)
             if not m:
                 continue
+            opened = True; skipped = int(m.group(5) or 0)   # from fix12 on, icons leaves out what the caster cannot reach
             reason = m.group(1); tot[reason] += 1; tot["wait s " + reason] += int(m.group(4)) // 1000
+            tot["held at open"] += int(m.group(3)); tot["unreachable at open"] += skipped
             newest = {}
             for caster, mark in marks.items():
                 newest[mark[0]] = (caster, mark)
-            for caster, (icon, name, dist) in list(newest.values())[-int(m.group(2)):] if int(m.group(2)) else []:
+            dealt = int(m.group(2)) + skipped
+            for caster, (icon, name, dist) in list(newest.values())[-dealt:] if dealt else []:
                 a = acts[caster]
                 if icon == "cross":
                     kind = "sap landed" if a["sap:sap"] else "sap not reached (" + ",".join(

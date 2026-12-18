@@ -1,0 +1,95 @@
+commit 31d392b2caf01ac69249521b76362b21df9a4b93
+Author: pengjinfei <pengjinfei88@gmail.com>
+Date:   Fri Dec 18 15:26:56 2026 +0800
+
+    fix(dungeon-run): The cc gate does not wait for a control its caster cannot reach
+    
+    Icons are dealt to casters within a flat 30 yd and never re-checked, and the leader's gate waited its
+    full 25 s on every icon that was not held. Hex is a 20 yd spell (293 of 356 attempts failed out of
+    range), and casters are dealt their icon while still walking to the gathering point. All 11 gate
+    timeouts of six Utgarde Keep runs had such an icon or a sap with no way in.
+    
+    The gate now leaves out an icon that is not held when its caster, not casting, is outside the spell's
+    own range or out of sight. Assignment and icons are untouched: the control still goes out once the
+    target comes into reach. The rogue's sap is counted as before.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 93d839e4..707960f0 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -1831,12 +1831,27 @@ bool DungeonRunAdvanceAction::CcGateOpen(DungeonRouteItem const& item, Unit* nea
+ 
+     uint32 icons = 0;
+     uint32 held = 0;
++    // A caster's control that cannot be landed from where the caster stands is not waited for: casters do not walk for
++    // a control, so the wait ran its full 25 s. The icon stays, and the control goes out once the target comes into
++    // reach. Hex is a 20 yd spell dealt at up to 30 (293 of its 356 attempts failed out of range), and icons are dealt
++    // while the caster is still walking to the gathering point: all 11 gate timeouts of six Utgarde Keep runs had such
++    // an icon or a sap with no way in (heroic-unified-2026-12-16 fix12). The rogue walks to its own.
++    uint32 unreachable = 0;
+     for (uint8 icon : TRASH_CC_ICONS)
+         if (Unit* unit = TrashCcIconUnit(botAI, icon))
+         {
+-            ++icons;
+             if (TrashCcIncapacitated(unit, bot))
++            {
++                ++icons;
+                 ++held;
++                continue;
++            }
++            TrashCcRole const* role = icon == TRASH_CC_ICON_CROSS ? nullptr : TrashCcRoleForIcon(icon);
++            Player* caster = role ? TrashCcFindCaster(bot, *role) : nullptr;
++            if (caster && !caster->IsNonMeleeSpellCast(false) && !TrashCcCasterReaches(caster, *role, unit))
++                ++unreachable;
++            else
++                ++icons;
+         }
+     bool engaged = false;
+     for (Creature* creature : pack)
+@@ -1855,8 +1870,8 @@ bool DungeonRunAdvanceAction::CcGateOpen(DungeonRouteItem const& item, Unit* nea
+         reason = "timeout";
+     if (!reason)
+         return false;
+-    LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate open: {} icons={} held={} waited={}ms", bot->GetName(),
+-              reason, icons, held, waited);
++    LOG_DEBUG("playerbots", "dungeon-run bot={} cc gate open: {} icons={} held={} waited={}ms unreachable={}",
++              bot->GetName(), reason, icons, held, waited, unreachable);
+     return true;
+ }
+ 
+diff --git a/src/Ai/Base/Value/RtiTargetValue.cpp b/src/Ai/Base/Value/RtiTargetValue.cpp
+index 152c2fd9..ad5f92f1 100644
+--- a/src/Ai/Base/Value/RtiTargetValue.cpp
++++ b/src/Ai/Base/Value/RtiTargetValue.cpp
+@@ -353,6 +353,15 @@ Player* TrashCcFindCaster(Player* bot, TrashCcRole const& role)
+     return nullptr;
+ }
+ 
++bool TrashCcCasterReaches(Player* caster, TrashCcRole const& role, Unit* target)
++{
++    PlayerbotAI* casterAI = GET_PLAYERBOT_AI(caster);
++    SpellInfo const* spell = casterAI ? sSpellMgr->GetSpellInfo(
++        casterAI->GetAiObjectContext()->GetValue<uint32>("spell id", role.spell)->Get()) : nullptr;
++    return spell && caster->GetDistance(target) <= spell->GetMaxRange(false, caster) &&
++           caster->IsWithinLOSInMap(target);
++}
++
+ std::vector<Creature*> TrashCcCollectPack(PlayerbotAI* botAI, Player* bot, Unit* pull)
+ {
+     std::vector<Creature*> pack;
+diff --git a/src/Ai/Base/Value/RtiTargetValue.h b/src/Ai/Base/Value/RtiTargetValue.h
+index d94ffa73..a14bce0f 100644
+--- a/src/Ai/Base/Value/RtiTargetValue.h
++++ b/src/Ai/Base/Value/RtiTargetValue.h
+@@ -92,6 +92,9 @@ bool TrashCcIncapacitated(Unit* unit, Player* bot);
+ Unit* TrashCcIconUnit(PlayerbotAI* botAI, uint8 icon);
+ // 队伍里是否还有任何控制图标钉在活着的怪身上（= 一次控制链拉怪正在进行）。
+ bool TrashCcPullInProgress(PlayerbotAI* botAI);
++// The role's caster can land its control on the target from where it stands: inside the spell's own range (the core's
++// check at cast start, combat reaches left out) and in sight. Hex is a 20 yd spell (Spell.dbc 51514), the others 30.
++bool TrashCcCasterReaches(Player* caster, TrashCcRole const& role, Unit* target);
+ // 某个控制职业此刻该对谁上控（开怪前首次上控与战斗中重新上控共用）。
+ // trigger 与 action 共用同一判据，避免「触发了但选不出目标」这类静默失败。
+ Unit* TrashCcCastTarget(PlayerbotAI* botAI, Player* bot, TrashCcRole const& role);
