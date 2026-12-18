@@ -2,6 +2,8 @@
 
 2026-12-17 本机[英雄五人本统一筛查](investigations/heroic-unified-2026-12-16/FINDINGS.md)：四库 fork 主干 64 场全击杀、61 场零死亡、3 人次死亡。三次死亡各有一个共享层根因（嘲讽空档、群伤时上盾压过救人、驱散被公共冷却饿死）。修复版 `ws-f2-1217`（playerbots 本地分支 `heroic-regress-2026-12-16` `5012bcc6`，未推送）16 场零死亡，同版本验收批见 [accept/PLAN.md](investigations/heroic-unified-2026-12-16/accept/PLAN.md)。
 
+2026-12-18 英雄统一回归第七轮（之巅为主，[结论](investigations/heroic-unified-2026-12-16/fix10/FINDINGS.md)）：停步点改取路径上的点后 pack 650 不再被放弃（7/44 → 0/38），灾祸和戈托克弧形重击不再打到远程；修正版 playerbots `4ad7df12`（本地，未推送）之巅 22 场 21 场零死亡，剩下一次是 pack 1158 集合点在巡逻仇恨半径内（下一轮候选）。喝水唤醒没被触发过，未验证。
+
 2026-12-16 [英雄魔环入口复验](investigations/oc-run-2026-12-16/FINDINGS.md)通过。WSL 同版 18/18，零死亡、无中止、尾王战中零脱骑。翡翠龙最低采样 43.7%。
 
 更新：2026-12-04。目标：英雄五人本整本稳定通关（ilvl 200 档，全 bot）。mod-playerbots 按正常规则决策，mod-raidtest 只编排/观察。
