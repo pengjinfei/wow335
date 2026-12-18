@@ -1,0 +1,55 @@
+--- a/src/Ai/Base/Actions/DungeonRunActions.h	2026-12-18 09:42:10
++++ b/src/Ai/Base/Actions/DungeonRunActions.h	2026-12-18 09:42:11
+@@ -191,6 +191,7 @@
+     uint32 _bossWaitSinceMs = 0;
+     uint32 _lastWaitLogMs = 0;
+     uint32 _approachItem = UINT32_MAX;  // item being walked to, best distance reached, since when
++    uint32 _approachDirectItem = UINT32_MAX;  // item whose pack is walked at itself, no more at a stop short of it
+     float _approachBest = 0.0f;
+     uint32 _approachSinceMs = 0;
+     uint32 _lastApproachTickMs = 0;
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp	2026-12-18 09:42:10
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp	2026-12-18 09:42:11
+@@ -43,7 +43,10 @@
+     if ((!bot->IsAlive() || bot->IsInCombat()) && (_backtracking || _backtrackWaitSinceMs))
+         ReleaseGroup();
+     if (!bot->IsAlive())
++    {
+         _spotItem = UINT32_MAX;  // run back after a death (body beside the spot too): its wait starts anew
++        _approachDirectItem = UINT32_MAX;
++    }
+     // Let the existing recovery approach combat holders excluded by the target selector's LOS check.
+     // Not while charmed: the packs read as friends, so every summoned pack left was taken as cleared - the Argent
+     // Priestess mind-controlled the leader mid-fight and the east soldiers were never pulled (toc-1208c realm 4).
+@@ -1180,7 +1183,13 @@
+     Position approach = destination;
+     // A wave's member whose stop short lay in a pool under its ledge: from the middle of the room, straight at it -
+     // the path up the ramps is whole from there.
+-    bool const direct = item->repeat && target && _waveDirect.count(target->GetGUID());
++    // Or a pack already walked at itself: the walk stays on it. Going back to a stop short of it as soon as the leader
++    // was a step off that stop, or 30 yd from the pack again, sent it to and fro for the 45 s that give a pack up:
++    // under Utgarde Pinnacle's pack 650 the stop hung over the floor below, the move to it was put on that floor, there
++    // the leader was "at the stop" and walked up the ramp at the pack, and off the stop walked back down to it (x6
++    // realm 2, four times; 6 of 27 runs); round a wall from Utgarde Keep's pack 701 between 29 and 32 yd (2 of 8).
++    bool const direct = (item->repeat && target && _waveDirect.count(target->GetGUID())) ||
++                        _approachDirectItem == index;
+     if (toTarget && target && distance > pullDistance && !direct)
+     {
+         float const angle = target->GetAngle(bot);
+@@ -1247,6 +1256,8 @@
+         if (bot->GetExactDist2d(approach.GetPositionX(), approach.GetPositionY()) < STOP_REACHED)
+             approach = destination;
+     }
++    if (toTarget && target && approach.GetExactDist(destination) < 0.5f)
++        _approachDirectItem = index;
+     LastMovement const& lastMove = AI_VALUE(LastMovement&, "last movement");
+     Position const wasGoing(lastMove.lastMoveToX, lastMove.lastMoveToY, lastMove.lastMoveToZ);
+     bool moved = toTarget ? MoveTo(bot->GetMapId(), approach.GetPositionX(), approach.GetPositionY(),
+@@ -1683,6 +1694,7 @@
+         _heldForPull = true;
+     }
+ 
++    _approachDirectItem = UINT32_MAX;  // the next walk at this pack, after a pull that missed, stops short again
+     strategy->RequestPull(target);
+     context->GetValue<Unit*>("current target")->Set(target);
+     botAI->ChangeEngine(BOT_STATE_COMBAT);
