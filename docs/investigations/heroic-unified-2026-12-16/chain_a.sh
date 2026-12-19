@@ -2,7 +2,8 @@
 # Round 17 on ws-m22-1219: all 16 dungeons, instant items used on the move.
 cd "${0:A:h}"
 logs=$WOW335_DATA/investigations/${0:A:h:t}
-plans=(a1 1:ak,2:hos,3:hor,4:pos,5:oc,6:fos,7:nexus,8:vh
+plans=(a0 1:vh,2:vh,3:vh,4:vh,5:vh,6:vh,7:vh,8:vh
+       a1 1:ak,2:hos,3:hor,4:pos,5:oc,6:fos,7:nexus,8:vh
        a2 1:hol,2:up,3:dtk,4:gd,5:cos,6:an,7:uk,8:toc)
 for batch plan in $plans; do
   [[ -e $logs/$batch/closure.json ]] && { echo "SKIP $batch (closed)"; continue; }
