@@ -7,6 +7,8 @@ For each pack it reports:
   trigger   the center distance at which the route starts the pull (pull= is an edge distance: GetDistance);
   checks    PULL_OUT_OF_RANGE  the pack never comes within the pull spell range of the spot: the tank walks in;
             PULL_CHASE         a moving pack is pulled from beyond spell range: the tank chases it ("reach pull");
+            PULL_MARGIN        a moving pack comes less than 7 yd inside the trigger, or never: the tank waits out
+                               spotwait= (Nexus 1967: computed 24.4, measured 30.7 from the tank at the spot; fix18);
             ASSIST <pack>      a member comes within the assistance radius of a pack still alive at that time;
             AGGRO_SPOT/HOLD <pack>  the spot or hold point lies within another live pack's aggro radius (+ margin);
             CAMP <pack>        another live pack on the same floor (|dz| <= 8) stands closer than --camp-margin to where
@@ -34,6 +36,7 @@ from pathlib import Path
 
 MYSQL = "/opt/homebrew/opt/mysql@8.4/bin/mysql"
 PULL_SPELL_RANGE = 29.5     # paladin Avenger's Shield / Hand of Reckoning 30 yd - CONTACT_DISTANCE (PullStrategy)
+PULL_MARGIN = 7.0
 REACH_SUM = 3.0             # shortcut: bot + creature combat reach, model data not read; read it if a check sits on the edge
 ASSIST_RADIUS = 10.0        # worldserver.conf CreatureFamilyAssistanceRadius
 AGGRO_MARGIN = 5.0          # aggro radius grows with level difference; HoS heroic mobs are 80-82 vs 80
@@ -121,6 +124,8 @@ def check(packs, fp, camp_margin=30.0):
                 moving = any(len(m[2]) > 1 or m[3] > 0 for m in members)  # a still pack is just walked up to
                 if moving and trigger > PULL_SPELL_RANGE and reach < trigger:
                     flags.append("PULL_CHASE")
+                if moving and reach > trigger - PULL_MARGIN:
+                    flags.append(f"PULL_MARGIN ({trigger - reach:.1f})")
         for o in alive:
             others = [fp[g] for g in o["spawns"] if g in fp]
             if not others:
