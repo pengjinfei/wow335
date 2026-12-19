@@ -1,4 +1,4 @@
-# Round 25 on home-mbp: once the regression chain has stopped (after hf4), sync playerbots 3874f040 -> 4099803c, build ws-m31-1219, hg0-hg1 (Violet Hold, 8 lanes each).
+# Round 25 on home-mbp: once the regression chain has stopped (after hf4), sync playerbots 3874f040 -> 397df1f5, build ws-m31-1219, hg0-hg1 (Violet Hold, 8 lanes each).
 R=/Users/pengjinfei/IdeaProjects/github/wow335
 L=/Users/pengjinfei/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16
 until grep -q "CHAIN FINISHED\|FAILED\|STOPPED" $L/chain_he.log; do sleep 60; done
