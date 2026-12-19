@@ -1,4 +1,4 @@
-# Round 17 on WSL: sync to playerbots b5d04a8a, build ws-m22-1219, chain wa1/wa2.
+# Round 17 on WSL: sync to playerbots cb273a44, build ws-m22-1219, chain wa1/wa2.
 W=$(wslpath 'C:\Users\pengjinfei')
 R=~/IdeaProjects/github/wow335
 L=~/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16

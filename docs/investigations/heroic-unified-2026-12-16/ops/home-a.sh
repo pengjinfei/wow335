@@ -1,4 +1,4 @@
-# Round 17 on home-mbp: sync to playerbots b5d04a8a, build ws-m22-1219, chain ha1/ha2.
+# Round 17 on home-mbp: sync to playerbots cb273a44, build ws-m22-1219, chain ha1/ha2.
 R=/Users/pengjinfei/IdeaProjects/github/wow335
 L=/Users/pengjinfei/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16
 pgrep -f "chain_remote|run_m[12]" > /dev/null && { echo "BUSY: a chain is still running"; exit 1; }
