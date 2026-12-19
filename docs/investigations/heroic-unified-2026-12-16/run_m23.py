@@ -100,12 +100,15 @@ os.environ["WOW335_MYSQL_RO_DEFAULTS"] = str(PRIVATE / "mysql-ro.cnf")
 INTERRUPTED = {1: 2798, 2: 2784, 3: 2794}
 # Other machines list their own stale rows: HEROIC_INTERRUPTED="1:200048,2:200048" (read-only here, they stay as they are).
 if os.environ.get("HEROIC_INTERRUPTED"):
-    INTERRUPTED = {int(a): int(b) for a, b in (x.split(":") for x in os.environ["HEROIC_INTERRUPTED"].split(","))}
+    # Several on one realm joined by "+": WSL lost wa0 too when its virtual machine shut down (12-19 08:50).
+    INTERRUPTED = {int(a): [int(i) for i in b.split("+")]
+                   for a, b in (x.split(":") for x in os.environ["HEROIC_INTERRUPTED"].split(","))}
 
 
 def pending(n):
     rows = query("SELECT id FROM raidtest_runs WHERE finished_at IS NULL", n)
-    return sum(int(row) != INTERRUPTED.get(n) for row in rows.splitlines())
+    stale = INTERRUPTED.get(n, ())
+    return sum(int(row) not in (stale if isinstance(stale, list) else [stale]) for row in rows.splitlines())
 
 
 def now():
