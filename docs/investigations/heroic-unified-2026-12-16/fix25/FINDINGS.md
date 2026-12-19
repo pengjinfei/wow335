@@ -47,11 +47,11 @@
 | 映像大厅 | Falric / Defiling Horror（72452，群体恐惧 + 每秒伤害） | 2 场 8 次 | 躲不掉，要解恐惧 | 候选：萨满放战栗图腾。两场里战栗图腾 0 次、防护恐惧结界各 7 次。闪电大厅、达克萨隆已各有一份 boss 专用的战栗图腾，第三份该并到共享层，没做 |
 | 矿坑 | Fallen Warrior 近战（第二次伏击） | 1 场 7 次 | 那次团灭 | 第二十四轮已修 |
 | 灵魂洪炉 | Bronjahm / Magic's Bane（69050） | 4 场 9 次 | 点名，躲不掉 | 没查治疗响应 |
-| 冠军的试炼 | Paletress / Holy Smite（67674） | 2 场 6 次 | 可打断读条 | 没查打断率（`common/interrupts-scripts/casts.py`） |
-| 之巅 | Ymirjar Necromancer / Shadow Bolt Volley（59255） | 2 场 5 次 | 可打断读条 | 同上 |
-| 魔环 | Phantasmal Cloudscraper / Chain Lightning（59223） | 1 场 5 次 | 可打断读条 | 同上 |
+| 冠军的试炼 | Paletress / Holy Smite（67674） | 2 场 6 次 | 读条短于 1.5 秒，来不及打断 | 不修 |
+| 之巅 | Ymirjar Necromancer / Shadow Bolt Volley（59255） | 2 场 5 次 | 读条短于 1.5 秒 | 不修 |
+| 魔环 | Phantasmal Cloudscraper / Chain Lightning（59223） | 1 场 5 次 | 3 秒读条，24 次打断 13 次 | 候选：这只怪优先打断，没做 |
 | 魔环 | Urom / Empowered Arcane Explosion（59377） | 3 场 4 次（每次约 10k） | 该躲到柱子后 | 没查是谁没躲到 |
 | 岩石大厅 | Dark Rune Theurgist / Forked Lightning（59152） | 2 场 3 次 | 锥形 | 没查 |
 | 之巅 | Skadi / Whirlwind（59323） | 1 场 3 次 | 那次死亡 | 见 fix27 |
 
-读法：除了已经立项的两行，没有哪一行在多数场次出现；三行是可打断的读条（共 16 次），是这张表里唯一跨副本的一类，下一步先量打断率。
+读法：除了已经立项的两行，没有哪一行在多数场次出现。三行“可打断读条”用 `common/interrupts-scripts/casts.py` 量过（64 场）：Holy Smite 和 Shadow Bolt Volley 没有 1.5 秒以上的读条记录（来不及打断），只有魔环的 Chain Lightning 是 3 秒读条，24 次里打断 13 次、放完 11 次、其中 4 次把人打到 40% 以下。所以不是跨副本的一类，是魔环一处。
