@@ -1,5 +1,7 @@
 # 项目接手
 
+2026-12-19 夜 第二十轮回归跑完（[结论](investigations/heroic-unified-2026-12-16/fix25/FINDINGS.md)，ws-m26-1219，playerbots `3874f040`）：64 场 63 击杀 1 团灭、零死亡 61 场，因 1 次团灭未通过。三处失败（矿坑第二次伏击团灭、安卡赫特巡逻、之巅旋风斩）立项为第二十四轮（[方案和第一批结果](investigations/heroic-unified-2026-12-16/fix27/PLAN.md)）；紫罗兰监狱开怪第二十一到二十六轮见 [fix26](investigations/heroic-unified-2026-12-16/fix26/FINDINGS.md)。全部只在本地，未推送。
+
 2026-12-19 傍晚 第二十轮在 home-mbp 开跑（[方案](investigations/heroic-unified-2026-12-16/fix25/PLAN.md)，ws-m26-1219，playerbots `3874f040` 本地未推送）：安卡赫特放行移动中的暗影冲撞躲避、紫罗兰监狱补“等候时不走向目标”的找门范围；随后接 64 场全副本回归 hf1–hf8（home-mbp 进不了映像大厅，那 4 路改给安卡赫特和紫罗兰监狱）。结果未出。
 
 2026-12-19 英雄统一回归第十九轮（[结论](investigations/heroic-unified-2026-12-16/fix24/FINDINGS.md)，ws-m25-1219，playerbots `658903d4`，只在 home-mbp）：24 场 24 击杀、全部零死亡（紫罗兰监狱 16、安卡赫特 8）。两项紫罗兰监狱改动的计数都没达到目标：守护者等人 8 秒没让“接住守护者前出门的队”变少（晚接住的原因是每来一队就退回集合点的循环）；“等候时不走向目标”有一个找门范围的洞。岩石大厅击退穿地板的核心补丁审查没过，已撤，记为偶发遗留（919 场 1 次）。
