@@ -37,3 +37,21 @@
 - **lf7/realm5 之巅法师**（1181 秒）。斯卡迪落地后被坦克带到法师脚下，法师在平台西缘；旋风斩躲避触发 7 次全部失败（背离 boss 的 ±90° 内没有落点），其他移动被 Skadi 乘数禁掉，吃满 6 跳 35.9k。213 场之巅里法师吃满只有这 1 场。没修。
 
 20:05 用户确认三处都修。方案、计数和基线在 `fix27/PLAN.md`（第二十四轮，`26d2a5d2`）；安卡赫特那一条更正：杀牧师的不是 pack 560，是归在侧边 pack 1020 里的三只巡逻怪（131868 领队）。
+
+## 回归 64 场的近危表（`$D/regress-r20-nearmiss.txt`，12-19 22:30 读）
+
+非坦克跌破 40% 的次数，排前面的几行（副本、怪、技能按 creature_template 和 Spell.dbc 对出）：
+
+| 副本 | 怪 / 技能 | 跌破 40% | 性质 | 处理 |
+|---|---|---|---|---|
+| 映像大厅 | Falric / Defiling Horror（72452，群体恐惧 + 每秒伤害） | 2 场 8 次 | 躲不掉，要解恐惧 | 候选：萨满放战栗图腾。两场里战栗图腾 0 次、防护恐惧结界各 7 次。闪电大厅、达克萨隆已各有一份 boss 专用的战栗图腾，第三份该并到共享层，没做 |
+| 矿坑 | Fallen Warrior 近战（第二次伏击） | 1 场 7 次 | 那次团灭 | 第二十四轮已修 |
+| 灵魂洪炉 | Bronjahm / Magic's Bane（69050） | 4 场 9 次 | 点名，躲不掉 | 没查治疗响应 |
+| 冠军的试炼 | Paletress / Holy Smite（67674） | 2 场 6 次 | 可打断读条 | 没查打断率（`common/interrupts-scripts/casts.py`） |
+| 之巅 | Ymirjar Necromancer / Shadow Bolt Volley（59255） | 2 场 5 次 | 可打断读条 | 同上 |
+| 魔环 | Phantasmal Cloudscraper / Chain Lightning（59223） | 1 场 5 次 | 可打断读条 | 同上 |
+| 魔环 | Urom / Empowered Arcane Explosion（59377） | 3 场 4 次（每次约 10k） | 该躲到柱子后 | 没查是谁没躲到 |
+| 岩石大厅 | Dark Rune Theurgist / Forked Lightning（59152） | 2 场 3 次 | 锥形 | 没查 |
+| 之巅 | Skadi / Whirlwind（59323） | 1 场 3 次 | 那次死亡 | 见 fix27 |
+
+读法：除了已经立项的两行，没有哪一行在多数场次出现；三行是可打断的读条（共 16 次），是这张表里唯一跨副本的一类，下一步先量打断率。
