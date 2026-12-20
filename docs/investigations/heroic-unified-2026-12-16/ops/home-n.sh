@@ -1,4 +1,4 @@
-# Round 33 on home-nbp: sync playerbots d4bca226 -> heroic-r14 (Paletress hold from 40%, marked self heal, Urom frost patches, hold out of reach), build ws-m40-1220, hv1.
+# Round 33 on home-mbp: sync playerbots d4bca226 -> heroic-r14 (Paletress hold from 40%, marked self heal, Urom frost patches, hold out of reach), build ws-m40-1220, hv1.
 R=/Users/pengjinfei/IdeaProjects/github/wow335
 L=/Users/pengjinfei/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16
 rm -f $L/chain.stop
