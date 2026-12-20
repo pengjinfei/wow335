@@ -8,6 +8,8 @@ c = collections.Counter()
 for pat in pats:
     for f in sorted(glob.glob(f'{D}/{pat}/realm*/events.tsv.gz')):
         ticks = collections.defaultdict(list); dead = {}; tank = None
+        try: c['gundrak_runs'] += 'heroic-gd' in open(f[:-len('events.tsv.gz')] + 'terminal.json').read()
+        except OSError: pass
         try:
             for line in gzip.open(f, 'rt', errors='replace'):
                 p = line.rstrip('\n').split('\t')
