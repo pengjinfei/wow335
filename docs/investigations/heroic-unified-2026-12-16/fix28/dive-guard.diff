@@ -1,0 +1,59 @@
+diff --git a/src/Ai/Base/Actions/MovementActions.cpp b/src/Ai/Base/Actions/MovementActions.cpp
+index 9df5069f..f6943ab8 100644
+--- a/src/Ai/Base/Actions/MovementActions.cpp
++++ b/src/Ai/Base/Actions/MovementActions.cpp
+@@ -364,6 +364,33 @@ bool MovementAction::SplineIntoPit(float z)
+     return true;
+ }
+ 
++// A direct move hands its destination to the core unsearched, and at 30 yd or more nothing has judged its height.
++// Where the core's search cannot reach the point, its path ends with one straight leg to it: a follow spot grounded
++// 256 yd under the leader, 3.7 yd off the navmesh at the far side of the Oculus' entrance gap, took the rogue off the
++// platform (heroic-unified hr3 realm 8), a spot 240 yd under the Forge of Souls' bridge another (lf6 realm 2). The
++// same straight leg, level, is how the group crosses that gap. Only a last leg that drops further than two points of
++// a walked path lie apart, and steeper than it goes across.
++bool MovementAction::PathEndsInDive(float x, float y, float z)
++{
++    if (z >= bot->GetPositionZ() - PATH_UNDER_MAP_DEPTH || bot->GetTransport())
++        return false;
++    PathGenerator path(bot);
++    path.CalculatePath(x, y, z, false);  // the search the core's point move runs
++    Movement::PointsArray const& points = path.GetPath();
++    if (points.size() < 2)
++        return false;
++    G3D::Vector3 const& end = points.back();
++    G3D::Vector3 const& before = points[points.size() - 2];
++    float const drop = before.z - end.z;
++    if (drop <= PATH_UNDER_MAP_DEPTH || drop <= std::hypot(end.x - before.x, end.y - before.y))
++        return false;
++    if (!sPlayerbotAIConfig.LogInGroupOnly || (bot->GetGroup() && botAI->HasGameClientMaster()))
++        LOG_DEBUG("playerbots", "floor-guard bot={} action={} dive refused dest=({:.1f},{:.1f},{:.1f}) from z {:.1f} "
++                  "path type={} points={} last leg drop={:.1f}", bot->GetName(), getName(), x, y, z,
++                  bot->GetPositionZ(), uint32(path.GetPathType()), points.size(), drop);
++    return true;
++}
++
+ // A destination z borrowed from a unit that stands inside the floor (Maexxna sits 3 yd under her web) sends the
+ // core's ground search below the surface: GetMapHeight starts only a collision height above z, misses the web
+ // at 302 and returns the pit floor 140 yd down, and the spline walks through the floor at run speed. When the
+@@ -594,6 +621,8 @@ bool MovementAction::MoveTo(uint32 mapId, float x, float y, float z, bool /*idle
+         float distance = bot->GetExactDist(x, y, z);
+         if (distance > 0.01f)
+         {
++            if (generatePath && PathEndsInDive(x, y, z))
++                return reject("direct_dive");
+             if (bot->IsSitState())
+                 bot->SetStandState(UNIT_STAND_STATE_STAND);
+ 
+diff --git a/src/Ai/Base/Actions/MovementActions.h b/src/Ai/Base/Actions/MovementActions.h
+index b0e183d0..cb2268c8 100644
+--- a/src/Ai/Base/Actions/MovementActions.h
++++ b/src/Ai/Base/Actions/MovementActions.h
+@@ -108,6 +108,7 @@ private:
+     void LiftSunkenDestination(float x, float y, float& z);
+     void SnapFloatingDestination(float x, float y, float& z);
+     bool SplineIntoPit(float z);
++    bool PathEndsInDive(float x, float y, float z);
+ };
+ 
+ class FleeAction : public MovementAction
