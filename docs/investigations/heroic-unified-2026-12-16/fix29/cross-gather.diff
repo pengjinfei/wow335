@@ -1,5 +1,5 @@
 diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
-index 5e63db45..33744d06 100644
+index 5e63db45..6193fd78 100644
 --- a/src/Ai/Base/Actions/DungeonRunActions.cpp
 +++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
 @@ -201,6 +201,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
@@ -18,11 +18,21 @@ index 5e63db45..33744d06 100644
          return false;
      }
  
-@@ -1549,25 +1551,60 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+@@ -1527,6 +1529,9 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+     {
+         _crossTry = index;
+         _crossSinceMs = now;
++        // After a gap (a fight on the walkway, a wipe) everyone gathers again before the next try.
++        _crossGatheredItem = UINT32_MAX;
++        _crossGatherSinceMs = now;
+     }
+     _crossLastMs = now;
+     if (getMSTimeDiff(_crossSinceMs, now) > CROSS_TIMEOUT_MS)
+@@ -1549,25 +1554,66 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
              return false;
          }
          _crossItem = index;
-+        _crossSinceMs = now;  // the wait for the others below counts from the leader's arrival
++        _crossGatherSinceMs = now;  // the wait for the others below counts from the leader's arrival
          LOG_DEBUG("playerbots", "dungeon-run bot={} cross item={} along={:.0f} to ({:.1f},{:.1f},{:.1f})",
                    bot->GetName(), index, item.along, item.x, item.y, item.z);
      }
@@ -45,26 +55,32 @@ index 5e63db45..33744d06 100644
 +    // walkway or over it already). The leader used to set out at once; with two members still 10 yd behind on the
 +    // stairs, the rhino standing on Gundrak's keystone took the first one past it, the fight began with the group on
 +    // both banks and the rhino charged the shaman left on the near one, 45 yd from the tank (lv1 realm 3, dead).
-+    // CROSS_GATHER_MS at most: a member that cannot come does not hold the others.
++    // CROSS_GATHER_MS at most, counted while the leader itself stands there: a member that cannot come does not hold
++    // the others.
 +    if (_crossGatheredItem != index)
 +    {
-+        bool gathered = true;
-+        for (GroupReference* ref = group->GetFirstMember();
-+             ref && gathered && getMSTimeDiff(_crossSinceMs, now) < CROSS_GATHER_MS; ref = ref->next())
++        auto const ready = [&item, &isAcross](Player const* member)
 +        {
-+            Player* member = ref->GetSource();
-+            if (!crossing(member))
-+                continue;
 +            bool on = false;
 +            float const along = AlongWalkway(member, item, CROSS_AT_START, CROSS_BELOW, on);
-+            gathered = member->GetExactDist(item.fromX, item.fromY, item.fromZ) <= CROSS_AT_START ||
-+                       (on && along >= 0.0f) || isAcross(member, along);
++            return member->GetExactDist(item.fromX, item.fromY, item.fromZ) <= CROSS_AT_START ||
++                   (on && along >= 0.0f) || isAcross(member, along);
++        };
++        if (!ready(bot))
++            _crossGatherSinceMs = now;
++        bool gathered = true;
++        for (GroupReference* ref = group->GetFirstMember();
++             ref && gathered && getMSTimeDiff(_crossGatherSinceMs, now) < CROSS_GATHER_MS; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (crossing(member))
++                gathered = ready(member);
 +        }
 +        if (gathered)
 +        {
 +            _crossGatheredItem = index;
 +            LOG_DEBUG("playerbots", "dungeon-run bot={} cross item={} setting out after {} ms", bot->GetName(), index,
-+                      getMSTimeDiff(_crossSinceMs, now));
++                      getMSTimeDiff(_crossGatherSinceMs, now));
 +        }
 +    }
      bool across = true;
@@ -85,7 +101,7 @@ index 5e63db45..33744d06 100644
              continue;
          across = false;
          // Mid-walk: let it finish; a new order every tick restarted it.
-@@ -1583,6 +1620,8 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+@@ -1583,6 +1629,8 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
                                                   0.0f, true, true, MOTION_SLOT_CONTROLLED);
              continue;
          }
@@ -95,7 +111,7 @@ index 5e63db45..33744d06 100644
          // and the navmesh's way went down into the channel under Gundrak's keystone, swam it and ended with a 10 yd
          // straight climb onto the far bank, where members stuck under it (gd g8 realm 5). A given path of three points
 diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
-index 28717e79..15aa59a9 100644
+index 28717e79..23564625 100644
 --- a/src/Ai/Base/Actions/DungeonRunActions.h
 +++ b/src/Ai/Base/Actions/DungeonRunActions.h
 @@ -101,6 +101,7 @@ private:
@@ -106,11 +122,12 @@ index 28717e79..15aa59a9 100644
      static constexpr float FLY_ARRIVED = 5.0f;            // this close to a fly item's point, landed
      static constexpr float FLY_GATHER = 20.0f;            // the others' mounts this close to it before getting off
      static constexpr uint32 FLY_MOUNT_WAIT_MS = 30000;    // longest wait for the others to mount before flying
-@@ -216,6 +217,7 @@ private:
-     uint32 _dropItem = UINT32_MAX;  // hole the leader jumped down while members may still be above
-     uint32 _crossItem = UINT32_MAX;  // walkway the group is walking over
+@@ -218,6 +219,8 @@ private:
      uint32 _crossTry = UINT32_MAX;   // walkway being crossed, from the leader's walk to its start on
-+    uint32 _crossGatheredItem = UINT32_MAX;  // the crossing everyone set out on
      uint32 _crossSinceMs = 0;        // ...since
      uint32 _crossLastMs = 0;         // last tick crossing; a gap restarts the clock
++    uint32 _crossGatheredItem = UINT32_MAX;  // the crossing the wait at its start is over for
++    uint32 _crossGatherSinceMs = 0;          // ...which began then
      std::unordered_set<ObjectGuid> _held;  // members waiting at the hold point
+     bool _returningToHold = false;         // members already sent, leader still on the way back
+     bool _heldForPull = false;             // held by Pull(): until the pull is over, not a gathering
