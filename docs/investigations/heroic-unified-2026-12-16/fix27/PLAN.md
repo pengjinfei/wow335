@@ -76,3 +76,9 @@
 - 冰骸在队员身上的时间会变长（现在占存活时间 15%），靠正义防御和输出先杀。看 `frostbolt.py` 的“on non-tanks”和死亡表。
 - 上层伏击冰骸离队伍 34–35 码：法术反制只有四成时间够得着，风剪够不着。这轮不加走位规则；打断次数不涨再加。
 - 没做：伏击不受“开怪期间输出不动手”限制（共享层）；坦克的盾开怪打冰骸。
+
+## 补充二（12-20）：深度冻结诊断
+
+- 现象：hl1/realm7 萨满被深度冻结爆发打死，牧师在 0.5 码却没套盾（见 FINDINGS 第二十九轮）。
+- 改动（矿坑副本层，只加日志）：`DeepFreezeAction` 在剩余 ≤6 秒时每 tick 打一行 `df-shield bot= frozen= left= heal= dist= los= weakened= casting=`。
+- 计数：`python3 fix27/deepfreeze.py $D <批次> --list`（基线 71 次里 53 次走完爆发、1 死，`deepfreeze-baseline.txt`）；诊断看 `Playerbots.txt.gz` 里的 `df-shield`。
