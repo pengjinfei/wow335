@@ -1,0 +1,23 @@
+diff --git a/src/Ai/Base/Value/Formations.cpp b/src/Ai/Base/Value/Formations.cpp
+index 63aa117f..e333bba2 100644
+--- a/src/Ai/Base/Value/Formations.cpp
++++ b/src/Ai/Base/Value/Formations.cpp
+@@ -69,8 +69,16 @@ WorldLocation MoveAheadFormation::GetLocation()
+     // a walker keeps MoveTo's floor checks, and one left on a ledge above Azjol-Nerub's pit is carried down by its
+     // follow while the leader is still falling (regress-gd r1 realm 4).
+     static constexpr float SWIM_BELOW_LEADER = 10.0f;
+-    if (bot->isSwimming() && z < master->GetPositionZ() - SWIM_BELOW_LEADER &&
+-        master->GetExactDist2d(x, y) < SWIM_BELOW_LEADER)
++    // Nor a walker's, deeper than any step down beside a leader who stands: on a bridge with no collision floor
++    // under the spot it came back 256 yd below him, the follow passed it on as an exact waypoint 38 yd away, where
++    // MoveTo's floor checks step aside, and the rogue walked off the Oculus' entrance platform (heroic-unified
++    // hr3 realm 8; Forge of Souls' bridge, lf6 realm 2). Not while the leader falls or jumps: that follow goes down.
++    static constexpr float WALK_BELOW_LEADER = 30.0f;
++    bool const farBelow = bot->isSwimming()
++                              ? z < master->GetPositionZ() - SWIM_BELOW_LEADER
++                              : z < master->GetPositionZ() - WALK_BELOW_LEADER && !master->IsFalling() &&
++                                    !master->HasUnitState(UNIT_STATE_JUMPING);
++    if (farBelow && master->GetExactDist2d(x, y) < SWIM_BELOW_LEADER)
+     {
+         LOG_DEBUG("playerbots",
+                   "formation bot={} spot ({:.1f},{:.1f},{:.1f}) {:.1f} yd under the leader, to the "
