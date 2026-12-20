@@ -1,0 +1,116 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 5e63db45..33744d06 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -201,6 +201,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         _crossesDone.insert(_crossItem);
+         _crossItem = UINT32_MAX;
+         _crossTry = UINT32_MAX;
++        _crossGatheredItem = UINT32_MAX;
+     }
+     // Waiting yields the tick: eating, drinking, resurrecting and rebuffing are other actions.
+     std::string waitReason;
+@@ -932,6 +933,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         _crossesDone.insert(index);
+         _crossItem = UINT32_MAX;
+         _crossTry = UINT32_MAX;
++        _crossGatheredItem = UINT32_MAX;
+         return false;
+     }
+ 
+@@ -1549,25 +1551,60 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+             return false;
+         }
+         _crossItem = index;
++        _crossSinceMs = now;  // the wait for the others below counts from the leader's arrival
+         LOG_DEBUG("playerbots", "dungeon-run bot={} cross item={} along={:.0f} to ({:.1f},{:.1f},{:.1f})",
+                   bot->GetName(), index, item.along, item.x, item.y, item.z);
+     }
+     Group* group = bot->GetGroup();
+     if (!group)
+         return true;
++    auto const crossing = [this](Player* member)
++    {
++        return member && member->IsAlive() && member->GetMapId() == bot->GetMapId() &&
++               (member == bot || GET_PLAYERBOT_AI(member));
++    };
++    // Past the end at the walkway's height and near it: on the far side (not the entrance, past it as well).
++    auto const isAcross = [&item](Player const* member, float along)
++    {
++        return member->GetExactDist(item.x, item.y, item.z) <= CROSS_ARRIVED ||
++               (along >= 1.0f && member->GetPositionZ() >= item.z - CROSS_BELOW &&
++                member->GetExactDist2d(item.x, item.y) <= GROUP_RANGE);
++    };
++    // Over together, as a party walks a bridge: nobody sets out until everyone alive stands at the start (or is on the
++    // walkway or over it already). The leader used to set out at once; with two members still 10 yd behind on the
++    // stairs, the rhino standing on Gundrak's keystone took the first one past it, the fight began with the group on
++    // both banks and the rhino charged the shaman left on the near one, 45 yd from the tank (lv1 realm 3, dead).
++    // CROSS_GATHER_MS at most: a member that cannot come does not hold the others.
++    if (_crossGatheredItem != index)
++    {
++        bool gathered = true;
++        for (GroupReference* ref = group->GetFirstMember();
++             ref && gathered && getMSTimeDiff(_crossSinceMs, now) < CROSS_GATHER_MS; ref = ref->next())
++        {
++            Player* member = ref->GetSource();
++            if (!crossing(member))
++                continue;
++            bool on = false;
++            float const along = AlongWalkway(member, item, CROSS_AT_START, CROSS_BELOW, on);
++            gathered = member->GetExactDist(item.fromX, item.fromY, item.fromZ) <= CROSS_AT_START ||
++                       (on && along >= 0.0f) || isAcross(member, along);
++        }
++        if (gathered)
++        {
++            _crossGatheredItem = index;
++            LOG_DEBUG("playerbots", "dungeon-run bot={} cross item={} setting out after {} ms", bot->GetName(), index,
++                      getMSTimeDiff(_crossSinceMs, now));
++        }
++    }
+     bool across = true;
+     for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+     {
+         Player* member = ref->GetSource();
+-        if (!member || !member->IsAlive() || member->GetMapId() != bot->GetMapId() ||
+-            (member != bot && !GET_PLAYERBOT_AI(member)))
++        if (!crossing(member))
+             continue;
+-        // Past the end at the walkway's height and near it: on the far side (not the entrance, past it as well).
+         bool on = false;
+         float const along = AlongWalkway(member, item, CROSS_AT_START, CROSS_BELOW, on);
+-        if (member->GetExactDist(item.x, item.y, item.z) <= CROSS_ARRIVED ||
+-            (along >= 1.0f && member->GetPositionZ() >= item.z - CROSS_BELOW &&
+-             member->GetExactDist2d(item.x, item.y) <= GROUP_RANGE))
++        if (isAcross(member, along))
+             continue;
+         across = false;
+         // Mid-walk: let it finish; a new order every tick restarted it.
+@@ -1583,6 +1620,8 @@ bool DungeonRunAdvanceAction::CrossOver(DungeonRouteItem const& item, uint32 ind
+                                                  0.0f, true, true, MOTION_SLOT_CONTROLLED);
+             continue;
+         }
++        if (_crossGatheredItem != index)
++            continue;
+         // At the start: straight over the walkway, as players walk it. A point move is pathfound whatever it is told,
+         // and the navmesh's way went down into the channel under Gundrak's keystone, swam it and ended with a 10 yd
+         // straight climb onto the far bank, where members stuck under it (gd g8 realm 5). A given path of three points
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.h b/src/Ai/Base/Actions/DungeonRunActions.h
+index 28717e79..15aa59a9 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.h
++++ b/src/Ai/Base/Actions/DungeonRunActions.h
+@@ -101,6 +101,7 @@ private:
+     static constexpr float CROSS_BACK_AT_START = 20.0f;   // this close to a crossed walkway's start, over again
+     static constexpr float CROSS_BELOW = 2.0f;            // this far under a walkway is under it, not on it
+     static constexpr uint32 CROSS_TIMEOUT_MS = 120000;    // a crossing not done by then is logged
++    static constexpr uint32 CROSS_GATHER_MS = 20000;      // waiting at its start for everyone this long at most
+     static constexpr float FLY_ARRIVED = 5.0f;            // this close to a fly item's point, landed
+     static constexpr float FLY_GATHER = 20.0f;            // the others' mounts this close to it before getting off
+     static constexpr uint32 FLY_MOUNT_WAIT_MS = 30000;    // longest wait for the others to mount before flying
+@@ -216,6 +217,7 @@ private:
+     uint32 _dropItem = UINT32_MAX;  // hole the leader jumped down while members may still be above
+     uint32 _crossItem = UINT32_MAX;  // walkway the group is walking over
+     uint32 _crossTry = UINT32_MAX;   // walkway being crossed, from the leader's walk to its start on
++    uint32 _crossGatheredItem = UINT32_MAX;  // the crossing everyone set out on
+     uint32 _crossSinceMs = 0;        // ...since
+     uint32 _crossLastMs = 0;         // last tick crossing; a gap restarts the clock
+     std::unordered_set<ObjectGuid> _held;  // members waiting at the hold point
