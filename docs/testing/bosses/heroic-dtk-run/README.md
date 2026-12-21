@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 三场第二簇坦萨最近 16.2 码，无雷霆风暴命中。古达克复现旧骷髅，尚无 ww3 同因证据。
+
 2026-12-21 [第 38 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) 5/5 零死亡击杀，大厅坦萨间隔均超过 10 码，第二簇窗口雷霆风暴未命中，继续查跨本仇恨和重复控制。
 
 2026-12-21 [统一回归第 37 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS.md) 8/8 零死亡击杀。7 场分离接怪点，雷霆风暴后转打萨满 0。另 1 场提前合流，坦克最低 12%。旧场标记根因暂缺证据。

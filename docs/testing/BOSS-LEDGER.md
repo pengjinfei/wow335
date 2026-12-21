@@ -8,7 +8,7 @@
 
 | 工作面 | 当前结果 | 状态与动作 |
 |---|---|---|
-| [英雄统一回归](../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) | 第 38 轮候选组 16/16 击杀，2 死，对照 6/6 零死亡击杀 | [第 39 轮](../investigations/heroic-unified-2026-12-16/fix30/PLAN-round39.md) 复验坦克先接怪与布隆亚姆防恐 |
+| [英雄统一回归](../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) | 第 39 轮候选 15/16 击杀，6 死、1 团灭，对照 6/6 零死亡 | [第 40 轮](../investigations/heroic-unified-2026-12-16/fix30/PLAN-round40.md) 单撤延后施控，复核旧骷髅和首接 |
 | [HoL整本](bosses/heroic-hol-run/README.md) | 2026-12-17 home-mbp，ws-hol-risk35，英雄 200 档、100 ms。r35+r36 同版 16/16 通关，1 死亡、1 跳过。1180 寻路修复后 32 场未再卡住。全图蒸汽非坦正伤从 76 次降至 15 次，仍有 1 次跨组连喷。下一步核对移动决策和坦克击退落点。 | [结果](../investigations/hol-risk-2026-12-15/RESULTS.md) |
 | [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | 12-15 h40+h41 连续 16/16 零死亡（ws-hos-1215i） | **稳定通关**；playerbots `6776da09`，证据 [hos-run-2026-12-14](../investigations/hos-run-2026-12-14/FINDINGS.md) |
 
