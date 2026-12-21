@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+2026-12-21 [统一回归第 35 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md) 8 场击杀，308–314 组萨满死于暗影虚空后雷霆风暴抢仇恨。另有同一目标 4 次变形跨度 56.099 秒，待核对骷髅转移。
+
 场景 `heroic-dtk-run-h5g`（入口起跑）/ `heroic-dtk-run-from-hall-h5g`（检查点：路线 250 码，第一大厅前）。
 roster `heroic5gear-n5talents-v2`（ilvl 200），全 bot，坦克以 playerbots `dungeon run` 带队。尾王先知萨隆亚，`KillOnBossState = 4`
 （实例登记 5 个遭遇，`DATA_NOVOS_CRYSTALS = 2` 夹在中间）。my-mac 运行，run id ≥100000。

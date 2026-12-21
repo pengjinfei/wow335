@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+2026-12-21 [统一回归第 35 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md) 18 场击杀，牧师死于 418 巡逻，法师死于 699 预控后未接住的三怪。分开核对单蛇回拉与控后输出。
+
 设计：[08-整本通关与AI带队](../../../08-整本通关与AI带队-设计.md)。第五个整本通关副本（map 604），阵容 `heroic5gear-n5talents-v2`（ilvl 200 档）。
 逐 boss 线见 [heroic-gd](../heroic-gd/README.md)。路线：`modules/mod-playerbots/data/dungeon-routes/604-gundrak.route`，
 由 `tools/route-gen/routegen.py 604 1830,1622,1372,1256,1222` 加 `tools/route-gen/overrides/604-gundrak.txt` 生成。

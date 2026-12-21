@@ -1,5 +1,7 @@
 # 项目接手
 
+2026-12-21 英雄统一回归第 35 轮 [44/44 击杀，41 场零死亡](investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md)。三次死亡复核为古达克 418 巡逻、699 预控开怪、达克萨隆大厅回拉后雷霆风暴抢仇恨。下一步按[第 36 轮方案](investigations/heroic-unified-2026-12-16/fix29/PLAN.md)回归 66 场。
+
 2026-12-19 夜 第二十轮回归跑完（[结论](investigations/heroic-unified-2026-12-16/fix25/FINDINGS.md)，ws-m26-1219，playerbots `3874f040`）：64 场 63 击杀 1 团灭、零死亡 61 场，因 1 次团灭未通过。三处失败（矿坑第二次伏击团灭、安卡赫特巡逻、之巅旋风斩）立项为第二十四轮（[方案和第一批结果](investigations/heroic-unified-2026-12-16/fix27/PLAN.md)）；紫罗兰监狱开怪第二十一到二十六轮见 [fix26](investigations/heroic-unified-2026-12-16/fix26/FINDINGS.md)。全部只在本地，未推送。
 
 2026-12-19 傍晚 第二十轮在 home-mbp 开跑（[方案](investigations/heroic-unified-2026-12-16/fix25/PLAN.md)，ws-m26-1219，playerbots `3874f040` 本地未推送）：安卡赫特放行移动中的暗影冲撞躲避、紫罗兰监狱补“等候时不走向目标”的找门范围；随后接 64 场全副本回归 hf1–hf8（home-mbp 进不了映像大厅，那 4 路改给安卡赫特和紫罗兰监狱）。结果未出。
