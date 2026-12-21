@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+2026-12-21 [统一回归第 36 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS-round36.md) 4 场零死亡击杀。750 组未再卡住，hm2/realm3 看到骷髅转到 #57，#56 只羊一次。第 34 轮旧日志无法确认初始骷髅。
+
 2026-12-21 [统一回归第 35 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md) 8 场击杀，308–314 组萨满死于暗影虚空后雷霆风暴抢仇恨。另有同一目标 4 次变形跨度 56.099 秒，待核对骷髅转移。
 
 场景 `heroic-dtk-run-h5g`（入口起跑）/ `heroic-dtk-run-from-hall-h5g`（检查点：路线 250 码，第一大厅前）。

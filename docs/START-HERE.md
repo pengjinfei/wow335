@@ -1,6 +1,8 @@
 # 项目接手
 
-2026-12-21 英雄统一回归第 35 轮 [44/44 击杀，41 场零死亡](investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md)。三次死亡复核为古达克 418 巡逻、699 预控开怪、达克萨隆大厅回拉后雷霆风暴抢仇恨。下一步按[第 36 轮方案](investigations/heroic-unified-2026-12-16/fix29/PLAN.md)回归 66 场。
+2026-12-21 [英雄统一回归第 36 轮通过](investigations/heroic-unified-2026-12-16/fix29/FINDINGS-round36.md)。ws-m42-1220，playerbots `68af7efe`。16 本 66 场全部零死亡击杀，三台已空闲。首次本机启动 lm1 中断，整批重跑为 lm1r，遗留 ID 见 chain_x.sh。下一步优先验证古达克 377 单蛇干岸接战。
+
+2026-12-21 英雄统一回归第 35 轮 [44/44 击杀，41 场零死亡](investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md)。三次死亡复核为古达克 418 巡逻、699 预控开怪、达克萨隆大厅回拉后雷霆风暴抢仇恨。
 
 2026-12-19 夜 第二十轮回归跑完（[结论](investigations/heroic-unified-2026-12-16/fix25/FINDINGS.md)，ws-m26-1219，playerbots `3874f040`）：64 场 63 击杀 1 团灭、零死亡 61 场，因 1 次团灭未通过。三处失败（矿坑第二次伏击团灭、安卡赫特巡逻、之巅旋风斩）立项为第二十四轮（[方案和第一批结果](investigations/heroic-unified-2026-12-16/fix27/PLAN.md)）；紫罗兰监狱开怪第二十一到二十六轮见 [fix26](investigations/heroic-unified-2026-12-16/fix26/FINDINGS.md)。全部只在本地，未推送。
 
