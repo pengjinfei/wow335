@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round45.md) 7 场零死亡，有 2 次闷棍重叠均先标先杀参战者。两次远距躲圈未折返吃顺劈。
+
 [第 44 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round44.md) 4 场零死亡，第二簇风暴未命中，远距躲圈待验。[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round45.md) 检查熔岩爆裂。
 
 [第 43 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 7 场零死亡，第二簇风暴 3 命中无转向。远距虚空样本不足。其他位置仍需查已结算的连续爆发。

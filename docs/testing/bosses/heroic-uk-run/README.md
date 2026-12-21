@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round45.md) 3/4，hn9/realm5 中止。近怪闷棍后坦克原地 17 次拉看不见的铁盔。[第 46 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round46.md) 验证侧移开怪。
+
 [第 44 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round44.md) 3 场零死亡，4/4 重叠时先处理参战目标。
 
 [第 43 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 4 场零死亡，3 次闷棍与参战受控者重叠，均先转已参战者，后清闷棍。

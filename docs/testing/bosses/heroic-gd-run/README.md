@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round45.md) 11 场零死亡，全部清鱼后先拉犀牛，仍有 2 场桥下采样。699 变形未抢先，另有 3 次非坦先接。
+
 [第 44 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round44.md) 15 场零死亡。377 均未丢视线，699 有萨满、法师各一次先接。旧水边 6/11 放弃集合，坡岸 1/4。[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round45.md) 复核首次到位。
 
 [第 43 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 10/11。813 一次 18 次原地拉不可见目标，300 秒中止。水池实际清鱼 3/10。[视线探针](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-pull-los.md)。
