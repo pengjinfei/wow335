@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 10/10。ln6/realm2 治疗躲暗影虚空后下坡失去视线，回头穿坦吃顺劈，牧坦死亡。对照 hn6/realm6 仍先选脱战目标，候选未遇重叠。[躲圈实测](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-sight.md)。
+
 [第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 三场第二簇无风暴命中。hn5/realm6 因闷棍目标未参战、月亮不转火停 300 秒。[第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round42.md) 复核。
 
 [第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 三场第二簇无雷霆风暴命中，未出现末怪长时间反复控制。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 继续验证末怪转火。

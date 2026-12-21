@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 4 场零死亡，hn6/realm4 出现先转脱战目标，未确认闷棍重叠。继续观察。
+
 [第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 两场先放未参战的 #9，后杀已接战的 #47。与达克萨隆对照。
 
 [第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 两场零死亡。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 验证战中转火和先接后控。
