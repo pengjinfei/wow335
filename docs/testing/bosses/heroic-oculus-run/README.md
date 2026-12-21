@@ -1,5 +1,7 @@
 # 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
 
+2026-12-21 [第 38 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) hn2/realm8 零死亡击杀，5 人过桥，无桥上读条。
+
 2026-12-21 [统一回归第 37 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS.md) 2/2 零死亡击杀，10 人均过入口桥，桥上无读条，保留跟踪。
 
 2026-12-21 [统一回归第 36 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS-round36.md) 4 场零死亡击杀。入口桥 20 人全部通过，最晚 25.027 秒，未见坠落或跟随被拒。伊洛姆战后仍场均受伤 14915，最晚 +47 秒。

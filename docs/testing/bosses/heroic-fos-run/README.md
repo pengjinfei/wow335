@@ -1,5 +1,7 @@
 # 英雄灵魂洪炉 / 整本通关 / `heroic-fos-run-h5g`
 
+2026-12-21 [第 38 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) hn2/realm7 击杀，牧师死于恐惧后出圈。冷却已在上一组小怪使用。[下轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round39.md) 在首领房内为自己预留防恐。
+
 设计：[08-整本通关与AI带队](../../../08-整本通关与AI带队-设计.md)。第六个整本副本（map 632），阵容 `heroic5gear-n5talents-v2`（ilvl 200 档）。
 逐 boss 线见 [heroic-fos](../heroic-fos/README.md)。路线：`modules/mod-playerbots/data/dungeon-routes/632-forge-of-souls.route`，
 由 `tools/route-gen/routegen.py 632 1856,2702,1233,1124` 加 `tools/route-gen/overrides/632-forge-of-souls.txt` 生成。
