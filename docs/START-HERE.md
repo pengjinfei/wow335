@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-21 [第 40 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 撤回组 16 场、岸上拉怪组 6 场分别零死亡。[第 41 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 复验中立误标、坦克先接和过桥前上岸。
+
 2026-12-21 [第 39 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 候选 15/16 击杀，6 死、1 团灭。脱战旧骷髅阻断转火。[第 40 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round40.md) 单撤 3415f3bd，复跑两台 Mac 的 16 场。
 
 2026-12-21 [第 38 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) 回退组 6/6 零死亡击杀，候选组 16/16 击杀，2 死。水中回拉改善，预控未通过。[第 39 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round39.md) 分开验证坦克先接怪与治疗保留防恐。

@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 单撤后 6 场无死亡，仍有中立蛇误标。另 6 场都在西岸接到冲锋，2 场仍见桥下位置。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 验上岸和标记。
+
 [第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 骷髅滞留阻断末怪转火，另有缠绕和桥上冲锋死亡。[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round40.md) 单撤延后控制。
 
 2026-12-21 [第 38 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) 单蛇候选 8 场丢视线 0，对照 2/6。hn2/realm6 法师死，治疗和输出停火无法消除变形引发的呼救。下轮坦克先开。

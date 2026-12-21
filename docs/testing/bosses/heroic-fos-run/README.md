@@ -1,5 +1,7 @@
 # 英雄灵魂洪炉 / 整本通关 / `heroic-fos-run-h5g`
 
+[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 五场治疗自保均生效，未采到恐惧和风暴伤害。前轮法师死亡另见 H5-17。
+
 [第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 五场牧师自保，风暴伤害 0，另有法师在中心被 69050 击杀。
 
 2026-12-21 [第 38 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round38.md) hn2/realm7 击杀，牧师死于恐惧后出圈。冷却已在上一组小怪使用。[下轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round39.md) 在首领房内为自己预留防恐。

@@ -25,9 +25,11 @@ def inspect(lane):
                     if 1750 <= x <= 1810 and 730 <= y <= 765 and z < 114:
                         (returned if src in bank else below).add(src)
             if start is None and detail.startswith("creature_engage:") and "spawn_id=127207 " in detail:
-                if dst not in pos or tank not in pos:
+                if tank not in pos:
                     return
                 start, first = t, dst
+                positioned = dst in pos
+                low = sum(p[2] < 114 for p in pos.values())
                 rhino = float(detail.split(" pos=")[1].split(",")[0])
                 tx, _, tz = pos[tank]
             if start is None:
@@ -39,12 +41,12 @@ def inspect(lane):
     if first is not None:
         print(lane.parent.name, lane.name, round(rhino), round(tx, 1), round(tz, 1),
               int(tank == first), int(charge == first), int(first in below), len(below), len(returned),
-              len(deaths), len(bank))
+              len(deaths), len(bank), low, int(positioned))
 
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    print("batch lane rhinoX tankX tankZ tankFirst firstCharged firstBelow belowBefore belowAfter dead30 across90")
+    print("batch lane rhinoX tankX tankZ tankFirst firstCharged firstBelow belowBefore belowAfter dead30 across90 lowAtPull firstHasPosition")
     for batch in sys.argv[2:] or sorted(p.parent.name for p in root.glob("*/closure.json")):
         for terminal in sorted((root / batch).glob("realm*/terminal.json")):
             if json.loads(terminal.read_text())["scenario"].startswith("heroic-gd-"):

@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 两场零死亡。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 验证战中转火和先接后控。
+
 [第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 两场零死亡，[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round40.md) 复测恢复预控后的首接。
 
 设计：[08-整本通关与AI带队](../../../08-整本通关与AI带队-设计.md)。阵容同因格瓦尔 h5g（ilvl 200 档）。
