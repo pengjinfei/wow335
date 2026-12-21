@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 11 场零死亡。377 单蛇 10 次实拉无丢视线，1 次跳项。1150 三次放弃，2 场萨满先接。[坡岸实测](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-bank.md) 和[撤回验证](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round42.md)。
+
 [第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 单撤后 6 场无死亡，仍有中立蛇误标。另 6 场都在西岸接到冲锋，2 场仍见桥下位置。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 验上岸和标记。
 
 [第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 骷髅滞留阻断末怪转火，另有缠绕和桥上冲锋死亡。[第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round40.md) 单撤延后控制。

@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 三场第二簇无风暴命中。hn5/realm6 因闷棍目标未参战、月亮不转火停 300 秒。[第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round42.md) 复核。
+
 [第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 三场第二簇无雷霆风暴命中，未出现末怪长时间反复控制。[第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round41.md) 继续验证末怪转火。
 
 [第 39 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round39.md) 三场第二簇坦萨最近 16.2 码，无雷霆风暴命中。古达克复现旧骷髅，尚无 ww3 同因证据。
