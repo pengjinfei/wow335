@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-21 [第 37 轮专项](investigations/heroic-unified-2026-12-16/fix30/FINDINGS.md) 14/22 击杀，8 次古达克干岸卡位，零死亡。已撤回该站位。[第 38 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round38.md) WSL 只回退站位，两台 Mac 验证跨本改动。详见清单 H5-01 至 05、22、23。
+
 2026-12-21 [英雄统一回归第 36 轮通过](investigations/heroic-unified-2026-12-16/fix29/FINDINGS-round36.md)。ws-m42-1220，playerbots `68af7efe`。16 本 66 场全部零死亡击杀，三台已空闲。首次本机启动 lm1 中断，整批重跑为 lm1r，遗留 ID 见 chain_x.sh。下一步优先验证古达克 377 单蛇干岸接战。
 
 2026-12-21 英雄统一回归第 35 轮 [44/44 击杀，41 场零死亡](investigations/heroic-unified-2026-12-16/fix29/FINDINGS.md)。三次死亡复核为古达克 418 巡逻、699 预控开怪、达克萨隆大厅回拉后雷霆风暴抢仇恨。
