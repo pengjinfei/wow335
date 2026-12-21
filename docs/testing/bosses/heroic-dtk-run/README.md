@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 44 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round44.md) 4 场零死亡，第二簇风暴未命中，远距躲圈待验。[第 45 轮](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round45.md) 检查熔岩爆裂。
+
 [第 43 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 7 场零死亡，第二簇风暴 3 命中无转向。远距虚空样本不足。其他位置仍需查已结算的连续爆发。
 
 [第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 10/10。ln6/realm2 治疗躲暗影虚空后下坡失去视线，回头穿坦吃顺劈，牧坦死亡。对照 hn6/realm6 仍先选脱战目标，候选未遇重叠。[躲圈实测](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-sight.md)。
