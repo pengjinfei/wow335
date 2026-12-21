@@ -10,6 +10,7 @@
 | 推进一个 boss | 该 boss 的 `bosses/<scenario>/README.md` → [`LESSONS.md`](LESSONS.md) → [`WORKFLOW.md`](WORKFLOW.md) |
 | 新建 5 人或团队 campaign | [`CAMPAIGN-TEMPLATE.md`](CAMPAIGN-TEMPLATE.md) → [`BOSS-TEMPLATE.md`](BOSS-TEMPLATE.md) → [`WORKFLOW.md`](WORKFLOW.md) |
 | 查历史论证 | `archive/` 的冻结入口，或对应 boss README 的历史章节 |
+| 查英雄五人本问题、证据和修复进度 | [HEROIC-5P-BUGS.md](HEROIC-5P-BUGS.md) |
 | 查跨 boss 缺陷/方法 | [`LESSONS.md`](LESSONS.md)、[`SOURCE-COVERAGE.md`](SOURCE-COVERAGE.md) |
 | 查已识别、未排期的后续优化项 | [`BACKLOG.md`](BACKLOG.md) |
 
