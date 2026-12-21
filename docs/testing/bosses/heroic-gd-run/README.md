@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 43 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 10/11。813 一次 18 次原地拉不可见目标，300 秒中止。水池实际清鱼 3/10。[视线探针](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-pull-los.md)。
+
 [第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 6 场零死亡，377 无丢视线，699 六场均坦克先接和先伤。单撤 1150 后六场接犀牛时都仍有人在低处。[坡岸候选](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-bank.md)。
 
 [第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 11 场零死亡。377 单蛇 10 次实拉无丢视线，1 次跳项。1150 三次放弃，2 场萨满先接。[坡岸实测](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-bank.md) 和[撤回验证](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-round42.md)。

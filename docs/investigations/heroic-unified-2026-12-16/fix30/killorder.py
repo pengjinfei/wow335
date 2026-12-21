@@ -47,7 +47,8 @@ for batch in sys.argv[1:]:
                         if aura != b'51724' or idle in engaged:
                             continue
                         for active_target in held:
-                            if active_target in engaged and active_target not in dead and changes[src] in (idle, active_target):
+                            if (active_target != src and active_target in engaged and active_target not in dead
+                                    and changes[src] in (idle, active_target)):
                                 windows.append((src, idle, active_target))
                 dead.setdefault(src, int(t))
                 held.pop(src, None)

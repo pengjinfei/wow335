@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-21 [第 43 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round43.md) 21/22，零死亡，古达克拉怪视线中止，7 次放弃水池。[第 44 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round44.md) 两个对照和选怪验证。
+
 2026-12-21 [第 42 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 22/22，21 场零死亡。达克萨隆治疗下坡折返，牧坦死亡。[第 43 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round43.md) 复核转标、治疗视线、集合、弹道和坡岸。
 
 2026-12-21 [第 41 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) 21/22 击杀，零死，达克萨隆脱战骷髅中止。[第 42 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round42.md) 分开检验转火顺序和西岸集合。
