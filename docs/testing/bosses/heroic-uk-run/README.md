@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场击杀。hfull472/realm5 牧师被咆哮和反伤击杀，法师解咒遭拒。
+
 [英格瓦悲哀打击复核](../../../investigations/heroic-unified-2026-12-16/fix30/PLAN-cure.md) 第 47 轮 hfull472/realm5 牧师死于咆哮与反伤，已单列驱散时机验证。
 
 [第 46 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round46.md) 16 场全部零死亡，3 次 1084 显式拉怪均一次，尚无横移实测。[回查](../../../investigations/heroic-unified-2026-12-16/fix30/OFFLINE-round46.md) 725 有一次未接战到时限后恢复。

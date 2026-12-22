@@ -25,3 +25,12 @@ python3 fix30/check_cure.py "$M/data/world/dbc"
 python3 fix30/woe.py "$D" ln10 hn10 wn10 lfull472 hfull472 wfull471 wfull472
 python3 fix30/woe.py "$D" lcure49 hcure49 wcure49
 ```
+
+补充逐次指标。ln10/realm3 在 2212.266 秒命中，266 毫秒后已记录 475，整场未采到光环。以 59735 对坦克命中为起点，统计同一坦克在刷新、10 秒到期和终端三者最早者之前首次收到法师 475 的延迟。两种法术都要求 miss=0。该窗口是观察上限，不能当成光环持续时间，施法记录也不能单独证明解除了这条诅咒。按同窗口另计牧师受到的 59736 正伤害。
+
+[同版 20 场逐次数据](woe-base-hits.tsv)共 42 次命中，34 次见到 475，已响应的中位数为 2197 毫秒。只取能观察满 2.5、4、6 秒的命中，在对应时限前响应的分别为 25/35、31/33、30/32。比较时沿用这三个分母规则，单列不满时限的战斗尾段。原有光环表不变。
+
+```bash
+python3 fix30/woe.py --hits "$D" ln10 hn10 wn10 lfull472 hfull472 wfull471 wfull472
+python3 fix30/woe.py --hits "$D" lcure49 hcure49 wcure49
+```

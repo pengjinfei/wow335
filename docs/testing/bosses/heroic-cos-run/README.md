@@ -1,5 +1,7 @@
 # 英雄净化斯坦索姆整本通关（map 595，2026-12-07 起）
 
+[第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场均接战两位波次首领，三场 60 有超时日志。
+
 > 分支：管理库、playerbots、raidtest 均为 `backlog/cos`（基于 12-06 同步后的 main / dev）。ilvl 200 档，100 ms 测试配置。
 > 前置：五个 boss 隔离战各 5/5（[heroic-cos](../heroic-cos/README.md)、[SURVEY](../heroic-cos/SURVEY.md)）。
 > 参考：mod-dungeon-clear `Data/Events/CullingOfStratholmeEvents.cpp`、`Overrides/CullingOfStratholmeDriver.cpp`、`Util/DcCosWaveDecision.h`。
