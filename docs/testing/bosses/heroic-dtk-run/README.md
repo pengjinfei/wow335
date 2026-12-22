@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 七场零死亡，301 盗贼中顺劈 13 次，均值下降但仍有暴露。
+
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场击杀，wfull523/realm1 的盗贼贴坦吃四记 51917 死亡。第二簇四场无雷霆风暴命中。
 
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场第二簇均无雷霆风暴命中，lfull472/realm7 的熔岩爆裂后另有普攻风险。

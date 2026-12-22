@@ -1,5 +1,7 @@
 # 英雄艾卓-尼鲁布 / 整本通关 / `heroic-an-run-h5g`
 
+[第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 八场全零死亡。拒绝四个丢失接触的转向点，仍有短暂丢视线和独立的切怪空档。
+
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场通关。hfull521/realm2 防骑转向后丢视线，连续 12 帧非战斗策略，法师在镜像结束附近被首领击杀。H5-40、41。
 
 **2026-12-16 本机入口复验**。ws-an-1216h 配 I 路线连续两批 8/8，零死亡、零中止。哈多诺克斯无复位和持续增援，18 次践踏读条非坦零命中。见[调查与逐场验收](../../../investigations/an-regress-2026-12-16/FINDINGS.md)。
