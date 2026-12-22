@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场全通。震地者到 699 间隔均超 30 秒，坦牧最远 39.1 码。取消一次活体魔精接近。八次冲锋未见大幅掉层，原巡逻超时和元素中止仍待复核。
+
 [第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 七场六通关。元素冲锋掉层中止一场。活体魔精实际取消一次，随后重拉。
 
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场一次团灭。放弃追巡逻后仍移动，521 毫秒内连带下一组。

@@ -1,5 +1,7 @@
 # 英雄岩石大厅 / 斯约尼尔·塑铁者（Sjonnir the Ironshaper）
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四次短环盗贼最多两跳，合并专项四跳以上 1/11。hfull583/realm2 长环近墙退不出去，六跳 13319。
+
 [第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 短环盗贼至少四跳 1/7，长环七次均仅一跳。
 
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场全本一死。20% 后短环不触发既有避让。

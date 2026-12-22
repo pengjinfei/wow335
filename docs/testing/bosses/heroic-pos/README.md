@@ -1,5 +1,7 @@
 # 英雄萨隆矿坑（Pit of Saron，map 658）
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 上层双目标 4/4，23 条寒冰箭有六条打到牧师。四轮合计 20 场 25 条，持续保护治疗的效果仍不明确。
+
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 上层两只均为打断目标 3/4，保护治疗仍需复验。
 
 [第 55 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round55.md) 11 场全击杀。巡逻接战间隙和加弗斯特各死一次。上层双目标覆盖 7/11，仍待提高。

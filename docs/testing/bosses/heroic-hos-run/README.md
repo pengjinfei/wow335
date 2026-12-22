@@ -1,5 +1,7 @@
 # 英雄岩石大厅整本：当前状态
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场全通，两场有人死亡。法庭嘲讽过后牧师被追死，克莱斯塔卢斯碎裂同刻三人合计对盗贼造成 16998。斯约尼尔无死亡。
+
 [第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 七场斯约尼尔无人死亡。另有 611 支配萨满闪电链击杀法师。
 
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 斯约尼尔短环与闪电链叠加，盗贼死亡。

@@ -1,5 +1,7 @@
 # 英雄古达克 · 德拉克瑞巨像 Drakkari Colossus（29307）
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场通关，八次冲锋后五秒内均未下降超过十码。hfull582/realm4 目的地 Z133.54，实测最低 138.18。H5-50 仍待定位。
+
 [第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) lring57/realm8 元素冲锋掉层，63% 血停滞，巨像冻结。
 
 ## 接手摘要

@@ -1,5 +1,7 @@
 # 英雄艾卓-尼鲁布 / 整本通关 / `heroic-an-run-h5g`
 
+[第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场未见首领转向后丢失。hfull583/realm4 在 1.49 码出现连续 12 帧非战斗和两次切换。
+
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场未见转向后丢失视线。
 
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场 154 个盯坦采样无退战，一场反复拒绝同一个转向点。
