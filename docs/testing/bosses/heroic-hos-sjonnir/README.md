@@ -1,5 +1,7 @@
 # 英雄岩石大厅 / 斯约尼尔·塑铁者（Sjonnir the Ironshaper）
 
+[第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 短环盗贼至少四跳 1/7，长环七次均仅一跳。
+
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场全本一死。20% 后短环不触发既有避让。
 
 状态：**稳定击杀（隔离）** —— 2026-09-24 隔离 boss 战基线 **5/5 击杀**（run814–818，1 次死亡）。正常规则同实例续链仍为框架阻断（见下文原审计），本结论只代表隔离形态。

@@ -1,5 +1,7 @@
 # 英雄古达克 · 德拉克瑞巨像 Drakkari Colossus（29307）
 
+[第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) lring57/realm8 元素冲锋掉层，63% 血停滞，巨像冻结。
+
 ## 接手摘要
 
 - 场景 `heroic-gd-colossus-n5` 已建；run651–652 的同口径样本为 **5/5 零死亡击杀**，64.374–68.137 秒；隔离 boss 战基线通过。

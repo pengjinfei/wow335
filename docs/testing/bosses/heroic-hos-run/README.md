@@ -1,5 +1,7 @@
 # 英雄岩石大厅整本：当前状态
 
+[第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 七场斯约尼尔无人死亡。另有 611 支配萨满闪电链击杀法师。
+
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 斯约尼尔短环与闪电链叠加，盗贼死亡。
 
 [第 55 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round55.md) 5 场全击杀，零死亡。未触发危险复生。

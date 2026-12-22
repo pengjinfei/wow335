@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 57 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 七场六通关。元素冲锋掉层中止一场。活体魔精实际取消一次，随后重拉。
+
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场一次团灭。放弃追巡逻后仍移动，521 毫秒内连带下一组。
 
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，单蛇回撤两场治疗等待，未见短间隔巡逻。
