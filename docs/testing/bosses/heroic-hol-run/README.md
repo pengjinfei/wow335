@@ -1,5 +1,7 @@
 # 英雄闪电大厅整本通关
 
+[第 48 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round48.md) 22 场全击杀，21 场零死亡。两场 N1 下层，一场先锋冲锋连拉三死，一场 1205 漏怪。
+
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场击杀，萨满在坑内死两次。收批后本机和 WSL 备份旧网格，三机对齐 N1，效果待验。
 
 [第 47 轮炉渣坑](../../../investigations/heroic-unified-2026-12-16/fix30/SLAG-round47.md) 本机与 WSL 仍为旧网格。lfull471/realm2 萨满死亡两次，一次在复生后。与蒸汽怪分开统计。

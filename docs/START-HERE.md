@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-22 [第 48 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round48.md) 闪电大厅 22/22，21 场零死亡。N1 仍有两场下层采样，另有一场冲锋连拉死三人、一场 1205 漏怪。城堡驱散和拉怪计时分别验证。
+
 2026-12-22 [第 47 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 16 本 66 场全击杀，63 场零死亡，4 次死亡均已复盘。已恢复三机测试和四线程增量编译。接下来先验证 602 网格，再验证队友驱散。
 
 2026-12-22 已恢复，[第 47 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round47.md)沿用 5b3327c4 进行 16 本 66 场回归。H5-30 [同组接战复查](investigations/heroic-unified-2026-12-16/fix30/GROUP-contact.md)将巡逻、坡道和预控分开核验。
