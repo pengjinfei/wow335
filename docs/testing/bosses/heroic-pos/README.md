@@ -1,5 +1,7 @@
 # 英雄萨隆矿坑（Pit of Saron，map 658）
 
+[第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 上层两只均为打断目标 3/4，保护治疗仍需复验。
+
 [第 55 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round55.md) 11 场全击杀。巡逻接战间隙和加弗斯特各死一次。上层双目标覆盖 7/11，仍待提高。
 
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 上层两次打断都落在 #424，另一只冰骸四次寒冰箭击杀牧师。

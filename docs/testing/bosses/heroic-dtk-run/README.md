@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场盗贼中六次顺劈。
+
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，首簇顺劈共七次，其中一场五次，坦克移动后盗贼未再次离开正面。
 
 [第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 七场零死亡，301 盗贼中顺劈 13 次，均值下降但仍有暴露。

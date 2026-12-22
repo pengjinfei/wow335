@@ -1,5 +1,7 @@
 # 英雄艾卓-尼鲁布 / 整本通关 / `heroic-an-run-h5g`
 
+[第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场未见转向后丢失视线。
+
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场 154 个盯坦采样无退战，一场反复拒绝同一个转向点。
 
 [第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 八场全零死亡。拒绝四个丢失接触的转向点，仍有短暂丢视线和独立的切怪空档。

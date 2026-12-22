@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场一死。牧师在解咒前 98 毫秒死亡。
+
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，七次诅咒中六次见解咒，另一次只有 775 毫秒观察时间。
 
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，10 次诅咒都见解咒，未记录台边紧急绕背，不销项。

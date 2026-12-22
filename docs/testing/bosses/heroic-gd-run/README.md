@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场一次团灭。放弃追巡逻后仍移动，521 毫秒内连带下一组。
+
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，单蛇回撤两场治疗等待，未见短间隔巡逻。
 
 [第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 七场击杀，394 都由坦克先接。240 下坡法师越过防骑后遭三蛇击杀。
