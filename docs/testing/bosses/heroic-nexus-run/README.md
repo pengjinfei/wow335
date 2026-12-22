@@ -1,5 +1,7 @@
 # 英雄魔枢 / 整本通关 / `heroic-nexus-run-h5g`
 
+[第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡。14 条拉怪点等候汇总无同项跳过，hfull523/realm5 法师先接后降至 13.4%。
+
 [第 41–46 轮离线复核](../../../investigations/heroic-unified-2026-12-16/fix30/OFFLINE-round46.md) wn5/realm6 法师先接三怪，418 毫秒内承伤 14262，最低 13.4%。跟踪 H5-30。
 
 2026-12-21 [统一回归第 36 轮](../../../investigations/heroic-unified-2026-12-16/fix29/FINDINGS-round36.md) 4 场零死亡击杀。等待坦克蓝每场 2–4 次，未复现 2336 长停。无水且蓝低于 10% 时能否开怪仍未验证。

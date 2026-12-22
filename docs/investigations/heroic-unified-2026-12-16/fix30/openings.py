@@ -88,7 +88,8 @@ def inspect(lane, key, pack=PACK):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
-    packs = {'699': PACK, '1030': {127201, 127202, 127203}}
+    packs = {'377': {127019}, '394': {127045, 127058}, '418': {127013, 127023, 127024},
+             '699': PACK, '1030': {127201, 127202, 127203}}
     group = sys.argv.pop(2).split('=')[1] if sys.argv[2].startswith('--group=') else '699'
     print(f'batch lane key ms spawn first quiet age tankDist victimDist closing spell tankHit partyHit pack{group} patrolDelta victimDistNow nearestNow threat1 damage3 hp5 tankStep victimStep')
     for batch in sys.argv[2:]:

@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-22 [第 52 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 16 本 66 场全击杀，64 场零死亡，零中止、零团灭。艾卓尼鲁布转向丢视线、达克萨隆贴坦顺劈和古达克治疗回撤优先。
+
 2026-12-22 [第 51 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round51.md) 城堡 22 场全零死亡，没有复现英格瓦台边重击。第 52 轮用 af6c82be 验证 16 本 66 场。
 
 2026-12-22 [第 50 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round50.md) 闪电大厅 22/22 零死亡，符文师 22/22 接战，无跳过。五场冲锋后仍连拉。

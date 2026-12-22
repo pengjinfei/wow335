@@ -1,5 +1,7 @@
 # 英雄灵魂洪炉 / 整本通关 / `heroic-fos-run-h5g`
 
+[第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡。839 位置仍有 11 次非坦低于 40% 的窗口主要受到 69050 伤害。
+
 [第 41 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round41.md) ln5/realm6 防恐自保触发，未中风暴。
 
 [第 40 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round40.md) 五场治疗自保均生效，未采到恐惧和风暴伤害。前轮法师死亡另见 H5-17。

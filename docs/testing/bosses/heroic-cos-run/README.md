@@ -1,5 +1,7 @@
 # 英雄净化斯坦索姆整本通关（map 595，2026-12-07 起）
 
+[第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，三次重复波次超时，四场均见 26529、26530 接战。
+
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场均接战两位波次首领，三场 60 有超时日志。
 
 > 分支：管理库、playerbots、raidtest 均为 `backlog/cos`（基于 12-06 同步后的 main / dev）。ilvl 200 档，100 ms 测试配置。

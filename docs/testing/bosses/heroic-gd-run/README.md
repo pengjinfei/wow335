@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，377、418、699 坦克首接。394 一次牧师先接，另一次过桥坦克短暂到桥下，全员登岸。
+
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场零死亡，377、394、418 全由坦克先接，699 有一次牧师先接。登岸前三人曾在桥下。
 
 [1030 坡道复核](../../../investigations/heroic-unified-2026-12-16/fix30/GROUP-contact.md) 57 场中坦克首接 42 次，变形先开 4 次，另 11 次队员先接。继续核对视线和坡道跟随。
