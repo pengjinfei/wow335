@@ -1,5 +1,7 @@
 # 英雄闪电大厅整本通关
 
+[第 47 轮炉渣坑](../../../investigations/heroic-unified-2026-12-16/fix30/SLAG-round47.md) 本机与 WSL 仍为旧网格。lfull471/realm2 萨满死亡两次，一次在复生后。与蒸汽怪分开统计。
+
 场景 `heroic-hol-run-h5g`（入口 → 洛肯，boss state 2），路线 `602-halls-of-lightning.route`，覆盖 `tools/route-gen/overrides/602-halls-of-lightning.txt`。
 节点链 `1823,926,1383,2266,1591>1384@110:211`：沃尔坎到艾欧纳之间没有存好的路径，生成器新增路径切片 `S>T@a:b`。
 
