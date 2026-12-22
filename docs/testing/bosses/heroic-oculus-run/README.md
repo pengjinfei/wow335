@@ -1,5 +1,7 @@
 # 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 落地前法师偷到充能皮肤，落地时自动命中两只构造体后被击杀。
+
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，入口桥无坠落，出发等待 3542–4548 毫秒。
 
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场过桥未见坠落，等待 2264–4555 毫秒。

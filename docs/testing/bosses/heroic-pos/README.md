@@ -1,5 +1,7 @@
 # 英雄萨隆矿坑（Pit of Saron，map 658）
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 上层两次打断都落在 #424，另一只冰骸四次寒冰箭击杀牧师。
+
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场击杀。lfull473/realm7 坦克先接 1586，但四怪吃到治疗仇恨后先杀牧师，见 H5-34。
 
 > 2026-09-26，ilvl 200 档（`heroic5gear-n5talents-v1`），隔离 boss 战，`MasterlessAvoidAoe=1`。勘察见 [SURVEY](SURVEY.md)。

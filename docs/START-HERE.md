@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-22 [第 54 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 已停止。三项站位改动 252fb2ec 完成 16 本回归，66 场全击杀，零团灭、零中止，60 场零死亡，未达到 63 场门槛。七次死亡已逐例核对，继续前先读结论和缺陷清单。
+
 2026-12-22 [第 53 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 三项站位专项 22 场全击杀，21 场零死亡。古达克法师跟随越过坦克。用 252fb2ec 完成同分配跨本复验。
 
 2026-12-22 [第 52 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 16 本 66 场全击杀，64 场零死亡，零中止、零团灭。艾卓尼鲁布转向丢视线、达克萨隆贴坦顺劈和古达克治疗回撤优先。

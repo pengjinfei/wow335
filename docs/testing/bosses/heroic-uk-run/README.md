@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，七次诅咒中六次见解咒，另一次只有 775 毫秒观察时间。
+
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，10 次诅咒都见解咒，未记录台边紧急绕背，不销项。
 
 [第 51 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round51.md) 22 场全零死亡，未见同类台边重击。43 次诅咒命中有 42 次解咒响应。

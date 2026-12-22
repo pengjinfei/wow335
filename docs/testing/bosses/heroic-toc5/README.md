@@ -1,5 +1,7 @@
 # 英雄冠军的试炼（Trial of the Champion，map 650）
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 整本回归两场死亡分别为骑战法师和黑骑士标记牧师。下文为历史隔离测试。
+
 > 2026-09-26，ilvl 200 档（`heroic5gear-n5talents-v1`），**隔离 boss 战**，`MasterlessAvoidAoe=1`，策略 `wotlk-toc`。勘察见 [SURVEY](SURVEY.md)。
 
 ## 隔离方式

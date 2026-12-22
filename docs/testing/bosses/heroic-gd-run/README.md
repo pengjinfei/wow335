@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 四场零死亡，单蛇回撤两场治疗等待，未见短间隔巡逻。
+
 [第 53 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round53.md) 七场击杀，394 都由坦克先接。240 下坡法师越过防骑后遭三蛇击杀。
 
 [第 52 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round52.md) 四场零死亡，377、418、699 坦克首接。394 一次牧师先接，另一次过桥坦克短暂到桥下，全员登岸。

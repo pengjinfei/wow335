@@ -1,5 +1,7 @@
 # 英雄乌特加德之巅整本通关（my-mac）
 
+[第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 狼锁定牧师时两发以萨满为目标的多重射击波及牧师，叠伤致死。
+
 ## 2026-11-05 共享导航恢复（最终五场已闭合）
 
 playerbots新分支 `codex/post-merge-stalls-1105` 的 `46c6c853`，最终ws-postmerge-stalls-1105（SHA9e0b0fe4…），core162f697b6 / raidtest ab1ce4e；Heroic、heroic5gear-n5talents-v2、cheat=0、原入口整本，U1固定realm2/5/6/7/8共五场，于13:27:20开始、13:54:12全部自然闭合，无人工聊天/移动/策略命令；**2/5通关、3wipe、无入口卡死中止**，两场斯卡迪走廊团灭、一场伊米隆团灭。旧观测D1为2/3（1 wipe），与旧sync1104b的2/4及本批独立记账。
