@@ -2,7 +2,9 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
-2026-12-21 [第 46 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round46.md) 三机 22 场全击杀，无死亡、团灭或中止。**暂停开新批次，只做分析**。本机保留 chain.stop。66 场新版本全本回归未启动。[132 场离线复核](investigations/heroic-unified-2026-12-16/fix30/OFFLINE-round46.md)优先查领队已停步时跟随队员提前接怪。
+2026-12-22 已恢复，[第 47 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round47.md)沿用 5b3327c4 进行 16 本 66 场回归。H5-30 [同组接战复查](investigations/heroic-unified-2026-12-16/fix30/GROUP-contact.md)将巡逻、坡道和预控分开核验。
+
+2026-12-21 [第 46 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round46.md) 三机 22 场全击杀，无死亡、团灭或中止。当晚按要求暂停。[132 场离线复核](investigations/heroic-unified-2026-12-16/fix30/OFFLINE-round46.md)优先查领队已停步时跟随队员提前接怪。
 
 2026-12-21 [第 45 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round45.md) 21/22，城堡 1031 停滞，水池 11/11 清鱼。[第 46 轮](investigations/heroic-unified-2026-12-16/fix30/PLAN-round46.md) 验证坦克在视线被挡时横移。
 

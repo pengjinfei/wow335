@@ -14,7 +14,7 @@ def point(s):
     return tuple(map(float, s.split()[0].split(',')))
 
 
-def inspect(lane, key):
+def inspect(lane, key, pack=PACK):
     players = {}
     for r in sorted(lane.glob('rosters/*-slot-*.tsv')):
         fields = dict(x.split('\t', 1) for x in r.read_text().splitlines() if '\t' in x)
@@ -68,7 +68,7 @@ def inspect(lane, key):
     patrol = next((t for t, _, _, sp, *_ in contacts if sp == 127069), None)
     first = True
     for t, mob, victim, spawn, cold, age, td, vd, step, real, near, tank_move, victim_move in contacts:
-        focus = key == 'gd' and spawn in PACK and first
+        focus = key == 'gd' and spawn in pack and first
         if focus:
             first = False
         if not (cold or focus):
@@ -88,8 +88,10 @@ def inspect(lane, key):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
-    print('batch lane key ms spawn first quiet age tankDist victimDist closing spell tankHit partyHit pack699 patrolDelta victimDistNow nearestNow threat1 damage3 hp5 tankStep victimStep')
+    packs = {'699': PACK, '1030': {127201, 127202, 127203}}
+    group = sys.argv.pop(2).split('=')[1] if sys.argv[2].startswith('--group=') else '699'
+    print(f'batch lane key ms spawn first quiet age tankDist victimDist closing spell tankHit partyHit pack{group} patrolDelta victimDistNow nearestNow threat1 damage3 hp5 tankStep victimStep')
     for batch in sys.argv[2:]:
         for p in sorted((root/batch).glob('realm*/terminal.json')):
             assert p.parent.joinpath('events.tsv.gz').exists(), p
-            inspect(p.parent, json.loads(p.read_text())['scenario'].split('-')[1])
+            inspect(p.parent, json.loads(p.read_text())['scenario'].split('-')[1], packs[group])
