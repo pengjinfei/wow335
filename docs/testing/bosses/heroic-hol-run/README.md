@@ -1,5 +1,7 @@
 # 英雄闪电大厅整本通关
 
+[第 50 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round50.md) 22 场全零死亡，1205 两只均接战，冲锋后三秒内 5 场连带 1249。
+
 [第 48 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round48.md) 22 场全击杀，21 场零死亡。两场 N1 下层，一场先锋冲锋连拉三死，一场 1205 漏怪。
 
 [第 47 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round47.md) 四场击杀，萨满在坑内死两次。收批后本机和 WSL 备份旧网格，三机对齐 N1，效果待验。
