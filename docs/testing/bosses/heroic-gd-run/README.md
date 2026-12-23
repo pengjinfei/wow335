@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 四场零死亡，1030 坡顶等待后坦克首接 4/4，巡逻首接 4/4。过桥有一次低位。
+
 [第 60 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 一场零死亡，巡逻坦克先接，两组间隔 39.475 秒。
 
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 七场通关，法师在 1030 坡道跟随越过坦克后死亡。巡逻均坦克先接，最短接战间隔 25.53 秒。

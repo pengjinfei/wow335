@@ -1,5 +1,7 @@
 # 英雄岩石大厅整本：当前状态
 
+[第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 四场三场零死亡通关。504 与 549 连拉 0/4，11 次碎裂无伤。realm3 法庭双顺劈击杀牧师后团灭。
+
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 六场通关，碎裂一死。法师在引导暴风雪，石化后同刻受伤 20673。
 
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场全通，两场有人死亡。法庭嘲讽过后牧师被追死，克莱斯塔卢斯碎裂同刻三人合计对盗贼造成 16998。斯约尼尔无死亡。

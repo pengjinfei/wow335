@@ -1,5 +1,7 @@
 # 英雄岩石大厅 / 斯约尼尔·塑铁者（Sjonnir the Ironshaper）
 
+[第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 三场到达并零死亡通关，四次短环盗贼最多两跳，长环坦牧最远 43.9 码。
+
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 六场中一场短环盗贼六跳，受伤 12560，未死。
 
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四次短环盗贼最多两跳，合并专项四跳以上 1/11。hfull583/realm2 长环近墙退不出去，六跳 13319。

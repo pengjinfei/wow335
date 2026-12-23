@@ -1,5 +1,7 @@
 # 英雄古达克 · 德拉克瑞巨像 Drakkari Colossus（29307）
 
+[第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 四场八次冲锋未掉层，未验证坡底合体。
+
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 七场十四次冲锋均未从南坡低位起步，五秒内无十码以上下降。
 
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场通关，八次冲锋后五秒内均未下降超过十码。hfull582/realm4 目的地 Z133.54，实测最低 138.18。H5-50 仍待定位。
