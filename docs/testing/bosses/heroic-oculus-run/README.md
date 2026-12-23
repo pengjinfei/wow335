@@ -1,5 +1,7 @@
 # 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
 
+[第 63 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round63.md) 六场全部零死亡通关。闪现规则没有遇到边缘样本，H5-62 未验证。
+
 [第 62 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 四场三场零死亡通关。realm6 法师在乌洛姆第二平台背对怪闪现，掉到下层 411 码，全队等待后中止，见 H5-62。
 
 [第 60 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 新落点奥爆 0/45，旧落点对照 9/40，战后冰伤仍超标。第 381 组牧师走近后阵亡，同波四死。对照有一次入口桥盗贼坠落。
