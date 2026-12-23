@@ -77,9 +77,9 @@ def dungeon(n):
     """scenario, map, route, PreparationX marker, kill marker, preflight and dispatch budgets of realm n's dungeon."""
     return DUNGEONS[PLAN[n]]
 
-BINARY = CORE / "var/bin/ws-m64-1223"
+BINARY = CORE / "var/bin/ws-m66-1223"
 BINARY_SHA = os.environ["HEROIC_BINARY_SHA"]
-HEADS = dict(core="88887664e", playerbots="d4a8a444", raidtest="9e1bd8d")
+HEADS = dict(core="88887664e", playerbots="fe83094a", raidtest="9e1bd8d")
 # Gundrak's keystone tile with the two bridge links (fix13/addoffmesh.py): the same file on every machine.
 assert hashlib.sha256((ROOT / "data/world/mmaps/6042830.mmtile").read_bytes()).hexdigest().startswith("19feb1bfe480a460"), "Gundrak tile 6042830 is not the patched one"
 CORE_DIFF_SHA = PLAYERBOTS_DIFF_SHA = RAIDTEST_DIFF_SHA = hashlib.sha256(b"").hexdigest()
