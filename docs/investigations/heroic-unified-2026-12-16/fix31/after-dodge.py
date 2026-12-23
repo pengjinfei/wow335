@@ -19,6 +19,9 @@ def scan(d):
                     if run[b][1]>=MIN: out.append(run[b][1])
                     del run[b]
             elif r.startswith('A:follow - FAILED'): run[b][1]+=1
+            elif r.startswith('A:') and r.rstrip().endswith(' - OK') and ('follow' in r or 'reach' in r):
+                if run[b][1]>=MIN: out.append(run[b][1])
+                del run[b]
     return d.split('2026-12-16/')[1],out
 if __name__=='__main__':
     ds=[x.strip() for x in open(sys.argv[1])]
