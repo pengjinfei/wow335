@@ -25,6 +25,7 @@ packs = [
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
 assert "PULL_OUT_OF_RANGE" in report["pack 1"] and "PULL_CHASE" in report["pack 1"], report
 assert not any(f.startswith("ASSIST") for f in report["pack 1"]), report  # 15 yd > 10 yd assistance radius
+assert "NO_HOLD" in report["pack 1"] and "NO_HOLD" not in report["pack 3"], report  # only a moving pack is waited for
 fp["2"] = ("e", 20.0, [(10.0, 8.0)], 0.0, 0.0)
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
 assert any(f.startswith("ASSIST pack 2") for f in report["pack 1"]), report
@@ -38,6 +39,7 @@ assert not any(f.startswith("CAMP") for f in report["pack 1"]), report
 packs[0]["hold"] = (12.0, 0.0, 0.0)  # a hold 8.0 yd from pack 2 does not hide the spot: both count
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp)}
 assert "CAMP pack 2 (8.2)" in report["pack 1"], report
+assert "NO_HOLD" not in report["pack 1"], report
 packs[0]["hold"] = None
 fp["2"] = ("e", 20.0, [(10.0, 8.0)], 0.0, 10.0)  # floor above: no CAMP
 report = {p["key"]: flags for p, _, _, flags in routecheck.check(packs, fp, camp_margin=35.0)}

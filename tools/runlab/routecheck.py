@@ -9,6 +9,8 @@ For each pack it reports:
             PULL_CHASE         a moving pack is pulled from beyond spell range: the tank chases it ("reach pull");
             PULL_MARGIN        a moving pack comes less than 7 yd inside the trigger, or never: the tank waits out
                                spotwait= (Nexus 1967: computed 24.4, measured 30.7 from the tank at the spot; fix18);
+            NO_HOLD            a moving pack is waited for at from= without hold=: the group stands on the tank there and
+                               the pack opens on whoever is nearest (26% of contacts, H5-78; Gundrak 260);
             ASSIST <pack>      a member comes within the assistance radius of a pack still alive at that time;
             AGGRO_SPOT/HOLD <pack>  the spot or hold point lies within another live pack's aggro radius (+ margin);
             CAMP <pack>        another live pack on the same floor (|dz| <= 8) stands closer than --camp-margin to where
@@ -126,6 +128,8 @@ def check(packs, fp, camp_margin=30.0):
                     flags.append("PULL_CHASE")
                 if moving and reach > trigger - PULL_MARGIN:
                     flags.append(f"PULL_MARGIN ({trigger - reach:.1f})")
+            if not p["hold"] and any(len(m[2]) > 1 or m[3] > 0 for m in members):
+                flags.append("NO_HOLD")
         for o in alive:
             others = [fp[g] for g in o["spawns"] if g in fp]
             if not others:
