@@ -1,5 +1,7 @@
 # 英雄安卡赫特 / 整本通关 / `heroic-ak-run-h5g`
 
+[第 65 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round65.md) 五场全部通关，一场法师在塔达拉姆王子处被吸血致死，见 H5-63。
+
 [第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 四场全部零死亡通关。被输出先打到的新怪每场从 45.6 降到 30.8 只，时长不变。
 
 [第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 两场零死亡。下一轮恢复等坦克开怪后随全量回归验证。

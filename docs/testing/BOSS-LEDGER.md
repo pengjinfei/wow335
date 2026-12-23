@@ -8,7 +8,7 @@
 
 | 工作面 | 当前结果 | 状态与动作 |
 |---|---|---|
-| [英雄统一回归](../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) | 第 63、64 轮专项各 22/22 零死亡通关，不是全量验收。下一步第 65 轮用 ws-m64-1223 跑同分配 66 场。 |
+| [英雄统一回归](../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round65.md) | 第 65 轮同分配 66 场全量验收通过，66 通关，65 场零死亡，二进制 ws-m64-1223。下一步第 66 轮修 H5-63。 |
 | [HoL整本](bosses/heroic-hol-run/README.md) | 2026-12-17 home-mbp，ws-hol-risk35，英雄 200 档、100 ms。r35+r36 同版 16/16 通关，1 死亡、1 跳过。1180 寻路修复后 32 场未再卡住。全图蒸汽非坦正伤从 76 次降至 15 次，仍有 1 次跨组连喷。下一步核对移动决策和坦克击退落点。 | [结果](../investigations/hol-risk-2026-12-15/RESULTS.md) |
 | [HoS整本](bosses/heroic-hos-run/README.md) / [Tribunal](bosses/heroic-hos-tribunal/README.md) | 12-15 h40+h41 连续 16/16 零死亡（ws-hos-1215i） | **稳定通关**；playerbots `6776da09`，证据 [hos-run-2026-12-14](../investigations/hos-run-2026-12-14/FINDINGS.md) |
 

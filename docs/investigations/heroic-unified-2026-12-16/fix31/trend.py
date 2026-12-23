@@ -10,7 +10,7 @@ import sys
 
 def compare(root, split):
     baseline = None
-    for number in [30, 34, 36, 47, 52, 54, 56, 58]:
+    for number in [30, 34, 36, 47, 52, 54, 56, 58, 65]:
         ident = {30: 'r', 34: 'w', 36: 'm'}.get(number, 'full'+str(number))
         counts = collections.Counter()
         cases = collections.Counter()
@@ -75,6 +75,8 @@ def compare(root, split):
                     counts['victims'] += len(set(deaths))
                     counts['events'] += len(deaths)
                     counts['cleanKills'] += result == 'kill' and not deaths
+                    if number > 58:  # by-dungeon.tsv compares the first four rounds with the next four
+                        continue
                     totals = split[case[3], number >= 52]
                     totals.update(runs=1, kill=int(result == 'kill'), deadRuns=int(bool(deaths)),
                                   events=len(deaths), nonTankLow=int(bool(low-{'paladin'})))

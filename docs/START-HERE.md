@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-23 [第 65 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round65.md) **66 场全量验收通过**，66 通关，65 场零死亡，无中止和团灭。唯一一次死亡是安卡赫特法师被王子吸血，队友看不见目标站着没去，记为 H5-63，第 66 轮修。playerbots d4a8a444，二进制 ws-m64-1223，未推送。
+
 2026-12-23 [第 64 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 22/22 零死亡通关。H5-61 保留，安卡赫特明显减少，法庭几乎没变。下一步第 65 轮用同一版本跑 66 场全量。playerbots d4a8a444，二进制 ws-m64-1223。
 
 2026-12-23 [第 63 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round63.md) 22/22 零死亡通关。H5-60、57 保持，H5-62 没有可验证的样本。下一步第 64 轮 H5-61，新加入的怪先留给坦克。playerbots dc206fd6，二进制 ws-m63-1223。
