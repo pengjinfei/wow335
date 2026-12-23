@@ -1,5 +1,7 @@
 # 英雄映像大厅（Halls of Reflection，map 668）
 
+[第 74 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round74.md) 八场全部零死亡通关。盗贼开始打站在憎恶身边的怪，输出升到 2540，但贴得太近，憎恶正面技能每场 2.8 次升到 5.9 次，第 75 轮限制落点。
+
 [第 68 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round68.md) 整本（219 档）16 场全部零死亡通关，坦克会把憎恶归到一面，盗贼不再干等。
 
 [第 67 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round67.md) 整本（219 档）14 场全部零死亡通关，盗贼吃憎恶正面技能减半。
