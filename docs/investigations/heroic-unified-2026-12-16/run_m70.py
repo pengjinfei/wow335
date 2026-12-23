@@ -167,7 +167,7 @@ def repository_state():
         result[name]["diff_sha256"] = hashlib.sha256(diff).hexdigest()
         if name == "playerbots":
             # Same routes as round 61: this round changes code only.
-            assert not git("diff", "--name-only", "fa831435", "HEAD", "--", "data"), "routes changed"
+            assert not git("diff", "--name-only", "48e7620f", "HEAD", "--", "data"), "routes changed"
             assert result[name]["diff_sha256"] == PLAYERBOTS_DIFF_SHA, "playerbots source differs from the binary's"
         if name == "raidtest":
             assert result[name]["diff_sha256"] == RAIDTEST_DIFF_SHA, "raidtest source differs from the binary's"
