@@ -1,5 +1,13 @@
 # 英雄岩石大厅整本：当前状态
 
+[第 73 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round73.md) 六场全部零死亡通关。远程上前到射程内打风暴召唤者，召唤者平均存活 22.2 秒降到 18.5 秒。
+
+[第 72 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round72.md) 十二场通关十一场，一场法庭团灭：法师对刚落地的守护者放暴风雪，盗贼盯着打不到的召唤者（H5-75、H5-74）。叉状闪电每场命中 3.6 次降到 1.3 次。
+
+[第 71 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round71.md) 十一场全部通关，一人死亡。圣女震荡达标。
+
+[第 70 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round70.md) 十一场全部通关，一场法庭死四人：召唤者停在楼梯顶没人打。
+
 [第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 五场全部零死亡通关。
 
 [第 63 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round63.md) 八场全部零死亡通关。
