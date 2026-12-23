@@ -50,7 +50,7 @@ def job(d):
         if l.startswith("hor-melee-back"):
             log["wait" if " waits " in l else l.split("how=")[1].split()[0]] += 1
         elif l.startswith("hor-tank-gather"):
-            log["gather" if "found=true" in l else "nogather"] += 1
+            log["gather" if "moved=true" in l else "nogather"] += 1
     return ["/".join(d.rstrip("/").split("/")[-2:]), len(mine), sum(h[1] for h in mine), len(hits) - len(mine),
             fight, front, round(done / max(1, fight)),
             log["wait"], *(log[k] for k in ("back", "out", "round", "through", "gather", "nogather"))]
