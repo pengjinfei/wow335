@@ -1,5 +1,7 @@
 # HoS Tribunal：当前状态
 
+[第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 五场 55 波零死亡，每波冲锋非坦 0.38 次，伤非坦 4738。新一波保护者 36% 仍先被输出打到，坦克 3 秒内没接到是下一个问题。
+
 [第 63 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round63.md) 八场 88 波零死亡，每波冲锋非坦 0.44 次，伤非坦 5081，与第 62 轮持平。
 
 [第 62 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 十场 110 波，每波保护者冲锋非坦 0.36 次，此前 0.56。伤非坦 4766，此前 5982。realm2 暴风雪先打到新一波，法师阵亡，见 H5-61。

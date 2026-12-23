@@ -1,5 +1,7 @@
 # 英雄岩石大厅整本：当前状态
 
+[第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 五场全部零死亡通关。
+
 [第 63 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round63.md) 八场全部零死亡通关。
 
 [第 62 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 十场全部通关，一人死于法庭。

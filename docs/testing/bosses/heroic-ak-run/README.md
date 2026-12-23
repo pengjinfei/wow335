@@ -1,5 +1,7 @@
 # 英雄安卡赫特 / 整本通关 / `heroic-ak-run-h5g`
 
+[第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 四场全部零死亡通关。被输出先打到的新怪每场从 45.6 降到 30.8 只，时长不变。
+
 [第 42 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round42.md) 两场零死亡。下一轮恢复等坦克开怪后随全量回归验证。
 
 > **2026-11-05 当前实施结果**：core=162f697b6、playerbots main=e0f7c0e0、raidtest=ab1ce4e，另有未提交的两个自身附魔 owner guard 与 11 个局部坡道 wait 到达点。自身武器在交易中误走预约分支已复现并修复，前后 smoke 通过；坡道修正通过 3 次检查点与 5 次入口整本的目标段。最终 ak-stability-1105（45061ca6…）入口整本 **3/5：realm3/2484、6/2476、7/2472 通关；1/2478 暮光区 wipe；8/2477 along1230 卡死 aborted，伴随聊天回复长耗时**。所有场次自然闭合，八库无未闭合 run，服务已停。不能据此宣布整本稳定。源码指纹、完整失败证据及下一步见 [11-05 实施记录](../../../investigations/upstream-sync-2026-11/IMPLEMENTATION-2026-11-05.md)。此前 sync1104 的 4/8、sync1104b 的 2/4 分版本保留，不与本批或 10 月样本混算；[同步调查](../../../investigations/upstream-sync-2026-11/README.md) 保留实施前分析。

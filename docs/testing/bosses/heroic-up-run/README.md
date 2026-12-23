@@ -1,5 +1,7 @@
 # 英雄乌特加德之巅整本通关（my-mac）
 
+[第 64 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round64.md) 四场全部零死亡通关，时长不变。
+
 [第 54 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round54.md) 狼锁定牧师时两发以萨满为目标的多重射击波及牧师，叠伤致死。
 
 ## 2026-11-05 共享导航恢复（最终五场已闭合）
