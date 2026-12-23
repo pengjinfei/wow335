@@ -1,5 +1,7 @@
 # 英雄达克萨隆要塞整本通关（map 600，my-mac）
 
+[第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 一场通关，未能补足旧场骷髅转移证据。
+
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 盗贼五次顺劈均与坦克同中，无致死。未见第二簇雷霆风暴或长期反复变羊，旧骷髅转移仍待验证。
 
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场盗贼中六次顺劈。

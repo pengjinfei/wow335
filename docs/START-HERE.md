@@ -2,6 +2,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-23 [第 59 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 22 场专项通关 20，17 场零死亡通关。魔环、古达克、岩石大厅各死一人，艾卓、城堡各中止一场。[八轮对比](investigations/heroic-unified-2026-12-16/fix31/TREND.md)显示死亡增量集中在岩石大厅。第 60 轮验证掩体、跳水与城堡接怪，另查坡道越位和碎裂读条。
+
 2026-12-23 [第 58 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 16 本 66/66，63 场零死亡，无团灭、中止，通过验收。三机空闲，playerbots 0e27a295。三次死亡均已看回放，优先查伊洛姆战后避险与治疗，再查碎裂叠伤、法庭嘲讽后仇恨。古达克元素掉层与巡逻超时继续独立跟踪。
 
 2026-12-23 [第 57 轮](investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round57.md) 21/22 通关，20 场零死亡。古达克巨像战元素掉层中止，保留独立问题。复验 0e27a295。

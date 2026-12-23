@@ -1,5 +1,7 @@
 # 英雄乌特加德城堡 / 整本通关 / `heroic-uk-run-h5g`
 
+[第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 监工停在拐角，460 次法术闪避，零死亡中止。
+
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 七次解咒均成功，反伤合计 4460。四场盗贼均未先接 114，未见一万五以上重击。
 
 [第 56 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round56.md) 四场一死。牧师在解咒前 98 毫秒死亡。
