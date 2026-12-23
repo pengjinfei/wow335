@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-24 [第 70 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round70.md) 22/22 通关、20 场零死亡，法庭一场险些团灭：风暴召唤者停在楼梯顶没人打（H5-74，第 73 轮改）。[第 71 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round71.md) 14/14 通关、1 死，圣女震荡达标，法庭绕背减伤一半但盗贼输出降 30%。[第 72 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round72.md)（playerbots db3dfae8）16 场进行中。未推送，这几轮改过的副本要用最终版重跑验收。
+
 2026-12-24 [第 69 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round69.md) 岩石大厅 16/16 通关、三人各死一次，叉状闪电避让因按法术目标找读条从未触发。[第 70 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round70.md)（playerbots 48e7620f）改按朝向判断，并让闪电大厅先在平台等将军，22 场进行中。[远端全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-remote66.md) 42/42 通关、39 场零死亡，这两个副本改完后要用新版重跑。
 
 2026-12-24 [第 68 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round68.md) 映像大厅 16/16 零死亡通关，盗贼不再干等，每秒伤害 1088 升到 1473，H5-64 定稿。远端全量验收 42 场进行中。[第 69 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round69.md)改岩石大厅叉状闪电（H5-66）。playerbots f86c5dbd，二进制 ws-m68-1223，未推送。
