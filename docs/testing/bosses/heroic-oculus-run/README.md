@@ -1,5 +1,7 @@
 # 英雄魔环 / 整本通关 / `heroic-oc-run-h5g`
 
+[第 60 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 新落点奥爆 0/45，旧落点对照 9/40，战后冰伤仍超标。第 381 组牧师走近后阵亡，同波四死。对照有一次入口桥盗贼坠落。
+
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 六场通关，五场战后冰伤，法师一死。初次奥爆时法师和萨满穿冰去另一根柱子。
 
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场均有战后伤害，队伍场均 23043。hfull583/realm8 盗贼在伊洛姆死后 4.776 秒遭时间炸弹击杀。取消充能皮肤六次，零提前脉冲。

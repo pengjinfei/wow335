@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 60 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 一场零死亡，巡逻坦克先接，两组间隔 39.475 秒。
+
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 七场通关，法师在 1030 坡道跟随越过坦克后死亡。巡逻均坦克先接，最短接战间隔 25.53 秒。
 
 [第 58 轮](../../../investigations/heroic-unified-2026-12-16/fix30/FINDINGS-round58.md) 四场全通。震地者到 699 间隔均超 30 秒，坦牧最远 39.1 码。取消一次活体魔精接近。八次冲锋未见大幅掉层，原巡逻超时和元素中止仍待复核。
