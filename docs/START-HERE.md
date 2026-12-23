@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-24 [第 69 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round69.md) 岩石大厅 16/16 通关、三人各死一次，叉状闪电避让因按法术目标找读条从未触发。[第 70 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round70.md)（playerbots 48e7620f）改按朝向判断，并让闪电大厅先在平台等将军，22 场进行中。[远端全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-remote66.md) 42/42 通关、39 场零死亡，这两个副本改完后要用新版重跑。
+
 2026-12-24 [第 68 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round68.md) 映像大厅 16/16 零死亡通关，盗贼不再干等，每秒伤害 1088 升到 1473，H5-64 定稿。远端全量验收 42 场进行中。[第 69 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round69.md)改岩石大厅叉状闪电（H5-66）。playerbots f86c5dbd，二进制 ws-m68-1223，未推送。
 
 2026-12-23 [第 67 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round67.md) 映像大厅 14/14 零死亡通关。盗贼吃憎恶正面技能减半，但输出掉 12%，原因是绕不过去或没有背后可站时干等。[第 68 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round68.md)让坦克把憎恶归到一面，同时跑全量验收的远端部分。playerbots 4e48a128，二进制 ws-m67-1223，未推送。
