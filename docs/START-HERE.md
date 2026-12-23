@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-23 [第 62 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 21/22 通关，1 死，魔环中止一场。H5-60、57 指标改善，H5-58 无样本，新增 H5-61、62。playerbots 3c8334c4，二进制 ws-m62-1223。
+
 2026-12-23 [第 61 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 7/8 零死亡通关，岩石大厅法庭一场五人团灭。古达克坡道和岩石大厅前组各四场接怪符合预期。优先 H5-60 接住冲向治疗的保护者、H5-58 治疗阵亡后的补位。三机已收批，playerbots fa831435，二进制 ws-m60-1223。
 
 2026-12-23 [第 60 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 专项 22 场通关，21 场零死亡。魔环一波四死，首查牧师补距离和替补治疗。旧落点对照 8 场零死亡，一次入口桥坠落。新落点规避奥爆 45/45，冰伤仍超标。

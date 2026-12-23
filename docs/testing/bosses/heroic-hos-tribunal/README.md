@@ -1,5 +1,7 @@
 # HoS Tribunal：当前状态
 
+[第 62 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 十场 110 波，每波保护者冲锋非坦 0.36 次，此前 0.56。伤非坦 4766，此前 5982。realm2 暴风雪先打到新一波，法师阵亡，见 H5-61。
+
 [第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 43 波中六次保护者向牧师冲锋均早于坦克首次伤害。realm3 三只经过骑士时正义防御检查可用但未选择牧师，随后两次顺劈相隔 734 毫秒，牧师首死后团灭。
 
 [第 59 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round59.md) 66 波未见持续锁远处唤雷者漏接身边新怪，十波保护者对非坦总伤害过万。

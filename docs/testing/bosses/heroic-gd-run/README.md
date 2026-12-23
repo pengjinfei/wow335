@@ -1,5 +1,7 @@
 # 英雄古达克 / 整本通关 / `heroic-gd-run-h5g`
 
+[第 62 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round62.md) 一场零死亡通关。
+
 [第 61 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round61.md) 四场零死亡，1030 坡顶等待后坦克首接 4/4，巡逻首接 4/4。过桥有一次低位。
 
 [第 60 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round60.md) 一场零死亡，巡逻坦克先接，两组间隔 39.475 秒。
