@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-23 [第 67 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round67.md) 映像大厅 14/14 零死亡通关。盗贼吃憎恶正面技能减半，但输出掉 12%，原因是绕不过去或没有背后可站时干等。[第 68 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round68.md)让坦克把憎恶归到一面，同时跑全量验收的远端部分。playerbots 4e48a128，二进制 ws-m67-1223，未推送。
+
 2026-12-23 [第 66 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round66.md) 22/22 通关，21 场零死亡。H5-63 已改，三场触发、无副作用，远处救人还没有样本。唯一一次死亡是映像大厅盗贼绕背走进憎恶正面，记为 H5-64，下一步修。playerbots fe83094a，二进制 ws-m66-1223，未推送，未做全量验收。
 
 2026-12-23 [第 65 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round65.md) **66 场全量验收通过**，66 通关，65 场零死亡，无中止和团灭。唯一一次死亡是安卡赫特法师被王子吸血，队友看不见目标站着没去，记为 H5-63，第 66 轮修。playerbots d4a8a444，二进制 ws-m64-1223，未推送。

@@ -45,15 +45,22 @@ def job(d):
             front += math.dist(r[:2], t[:2]) < 11 and any(
                 (r[0] - x[0]) * math.cos(x[3]) + (r[1] - x[1]) * math.sin(x[3]) > 0 for x in near)
     mine = [h for h in hits if h[0]]
+    log = collections.Counter()
+    for l in gzip.open(d + "/Playerbots.txt.gz", "rt", errors="replace"):
+        if l.startswith("hor-melee-back"):
+            log["wait" if " waits " in l else l.split("how=")[1].split()[0]] += 1
+        elif l.startswith("hor-tank-gather"):
+            log["gather" if "found=true" in l else "nogather"] += 1
     return ["/".join(d.rstrip("/").split("/")[-2:]), len(mine), sum(h[1] for h in mine), len(hits) - len(mine),
-            fight, front, round(done / max(1, fight))]
+            fight, front, round(done / max(1, fight)),
+            log["wait"], *(log[k] for k in ("back", "out", "round", "through", "gather", "nogather"))]
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(10) as ex:
         rows = [r for r in ex.map(job, sys.argv[1:]) if r]
-    print("run\trogue_hits\trogue_damage\tother_hits\tfight_s\tfront_s\trogue_dps")
+    print("run\trogue_hits\trogue_damage\tother_hits\tfight_s\tfront_s\trogue_dps\twait_ticks\tback\tout\tround\tthrough\tgather\tnogather")
     for r in rows:
         print(*r, sep="\t")
     n = len(rows)
-    print("mean of %d" % n, *(round(sum(r[i] for r in rows) / n, 1) for i in range(1, 7)), sep="\t")
+    print("mean of %d" % n, *(round(sum(r[i] for r in rows) / n, 1) for i in range(1, 14)), sep="\t")

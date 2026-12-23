@@ -1,5 +1,7 @@
 # 英雄映像大厅（Halls of Reflection，map 668）
 
+[第 67 轮](../../../investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round67.md) 整本（219 档）14 场全部零死亡通关，盗贼吃憎恶正面技能减半。
+
 > 2026-09-26，ilvl 200 档（`heroic5gear-n5talents-v1`），`MasterlessAvoidAoe=1`，策略 `wotlk-hor`。勘察见 [SURVEY](SURVEY.md)。
 
 | boss | 场景 | 结果 | 状态 |
