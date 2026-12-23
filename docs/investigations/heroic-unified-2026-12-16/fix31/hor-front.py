@@ -47,7 +47,7 @@ def job(d):
     mine = [h for h in hits if h[0]]
     log = collections.Counter()
     for l in gzip.open(d + "/Playerbots.txt.gz", "rt", errors="replace"):
-        if l.startswith("hor-melee-back"):
+        if l.startswith(("hor-melee-back", "melee-back")):
             log["wait" if " waits " in l else l.split("how=")[1].split()[0]] += 1
         elif l.startswith("hor-tank-gather"):
             log["gather" if "moved=true" in l else "nogather"] += 1
