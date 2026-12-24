@@ -6,7 +6,11 @@ cd "$(dirname "$0")/.."; N=$1; W=$2; K1=${KIND:-pass}; BIN=${BIN:-m$1}; CORE=~/I
 case $W in
 l) export HEROIC_PRIVATE=/private/tmp/heroic-ro-gBiLXaL7 HEROIC_INTERRUPTED="1:2798+2894,2:2784+2879,3:2794+2889,4:2885,5:2847,6:2816,7:2836" ;;
 h) export HEROIC_PRIVATE=$(cat ~/.heroic-private-dir) ;;
-w) export HEROIC_BINARY_SHA=x; . ~/.heroic-env; export HEROIC_INTERRUPTED="1:200048+200099,2:200048+200098,3:200097,4:200097,5:200097,6:200097" ;;
+w) # WSL empties /tmp whenever it idles out; put the read-only credentials back.
+   if [ ! -f "$(cat ~/.heroic-private-dir)/mysql-ro.cnf" ]; then
+     p=$(mktemp -d /tmp/heroic-ro-XXXXXXXX); install -m 600 ~/.config/wow335/mysql-ro-vh.cnf "$p/mysql-ro.cnf"; echo "$p" > ~/.heroic-private-dir
+   fi
+   export HEROIC_BINARY_SHA=x; . ~/.heroic-env; export HEROIC_INTERRUPTED="1:200048+200099,2:200048+200098,3:200097,4:200097,5:200097,6:200097" ;;
 *) exit 2 ;;
 esac
 export WOW335_DATA=~/IdeaProjects/github/wow335-data
