@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-24 [第 80 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round80.md) 专项 22/22 通关、零死亡，修 H5-82、83、84；H5-82 没遇到样本，未验证。同一版 66 场全量进行中。playerbots ad8245ec，未推送。
+
 2026-12-24 [第 79 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round79full.md) **达标**：66/66 通关、64 场零死亡，无中止和团灭。两次死亡（魔枢追巡逻 H5-82、矿坑误判开战 H5-83）在第 80 轮修。playerbots 1322e334，二进制 ws-m79-1223，未推送。
 
 2026-12-24 [第 78 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round78full.md) **不达标**：65/66 通关，魔环 1 场中止（H5-59），冠军的试炼 3 人各死一次。[第 79 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round79.md)修这两处和 H5-53，补丁审查中，未编译。playerbots 088ba100，未推送。
