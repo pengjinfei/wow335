@@ -21,6 +21,8 @@ pgrep -f "chain_remote|run_m[0-9]" > /dev/null && { echo "BUSY"; exit 1; }
 read -r batch plan < fix31/$W$K1$N.plans
 python3 run_m$N.py --plan "$plan" --batch "$batch" 2>&1 | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
 [ "$3" = check ] && exit 0
-K=; [ "$(uname)" = Darwin ] && K="caffeinate -ims"
+K=setsid; [ "$(uname)" = Darwin ] && K="caffeinate -ims"
 nohup $K ./chain_remote.sh run_m$N.py fix31/$W$K1$N.plans > $L/chain_$W$K1$N.log 2>&1 < /dev/null &
+# On WSL the chain died with the ssh session before it began (round 80): stay until it runs.
+sleep 8; pgrep -f "run_m$N.py --plan" > /dev/null || { echo "CHAIN DIED"; exit 1; }
 echo "STARTED $batch $HEROIC_BINARY_SHA $(date +%H:%M)"
