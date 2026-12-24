@@ -17,12 +17,14 @@ export WOW335_DATA=~/IdeaProjects/github/wow335-data
 export HEROIC_BINARY_SHA=$( (shasum -a 256 $CORE/var/bin/ws-$BIN-1223 2>/dev/null || sha256sum $CORE/var/bin/ws-$BIN-1223) | cut -d' ' -f1)
 L=$WOW335_DATA/investigations/heroic-unified-2026-12-16
 [ ! -e $L/chain.stop ] || { echo "chain.stop present"; exit 1; }
-pgrep -f "chain_remote|run_m[0-9]" > /dev/null && { echo "BUSY"; exit 1; }
+# The chain or runner itself: a shell that only waits for one has the same names in its command line.
+chain() { pgrep -f "^[^ ]*bash \./chain_remote\.sh|^[^ ]*[Pp]ython[0-9.]* (-u )?run_m[0-9]" > /dev/null; }
+chain && { echo "BUSY"; exit 1; }
 read -r batch plan < fix31/$W$K1$N.plans
 python3 run_m$N.py --plan "$plan" --batch "$batch" 2>&1 | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
 [ "$3" = check ] && exit 0
 K=setsid; [ "$(uname)" = Darwin ] && K="caffeinate -ims"
 nohup $K ./chain_remote.sh run_m$N.py fix31/$W$K1$N.plans > $L/chain_$W$K1$N.log 2>&1 < /dev/null &
 # On WSL the chain died with the ssh session before it began (round 80): stay until it runs.
-sleep 8; pgrep -f "run_m$N.py --plan" > /dev/null || { echo "CHAIN DIED"; exit 1; }
+sleep 8; chain || { echo "CHAIN DIED"; exit 1; }
 echo "STARTED $batch $HEROIC_BINARY_SHA $(date +%H:%M)"
