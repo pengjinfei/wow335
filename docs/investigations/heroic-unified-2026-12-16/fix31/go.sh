@@ -13,6 +13,9 @@ w) # WSL empties /tmp whenever it idles out; put the read-only credentials back.
    export HEROIC_BINARY_SHA=x; . ~/.heroic-env; export HEROIC_INTERRUPTED="1:200048+200099,2:200048+200098,3:200097,4:200097,5:200097,6:200097" ;;
 *) exit 2 ;;
 esac
+# macOS empties /tmp of plain files three days old at midnight: lfull983 lost the credentials in the middle of a batch.
+[ -f "$HEROIC_PRIVATE/mysql-ro.cnf" ] || install -m 600 ~/.config/wow335/mysql-ro.cnf "$HEROIC_PRIVATE/mysql-ro.cnf"
+touch "$HEROIC_PRIVATE/mysql-ro.cnf"
 export WOW335_DATA=~/IdeaProjects/github/wow335-data
 export HEROIC_BINARY_SHA=$( (shasum -a 256 $CORE/var/bin/ws-$BIN-1223 2>/dev/null || sha256sum $CORE/var/bin/ws-$BIN-1223) | cut -d' ' -f1)
 L=$WOW335_DATA/investigations/heroic-unified-2026-12-16
