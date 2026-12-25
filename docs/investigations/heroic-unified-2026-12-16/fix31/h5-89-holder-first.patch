@@ -1,0 +1,66 @@
+diff --git a/src/Ai/Base/Actions/DungeonRunActions.cpp b/src/Ai/Base/Actions/DungeonRunActions.cpp
+index 2ef19965..a28c0c3e 100644
+--- a/src/Ai/Base/Actions/DungeonRunActions.cpp
++++ b/src/Ai/Base/Actions/DungeonRunActions.cpp
+@@ -500,6 +500,24 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+         Unit* const channeler = !dead && fighting && fighting != bot && fighting->getAttackers().empty()
+                                     ? AttackersValue::ChannelerOn(fighting)
+                                     : nullptr;
++        Unit* holder = nullptr;
++        bool meleed = false;
++        if (!dead && fighting)
++            for (Unit* attacker : fighting->getAttackers())
++                if (attacker && attacker->IsAlive() && attacker->GetMapId() == bot->GetMapId())
++                {
++                    meleed = meleed || attacker->IsWithinMeleeRange(fighting);
++                    if (!holder || bot->GetDistance(attacker) < bot->GetDistance(holder))
++                        holder = attacker;
++                }
++        bool const inSight = holder && bot->IsWithinLOSInMap(holder);
++        // Nearer than the member it casts at, it comes first: walking to the mage led the leader away from a Darkcaster
++        // 17 yd off, then to the priest it turned on, and it stood by him 22 s while the shaman fought alone (Ahn'kahet
++        // heroic, wfull902 realm 2). One with something at its throat is walked to all the same.
++        bool const behindCorner =
++            holder && !inSight && !holder->isMoving() && bot->GetDistance(holder) <= UNSEEN_HOLDER_RANGE &&
++            ((bot->GetDistance(fighting) <= 10.0f && bot->IsWithinLOSInMap(fighting)) ||
++             (!meleed && bot->GetDistance(holder) < bot->GetDistance(fighting)));
+         if (channeler)
+         {
+             bool const walked = MoveTo(channeler->GetMapId(), channeler->GetPositionX(), channeler->GetPositionY(),
+@@ -515,7 +533,7 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                           "stepped={}", bot->GetName(), channeler->GetName(), fighting->GetName(),
+                           bot->GetDistance(channeler), bot->IsWithinLOSInMap(channeler), walked, stepped);
+         }
+-        else if (!dead && fighting && fighting != bot &&
++        else if (!dead && fighting && fighting != bot && !behindCorner &&
+                  (bot->GetDistance(fighting) > 10.0f || !bot->IsWithinLOSInMap(fighting)))
+             MoveTo(fighting->GetMapId(), fighting->GetPositionX(), fighting->GetPositionY(), fighting->GetPositionZ(),
+                    false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+@@ -536,22 +554,18 @@ bool DungeonRunAdvanceAction::Execute(Event /*event*/)
+                 _fightingSince = fighting->GetGUID();
+                 _fightingSinceMs = nowMs;
+             }
+-            Unit* holder = nullptr;
+-            for (Unit* attacker : fighting->getAttackers())
+-                if (attacker && attacker->IsAlive() && attacker->GetMapId() == bot->GetMapId() &&
+-                    (!holder || bot->GetDistance(attacker) < bot->GetDistance(holder)))
+-                    holder = attacker;
+-            bool const inSight = holder && bot->IsWithinLOSInMap(holder);
+             bool const heldLong = getMSTimeDiff(_fightingSinceMs, nowMs) >= HELD_IN_COMBAT_MS;
+-            bool const behindCorner = holder && !inSight && !holder->isMoving() &&
+-                                      bot->GetDistance(holder) <= UNSEEN_HOLDER_RANGE &&
+-                                      bot->GetDistance(fighting) <= 10.0f && bot->IsWithinLOSInMap(fighting);
++            LastMovement const& lastMove = *context->GetValue<LastMovement&>("last movement");
+             if (holder && (behindCorner || (heldLong && (bot->GetDistance(holder) > 5.0f || !inSight))))
+             {
+                 if (TraceDue())
+                     LOG_DEBUG("playerbots", "dungeon-run bot={} to {} holding {} in combat dist={:.1f} los={}",
+                               bot->GetName(), holder->GetName(), fighting->GetName(), bot->GetDistance(holder),
+                               inSight);
++                // On the clock of a walk to the member the move to the holder was refused.
++                if (behindCorner && holder->GetExactDist2d(lastMove.lastMoveShort.GetPositionX(),
++                                                           lastMove.lastMoveShort.GetPositionY()) > STOP_REACHED)
++                    stopWalk();
+                 MoveTo(holder->GetMapId(), holder->GetPositionX(), holder->GetPositionY(), holder->GetPositionZ(),
+                        false, false, false, false, MovementPriority::MOVEMENT_NORMAL);
+             }
