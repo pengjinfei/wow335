@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-25 [第 93 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round93full.md) **达标，没有余量**：66/66 通关、63 场零死亡，无中止和团灭；三次死亡（H5-99、100、101）已在第 94–96 轮改，[第 97 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round91.md)（playerbots 0ba70afb，含前几轮）专项进行中，通过后重跑全量。playerbots 59b63c22，二进制 ws-m93-1223，未推送。
+
 2026-12-25 [第 90 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round90full.md) **达标：66/66 通关、66 场零死亡**，无中止和团灭。core 02ac5c750、playerbots ca3f9437、raidtest 9e1bd8d，二进制 ws-m90-1223，未推送。[第 91 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round91.md)改安卡赫特两组连打（H5-96）和后撤惊动没开的怪（H5-97），验证中。
 
 2026-12-25 [第 88 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round88full.md) **达标**：66/66 通关、65 场零死亡，无中止和团灭；唯一死亡是古达克溺水（H5-94，核心寻路漏洞）。[第 89 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round89.md)修灵魂洪炉和矿坑近危，[第 90 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round90.md)修溺水。
