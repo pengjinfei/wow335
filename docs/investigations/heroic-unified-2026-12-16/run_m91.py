@@ -166,10 +166,10 @@ def repository_state():
         (OUT / f"{name}-full.diff").write_bytes(diff)
         result[name]["diff_sha256"] = hashlib.sha256(diff).hexdigest()
         if name == "playerbots":
-            # Same routes as round 61, but for the holds of rounds 76 and 77.
+            # Same routes as round 61, but for the holds of rounds 76, 77 and 91.
             assert git("diff", "--name-only", "48e7620f", "HEAD", "--", "data") == \
                 "\n".join(f"data/dungeon-routes/{x}.route" for x in
-                          ("599-halls-of-stone", "602-halls-of-lightning", "604-gundrak")), "routes changed"
+                          ("599-halls-of-stone", "602-halls-of-lightning", "604-gundrak", "619-ahnkahet")), "routes changed"
             assert result[name]["diff_sha256"] == PLAYERBOTS_DIFF_SHA, "playerbots source differs from the binary's"
         if name == "raidtest":
             assert result[name]["diff_sha256"] == RAIDTEST_DIFF_SHA, "raidtest source differs from the binary's"
