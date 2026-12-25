@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-25 [第 88 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round88full.md) **达标**：66/66 通关、65 场零死亡，无中止和团灭；唯一死亡是古达克溺水（H5-94，核心寻路漏洞）。[第 89 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round89.md)修灵魂洪炉和矿坑近危，[第 90 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round90.md)修溺水，全量进行中：core 02ac5c750、playerbots ca3f9437，二进制 ws-m90-1223，未推送。
+
 2026-12-24 [第 80 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round80full.md) **达标**：66/66 通关、64 场零死亡，无中止和团灭；[专项](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round80.md) 22/22 零死亡。两次死亡（H5-73 复发、H5-69 新起因）在[第 81 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round81.md)修：专项 22/22 通关、1 死（新问题 H5-85）；[第 81 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round81full.md) **66/66 通关、66 场零死亡**。第 82 轮修 H5-85，专项进行中，playerbots b655f82c，二进制 ws-m82-1223，未推送。
 
 2026-12-24 [第 79 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round79full.md) **达标**：66/66 通关、64 场零死亡，无中止和团灭。两次死亡（魔枢追巡逻 H5-82、矿坑误判开战 H5-83）在第 80 轮修。playerbots 1322e334，二进制 ws-m79-1223，未推送。
