@@ -4,7 +4,9 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
-2026-12-26 [第 104 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round104full.md) **达标：66/66 通关、64 场零死亡**，无中止和团灭。选择性打断（H5-109）销项：每场读完的控制、治疗从 1.61 次降到 0.45，大伤害读条从 3.18 降到 1.80，用时不变。core 02ac5c750、playerbots ff9f2187、raidtest 9e1bd8d，二进制 ws-m104b-1223，**这是当前基线**，本地提交，未推送。[第 105 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round105.md)（输出控仇恨 H5-110、魔环躲球 H5-111，playerbots 824cb2b0，二进制 ws-m105-1223）专项进行中。
+2026-12-27 [第 105 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round105full.md) **达标：66/66 通关、66 场零死亡**，无中止和团灭。魔环躲球（H5-111）基本解决；输出控仇恨（H5-110）法师、萨满见效，盗贼没有，被抢次数只降 17%。core 02ac5c750、playerbots d06f7310、raidtest 9e1bd8d，二进制 ws-m105b-1223，**这是当前基线**，本地提交，未推送。[第 106 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round106.md)（盗贼控仇恨、多怪顺劈 H5-42）未开始。
+
+2026-12-26 [第 104 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round104full.md) **达标：66/66 通关、64 场零死亡**，无中止和团灭。选择性打断（H5-109）销项：每场读完的控制、治疗从 1.61 次降到 0.45，大伤害读条从 3.18 降到 1.80，用时不变。core 02ac5c750、playerbots ff9f2187、raidtest 9e1bd8d，二进制 ws-m104b-1223，本地提交，未推送。
 
 2026-12-26 [第 103 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round103full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。core 02ac5c750、playerbots 7d093d87、raidtest 9e1bd8d，二进制 ws-m103-1223，与主分支同一版。唯一的死亡是 H5-109（只打断自己的目标），第 104 轮已改。
 
