@@ -4,7 +4,9 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
-2026-12-27 [第 108 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round108full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。近战不再穿过矿坑冰面（H5-112）。唯一一次死亡是斯坦索姆盗贼：没进战斗的队友 1 秒才思考一次，来不及救（H5-113），[第 109 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round109.md)改，全量进行中。core 02ac5c750、playerbots eedf2adc、raidtest 9e1bd8d，二进制 ws-m108-1223，**这是当前基线，未推送**（主分支停在第 106 轮）。
+2026-12-28 [第 109 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round109full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。队友挨打时没进战斗的人也快速思考（H5-113），牧师首个治疗 2.1 → 1.8 秒，没到 1.6 的目标；副作用是输出抢先出手，被抢 0.92 → 1.29 次/场，[第 111 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round111.md)改为只给坦克和治疗。唯一一次死亡是萨隆矿坑牧师叠永冻（H5-114），[第 110 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round110.md)改，专项进行中。core 02ac5c750、playerbots 6a05efe8、raidtest 9e1bd8d，二进制 ws-m109-1223，未推送（主分支停在第 106 轮）。
+
+2026-12-27 [第 108 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round108full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。近战不再穿过矿坑冰面（H5-112）。唯一一次死亡是斯坦索姆盗贼：没进战斗的队友 1 秒才思考一次，来不及救（H5-113），[第 109 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round109.md)改，全量进行中。core 02ac5c750、playerbots eedf2adc、raidtest 9e1bd8d，二进制 ws-m108-1223，未推送。
 
 2026-12-27 [第 107 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round107full.md) **达标：66/66 通关、66 场零死亡**。跟随时不再站到坦克前面惊醒怪（H5-101，0.59 → 0.24 次/场），矿坑首领拖离冰面。playerbots efec6edc，二进制 ws-m107-1223，未推送。
 
