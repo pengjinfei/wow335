@@ -1,28 +1,32 @@
-# 找出含某目标名的等待段在事件时间轴上的位置：盗贼断伤窗口 + 同期谁打谁、位置
-import gzip,glob,re,sys,collections
-r=sys.argv[1];ent=sys.argv[2];g={};
-for f in glob.glob(r+'/rosters/*slot-*.tsv'):
-    kv=dict(l.rstrip('\n').split('\t',1) for l in open(f) if '\t' in l);g[re.search(r'Low: (\d+)',kv['guid'])[1]]=kv['spec'].split('_')[0][:3]
-P=collections.defaultdict(dict);U=collections.defaultdict(dict);DM=collections.defaultdict(lambda:collections.Counter());S=[];H=collections.defaultdict(collections.Counter);N={}
-for l in gzip.open(r+'/events.tsv.gz','rt',errors='replace'):
-    c=l.rstrip('\n').split('\t')
-    if len(c)<8 or not c[0].isdigit(): continue
-    t=int(c[0])//1000
-    if c[2] in g and c[7].startswith('pos:'): P[t][g[c[2]]]=tuple(map(float,c[7][4:].split()[0].split(',')))
-    elif c[7].startswith('unit:'):
-        m=re.search(r'pos=(\S+) .*?hp=(\d+)/(\d+) alive=(\w+) combat=(\w+)',c[7])
-        if m and m[4]=='true': U[t][c[2]]=(c[5],tuple(map(float,m[1].split(','))),int(100*int(m[2])/int(m[3])),m[5]=='true')
-    elif c[1]=='damage' and c[2] in g: DM[t][g[c[2]]]+=int(c[6] or 0);H[t][(g[c[2]],c[3])]+=1
-def d(a,b): return round(((a[0]-b[0])**2+(a[1]-b[1])**2)**.5)
-# 盗贼 8 秒以上不出伤、同时该怪在战斗
-run=[]
-for t in range(max(P) if P else 0):
-    f=[(k,u) for k,u in U.get(t,{}).items() if u[0]==ent and u[3]]
-    if f and not DM[t]['rog']: run.append(t)
-    else:
-        if len(run)>=6: S.append((run[0],run[-1]))
-        run=[]
-print('盗贼停手段',S)
-for a,b in [x for x in S if x[1]-x[0]>=8][:int(sys.argv[3])]:
-    for t in range(a-3,b+4,2):
-        print(t,{k:round(v,-2) for k,v in DM[t].items()},'贼离坦',d(P[t]['rog'],P[t]['pal']) if 'rog' in P[t] and 'pal' in P[t] else '','怪',[(u[0],u[2],'战' if u[3] else '闲','离坦%d贼%d'%(d(u[1],P[t]['pal']),d(u[1],P[t]['rog']))) for u in U[t].values() if 'pal' in P[t] and d(u[1],P[t]['pal'])<60][:9])
+# 坦克脱战且原地（10 秒内移动 <3 码）连续 >=40 秒：副本、起止、位置；按 (副本,位置格) 汇总次数与总秒数
+import glob,gzip,re,sys,collections,math,os,json
+from multiprocessing import Pool
+def one(f):
+    r=os.path.dirname(f); q=open(r+'/request.json').read(); m=re.search(r'heroic-(\w+?)-run',q); dg=m[1] if m else '?'
+    tb=None;P={};cb={}
+    for l in gzip.open(f,'rt',errors='replace'):
+        c=l.rstrip('\n').split('\t')
+        if len(c)<8 or not c[0].isdigit(): continue
+        t=int(c[0])//1000; d=c[7]
+        if d.startswith('tank_state:'):
+            tb=c[2]; cb[t]='combat=true' in d
+        elif d.startswith('pos:') and tb and c[2]==tb: P[t]=tuple(map(float,d[4:].split(',')[:3]))
+    S=sorted(P); out=[]; i=0
+    while i<len(S):
+        j=i
+        while j+1<len(S) and not cb.get(S[j+1]) and not cb.get(S[i]) and math.dist(P[S[j+1]][:2],P[S[i]][:2])<4 and S[j+1]-S[j]<15: j+=1
+        if S[j]-S[i]>=40: out.append((dg,'/'.join(r.split('/')[-2:]),S[i],S[j]-S[i],tuple(round(x) for x in P[S[i]])))
+        i=j+1
+    return dg,out
+if __name__=='__main__':
+    fs=[f for b in sys.argv[1:] for f in glob.glob(b+'/realm*/events.tsv.gz')]
+    with Pool(4) as p: R=p.map(one,fs,2)
+    A=collections.defaultdict(list); n=collections.Counter(d for d,_ in R)
+    for d,o in R:
+        for x in o: A[(d,round(x[4][0]/12),round(x[4][1]/12))].append(x)
+    print('每副本场数',dict(n)); tot=collections.Counter()
+    for d,o in R:
+        for x in o: tot[d]+=x[3]
+    print('每场原地秒数',{k:round(tot[k]/n[k]) for k in n})
+    for k,v in sorted(A.items(),key=lambda z:-sum(x[3] for x in z[1]))[:45]:
+        v.sort(key=lambda x:-x[3]); print(k[0],v[0][4],'次',len(v),'/',n[k[0]],'总秒',sum(x[3] for x in v),'最长',v[0][3],v[0][1],v[0][2])
