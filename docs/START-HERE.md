@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-28 [第 111 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round111full.md) **压线达标：66/66 通关、63 场零死亡**，无中止和团灭。队友挨打时只有坦克和治疗提前加速，开打 10 秒内被抢 40 → 19 次，但牧师首个治疗 2.0 秒，没保住第 109 轮的 1.8。矿坑永冻 15 层以上 0 段（H5-114 销项）。三次死亡机制各不相同：巅峰伊米隆灾祸（H5-115）、冠军的试炼黑骑士标记（H5-116，不改）、盗贼武器技能仇恨（H5-117），[第 113 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round113.md)改前后两项。[第 112 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round112.md)矿坑专项进行中。core 02ac5c750、playerbots 5b829272、raidtest 9e1bd8d，二进制 ws-m111-1223，未推送（主分支停在第 106 轮）。
+
 2026-12-28 [第 109 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round109full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。队友挨打时没进战斗的人也快速思考（H5-113），牧师首个治疗 2.1 → 1.8 秒，没到 1.6 的目标；副作用是输出抢先出手，被抢 0.92 → 1.29 次/场，[第 111 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round111.md)改为只给坦克和治疗。唯一一次死亡是萨隆矿坑牧师叠永冻（H5-114），[第 110 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round110.md)改，专项进行中。core 02ac5c750、playerbots 6a05efe8、raidtest 9e1bd8d，二进制 ws-m109-1223，未推送（主分支停在第 106 轮）。
 
 2026-12-27 [第 108 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round108full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。近战不再穿过矿坑冰面（H5-112）。唯一一次死亡是斯坦索姆盗贼：没进战斗的队友 1 秒才思考一次，来不及救（H5-113），[第 109 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round109.md)改，全量进行中。core 02ac5c750、playerbots eedf2adc、raidtest 9e1bd8d，二进制 ws-m108-1223，未推送。
