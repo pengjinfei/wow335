@@ -18,3 +18,7 @@ playerbots 7b5fd3fd = 第 117 轮 + `MoveAheadFormation::GetLocation` 一处。
 4. 矿坑：牧师、盗贼离远连续 20 秒以上都是 0 场。
 
 达标后冻结代码，同一个二进制再跑一轮。
+
+## 12-28 19:30 改分配
+
+用户：本机 20:00 之后随时盒盖，不跑批。本机跑完 lfull1182 即停（chain.stop）。lfull1183、1184 的 16 场改为：home-mbp 接着跑 hfull118a、118b 共 12 场（`hrest118.plans`），映像大厅 4 场等本机恢复再跑 lfull118c（`lrest118.plans`）。二进制、代码、各副本场数都不变。
