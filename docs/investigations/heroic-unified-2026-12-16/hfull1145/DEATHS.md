@@ -4,7 +4,7 @@
 
 | # | 场次 | 时刻 | 死者 | 最近路线条目 | 倒推摘要 | 回放 | 第一偏离 | 处理（修法，或不修的机制证据） |
 |---|---|---|---|---|---|---|---|---|
-| 1 | hfull1145/realm3 | 2756 s (45:56) | paladin_prot:1116 | summoned 1680 Scourgelord Tyrannus (24 yd) | damage in window: TARGETED 天灾领主泰兰努斯 melee 3045 (73%); member rogue_assassination:1118 Overlord's Brand 876 (21%); member mage_fire:1119 Overlord's Brand 264 (6%)<br>gap 0.0 yd at 2741 s -> 0.0 at death; closed by the victim +0.0 yd, by the tank +0.0 yd | replay/hfull1145-realm3.html#t=2753 ([截图](replay/hfull1145-realm3-2753.png)) | 牧师被一排寒冰冲击隔在 50 多码外，“靠近坦克”和“离开冰面”每拍互相推翻，原地来回约 45 秒，坦克从约 5 千血慢慢掉光 | H5-120：致死第 1 次，按收尾标准只记账；再致死一次就改 |
+| 1 | hfull1145/realm3 | 2756 s (45:56) | paladin_prot:1116 | summoned 1680 Scourgelord Tyrannus (24 yd) | damage in window: TARGETED 天灾领主泰兰努斯 melee 3045 (73%); member rogue_assassination:1118 Overlord's Brand 876 (21%); member mage_fire:1119 Overlord's Brand 264 (6%)<br>gap 0.0 yd at 2741 s -> 0.0 at death; closed by the victim +0.0 yd, by the tank +0.0 yd | replay/hfull1145-realm3.html#t=2753 ([截图](replay/hfull1145-realm3-2753.png)) | 牧师被一排寒冰冲击隔在 50 多码外，“靠近坦克”和“离开冰面”每拍互相推翻，原地来回约 45 秒，坦克从约 5 千血慢慢掉光 | H5-120，第 115 轮：搜最短路绕开所有冰面 |
 | 2 | hfull1145/realm3 | 2758 s (45:58) | rogue_assassination:1118 | summoned 1680 Scourgelord Tyrannus (16 yd) | damage in window: TARGETED 天灾领主泰兰努斯 Forceful Smash 27188 (74%); SPLASH 霜牙 Hoarfrost 9503 (26%)<br>gap 10.2 yd at 2743 s -> 10.2 at death; closed by the victim +0.0 yd, by the tank +0.0 yd | replay/hfull1145-realm3.html#t=2755 ([截图](replay/hfull1145-realm3-2755.png)) | 坦克死后首领转向旁边的盗贼，一下强力猛击 27188 | 随第 1 条 |
 
 ## 逐次倒推
