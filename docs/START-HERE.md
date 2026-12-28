@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-28 [第 118 轮全量](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round118full.md) **达标：66/66 通关、66 场零死亡**，无中止和团灭，没有逻辑缺陷致死，是最终验收第一轮。代码冻结，[第 119 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round119.md)用同一个二进制 ws-m118-1223 复跑中，达标即完成。core 02ac5c750、playerbots 7b5fd3fd、raidtest 9e1bd8d，未推送（主分支停在第 106 轮）。
+
 2026-12-28 [第 117 轮全量](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round117full.md) 66/66 通关、64 场零死亡，无中止和团灭。矿坑被冰面隔开的三处缺陷（H5-120、H5-121）复验通过。但闪电大厅盗贼死于跟随规则（坦克往回走，盗贼反而迎上去撞巡逻，H5-73），属逻辑缺陷，这轮不计入最终验收。[第 118 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round118.md)已改，全量进行中；达标后同一个二进制再跑一轮，两轮都达标就完成。core 02ac5c750、playerbots 7b5fd3fd、raidtest 9e1bd8d，未推送（主分支停在第 106 轮）。
 
 2026-12-28 [第 114 轮全量验收](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round114full.md) **达标：66/66 通关、65 场零死亡**，无中止和团灭。唯一死人的一场是萨隆矿坑：牧师被冰面隔开，两条规则互相推翻，45 秒没治疗（H5-120），属逻辑缺陷，[第 115 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round115.md)改。core 02ac5c750、playerbots d5d29fd1（第 115 轮 4bae80b4）、raidtest 9e1bd8d，未推送（主分支停在第 106 轮）。
