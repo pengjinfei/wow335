@@ -6,7 +6,7 @@ D='/Users/nowcoder/IdeaProjects/github/wow335-data/investigations/heroic-unified
 C=collections.Counter
 if __name__=='__main__':
     A={}
-    for g in ('108','109','111'):
+    for g in ('108','109','111','113'):
         rs=[r for k in 'lh' for r in glob.glob(f'{D}{k}full{g}?/realm*') if glob.glob(r+'/events.tsv.gz')]
         with Pool(7) as p: Z=[o for q in p.map(over.one,rs) if q for o in q if o[5]>=1]
         A[g]=Z; print(g,len(rs),'场 抢',len(Z),'致死',sum(o[7] for o in Z),'掉半血',sum(o[6]>=.5 for o in Z),'首领',sum(o[2]>200000 for o in Z),'场次有抢',len({o[8] for o in Z}))
