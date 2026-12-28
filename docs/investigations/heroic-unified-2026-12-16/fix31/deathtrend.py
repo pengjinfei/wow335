@@ -3,7 +3,7 @@ import gzip,glob,os,re,json,collections
 from multiprocessing import Pool
 D='/Users/nowcoder/IdeaProjects/github/wow335-data/investigations/heroic-unified-2026-12-16/'
 def one(r):
-    m=re.search(r'/[lhw]full(\d+)(\d)/',r+'/')
+    m=re.search(r'/[lhw]full(\d+)([\da-z])/',r+'/')
     try: tr=json.load(open(r+'/terminal.json')); f=tr['terminal_row'].split('\t')
     except Exception: return
     n=0
