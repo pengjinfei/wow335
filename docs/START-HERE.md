@@ -4,6 +4,8 @@
 
 [英雄五人本缺陷与风险清单](testing/HEROIC-5P-BUGS.md)按编号跟踪证据和修复进度，每轮收批时更新。
 
+2026-12-29 [代码清理与上游同步](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-sync-2026-12-29.md) **是当前基线**：合并上游后两轮各 66/66 通关，64 和 66 场零死亡。core 7e72c8c8f、playerbots 646412d8、raidtest 4d7bcde，二进制 ws-sync-1229b，已推送 fork 并快进合并到主分支（raidtest 为 dev）。两台机器的数据库已升级，旧二进制不能再连。
+
 2026-12-29 **英雄五人本完成。** 同一个二进制连续两轮 66 场全量达标：[第 118 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round118full.md) 66 通关、66 零死亡，[第 119 轮](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round119full.md) 66 通关、65 零死亡，无中止和团灭，没有逻辑缺陷致死。代码冻结：core 02ac5c750、playerbots 7b5fd3fd、raidtest 9e1bd8d，ws-m118-1223。12-29 已推送 fork 并快进合并到主分支（playerbots、管理库 main；core、raidtest 自第 106 轮推送后无新提交）。
 
 2026-12-28 [第 118 轮全量](investigations/heroic-unified-2026-12-16/fix31/FINDINGS-round118full.md) **达标：66/66 通关、66 场零死亡**，无中止和团灭，没有逻辑缺陷致死，是最终验收第一轮。代码冻结，[第 119 轮](investigations/heroic-unified-2026-12-16/fix31/PLAN-round119.md)用同一个二进制 ws-m118-1223 复跑，已达标。core 02ac5c750、playerbots 7b5fd3fd、raidtest 9e1bd8d，已随第 119 轮推送。
