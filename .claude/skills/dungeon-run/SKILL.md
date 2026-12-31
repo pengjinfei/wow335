@@ -1,6 +1,6 @@
 ---
 name: dungeon-run
-description: Push a full dungeon run (mod-raidtest full-run scenario, all-bot group) toward stable kills in the wow335 project. Use when starting or continuing work on a dungeon's full run, deciding what to fix next, investigating wipes or stalls, preparing or analysing a five-run batch, or when the user asks "进度怎么样" / "下一步做什么" for a dungeon run.
+description: Push a full dungeon or raid run (mod-raidtest full-run, wing or single-boss scenario, all-bot group) toward stable kills in the wow335 project. Use when starting or continuing work on a dungeon's or raid's full run, deciding what to fix next, investigating wipes or stalls, preparing or analysing a five-run batch, or when the user asks "进度怎么样" / "下一步做什么" for a dungeon run.
 ---
 
 # 整本推进循环
@@ -73,6 +73,12 @@ python3 tools/runlab/routecheck.py --route $R --map <id> --defaults <ro.cnf>  # 
   - 同一场战斗里我加的站位/躲避规则到了第三条，或者某批的死亡是我自己的规则造成的。HoS 12-14 Tribunal 一路加了回集合点、坦克远程分站、躲黑暗物质、躲顺劈，又把躲顺劈 8 码改 10 码再改回，两次死亡直接由新规则造成（坦克躲黑暗物质走 15 码引发团灭；躲顺劈压过牧师加血）。到 h18 才起子 agent 复盘，结论是 7 次首死里 5 次源头是有人追唤雷者上了刷怪楼梯，前面的规则大多在给它擦屁股。
 
   这时先复查前提，再起子 agent 独立判读。
+- **开新版本前过一遍关口**（上面几条只是文字时没拦住我：纳克萨玛斯 2026-12-31，格罗布鲁斯改了 13 个版本，仇恨按首领补了 4 条专用等待，用户问了才停）。结果写进版本表那一行，缺一项就不编译：
+  1. **数次数**：`grep -cE '^\| [0-9]+ \|.*<首领名>' <副本 README>`。这次是该首领的第 3 版或以上，先停手：列出这场的全部移动和等待规则，与真人固定打法对照，写出第一个偏离处；只能新增条件而说不出偏离处的，不改。
+  2. **跨首领归并**：把上次归并以来的死亡和近危按底层机制（仇恨、治疗够不着、走位互相冲突、增益和血量、卡住不动）归类，不按首领归类。同一机制出现在第 2 个首领，就在共享层修一次，不写第 2 条专用规则。
+  3. **先找通用规则**：写专用规则前在 `src/Ai/Base/` 搜有没有同类规则，并看它开头的提前返回：是不是只对五人本、只对有主人的 bot、只对某个地图生效。例：`ThreatCeilingMultiplier` 写着 `IsNonRaidDungeon()`，团本一直没有仇恨上限。
+  4. **排除环境**：这次死亡在正常增益、满血、正常站位下还会不会发生。按当时的伤害重算一遍。
+  5. **写明要删什么**：根因修法上线后，哪几条旧规则应该不再触发，下一批就数它们。
 - **少见的团灭先扫全部批次找前兆**（PLAYBOOK 第 0 节）：同一现象多数时候不致命，列出全部出现次数和条件才看得出规律。boss 战中突然回血先看 `anomalies.py` 的 `creature_evade`（核心判"够不着"，映像大厅曾为此团灭）。
 - 源码看不出走哪条分支，就在核心加按 entry 过滤的临时诊断日志跑一批取证，再撤掉（PLAYBOOK 第 3 节）。
 - **每次死亡和团灭都自己开回放页看**（`tools/runlab/replay.py`，chrome-devtools 截图）；回放上看不出原因，先补采样或页面，记进 PLAYBOOK 末尾的待补清单。
@@ -152,3 +158,14 @@ cp var/build/obj/src/server/apps/worldserver var/bin/<ws-名字>; shasum -a 256 
 
 - 只提交自己的改动：从混合工作区抽出自己的 hunk，`git apply --cached` 到暂存区再提交。抽法：以上一批归档的 `playerbots-full.diff` 重建"改动前"版本，对比得到增量。
 - 增量依赖未提交代码、套不上 HEAD 时，不要连带提交：把补丁存进证据目录，告诉用户。
+
+## 团队副本（与五人本不同的地方）
+
+上面的循环照用，另外：
+
+- **顺序**：单首领 → 分翼 → 整本。整本一场 3 小时以上，每个首领只打一次，只留作最后验收；各首领、各翼在同一版本连续零死亡后再串。
+- **单首领场景先和整本对条件，再信它的数据。** 取一场整本里同一首领开打时的满血值、增益、法力、站位，与单首领逐项比，对不上先修场景。反例：纳克萨玛斯 110 版以前，多数单首领进本几秒就开打，没有坚韧，每人少 3000–6000 血；23 个死人里 8 个有增益就不会死，我却为其中几个改了走位。
+- **共享层规则默认是按五人本写的**：一个坦克、一两个治疗、40 码内都在一起。进团本先逐条核对：谁算坦克（副坦、换坦、被控制的怪当坦克）、治疗分工、队伍还是整团、距离上限。
+- **每个首领先写真人的固定打法**（坦克站哪、远程站哪、点名的人往哪跑、谁换谁），再把 bot 规则逐条挂到上面。挂不上的规则要么删，要么说明为什么真人不需要它。
+- **死亡率按“首领 × 场次”看**：样本少于 20 场的首领不写“稳定”。整本零死亡的概率约等于各首领零死亡率的乘积，15 个首领各 99% 时只有 86%。
+- **换版本的代价大**：一次改动让所有首领的连续成绩清零，所以按上面的关口合批，不为一次偶发死亡单独出版本。
